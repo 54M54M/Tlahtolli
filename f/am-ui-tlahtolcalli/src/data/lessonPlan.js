@@ -133,6 +133,15 @@ export const OPTIONS = 4
 export const isQuestion = (text) => /\?\s*$/.test(String(text ?? '').trim())
 const stripQuestion = (text) => String(text ?? '').replace(/[¿?]/g, '').replace(/\s+/g, ' ').trim()
 
+/** Significados de una traducción sin aclaraciones entre paréntesis: "bien (forma común) / bueno" → ["bien", "bueno"]. */
+function meaningKeys(translation) {
+    return String(translation ?? '')
+        .replace(/\([^)]*\)/g, '')
+        .split('/')
+        .map(s => normalize(s))
+        .filter(Boolean)
+}
+
 /**
  * Distractores sin repetir: primero del mismo tipo que la correcta (pregunta con pregunta, frase con frase),
  * así el signo "?" no delata la respuesta; si no alcanzan, se completan con las del otro tipo.
@@ -229,7 +238,11 @@ function choiceExercise(v, all, ctx, direction, badge) {
     const toTarget = direction === 'to-target'
     const label = x => toTarget ? x.word : translationsOf(x.translation)[0]
     const correct = label(v)
-    const candidates = [...all, ...ctx.extra].map(label)
+    // Fuera los sinónimos: "bien" (xneza) y "bien (forma común)" (galán) no pueden ser correcta y distractor a la vez
+    const mine = new Set(meaningKeys(v.translation))
+    const candidates = [...all, ...ctx.extra]
+        .filter(x => x.word !== v.word && !meaningKeys(x.translation).some(k => mine.has(k)))
+        .map(label)
     const others = pickDistractors(correct, candidates, OPTIONS - 1, ctx.rnd)
     if (others.length < OPTIONS - 1) return null // sin 4 opciones distintas no se muestra
     const prompt = toTarget ? translationsOf(v.translation)[0] : v.word

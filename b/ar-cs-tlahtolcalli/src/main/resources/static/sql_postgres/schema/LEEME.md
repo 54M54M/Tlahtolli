@@ -8,7 +8,8 @@
 | 2 | `2.-datos_generales.sql` | Usuario demo (`tetecuhtli` / `demo1234`), su energía y los logros |
 | 3 | `3.-curso_nhn.sql` | Curso de náhuatl central, con sistema de escritura y desglose de palabras |
 | 4 | `4.-curso_hus.sql` | Curso de tének, con sistema de escritura |
-| — | `pruebas/curso_yua.sql`, `pruebas/curso_zai.sql` | Cursos en pruebas (`status = 'draft'`), opcionales |
+| — | `pruebas/curso_yua.sql` | Maya yucateco en pruebas (`status = 'draft'`), opcional |
+| — | `pruebas/curso_zai.sql` | Zapoteco del Istmo en pruebas: nivel 1 revisado por un hablante. Conserva el glosario al volver a ejecutarse |
 
 Todos se pueden volver a ejecutar: el esquema solo crea lo que falta y cada curso borra y vuelve a cargar lo suyo.
 
