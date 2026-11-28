@@ -70,15 +70,45 @@ export function translationsOf(translation) {
 }
 
 /**
+ * Separa las aclaraciones entre paréntesis del texto de una traducción. Se muestran en letra chica debajo
+ * de la burbuja y nunca cuentan como parte de la respuesta:
+ *   "¿cómo estás? (forma común)" → { text: "¿cómo estás?", note: "forma común" }
+ *   "gracias (a ustedes)"         → { text: "gracias", note: "a ustedes" }
+ * Se quedan en el texto (sí cambian el significado o son parte de la palabra):
+ *   "su nombre (de él o ella)"    → igual (tileText lo vuelve "el nombre de él/ella")
+ *   "contento(a)"                 → igual (pegado a la palabra)
+ * "(lit. ...)" se quita.
+ */
+export function splitNote(text) {
+    const notes = []
+    const out = String(text ?? '')
+        .replace(/\s*\(lit\.[^)]*\)/gi, '')
+        .replace(/\s\(([^)]*)\)/g, (whole, inner) => {
+            if (/^de\s/i.test(inner.trim())) return whole
+            if (inner.trim()) notes.push(inner.trim())
+            return ''
+        })
+        .replace(/\s+/g, ' ')
+        .trim()
+    return { text: out, note: notes.join(' · ') }
+}
+
+/** Ejercicio con la aclaración de su burbuja aparte (answer sin paréntesis + note). */
+export function withNote(ex) {
+    if (!ex || ex.note || typeof ex.answer !== 'string') return ex
+    const { text, note } = splitNote(ex.answer)
+    return note ? { ...ex, answer: text, note } : ex
+}
+
+/**
  * Traducción lista para armarse con fichas (sin paréntesis que dejen fichas como "(de" o "ella)"):
  *   "su nombre (de él o ella)" → "el nombre de él/ella"
- *   "mi nombre (formal)"       → "mi nombre formal"
+ *   "mi nombre (formal)"       → "mi nombre"   (la aclaración no es parte de la respuesta: splitNote)
  *   "contento(a)"              → "contento(a)"   (pegado a la palabra: se queda igual, es una sola ficha)
  */
 export function tileText(text) {
     let su = false
-    const out = String(text ?? '')
-        .replace(/\(lit\.[^)]*\)/gi, '')
+    const out = splitNote(text).text
         .replace(/\s\(([^)]*)\)/g, (_, inner) => {
             const body = inner.trim().replace(/\s+o\s+/g, '/').replace(/\s*\/\s*/g, '/')
             if (/^de\s/i.test(body)) su = true
@@ -183,6 +213,7 @@ export function matchQuestions(options, prompt, spanishOptions = false) {
  * opciones (lengua o español) y pone los signos de pregunta según la burbuja (matchQuestions). La correcta se conserva.
  */
 export function completeChoices(ex, vocab, rnd = Math.random) {
+    ex = withNote(ex)
     if (ex?.type === 'word-bank') return cleanTiles(ex)
     if (ex?.type !== 'multiple-choice' || !Array.isArray(ex.options)) return ex
     const correct = ex.options[ex.correctAnswer]
@@ -253,6 +284,7 @@ function choiceExercise(v, all, ctx, direction, badge) {
         badge,
         question: toTarget ? 'Selecciona la traducción correcta' : '¿Qué significa?',
         answer: prompt,
+        note: toTarget ? splitNote(v.translation).note : '',
         options,
         correctAnswer: options.findIndex(o => normalize(o) === normalize(correct)),
         explanation: `${v.word}: ${v.translation}`,
@@ -271,6 +303,7 @@ function buildExercise(v, all, ctx) {
         badge: null,
         question: `Arma la frase en ${ctx.languageName}`,
         answer: translationsOf(v.translation)[0],
+        note: splitNote(v.translation).note,       // p. ej. "forma común": dice cuál de las formas se pide
         tiles: shuffle([...answer, ...distractorTiles(answer, others, LIMITS.distractors, ctx.rnd)], ctx.rnd),
         accepted: [v.word],
         explanation: `${v.word}: ${v.translation}`,

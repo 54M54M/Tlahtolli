@@ -8,9 +8,10 @@
 export const CHANGELOG = [
     {
         version: '4.6.2',
-        date: '2026-11-25',
+        date: '2026-11-28',
         title: 'Pistas con desglose',
         items: [
+            { type: 'mejora', text: 'Las aclaraciones de la frase (como «forma común» o «a ustedes») salen en letra chica debajo del globo y ya no hay que armarlas como parte de la respuesta.' },
             { type: 'correccion', text: 'En la opción múltiple ya no aparecen dos respuestas que signifiquen lo mismo (por ejemplo, dos formas de decir «bien»).' },
             { type: 'mejora', text: 'Al entrar a Inicio o a un nivel, la pantalla baja sola hasta el nivel o la unidad donde vas.' },
             { type: 'correccion', text: 'Nivel, XP, racha y estadísticas se actualizan al volver a la app, aunque hayas estudiado en otro dispositivo.' },

@@ -47,10 +47,11 @@
                                         <div
                                             class="relative text-white bg-surface-0 border border-line py-3 px-4 text-center rounded-lg shadow-lg z-20 inline-block max-w-full break-words">
                                             <p class="text-lg font-medium">
-                                                <ProcessedText :text="currentExercise.answer"
+                                                <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
                                                     :exercise-type="currentExercise.type" />
+                                                <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
                                     </div>
@@ -71,10 +72,11 @@
                                         <div
                                             class="relative text-white bg-surface-0 border border-line py-3 px-4 text-center rounded-lg shadow-lg z-20 inline-block max-w-full break-words">
                                             <p class="text-xl font-medium md:-ml-2">
-                                                <ProcessedText :text="currentExercise.answer"
+                                                <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
                                                     :exercise-type="currentExercise.type" />
+                                                <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
                                     </div>
@@ -167,7 +169,7 @@ import ExerciseImage from '../../components/ExerciseImage.vue';
 import CompletionMessage from '../../components/CompletionMessage.vue';
 import { leaveTo } from '../../router/leave.js';
 import WordBank from '../../components/WordBank.vue';
-import { checkWordBank, completeChoices, vocabList } from '../../data/lessonPlan.js';
+import { checkWordBank, completeChoices, vocabList, splitNote } from '../../data/lessonPlan.js';
 
 import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
@@ -226,6 +228,11 @@ export default {
         };
     },
     computed: {
+        // Globo: la aclaración entre paréntesis va en letra chica debajo (splitNote)
+        bubble() {
+            const ex = this.currentExercise || {};
+            return ex.note ? { text: ex.answer, note: ex.note } : splitNote(ex.answer);
+        },
         reportContext() {
             if (!this.showFeedbackModal) return null;
             return exerciseReport(this.currentExercise,

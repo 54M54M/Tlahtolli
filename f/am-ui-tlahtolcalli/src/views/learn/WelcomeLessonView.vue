@@ -53,8 +53,9 @@
                             border-b-[15px] border-b-transparent z-10"></div>
                         <div class="relative z-20 bg-surface-0 border border-line py-3 px-4 rounded-lg shadow-lg inline-block max-w-full break-words">
                             <p class="text-lg md:text-xl font-medium">
-                                <ProcessedText :text="current.answer" :language="authStore.selectedLanguage"
+                                <ProcessedText :text="bubble.text" :language="authStore.selectedLanguage"
                                     :vocabulary="vocabulary" :exercise-type="current.type" />
+                                <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                             </p>
                         </div>
                     </div>
@@ -116,6 +117,7 @@ import ExerciseImage from '../../components/ExerciseImage.vue'
 import ProcessedText from '../../components/ProcessedText.vue'
 import FeedbackModal from '../../components/FeedbackModal.vue'
 import { exerciseReport } from '../../data/report.js'
+import { splitNote } from '../../data/lessonPlan.js'
 import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/toch.js'
 
 // Cada pregunta con un personaje al azar
@@ -140,6 +142,10 @@ const score = ref(0)
 const langName = computed(() => authStore.selectedLangObj?.langName || 'tu nuevo idioma')
 const current = computed(() => exercises.value[index.value] || {})
 const done = computed(() => stage.value === 'end' ? exercises.value.length : index.value + (checked.value ? 1 : 0))
+// Globo: la aclaración entre paréntesis va en letra chica debajo (splitNote)
+const bubble = computed(() => current.value?.note
+    ? { text: current.value.answer, note: current.value.note }
+    : splitNote(current.value?.answer))
 const reportContext = computed(() => checked.value ? exerciseReport(current.value, { selected: selected.value }) : null)
 const progress = computed(() => exercises.value.length ? Math.round(done.value / exercises.value.length * 100) : 0)
 
