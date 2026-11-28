@@ -168,6 +168,7 @@ const userData = computed(() => {
     xpInLevel: u.xpInLevel ?? 0,
     xpToNextLevel: u.xpToNextLevel || 1,
     streak: u.streak || 0,
+    lastStudyDate: u.lastStudyDate || null,
     studiedToday: !!u.studiedToday,
     joinDate: u.joinDate || u.join_date || '',
   };
