@@ -15,10 +15,15 @@
                  Color del fuego según los días: gris, normal, rojo (50+), morado (200+), azul (500+) -->
             <p class="mt-1 text-sm flex items-center gap-1" :class="streakTier(user.streak).text">
                 <StreakFlame :days="user.streak || 0" size="1.1em" />
-                <span v-if="user.streak > 0">
-                    {{ user.streak }} {{ user.streak === 1 ? 'día' : 'días' }}
-                </span>
-                <span v-else>Haz una lección hoy para empezar tu racha</span>
+              <span v-if="user.streak > 0">
+                {{ user.streak }} {{ user.streak === 1 ? 'día' : 'días' }}
+              </span>
+              <span v-else-if="user.lastStudyDate">
+                ¡Hay que recuperar tu racha!
+              </span>
+              <span v-else>
+                ¿Cuándo empezamos tu racha?
+              </span>
             </p>
 
             <!-- Nivel y experiencia: los calcula el back (UserLevelService, XP por nivel tomada de los ejercicios) -->
