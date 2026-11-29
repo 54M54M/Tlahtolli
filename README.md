@@ -1,4 +1,4 @@
-# 🌐 Tlahtolli
+# Tlahtolcalli ༄
 
 Plataforma web de aprendizaje de lenguas originarias que utiliza un enfoque gamificado para hacer que el aprendizaje sea interactivo, divertido y culturalmente contextualizado. Ofrece cursos estructurados en niveles con lecciones cortas, ejercicios variados y un sistema de progresión que motiva el estudio constante.
 
@@ -98,7 +98,7 @@ Las rutas anteriores (`/login`, `/perfil`, `/glosario`, …) redirigen a las nue
 ### Compilar
 
 ```
-cd f/am-ui-tlahtolcalli
+cd f/mm-ui-tlahtolcalli
 npm install
 npm run build        # vite build + prerender de las páginas públicas
 npm run build:spa    # solo vite build, sin prerender

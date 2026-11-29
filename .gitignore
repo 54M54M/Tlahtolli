@@ -53,12 +53,12 @@ target/
  |  $$$$$$/| $$  | $$| $$ \/  | $$|  $$$$$$/| $$  | $$| $$ \/  | $$
   \______/ |__/  |__/|__/     |__/ \______/ |__/  |__/|__/     |__/
 
-# App de Android (TWA, f/am-ui-tlahtolcalli/twa): la llave y lo generado por Bubblewrap no se suben
+# App de Android (TWA, f/mm-ui-tlahtolcalli/twa): la llave y lo generado por Bubblewrap no se suben
 *.keystore
 *.jks
 *.apk
 *.aab
 *.idsig
-f/am-ui-tlahtolcalli/twa/*
-!f/am-ui-tlahtolcalli/twa/twa-manifest.json
-!f/am-ui-tlahtolcalli/twa/README.md
+f/mm-ui-tlahtolcalli/twa/*
+!f/mm-ui-tlahtolcalli/twa/twa-manifest.json
+!f/mm-ui-tlahtolcalli/twa/README.md
