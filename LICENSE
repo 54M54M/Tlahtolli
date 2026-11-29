@@ -1,29 +1,46 @@
-MIT License con cláusulas adicionales de atribución comercial
+Licencia de uso no comercial de Tlahtolcalli
 
-Copyright (c) 2024 - Tlahtolcalli - J. Samuel P. Gonzalez
+Copyright (c) 2024-2026 J. Samuel P. González (Tlahtolcalli)
 
-Se permite el uso, copia, modificación y distribución de este software
-para fines NO COMERCIALES, siempre que se cumplan las siguientes condiciones:
+Esta licencia aplica al código fuente, el diseño y los recursos gráficos de este
+repositorio (el "Software"). No es una licencia de código abierto.
 
-1. ATRIBUCIÓN: Se debe dar crédito apropiado al autor original, proporcionar
-   un enlace a la licencia e indicar si se realizaron cambios.
+1. PERMISOS
+   Se permite ver, descargar, ejecutar y modificar el Software para uso
+   personal, educativo o de investigación, sin fines comerciales.
 
-2. USO NO COMERCIAL: No se puede usar el material con fines comerciales sin
-   el permiso explícito por escrito del autor.
+2. ATRIBUCIÓN
+   Todo uso permitido debe dar crédito a Tlahtolcalli y a su autor, incluir un
+   enlace a este repositorio y a esta licencia, e indicar si se hicieron cambios.
 
-3. NOTIFICACIÓN DE USO COMERCIAL: Cualquier persona o entidad que desee usar
-   este software con fines comerciales debe:
-   - Contactar al autor original
-   - Obtener autorización por escrito
-   - Proporcionar detalles completos sobre el uso previsto
-   - Reconocer públicamente la autoría original
+3. USO COMERCIAL
+   Se considera comercial cualquier uso que busque una ganancia económica,
+   directa o indirecta: venta, suscripciones, publicidad, servicios de pago o
+   integración en un producto comercial. Requiere autorización previa y por
+   escrito del autor. Quien la solicite debe describir el uso previsto y
+   reconocer públicamente la autoría original.
 
-4. DERIVADOS: Si remezclas, transformas o creas a partir del material, no
-   puedes distribuir el material modificado sin autorización previa.
+4. OBRAS DERIVADAS Y DISTRIBUCIÓN
+   No se permite publicar ni distribuir versiones modificadas del Software, ni
+   ofrecerlo como servicio en línea, sin autorización previa y por escrito.
+   Proponer cambios a este repositorio (por ejemplo, mediante pull requests) sí
+   está permitido; al hacerlo, quien contribuye acepta que su aporte se publique
+   bajo esta misma licencia.
 
-PARA USO COMERCIAL, CONTACTAR A:
-    J. Samuel P. Gonzalez
-    jsamuelpgonzalez@gmail.com
-    [\[GitHub\]](https://github.com/54M54M)
+5. CONTENIDO DE LOS CURSOS
+   El vocabulario, las frases, las traducciones, las pronunciaciones y los
+   desgloses de los cursos se elaboran y revisan con personas hablantes. Ese
+   contenido pertenece a sus autores y a las comunidades de cada lengua, y no se
+   concede ningún derecho para reutilizarlo fuera de Tlahtolcalli sin permiso.
 
-EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO.
+6. MARCAS
+   El nombre Tlahtolcalli, su logotipo y sus personajes no pueden usarse para
+   identificar otros proyectos o productos sin autorización.
+
+7. SIN GARANTÍA
+   EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+   IMPLÍCITA. EL AUTOR NO SERÁ RESPONSABLE DE NINGÚN DAÑO DERIVADO DE SU USO.
+
+CONTACTO (autorizaciones y uso comercial)
+    contacto.tlahtolcalli@gmail.com
+    https://github.com/54M54M

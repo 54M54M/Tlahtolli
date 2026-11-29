@@ -1,86 +1,73 @@
 # Tlahtolcalli ༄
 
-Plataforma web de aprendizaje de lenguas originarias que utiliza un enfoque gamificado para hacer que el aprendizaje sea interactivo, divertido y culturalmente contextualizado. Ofrece cursos estructurados en niveles con lecciones cortas, ejercicios variados y un sistema de progresión que motiva el estudio constante.
+App web gratuita para aprender lenguas originarias de México con lecciones cortas, vocabulario con pronunciación y práctica diaria. Se instala como app (PWA), funciona sin conexión y guarda el avance en la nube.
 
-## ✨ Características principales
+- **App:** [tlahtolcalli.netlify.app](https://tlahtolcalli.netlify.app)
+- **Novedades:** [/novedades](https://tlahtolcalli.netlify.app/novedades) · [X · @tlahtolcalli](https://x.com/tlahtolcalli)
+- **Contacto:** contacto.tlahtolcalli@gmail.com
 
-### 🎓 Sistema de aprendizaje estructurado
+## 🌍 Lenguas
 
-- **Niveles progresivos**: Contenido organizado en 6 niveles, cada uno con 6 unidades temáticas (y 6 ejercicios por ahora)
-- **Lecciones cortas**: Sesiones de 10-15 minutos diseñadas para el aprendizaje efectivo
-- **Ejercicios variados**: Múltiple opción y completar espacios
-- **Nivel Rápido**: Opción para desbloquear niveles completos demostrando conocimientos previos
+| Lengua | Código | Estado |
+|---|---|---|
+| Náhuatl central (Nāwatlajtōlli) | `nhn` | Publicado |
+| Tének / huasteco | `hus` | Publicado |
+| Maya yucateco | `yua` | En pruebas |
+| Zapoteco del Istmo (Diidxazá) | `zai` | En pruebas · nivel 1 revisado por un hablante |
 
-### 🎮 Gamificación y progreso
+Los cursos en pruebas solo se ven en el sitio de desarrollo. El contenido es un borrador que se valida con hablantes; cualquier corrección se puede enviar desde la app.
 
-- **Sistema de energía**: Mecánica de juego que recompensa el estudio constante y la precisión
-- **Sistema de rachas**: Bonificaciones por respuestas correctas consecutivas
-- **Logros desbloqueables**: Reconocimientos por hitos alcanzados en el aprendizaje
-- **Experiencia y niveles**: Sistema de XP que refleja el progreso del usuario
-- **Estadísticas detalladas**: Conteo de palabras aprendidas, lecciones perfectas y días estudiados
+## ✨ Qué tiene
 
-### 📚 Contenido didáctico completo
+### Aprendizaje
+- **Niveles y unidades:** cada curso se organiza en niveles con unidades temáticas cortas.
+- **Lección de bienvenida** al elegir idioma.
+- **Ejercicios:** opción múltiple, completar la frase, armar con fichas y relacionar pares.
+- **Repaso de errores** al final de cada lección.
+- **Nivel rápido:** desbloquea un nivel demostrando lo que ya sabes (80 % o más).
+- **Pistas:** al tocar una palabra se ve su pronunciación y su desglose (raíz | significado).
+- **Glosario** con el sistema de escritura de cada lengua.
 
-- **Vocabulario contextualizado**: Palabras y frases con pronunciación, traducción y ejemplos de uso
-- **Tooltips interactivos**: Información de pronunciación al pasar el cursor sobre palabras clave
-- **Sistema de escritura integrado**: Se usa el alfabeto latino, con diferentes normas según la lengua y su variante dialectal
+### Progreso
+- **Energía:** cada ejercicio gasta 1, los aciertos recuperan +1/+2 y una racha de 3 o más suma +3/+4. Se recupera 1 cada 20 minutos.
+- **XP y niveles de usuario**, logros y racha de días de estudio.
+- **Estadísticas:** palabras aprendidas, unidades completadas, lecciones perfectas, racha actual y mejor racha.
 
-### 🌍 Lenguas disponibles
+### App
+- **PWA:** se instala en el teléfono o la computadora y funciona sin internet; lo pendiente se envía al reconectar.
+- **Cuenta:** registro con verificación por correo, inicio de sesión con Google y recuperación de contraseña.
+- **Reportar un problema** desde cualquier ejercicio; el reporte llega por correo al equipo.
+- **Relieve** opcional en los botones, tema oscuro y diseño pensado primero para el teléfono.
 
-- **Náhuatl Central** (nhce) - Variante en demo, usada para probar las funcionalidaees de la plataforna
-- **Familia linguistica Uto-Azteca** (Clasico, Central, de la Huateca, de la Sierra de Puebla, de Guerrero, entre otros) - En desarrollo
-- **Familia linguistica Maya** (Maya yucateco, Huasteco/Teenek, Tzotzil, Tzetzal, Mamm, entre otras) - En desarrollo
+## 🛠️ Tecnologías
 
-### 💾 Persistencia y almacenamiento
+| Parte | Tecnología | Dónde corre |
+|---|---|---|
+| Front | Vue 3, Vue Router, Pinia, Tailwind CSS, Vite, vite-plugin-pwa | Netlify |
+| Back | Spring Boot 3.5, Java 21, Spring Security (JWT), JPA | Render |
+| Base de datos | PostgreSQL | Neon |
+| Correo | Brevo | — |
+| Estadísticas de visitas | GoatCounter, sin cookies | — |
 
-- **Progreso local**: Todo el avance se guarda automáticamente en el navegador, se esta trabajando para la informacion sea persistente
-- **Sin necesidad de conexión constante**: Una vez cargado, funciona offline
-
-### 🎨 Interfaz adaptativa
-
-- **Diseño responsive**: Optimizado para móvil y desktop
-- **Tema oscuro**: Interfaz diseñada para reducir fatiga visual
-- **Navegación intuitiva**: Estructura clara con sidebar en desktop y barra inferior en móvil
-- **Componentes reutilizables**: Experiencia consistente en toda la plataforma
-
-## 🛠️ Tecnologías utilizadas
-
-### Frontend
-
-- **Vue 3** - Framework progresivo de JavaScript
-- **Vue Router** - Navegación SPA
-- **Pinia** - Gestión de estado global
-- **Tailwind CSS** - Framework de utilidades CSS
-
-### Arquitectura
-
-- **Patrón Repository**: Separación clara de lógica de datos
-- **Servicios especializados**:
-  - `ProgressService` - Gestión de progreso del usuario
-  - `AchievementService` - Sistema de logros
-  - `EnergyService` - Mecánica de energía
-  - `QuickLevelService` - Lógica de nivel rápido
-  - `SpeechService` - Síntesis de voz
-  - `LanguageService` - Información de idiomas
-- **LocalStorage**: Persistencia de datos en el navegador
-- **Componentes modulares**: Estructura organizada y mantenible
+Las páginas públicas (portada, cómo se usa, novedades, privacidad y términos) se prerenderizan a HTML para SEO; la app (`/app`) es una SPA.
 
 ## 📖 Estructura del repositorio
 
 ```
-├── f/                         Frontend (Vue 3 + Vite) · Netlify: tlahtolcalli.netlify.app
-│   ├── public/                Íconos, imagen de la portada, robots.txt, sitemap.xml
+├── f/mm-ui-tlahtolcalli/      Front (Vue 3 + Vite) · Netlify
+│   ├── public/                Íconos, capturas de la portada, robots.txt, sitemap.xml
 │   ├── scripts/prerender.mjs  Genera el HTML de las páginas públicas al compilar
+│   ├── twa/                   App de Android (Trusted Web Activity)
 │   └── src/
-│       ├── views/public/      Portada (/), novedades, privacidad y términos
-│       ├── components/public/ Encabezado y pie públicos, modal de inicio de sesión
+│       ├── views/public/      Portada, cómo se usa, novedades, privacidad, términos y 404
 │       ├── views/             Vistas de la app (/app/…)
-│       ├── data/changelog.js  Novedades que ven los usuarios en /novedades
-│       ├── router/            Rutas públicas (publicRoutes.js) y de la app (index.js)
-│       └── entry-prerender.js Entrada del prerender
-├── b/ar-cs-tlahtolcalli/      Backend (Spring Boot 3 · Java 21) · Render, con el monitor en /monitor
-├── doc/                       Documentación: changelogs técnicos, despliegue, notas y recursos
-└── _redirects                 Redirige el sitio anterior de la landing (totlahtol) a la app
+│       ├── data/              Lógica de lecciones, changelog de usuario, preferencias
+│       └── router/            Rutas públicas (publicRoutes.js) y de la app (index.js)
+├── b/ar-cs-tlahtolcalli/      Back (Spring Boot 3 · Java 21) · Render, con el monitor en /monitor
+│   └── src/main/resources/static/sql_postgres/schema/   Esquema, datos generales y cursos (ver LEEME.md)
+├── doc/                       Arquitectura, despliegue, changelogs técnicos y recursos
+├── init_server.bat            Arranca front y back en local (Windows)
+└── _redirects                 Redirige el sitio anterior de la portada a la app
 ```
 
 ### Rutas
@@ -88,98 +75,52 @@ Plataforma web de aprendizaje de lenguas originarias que utiliza un enfoque gami
 | Ruta | Qué es | Sesión |
 |---|---|---|
 | `/` | Portada | Con o sin sesión |
-| `/?auth=login` · `/?auth=register` | Modal para iniciar sesión o crear cuenta | Sin sesión |
-| `/novedades` · `/privacidad` · `/terminos` | Páginas públicas | Con o sin sesión |
+| `/?auth=login` · `/?auth=register` | Iniciar sesión o crear cuenta | Sin sesión |
+| `/como-se-usa` · `/novedades` · `/privacidad` · `/terminos` | Páginas públicas | Con o sin sesión |
 | `/verificar` | Enlace del correo de verificación | Con o sin sesión |
 | `/app/…` | La app | Requiere sesión |
 
-Las rutas anteriores (`/login`, `/perfil`, `/glosario`, …) redirigen a las nuevas.
+Las rutas anteriores (`/login`, `/perfil`, `/glosario`, …) redirigen a las nuevas; cualquier otra muestra la página 404.
 
-### Compilar
+## 🚀 Correr en local
+
+Requisitos: Node 20+, Java 21 y PostgreSQL en `localhost:5432` con el esquema de `schema/1.-esquema.sql`.
+
+```
+init_server.bat      # abre el front (localhost:5173) y el back (localhost:7575)
+```
+
+O por separado:
 
 ```
 cd f/mm-ui-tlahtolcalli
 npm install
+npm run dev          # desarrollo
 npm run build        # vite build + prerender de las páginas públicas
-npm run build:spa    # solo vite build, sin prerender
+
+cd b/ar-cs-tlahtolcalli
+mvnw.cmd spring-boot:run
 ```
 
-La documentación está en [`/doc`](doc/README.md).
+Despliegue, variables de entorno y base de datos: [`doc/despliegue.md`](doc/despliegue.md). Documentación general: [`doc/README.md`](doc/README.md).
 
-## 🎯 Flujo de usuario
+## 🧩 Próximamente
 
-1. **Inicio de sesión**: Usuario demo para probar la plataforma
-2. **Selección de idioma**: Elegir entre lenguas disponibles
-3. **Niveles**: Acceder a niveles desbloqueados
-4. **Unidades**: Completar unidades desbloqueadas dentro de cada nivel
-5. **Lecciones**: Resolver ejercicios interactivos
-6. **Progreso**: Desbloquear logros y avanzar en la plataforma
-7. **Nivel Rápido**: Opción para saltar niveles demostrando conocimiento
+- [ ] Más niveles revisados por hablantes en maya y zapoteco
+- [ ] Más lenguas y variantes
+- [ ] Ejercicios de audio y pronunciación con voces de hablantes
+- [ ] Repaso inteligente de palabras olvidadas
+- [ ] Tema claro
 
-## 🔧 Características técnicas destacadas
+## 🤝 Cómo colaborar
 
-### Sistema de energía
-
-- Consumo de 1 punto por ejercicio
-- Recuperación de +1-2 puntos por acierto
-- Bonificación de +3-4 puntos por racha de 3+ aciertos
-- Regeneración automática: 1 punto cada 20 minutos
-
-### Sistema de logros
-
-- Verificación automática de requisitos
-- Recompensas de XP por desbloqueo
-- Seguimiento de progreso hacia logros
-- Categorías: general, dedicación, vocabulario, cultura, rendimiento
-
-### Procesamiento de texto inteligente
-
-- Detección automática de palabras del vocabulario
-- Tooltips con pronunciación y traducción
-- Resaltado de palabras importantes
-- Soporte para múltiples dialectos
-
-### Prevención de pérdida de progreso
-
-- Confirmación antes de salir de lecciones
-- Prevención de recarga accidental
-- Guardado automático de progreso
-- Advertencias de energía baja
-
-## 🧩 Próximas funcionalidades
-
-- [ ] Más lenguas y variantes dialectales
-- [ ] Sistema de práctica para recuperar energía
-- [ ] Ejercicios de audio y pronunciación
-- [ ] Modo de repaso inteligente
-- [ ] Sistema de amigos y competencia
-- [ ] Certificados de completación
-- [ ] Contenido cultural expandido
-- [ ] Integración con API de voz nativa
-- [ ] Modo oscuro/claro personalizable
-
-## 🤝 Contribuciones
-
-¡Las contribuciones son bienvenidas! Si deseas colaborar:
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-### Áreas donde puedes contribuir
-
-- 📝 Contenido educativo (nuevos ejercicios, vocabulario)
-- 🎨 Diseño y UX/UI
-- 🐛 Reportes de bugs y correcciones
-- 🌐 Traducciones y contenido para nuevas lenguas
-- 📚 Documentación
-- ⚡ Optimizaciones de rendimiento
+- **Hablantes y docentes:** correcciones de traducción, escritura o pronunciación, o una lengua o variante que no está. Escribe a contacto.tlahtolcalli@gmail.com o usa la bandera de reporte dentro de un ejercicio.
+- **Errores de la app:** desde la bandera del ejercicio o por correo, con la pantalla y el dispositivo.
+- **Código:** los pull requests a este repositorio son bienvenidos. Publicar copias modificadas fuera de él requiere autorización (ver la licencia).
 
 ## 📄 Licencia
 
-- Este proyecto está bajo la **Licencia Creative Commons BY-NC-ND 4.0**
+Código fuente disponible para uso **personal, educativo y no comercial**, con atribución **(Creative Commons BY-NC-ND 4.0)**. El uso comercial y la distribución de versiones modificadas requieren autorización por escrito. El contenido de los cursos pertenece a sus autores y a las comunidades de hablantes. Ver [LICENSE](LICENSE).
 
 ```
   /$$$$$$    /$$$$$$   /$$      /$$   /$$$$$$    /$$$$$$   /$$      /$$
@@ -192,16 +133,12 @@ La documentación está en [`/doc`](doc/README.md).
  \______/  |__/  |__/ |__/     |__/  \______/  |__/  |__/ |__/     |__/
 ```
 
-- Ver el archivo [LICENSE](LICENSE) para más detalles.
-
 ## 🙏 Agradecimientos
 
-- A las comunidades de hablantes de lenguas originarias
-- A los lingüistas y educadores que preservan estas lenguas
-- A todos los que contribuyen a hacer el aprendizaje accesible
+- A las personas hablantes que revisan y corrigen el contenido.
+- A las comunidades que mantienen vivas sus lenguas.
+- A quienes estudian, enseñan y documentan las lenguas originarias.
 
 ---
 
-Desarrollado con ❤️ para promover, preservar y revitalizar las lenguas originarias de México y América Latina.
-
-**Nota**: Este proyecto es educativo y está en desarrollo activo. El contenido se expande constantemente gracias a la comunidad.
+Proyecto independiente, hecho con ❤️ para promover y acercar las lenguas originarias de México. Está en desarrollo activo: el contenido se amplía y se corrige con ayuda de hablantes.
