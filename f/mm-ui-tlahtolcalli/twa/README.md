@@ -14,7 +14,7 @@ si quieres que Android muestre la versión nueva.
 ## Primera vez
 
 ```bash
-cd f/am-ui-tlahtolcalli
+cd f/mm-ui-tlahtolcalli
 npm run twa:version          # copia la versión de package.json a twa/twa-manifest.json
 cd twa
 bubblewrap update            # genera el proyecto Android a partir de twa-manifest.json
