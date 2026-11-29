@@ -24,26 +24,60 @@
 
         <slot />
 
-        <footer class="border-t border-line py-10 px-4">
-            <div class="container mx-auto flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
-                <router-link to="/" class="flex items-center gap-2">
+        <!-- Pie: marca y columnas de enlaces; en el teléfono todo va apilado y centrado arriba -->
+        <footer class="border-t border-line bg-black/20 px-4 pt-10 pb-8">
+            <div class="container mx-auto">
+                <router-link to="/" class="flex items-center gap-2 justify-center md:justify-start">
                     <img src="/android-chrome-192x192.png" alt="" class="w-8 h-8">
                     <span class="text-lg font-bold font-display">Tlahtolcalli</span>
                 </router-link>
-                <ul class="flex flex-wrap gap-x-6 gap-y-2 text-gray-400">
-                    <li v-for="s in SECTIONS" :key="s.id">
-                        <router-link v-if="s.to" :to="s.to" class="hover:text-gray-100">{{ s.label }}</router-link>
-                        <a v-else :href="`/#${s.id}`" @click="goSection($event, s.id)" class="hover:text-gray-100">{{ s.label }}</a>
-                    </li>
-                    <li><router-link to="/novedades" class="hover:text-gray-100">Novedades</router-link></li>
-                    <li><router-link to="/privacidad" class="hover:text-gray-100">Privacidad</router-link></li>
-                    <li><router-link to="/terminos" class="hover:text-gray-100">Términos</router-link></li>
-                    <li><a href="https://stats.uptimerobot.com/iG8x8aeb43" target="_blank" rel="noopener" class="hover:text-gray-100">Estado del servicio</a></li>
-                    <li><a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" class="hover:text-gray-100">X · @tlahtolcalli</a></li>
-                </ul>
+                <p class="mt-2 text-sm text-gray-400 text-center md:text-left">
+                    Lenguas originarias de México, palabra por palabra
+                </p>
+
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-5 gap-x-6 gap-y-6">
+                    <section v-for="col in FOOTER" :key="col.title">
+                        <h2 class="text-xs font-semibold tracking-wider uppercase text-gray-400 mb-2 md:mb-3">{{ col.title }}</h2>
+                        <ul>
+                            <li v-for="l in col.links" :key="l.label">
+                                <router-link v-if="l.to" :to="l.to" class="pie-link">{{ l.label }}</router-link>
+                                <a v-else-if="l.section" :href="`/#${l.section}`" @click="goSection($event, l.section)"
+                                    class="pie-link">{{ l.label }}</a>
+                                <a v-else :href="l.href" class="pie-link"
+                                    v-bind="l.href.startsWith('http') ? { target: '_blank', rel: l.rel || 'noopener' } : {}">{{ l.label }}</a>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-line flex flex-col-reverse md:flex-row gap-4 items-center justify-between">
+                    <p class="text-sm text-gray-400 text-center md:text-left">
+                        © {{ year }} Tlahtolcalli. Proyecto independiente.
+                    </p>
+                    <div class="flex items-center gap-5 text-gray-400">
+                        <a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" aria-label="Tlahtolcalli en X"
+                            class="hover:text-gray-100">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a :href="`mailto:${MAIL}`" aria-label="Escríbenos por correo" class="hover:text-gray-100">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                        </a>
+                        <a href="https://stats.uptimerobot.com/iG8x8aeb43" target="_blank" rel="noopener"
+                            aria-label="Estado del servicio" class="hover:text-gray-100">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12h4l3-8 4 16 3-8h4" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <p class="container mx-auto mt-8 text-sm text-gray-400">© {{ year }} Tlahtolcalli · Contacto:
-                <a href="mailto:contacto.tlahtolcalli@gmail.com" class="hover:text-gray-100 break-all">contacto.tlahtolcalli@gmail.com</a></p>
         </footer>
 
         <!-- Navegación inferior (móvil) -->
@@ -75,6 +109,41 @@ const SECTIONS = [
     { id: 'guia', label: 'Cómo se usa', to: '/como-se-usa', desktopOnly: true },
     { id: 'idiomas', label: 'Idiomas' },
     { id: 'colabora', label: 'Colabora' },
+]
+
+const MAIL = 'contacto.tlahtolcalli@gmail.com'
+const mail = (subject) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`
+
+// Columnas del pie (asuntos con etiqueta para los filtros de Gmail: doc/gmail)
+const FOOTER = [
+    { title: 'App', links: [
+        { label: 'Inicio', to: '/' },
+        { label: 'Características', section: 'caracteristicas' },
+        { label: 'Método', section: 'metodo' },
+        { label: 'Cómo se usa', to: '/como-se-usa' },
+        { label: 'Crear cuenta', to: { path: '/', query: { auth: 'register' } } },
+        { label: 'Iniciar sesión', to: { path: '/', query: { auth: 'login' } } },
+    ] },
+    { title: 'Idiomas', links: [
+        { label: 'Náhuatl central', section: 'idiomas' },
+        { label: 'Tének', section: 'idiomas' },
+        { label: 'Próximamente: maya y zapoteco', section: 'idiomas' },
+    ] },
+    { title: 'Colabora', links: [
+        { label: 'Corrige una palabra', href: mail('[Revisar] Corrección de contenido') },
+        { label: 'Suma tu lengua o variante', href: mail('[Proponer] Propuesta de idioma') },
+        { label: 'Reporta un error', href: mail('[Reportar] Reporte de error') },
+        { label: 'Contacto', href: `mailto:${MAIL}` },
+    ] },
+    { title: 'Recursos', links: [
+        { label: 'Novedades', to: '/novedades' },
+        { label: 'Estado del servicio', href: 'https://stats.uptimerobot.com/iG8x8aeb43' },
+        { label: 'X · @tlahtolcalli', href: 'https://x.com/tlahtolcalli', rel: 'noopener me' },
+    ] },
+    { title: 'Legal', links: [
+        { label: 'Aviso de privacidad', to: '/privacidad' },
+        { label: 'Términos de uso', to: '/terminos' },
+    ] },
 ]
 
 const authStore = useAuthStore()
@@ -109,6 +178,8 @@ AccountButtons.props = { compact: Boolean }
 </script>
 
 <style scoped>
+.pie-link { display: block; padding: 0.45rem 0.5rem; margin-left: -0.5rem; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 600; color: rgb(243 244 246); }
+.pie-link:hover { color: rgb(var(--turquesa)); }
 .nav-item { position: relative; }
 .nav-item::after {
     content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
