@@ -11,6 +11,21 @@
   to = "/spa.html"
   status = 200
 
+# Encabezados de seguridad para todas las páginas
+#   HSTS: el navegador solo entra por HTTPS (1 año)
+#   nosniff: no adivinar tipos de archivo · DENY: nadie puede meter la app en un iframe
+#   COOP same-origin-allow-popups: compatible con la ventana de "Continuar con Google"
+#   Permissions-Policy: la app no usa cámara, micrófono, ubicación ni pagos
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+
 # PWA: el service worker y el manifest siempre se revisan (así la app detecta versiones nuevas)
 [[headers]]
   for = "/sw.js"

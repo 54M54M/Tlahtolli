@@ -1,8 +1,8 @@
 <template>
-    <DocPage title="Aviso de privacidad" updated="18 de noviembre de 2026">
+    <DocPage title="Aviso de privacidad" updated="28 de noviembre de 2026">
         <template #intro>
             <p><strong>En corto:</strong> guardamos lo mínimo para que tengas una cuenta y no pierdas tu avance.
-                No vendemos tus datos, no mostramos publicidad y no usamos rastreadores de terceros en la app.
+                No vendemos tus datos, no mostramos publicidad y no usamos cookies ni rastreadores que te identifiquen.
                 Puedes borrar tu cuenta y todos sus datos cuando quieras desde la app.</p>
         </template>
 
@@ -32,6 +32,12 @@
         <p>La app guarda en el almacenamiento local de tu navegador tu sesión (un token que vence) y el idioma elegido,
             para que no tengas que iniciar sesión cada vez. <strong>La app no usa cookies de publicidad ni de
             analítica.</strong> Al cerrar sesión se borran.</p>
+        <h3>Estadísticas de visitas</h3>
+        <p>Para saber qué páginas se usan y encontrar enlaces rotos contamos las visitas con
+            <strong>GoatCounter</strong>, un servicio de estadísticas que <strong>no usa cookies ni guarda tu dirección
+            IP</strong> y no te identifica: solo registra la página visitada, la página de la que vienes, el tipo de
+            navegador y el país aproximado. Dentro de la app se cuenta la sección (por ejemplo, «lección»), nunca qué
+            lección ni quién la hizo.</p>
         <h3>Datos técnicos</h3>
         <p>Como cualquier sitio web, los servidores donde vive la app registran datos técnicos de las peticiones
             (por ejemplo, dirección IP, fecha y página solicitada) para operar y proteger el servicio. Además, contamos
@@ -109,5 +115,6 @@ const SERVICES = [
     ['Brevo', 'Enviar correos de la cuenta', 'Tu nombre y correo, solo al enviarte un correo'],
     ['Google', 'Iniciar sesión con Google (si lo eliges)', 'Los datos del punto 2'],
     ['UptimeRobot', 'Revisar que el servidor esté en línea', 'Ningún dato tuyo'],
+    ['GoatCounter', 'Contar visitas por página, sin cookies', 'Página, navegador y país aproximado; nada que te identifique'],
 ]
 </script>

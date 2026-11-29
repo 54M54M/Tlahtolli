@@ -11,6 +11,10 @@ export const CHANGELOG = [
         date: '2026-11-28',
         title: 'Pistas con desglose',
         items: [
+            { type: 'nuevo', text: 'Enlace a nuestra cuenta de X (@tlahtolcalli) en el pie de página y en Novedades, donde publicamos los avances.' },
+            { type: 'nuevo', text: 'Página 404: si un enlace no existe ahora te lo decimos, en vez de mandarte al inicio sin avisar.' },
+            { type: 'mejora', text: 'Más protección: límite de intentos al iniciar sesión, crear cuenta o recuperar la contraseña, y encabezados de seguridad en el sitio.' },
+            { type: 'mejora', text: 'Estadísticas de visitas sin cookies ni datos personales (GoatCounter); el aviso de privacidad lo explica.' },
             { type: 'mejora', text: 'Las aclaraciones de la frase (como «forma común» o «a ustedes») salen en letra chica debajo del globo y ya no hay que armarlas como parte de la respuesta.' },
             { type: 'correccion', text: 'En la opción múltiple ya no aparecen dos respuestas que signifiquen lo mismo (por ejemplo, dos formas de decir «bien»).' },
             { type: 'mejora', text: 'Al entrar a Inicio o a un nivel, la pantalla baja sola hasta el nivel o la unidad donde vas.' },

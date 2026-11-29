@@ -10,12 +10,16 @@ import { palettePlugin } from './utils/palette.js'
 import { setupPWA } from './pwa.js'
 import { setupOfflineSync } from './offline/sync.js'
 import { setupUiPrefs, setupKeyboardInset } from './data/uiPrefs.js'
+import { setupAnalytics } from './data/analytics.js'
 
 // Despertar el backend antes de que el usuario haga login
 warmUpBackend()
 
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
+
+// Visitas por página sin cookies (solo si VITE_GOATCOUNTER_URL está definida; antes del router para contar la primera)
+setupAnalytics(router)
 
 const app = createApp(App)
 

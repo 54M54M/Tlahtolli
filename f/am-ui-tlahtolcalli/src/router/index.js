@@ -155,7 +155,13 @@ const legacyRoutes = [
     { path: '/estadisticas', redirect: '/app/estadisticas' },
     { path: '/perfil/editar', redirect: '/app/perfil/editar' },
     { path: '/perfil', redirect: '/app/perfil' },
-    { path: '/:pathMatch(.*)*', redirect: '/' },
+    // Cualquier otra ruta: página 404 (antes mandaba al inicio sin avisar)
+    {
+        path: '/:pathMatch(.*)*',
+        name: 'NoEncontrada',
+        component: () => import('../views/public/NotFoundView.vue'),
+        meta: { public: true, title: 'Página no encontrada · Tlahtolcalli' },
+    },
 ]
 
 const router = createRouter({

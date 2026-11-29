@@ -155,6 +155,19 @@ Para los demás no aparece en `/api/languages`, y sus niveles, unidades, ejercic
   `APP_URL/restablecer?token=…`. Sin Brevo el enlace solo sale en los logs de Render.
 - Al restablecer se cierran **todas** las sesiones de la cuenta (script `1.-esquema.sql`, ver sección 10).
 
+### Estadísticas de visitas (GoatCounter, sin cookies)
+
+- Crea una cuenta gratis en goatcounter.com (código del sitio, p. ej. `tlahtolcalli`).
+- En Netlify (solo producción): `VITE_GOATCOUNTER_URL` = `https://tlahtolcalli.goatcounter.com/count` y vuelve a construir.
+- Sin la variable, en el sitio de desarrollo o en localhost no se carga nada. En `/app` se cuenta el patrón de la ruta
+  (`/app/leccion/:unitId`), no ids. Las URL que no existen aparecen con título `NoEncontrada` (sirve para hallar enlaces rotos).
+
+### Límite de intentos (API)
+
+- `AuthRateLimitFilter`, en memoria y por IP: login 10 fallos/15 min, registro 5/hora, «olvidé mi contraseña» 5/hora,
+  restablecer 10 fallos/15 min, Google 30/15 min, confirmar correo 20/15 min. Responde 429 con `Retry-After`.
+- Un reinicio de Render lo pone en cero.
+
 ### Reportes de ejercicios
 
 - La bandera del cuadro de resultado envía `POST /api/reports`; la API manda el correo con Brevo (mismas variables).

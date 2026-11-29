@@ -16,6 +16,7 @@
 - XP por nivel se calcula al arrancar; antes el perfil usaba el respaldo (540) hasta que alguien terminaba una lección.
 
 ### Added
+- Límite de intentos por IP en login, registro y contraseña (`AuthRateLimitFilter`): responde 429 con `Retry-After`.
 - Cursos en pruebas asignados por tester (`ta_user_course_access`): un tester con asignaciones solo ve esos cursos en pruebas
   en el front de desarrollo (p. ej. un hablante revisando su curso); sin asignaciones ve todos. Los publicados, siempre.
 - `POST /api/reports`: «Reportar un problema» en un ejercicio. Se envía por correo a `REPORT_EMAIL`

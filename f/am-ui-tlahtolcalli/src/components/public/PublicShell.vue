@@ -39,6 +39,7 @@
                     <li><router-link to="/privacidad" class="hover:text-gray-100">Privacidad</router-link></li>
                     <li><router-link to="/terminos" class="hover:text-gray-100">Términos</router-link></li>
                     <li><a href="https://stats.uptimerobot.com/iG8x8aeb43" target="_blank" rel="noopener" class="hover:text-gray-100">Estado del servicio</a></li>
+                    <li><a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" class="hover:text-gray-100">X · @tlahtolcalli</a></li>
                 </ul>
             </div>
             <p class="container mx-auto mt-8 text-sm text-gray-400">© {{ year }} Tlahtolcalli · Contacto:

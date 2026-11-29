@@ -3,6 +3,8 @@
         <template #intro>
             <p>Lo que cambia en Tlahtolcalli, versión por versión. ¿Encontraste un error o tienes una idea?
                 Escríbenos a <a class="lnk" :href="`mailto:${MAIL}?subject=%5BProponer%5D%20Sugerencia`">{{ MAIL }}</a>.</p>
+            <p>También publicamos los avances en X:
+                <a class="lnk" href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me">@tlahtolcalli</a>.</p>
         </template>
 
         <ol class="mt-10 relative border-l border-line ml-2">

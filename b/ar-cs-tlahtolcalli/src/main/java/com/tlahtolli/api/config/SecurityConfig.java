@@ -18,11 +18,13 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.filter.CorsFilter;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import com.tlahtolli.api.security.AdminUserDetailsService;
+import com.tlahtolli.api.security.AuthRateLimitFilter;
 import com.tlahtolli.api.security.JwtAuthFilter;
 import com.tlahtolli.api.security.OwnershipInterceptor;
 
@@ -47,12 +49,14 @@ public class SecurityConfig implements WebMvcConfigurer {
             "/api/vocabulary/**", "/api/writing-systems/**", "/api/lessons/**", "/api/achievements/**" };
 
     private final JwtAuthFilter jwtAuthFilter;
+    private final AuthRateLimitFilter authRateLimitFilter;
     private final OwnershipInterceptor ownershipInterceptor;
     private final AdminUserDetailsService adminUserDetailsService;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter, OwnershipInterceptor ownershipInterceptor,
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter, AuthRateLimitFilter authRateLimitFilter, OwnershipInterceptor ownershipInterceptor,
                           AdminUserDetailsService adminUserDetailsService) {
         this.jwtAuthFilter = jwtAuthFilter;
+        this.authRateLimitFilter = authRateLimitFilter;
         this.ownershipInterceptor = ownershipInterceptor;
         this.adminUserDetailsService = adminUserDetailsService;
     }
@@ -125,7 +129,9 @@ public class SecurityConfig implements WebMvcConfigurer {
             .exceptionHandling(e -> e
                     .authenticationEntryPoint((req, res, ex) -> json(res, 401, "Inicia sesión para continuar"))
                     .accessDeniedHandler((req, res, ex) -> json(res, 403, "No tienes permiso para esta acción")))
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+            // Límite de intentos en login, registro y contraseña (después de CORS: el 429 llega al front)
+            .addFilterAfter(authRateLimitFilter, CorsFilter.class);
         return http.build();
     }
 
@@ -133,6 +139,14 @@ public class SecurityConfig implements WebMvcConfigurer {
     @Bean
     public FilterRegistrationBean<JwtAuthFilter> jwtFilterRegistration(JwtAuthFilter filter) {
         FilterRegistrationBean<JwtAuthFilter> r = new FilterRegistrationBean<>(filter);
+        r.setEnabled(false);
+        return r;
+    }
+
+    /** Igual que el JWT: solo corre dentro de la cadena de seguridad, no como filtro suelto de Spring Boot. */
+    @Bean
+    public FilterRegistrationBean<AuthRateLimitFilter> rateLimitFilterRegistration(AuthRateLimitFilter filter) {
+        FilterRegistrationBean<AuthRateLimitFilter> r = new FilterRegistrationBean<>(filter);
         r.setEnabled(false);
         return r;
     }

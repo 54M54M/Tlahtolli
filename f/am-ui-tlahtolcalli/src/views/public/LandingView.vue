@@ -31,7 +31,12 @@
                 <div class="inclinado">
                     <div v-for="(col, c) in COLUMNAS" :key="c" class="columna" :style="{ '--y': ['-12%', '6%', '-22%'][c] }">
                         <div v-for="(sc, i) in col" :key="sc + i" class="tel">
-                            <img :src="`/landing/pantallas/${sc}.webp`" alt="" width="432" height="935" decoding="async"
+                            <!-- 288 px para el teléfono (se ven a ~158 px), 432 px para pantallas densas o grandes -->
+                            <img :src="`/landing/pantallas/${sc}-288.webp`"
+                                :srcset="`/landing/pantallas/${sc}-288.webp 288w, /landing/pantallas/${sc}.webp 432w`"
+                                sizes="(min-width: 1024px) 186px, 158px"
+                                alt="" width="432" height="935" decoding="async"
+                                :loading="c === 1 || i === 1 ? 'eager' : 'lazy'"
                                 :fetchpriority="c === 1 && i === 1 ? 'high' : 'auto'">
                         </div>
                     </div>
