@@ -20,7 +20,7 @@ En el back: **JUnit 5 + Mockito + AssertJ** (vienen con `spring-boot-starter-tes
 | `make sonar-up` / `make sonar-down` | Levanta / apaga SonarQube local en http://localhost:9000 (Docker) |
 | `make sonar` | Pruebas con cobertura y análisis de front y back en el SonarQube local |
 
-Si el mensaje lleva `=`, usa `make deploy m="mensaje"`. En Windows, `make` corre los scripts de PowerShell (`scripts/*.ps1`); en Linux/Mac, los de bash (`scripts/*.sh`).
+Si el mensaje lleva `=`, usa `make deploy m="mensaje"`. En Windows, `make` corre los scripts de PowerShell (`doc/scripts/*.ps1`); en Linux/Mac, los de bash (`doc/scripts/*.sh`).
 
 Sin `make`, a mano (PowerShell):
 

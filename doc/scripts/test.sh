@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pruebas unitarias. Uso: scripts/test.sh front | back | todo
 set -euo pipefail
-raiz="$(cd "$(dirname "$0")/.." && pwd)"
+raiz="$(cd "$(dirname "$0")/../.." && pwd)"   # doc/scripts → raíz del repo
 parte="${1:-todo}"
 
 if [[ "$parte" == front || "$parte" == todo ]]; then

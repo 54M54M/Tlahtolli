@@ -1,7 +1,7 @@
 ﻿# Pruebas unitarias. Uso: scripts/test.ps1 front | back | todo
 param([ValidateSet('front', 'back', 'todo')][string]$Parte = 'todo')
 
-$raiz = Split-Path -Parent $PSScriptRoot
+$raiz = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # doc/scripts → raíz del repo
 
 function Front {
     Write-Host "`n== Pruebas del front (Vitest) ==" -ForegroundColor Cyan

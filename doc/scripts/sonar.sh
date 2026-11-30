@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # make sonar: pruebas con cobertura y análisis de front y back en el SonarQube local.
 set -euo pipefail
-raiz="$(cd "$(dirname "$0")/.." && pwd)"
+raiz="$(cd "$(dirname "$0")/../.." && pwd)"   # doc/scripts → raíz del repo
 url="${SONAR_HOST_URL:-http://localhost:9000}"
 : "${SONAR_TOKEN:?Falta SONAR_TOKEN (SonarQube: My Account > Security > Generate token)}"
 

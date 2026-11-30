@@ -1,7 +1,7 @@
 ﻿# make deploy "mensaje": pruebas front y back → git status → git add . → git commit. El push es manual.
 param([Parameter(Mandatory = $true, Position = 0)][string]$Mensaje)
 
-$raiz = Split-Path -Parent $PSScriptRoot
+$raiz = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # doc/scripts → raíz del repo
 function Paso($n, $texto) { Write-Host "`n[$n/5] $texto" -ForegroundColor Cyan }
 function Alto($texto) { Write-Host "`n$texto" -ForegroundColor Red; exit 1 }
 

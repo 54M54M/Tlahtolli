@@ -1,8 +1,8 @@
 ﻿# make sonar-up / make sonar-down: SonarQube local en Docker (sonarqube/compose.yml)
 param([ValidateSet('up', 'down')][string]$Accion = 'up')
 
-$raiz = Split-Path -Parent $PSScriptRoot
-$compose = Join-Path $raiz 'sonarqube/compose.yml'
+$raiz = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # doc/scripts → raíz del repo
+$compose = Join-Path $raiz 'doc/sonarqube/compose.yml'
 
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     Write-Host 'No se encontró Docker.' -ForegroundColor Red

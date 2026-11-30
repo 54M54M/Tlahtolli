@@ -7,7 +7,7 @@
 #   make sonar                      pruebas con cobertura + análisis de front y back en el SonarQube local
 #   make sonar-down                 apaga SonarQube
 #
-# En Windows corre con PowerShell (scripts/*.ps1); en Linux/Mac con bash (scripts/*.sh).
+# En Windows corre con PowerShell (doc/scripts/*.ps1); en Linux/Mac con bash (doc/scripts/*.sh).
 
 ifeq ($(OS),Windows_NT)
   RUN := powershell -NoProfile -ExecutionPolicy Bypass -File
@@ -41,21 +41,21 @@ help:
 
 deploy:
 	$(if $(strip $(m)),,$(error Falta el mensaje: make deploy "Se añade ..."))
-	$(RUN) scripts/deploy.$(EXT) "$(strip $(m))"
+	$(RUN) doc/scripts/deploy.$(EXT) "$(strip $(m))"
 
 test: test-front test-back
 
 test-front:
-	$(RUN) scripts/test.$(EXT) front
+	$(RUN) doc/scripts/test.$(EXT) front
 
 test-back:
-	$(RUN) scripts/test.$(EXT) back
+	$(RUN) doc/scripts/test.$(EXT) back
 
 sonar:
-	$(RUN) scripts/sonar.$(EXT)
+	$(RUN) doc/scripts/sonar.$(EXT)
 
 sonar-up:
-	$(RUN) scripts/sonar-docker.$(EXT) up
+	$(RUN) doc/scripts/sonar-docker.$(EXT) up
 
 sonar-down:
-	$(RUN) scripts/sonar-docker.$(EXT) down
+	$(RUN) doc/scripts/sonar-docker.$(EXT) down

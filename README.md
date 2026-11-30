@@ -65,8 +65,8 @@ Las páginas públicas (portada, cómo se usa, novedades, privacidad y términos
 │       └── router/            Rutas públicas (publicRoutes.js) y de la app (index.js)
 ├── b/ar-cs-tlahtolcalli/      Back (Spring Boot 3 · Java 21) · Render, con el monitor en /monitor
 │   └── src/main/resources/static/sql_postgres/schema/   Esquema, datos generales y cursos (ver LEEME.md)
-├── doc/                       Arquitectura, despliegue, changelogs técnicos y recursos
-├── init_server.bat            Arranca front y back en local (Windows)
+├── doc/                       Arquitectura, despliegue, changelogs, recursos, scripts/ (make, init_server.bat) y sonarqube/
+├── Makefile                   make deploy / make test / make sonar (ver doc/pruebas/calidad.md)
 └── _redirects                 Redirige el sitio anterior de la portada a la app
 ```
 
@@ -87,7 +87,7 @@ Las rutas anteriores (`/login`, `/perfil`, `/glosario`, …) redirigen a las nue
 Requisitos: Node 20+, Java 21 y PostgreSQL en `localhost:5432` con el esquema de `schema/1.-esquema.sql`.
 
 ```
-init_server.bat      # abre el front (localhost:5173) y el back (localhost:7575)
+doc\scripts\init_server.bat   # abre el front (localhost:5173) y el back (localhost:7575)
 ```
 
 O por separado:

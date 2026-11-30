@@ -1,4 +1,4 @@
-# SonarQube local (Community Build, gratis). make sonar-up / make sonar-down
+# SonarQube local (Community Build, gratis). make sonar-up / make sonar-down (doc/scripts/sonar-docker.*)
 # Necesita Docker Desktop y unos 2 GB de RAM libres. Los datos quedan en volúmenes de Docker.
 services:
   sonarqube:

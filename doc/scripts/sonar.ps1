@@ -1,6 +1,6 @@
 ﻿# make sonar: pruebas con cobertura y análisis de front y back en el SonarQube local.
 # Antes: make sonar-up y un token en la variable de entorno SONAR_TOKEN (ver doc/pruebas/calidad.md).
-$raiz = Split-Path -Parent $PSScriptRoot
+$raiz = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # doc/scripts → raíz del repo
 $url = if ($env:SONAR_HOST_URL) { $env:SONAR_HOST_URL } else { 'http://localhost:9000' }
 
 if (-not $env:SONAR_TOKEN) {
