@@ -99,8 +99,19 @@ npm run dev          # desarrollo
 npm run build        # vite build + prerender de las páginas públicas
 
 cd b/ar-cs-tlahtolcalli
-mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
+
+### Pruebas, commit y calidad
+
+```
+make deploy "Se añade algo"   # pruebas front + back, git status, add y commit (el push es manual)
+make test                     # solo pruebas (Vitest + JUnit 5)
+make sonar-up                 # SonarQube local en http://localhost:9000 (Docker)
+make sonar                    # análisis de front y back
+```
+
+Requiere `make` (`winget install ezwinports.make`) y, para SonarQube, Docker Desktop. Detalles en [`doc/pruebas/calidad.md`](doc/pruebas/calidad.md).
 
 Despliegue, variables de entorno y base de datos: [`doc/despliegue.md`](doc/despliegue.md). Documentación general: [`doc/README.md`](doc/README.md).
 

@@ -62,3 +62,7 @@ target/
 f/mm-ui-tlahtolcalli/twa/*
 !f/mm-ui-tlahtolcalli/twa/twa-manifest.json
 !f/mm-ui-tlahtolcalli/twa/README.md
+
+# Pruebas: reportes de cobertura del front (Vitest)
+coverage/
+.scannerwork/

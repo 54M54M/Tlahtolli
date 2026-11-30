@@ -1,0 +1,20 @@
+# SonarQube local (Community Build, gratis). make sonar-up / make sonar-down
+# Necesita Docker Desktop y unos 2 GB de RAM libres. Los datos quedan en volúmenes de Docker.
+services:
+  sonarqube:
+    image: sonarqube:community
+    container_name: tlahtolcalli-sonarqube
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    restart: unless-stopped
+
+volumes:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
