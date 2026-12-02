@@ -7,6 +7,25 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.8.0',
+        date: '2026-12-01',
+        title: 'Tu racha, a la vista',
+        items: [
+            { type: 'nuevo', text: 'En Estadísticas, la racha tiene su propia tarjeta: fuego, los días de la semana, el reto de días y tu mejor racha. Se ve en gris si hoy todavía no estudias.' },
+            { type: 'nuevo', text: 'Al terminar una lección o un nivel rápido, el fuego se enciende y suma tu día de racha.' },
+            { type: 'mejora', text: 'En Estadísticas, la casilla de la racha ahora muestra los días estudiados en el idioma.' },
+        ],
+    },
+    {
+        version: '4.7.0',
+        date: '2026-11-30',
+        title: 'Recordatorio diario',
+        items: [
+            { type: 'nuevo', text: 'Recordatorio diario: en Perfil → Preferencias elige la hora y te avisamos si ese día aún no has estudiado. En iPhone, primero instala la app.' },
+            { type: 'correccion', text: 'El logro «Estudiante comprometido» ya cuenta el tiempo de todas las lecciones, no solo el del nivel rápido. El tiempo que ya llevabas también se suma.' },
+        ],
+    },
+    {
         version: '4.6.2',
         date: '2026-11-28',
         title: 'Pistas con desglose',

@@ -2,6 +2,18 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.7.0] - 2026-12-01 - Recordatorio diario
+
+### Added
+- Recordatorio diario con Web Push: `ta_push_subs`, `/api/push` (`key`, `subscribe`, `unsubscribe`, `test`),
+  `ReminderJob` cada 10 min y firma VAPID con el JDK (`VapidSigner`, sin librerías). Variables `VAPID_PUBLIC_KEY`,
+  `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`; sin llaves queda desactivado.
+
+### Fixed
+- Logro «Estudiante comprometido»: las lecciones normales no sumaban minutos (solo el nivel rápido). Ahora cuentan
+  todas, también los repasos, con tope de 20 min por lección (60 en nivel rápido). `recalcular_progreso.sql` rellena
+  `total_mins` con el historial.
+
 ## [4.6.2] - 2026-11-24 - Desglose de palabras
 
 ### Changed

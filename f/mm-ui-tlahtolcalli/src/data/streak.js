@@ -1,4 +1,5 @@
 // src/data/streak.js
+import { ref } from 'vue'
 // Nivel de la racha según los días seguidos: cambia el color del fuego (StreakFlame.vue) y del número.
 //   0 → gris · 1–49 → fuego normal · 50–199 → rojo · 200–499 → morado · 500+ → azul
 
@@ -13,4 +14,97 @@ export const STREAK_TIERS = [
 export function streakTier(days) {
     const n = Number(days) || 0
     return STREAK_TIERS.find(t => n >= t.min) ?? STREAK_TIERS[STREAK_TIERS.length - 1]
+}
+
+// ─────────────────────────────────────────────
+// Semana de la racha (Estadísticas y final de lección)
+// ─────────────────────────────────────────────
+export const WEEK_LABELS = ['D', 'L', 'M', 'M', 'J', 'V', 'S']
+export const WEEK_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+
+/** Metas de racha: el "reto" es la siguiente que falta. */
+export const STREAK_GOALS = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000]
+
+const pad = (n) => String(n).padStart(2, '0')
+export const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+export const parseDay = (iso) => {
+    const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number)
+    return new Date(y, m - 1, d)
+}
+export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+
+/** Estado de la racha a partir del usuario del back (streak ya viene en 0 si se rompió). */
+export function streakSnapshot(user) {
+    return {
+        streak: Number(user?.streak) || 0,
+        today: !!user?.studiedToday,
+        lastStudyDate: user?.lastStudyDate || null,
+    }
+}
+
+/** Cómo queda la racha al estudiar hoy (para terminar sin conexión). */
+export function projectStreak(before, today = new Date()) {
+    if (before.today) return { ...before }
+    return { streak: before.streak > 0 ? before.streak + 1 : 1, today: true, lastStudyDate: isoDay(today) }
+}
+
+/** Primer día de la racha actual (Date) o null. */
+export function streakStart(s) {
+    if (!s.streak || !s.lastStudyDate) return null
+    return addDays(parseDay(s.lastStudyDate), -(s.streak - 1))
+}
+
+/**
+ * Los 7 días de la semana actual (domingo a sábado):
+ *   done (con número de día de racha) · pending (hoy, falta estudiar) · missed (pasó sin racha) · future
+ */
+export function streakWeek(s, now = new Date()) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    const sunday = addDays(today, -today.getDay())
+    const start = streakStart(s)
+    const end = s.lastStudyDate ? parseDay(s.lastStudyDate) : null
+    return WEEK_LABELS.map((label, i) => {
+        const d = addDays(sunday, i)
+        const inRun = start && end && d >= start && d <= end
+        let state = 'future'
+        if (inRun) state = 'done'
+        else if (d.getTime() === today.getTime()) state = 'pending'
+        else if (d < today) state = 'missed'
+        return {
+            label, name: WEEK_NAMES[i], iso: isoDay(d), state,
+            n: inRun ? Math.round((d - start) / 86400000) + 1 : null,
+            isToday: d.getTime() === today.getTime(),
+        }
+    })
+}
+
+/** Reto actual: de la meta anterior a la siguiente. */
+export function streakGoal(days) {
+    const n = Number(days) || 0
+    const next = STREAK_GOALS.find((g) => g > n) ?? Math.ceil((n + 1) / 1000) * 1000
+    const prev = [...STREAK_GOALS].reverse().find((g) => g <= n) ?? 0
+    return { prev, next, pct: Math.min(100, Math.round((n / next) * 100)) }
+}
+
+/** Racha antes y después de la última lección terminada (lo lee CompletionMessage). */
+export const lastStreak = ref(null)
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)]
+
+/** Texto del botón al final de la lección, al azar. */
+export function streakButtonText({ lit, after }) {
+    if (lit && after.streak === 1) return pick(['¡Aquí empieza mi racha!', '¡Mañana vuelvo!', '¡Puedo hacerlo!', '¡Vamos con todo!'])
+    if (lit) return pick(['¡Puedo hacerlo!', '¡Que no se apague!', '¡Voy por más!', '¡Mañana vuelvo!', '¡A seguir ardiendo!', '¡Nadie me para!'])
+    return pick(['¡Sigo encendido!', '¡Una más y listo!', '¡Vamos bien!', '¡Puedo hacerlo!'])
+}
+
+/** Frase bajo el número. */
+export function streakMessage({ lit, before, after }) {
+    const n = after.streak
+    const newTier = streakTier(n).id !== streakTier(before.streak).id && n > 1
+    if (lit && newTier) return `¡Tu racha subió de nivel: ${streakTier(n).name.toLowerCase()}!`
+    if (lit && STREAK_GOALS.includes(n)) return `¡Llegaste a ${n} días seguidos!`
+    if (lit && n === 1) return '¡Encendiste tu racha! Vuelve mañana para mantenerla.'
+    if (lit) return '¡Tu racha sigue viva! Vuelve mañana para que crezca.'
+    return 'Ya cumpliste hoy. ¡Sigue así!'
 }

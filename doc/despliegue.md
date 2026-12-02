@@ -269,6 +269,25 @@ La lección se arma en el front (`src/data/lessonPlan.js`) con lo que ya hay en 
 
 ---
 
+## 13. Recordatorio diario (4.7.0)
+
+- Neon: ejecutar `1.-esquema.sql` (tabla `ta_push_subs`) **antes** de publicar el back.
+- Llaves (una sola vez, en tu PC): `npx web-push generate-vapid-keys`. No se suben al repo.
+- Render → Environment:
+  - `VAPID_PUBLIC_KEY` — la "Public Key"
+  - `VAPID_PRIVATE_KEY` — la "Private Key"
+  - `VAPID_SUBJECT` — `mailto:contacto.tlahtolcalli@gmail.com`
+  - Sin las dos llaves el back arranca igual y la opción no aparece en el perfil. Si no son pareja, el log lo dice.
+  - Si se cambian las llaves, las suscripciones viejas dejan de servir: cada quien vuelve a activar el recordatorio.
+- Cómo funciona: Perfil → Preferencias → «Recordatorio diario» (por dispositivo, hora local). Cada 10 min el back
+  (`ReminderJob`) manda un aviso **sin contenido** a quien ya pasó su hora (ventana de 3 h), no estudió hoy y no recibió
+  uno hoy; el texto lo pone `public/sw-push.js`. Si el servicio responde 404/410 se borra la suscripción.
+- Render gratis se duerme: el aviso sale mientras UptimeRobot lo mantenga despierto (si despierta tarde, aún hay 3 h).
+- iPhone/iPad: solo con la app instalada en la pantalla de inicio (iOS 16.4+).
+- Probar: activar en el perfil → «Probar». En Chrome: DevTools → Application → Service workers → Push.
+
+---
+
 ## Orden resumido
 
 ```

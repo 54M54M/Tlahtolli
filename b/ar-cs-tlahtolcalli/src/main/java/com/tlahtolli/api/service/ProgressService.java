@@ -59,6 +59,16 @@ public class ProgressService {
 		user.setLastStudyDate(run.lastDay());
 	}
 
+	/** Tope por partida: una lección abierta en otra pestaña no debe sumar horas. */
+	static final int LESSON_MAX_SECONDS = 20 * 60;
+	static final int QUICK_MAX_SECONDS = 60 * 60;
+
+	/** Segundos → minutos redondeando (30 s o más cuentan como 1), sin negativos y con tope. */
+	static int studyMinutes(int seconds, int maxSeconds) {
+		int s = Math.max(0, Math.min(seconds, maxSeconds));
+		return (s + 30) / 60;
+	}
+
 	@Transactional
 	public Map<String, Object> completeLesson(Integer userId, Integer unitId, Integer languageId, double performance,
 			int earnedExp, int correctAns, int totalExerc, int timeSeconds, LocalDate day) {
@@ -116,6 +126,8 @@ public class ProgressService {
 				stats.setPerfectLess(stats.getPerfectLess() + 1);
 			}
 		}
+		// Minutos de estudio (logro "Estudiante comprometido"): también cuentan los repasos
+		stats.setTotalMins(stats.getTotalMins() + studyMinutes(timeSeconds, LESSON_MAX_SECONDS));
 		applyStudyDay(user, stats, languageId, day);
 		statsRepo.save(stats);
 		userRepo.save(user);
@@ -200,8 +212,8 @@ public class ProgressService {
 				int totalVocab = units.stream().mapToInt(u -> unitVocabRepo.findByUnitId(u.getId()).size()).sum();
 				if (totalVocab > 0) stats.setWordsLearned(stats.getWordsLearned() + totalVocab);
 				if (performance >= 0.9) stats.setPerfectLess(stats.getPerfectLess() + 1);
-				stats.setTotalMins(stats.getTotalMins() + (timeSeconds / 60));
 			}
+			stats.setTotalMins(stats.getTotalMins() + studyMinutes(timeSeconds, QUICK_MAX_SECONDS));
 			applyStudyDay(user, stats, languageId, day != null ? day : AppTime.today());
 			statsRepo.save(stats);
 		}

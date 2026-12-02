@@ -63,6 +63,8 @@ function pwa(isDev) {
       navigateFallback: '/spa.html',
       navigateFallbackDenylist: [/^\/$/, /^\/como-se-usa\/?$/, /^\/novedades\/?$/, /^\/privacidad\/?$/, /^\/terminos\/?$/, /^\/sitemap\.xml$/, /^\/robots\.txt$/],
       cleanupOutdatedCaches: true,
+      // Recordatorio diario: avisos push y clic en la notificación (public/sw-push.js)
+      importScripts: ['sw-push.js'],
       clientsClaim: true,
       // La API (Render) nunca se guarda: progreso, energía y sesión siempre vienen del servidor.
       runtimeCaching: [

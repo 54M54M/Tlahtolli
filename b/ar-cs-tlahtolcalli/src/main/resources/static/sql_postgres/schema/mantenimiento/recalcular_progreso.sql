@@ -8,6 +8,7 @@
 --    3. ta_users            streak y last_study_date (racha actual, cualquier idioma)
 --    4. ta_users.user_level según la xp total (nunca baja)
 --    5. ta_user_progress    una unidad completada no puede ser la "actual"
+--    6. ta_user_stats       total_mins con el historial (logro "estudiante comprometido")
 --  reemplaza a los scripts 13, 15 y la limpieza del 16. re-ejecutable, en cualquier momento.
 -- ============================================================
 
@@ -88,10 +89,27 @@ update ta_user_progress
  where completed = 1
    and is_current = 1;
 
+-- 6. minutos de estudio: antes solo sumaba el nivel rápido. cada lección cuenta máximo 20 min
+--    y 30 s o más cuentan como 1 min (igual que el back). nunca baja lo que ya tenía.
+with mins as (
+    select h.user_id, l.language_id,
+           sum((least(greatest(coalesce(h.time_seconds, 0), 0), 1200) + 30) / 60) as total
+      from ta_lesson_history h
+      join ct_units  u on u.id = h.unit_id
+      join ct_levels l on l.id = u.level_id
+     group by h.user_id, l.language_id
+)
+update ta_user_stats s
+   set total_mins = greatest(coalesce(s.total_mins, 0), m.total)
+  from mins m
+ where m.user_id = s.user_id
+   and m.language_id = s.language_id;
+
 commit;
 
 -- verificación
 select u.id, u.username, u.total_xp, u.user_level, u.streak, u.last_study_date,
-       (select sum(s.days_studied) from ta_user_stats s where s.user_id = u.id) as dias_estudiados
+       (select sum(s.days_studied) from ta_user_stats s where s.user_id = u.id) as dias_estudiados,
+       (select sum(s.total_mins)   from ta_user_stats s where s.user_id = u.id) as minutos
   from ta_users u
  order by u.id;

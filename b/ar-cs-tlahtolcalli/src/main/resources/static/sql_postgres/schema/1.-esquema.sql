@@ -309,6 +309,23 @@ create table if not exists ta_user_course_access (
     constraint fk_user_course_access_lang  foreign key (language_id) references ct_languages (id) on delete cascade
 );
 
+-- recordatorio diario (web push): una suscripción por navegador o teléfono del usuario.
+-- no guarda contenido de notificaciones; solo a dónde mandarlas y a qué hora local.
+create table if not exists ta_push_subs (
+    id           serial,
+    user_id      integer       not null,
+    endpoint     text          not null,                          -- url del servicio de push del navegador
+    p256dh       varchar(255)  not null,
+    auth_key     varchar(255)  not null,
+    remind_at    time          not null default '19:00',
+    time_zone    varchar(64)   not null default 'America/Mexico_City',
+    last_sent    date,                                            -- día local del último recordatorio
+    created_at   timestamptz   not null default now(),
+    constraint pk_push_subs           primary key (id),
+    constraint uq_push_subs_endpoint  unique (endpoint),
+    constraint fk_push_subs_user      foreign key (user_id) references ta_users (id) on delete cascade
+);
+
 -- ─────────────────────────────────────────────
 --  índices
 -- ─────────────────────────────────────────────
@@ -333,6 +350,7 @@ create index if not exists idx_user_achiev_achieve       on ta_user_achievements
 create index if not exists idx_email_tokens_user         on ta_email_tokens (user_id, created_at);
 create index if not exists idx_email_tokens_user_purpose on ta_email_tokens (user_id, purpose, created_at);
 create index if not exists idx_sync_ops_created          on ta_sync_ops (created_at);
+create index if not exists idx_push_subs_user            on ta_push_subs (user_id);
 
 -- ─────────────────────────────────────────────
 --  ajustes para bases que ya existían (re-ejecutables)
@@ -348,5 +366,5 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 19 tablas
+-- verificación: deben salir 20 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

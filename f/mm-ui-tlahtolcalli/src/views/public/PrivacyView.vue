@@ -1,5 +1,5 @@
 <template>
-    <DocPage title="Aviso de privacidad" updated="28 de noviembre de 2026">
+    <DocPage title="Aviso de privacidad" updated="1 de diciembre de 2026">
         <template #intro>
             <p><strong>En corto:</strong> guardamos lo mínimo para que tengas una cuenta y no pierdas tu avance.
                 No vendemos tus datos, no mostramos publicidad y no usamos cookies ni rastreadores que te identifiquen.
@@ -27,6 +27,8 @@
         <ul class="list">
             <li>Idioma que estudias, unidades completadas, historial de lecciones (fecha, aciertos, tiempo y XP).</li>
             <li>XP, nivel, racha, energía, logros y estadísticas por idioma.</li>
+            <li>Si activas el recordatorio diario: la dirección de avisos que da tu navegador, la hora que elegiste y tu
+                zona horaria. Se borra al desactivarlo o al quitar el permiso de notificaciones.</li>
         </ul>
         <h3>En tu navegador</h3>
         <p>La app guarda en el almacenamiento local de tu navegador tu sesión (un token que vence) y el idioma elegido,
@@ -49,6 +51,7 @@
             <li>Guardar tu progreso, rachas y logros, y mostrártelos.</li>
             <li>Enviarte correos <strong>necesarios para tu cuenta</strong>: verificar tu correo y avisarte si alguien
                 cambia el correo de tu cuenta. No enviamos publicidad.</li>
+            <li>Si lo activas, mandarte un aviso al día para estudiar; el aviso no lleva datos tuyos.</li>
             <li>Mantener el servicio funcionando, encontrar errores y prevenir abusos.</li>
         </ul>
         <p>No usamos tus datos para publicidad, no hacemos perfiles comerciales y no los vendemos ni rentamos.</p>
@@ -71,7 +74,7 @@
         <ul class="list">
             <li>Los datos de tu cuenta y tu progreso, mientras tengas la cuenta.</li>
             <li>Los enlaces de verificación de correo vencen en 24 horas y no se pueden reutilizar.</li>
-            <li>Al borrar tu cuenta se eliminan tu cuenta, tu progreso, historial, logros, estadísticas y energía.
+            <li>Al borrar tu cuenta se eliminan tu cuenta, tu progreso, historial, logros, estadísticas, energía y recordatorios.
                 Las copias de seguridad del proveedor de base de datos pueden conservarlos por un tiempo limitado
                 antes de desaparecer.</li>
         </ul>
@@ -114,6 +117,7 @@ const SERVICES = [
     ['Netlify', 'Publicar la app', 'Datos técnicos de las visitas'],
     ['Brevo', 'Enviar correos de la cuenta', 'Tu nombre y correo, solo al enviarte un correo'],
     ['Google', 'Iniciar sesión con Google (si lo eliges)', 'Los datos del punto 2'],
+    ['Servicio de avisos de tu navegador', 'Entregar el recordatorio diario (si lo activas)', 'Un aviso sin contenido'],
     ['UptimeRobot', 'Revisar que el servidor esté en línea', 'Ningún dato tuyo'],
     ['GoatCounter', 'Contar visitas por página, sin cookies', 'Página, navegador y país aproximado; nada que te identifique'],
 ]

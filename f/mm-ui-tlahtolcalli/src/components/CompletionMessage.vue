@@ -1,5 +1,9 @@
 <template>
     <Card class="text-center md:px-10">
+        <!-- Paso 2: racha (fuego que se enciende + días), con frase al azar en el botón -->
+        <StreakCelebration v-if="step === 'streak'" :result="streak" @continue="leave" />
+
+        <template v-else>
         <!-- Título principal -->
         <h2 class="text-xl font-semibold mb-4">{{ title }}</h2>
 
@@ -50,11 +54,12 @@
 
         <!-- Botón de acción -->
         <div class="flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:static md:p-0 md:bg-transparent">
-            <button type="button" @click="leave"
+            <button type="button" @click="next"
                 class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full">
                 {{ buttonText }}
             </button>
         </div>
+        </template>
 
     </Card>
 </template>
@@ -62,13 +67,19 @@
 <script>
 import Card from './Card.vue';
 import TochImage from './TochImage.vue';
+import StreakCelebration from './StreakCelebration.vue';
 import { leaveTo } from '../router/leave.js';
+import { lastStreak } from '../data/streak.js';
 
 export default {
     name: "CompletionMessage",
     components: {
         Card,
-        TochImage
+        TochImage,
+        StreakCelebration
+    },
+    data() {
+        return { step: 'results' };
     },
     props: {
         // Propiedades básicas
@@ -139,6 +150,10 @@ export default {
         }
     },
     computed: {
+        /** Racha antes/después de esta lección (la guarda lessonApi al terminar); null si falló el envío */
+        streak() {
+            return lastStreak.value;
+        },
         // Calcular EXP basado en desempeño y tiempo
         totalExp() {
             // Si se proporcionó earnedExp, usarlo directamente
@@ -186,6 +201,16 @@ export default {
         }
     },
     methods: {
+        /** Tras EXP, aciertos y tiempo: la racha; si no hay datos de racha, salir. */
+        next() {
+            if (this.step === 'results' && this.streak) {
+                this.step = 'streak';
+                window.scrollTo?.({ top: 0 });
+                document.getElementById('app')?.scrollTo?.({ top: 0 });
+                return;
+            }
+            this.leave();
+        },
         /** Salir sin dejar la lección en el historial (src/router/leave.js). */
         leave() {
             leaveTo(this.$router, this.backRoute);

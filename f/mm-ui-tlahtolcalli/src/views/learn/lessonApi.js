@@ -5,6 +5,7 @@ import { useAuthStore } from '../../stores/auth.js'
 import { useEnergyStore } from '../../stores/energy.js'
 import { getExercises, getVocabulary, getLevels, getUnits, findUnitWithLevel, invalidateAfterLesson } from '../../data/learning.js'
 import { invalidateStats } from '../../data/stats.js'
+import { streakSnapshot, projectStreak, lastStreak } from '../../data/streak.js'
 import { invalidateAchievements } from '../../data/achievements.js'
 
 /**
@@ -104,8 +105,14 @@ async function sendCompletion(data, levelId) {
     // completedAt: el día que cuenta es cuando la terminó, aunque se envíe horas después.
     const payload = { ...data, clientId: newClientId(), completedAt: new Date().toISOString() }
 
+    // Racha antes de terminar: el final de la lección anima el fuego si hoy se encendió
+    const before = streakSnapshot(auth.user)
+    lastStreak.value = null
+
     const saveForLater = () => {
         queueLesson(payload.userId, payload)
+        const after = projectStreak(before)
+        lastStreak.value = { before, after, lit: !before.today, offline: true }
         return {
             offline: true,
             xpEarned: payload.earnedExp,
@@ -129,6 +136,9 @@ async function sendCompletion(data, levelId) {
     }
 
     await auth.refreshUser()
+    // Si no se pudo releer el usuario, se calcula aquí (terminar una lección siempre cuenta el día de hoy)
+    const after = auth.user?.studiedToday ? streakSnapshot(auth.user) : projectStreak(before)
+    lastStreak.value = { before, after, lit: !before.today, offline: false }
 
     // Invalidación centralizada: un solo lugar decide qué caché limpiar
     invalidateAfterLesson(levelId)

@@ -19,10 +19,12 @@ const props = defineProps({
     days: { type: Number, default: 0 },
     /** Tamaño en px (o cualquier medida CSS, p. ej. '1em') */
     size: { type: [Number, String], default: 16 },
+    /** En gris aunque haya racha (hoy todavía no se estudia) */
+    muted: { type: Boolean, default: false },
 })
 
-const tier = computed(() => streakTier(props.days))
+const tier = computed(() => streakTier(props.muted ? 0 : props.days))
 const label = computed(() => props.days > 0
-    ? `${tier.value.name}: ${props.days} ${props.days === 1 ? 'día' : 'días'}`
+    ? `${props.muted ? 'Racha pendiente de hoy' : tier.value.name}: ${props.days} ${props.days === 1 ? 'día' : 'días'}`
     : 'Sin racha')
 </script>

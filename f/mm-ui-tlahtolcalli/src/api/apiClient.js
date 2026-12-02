@@ -170,6 +170,14 @@ export const progressApi = {
     init: safe('progress.init', (userId, firstUnitId) => api.post('/user-progress/init', { userId, firstUnitId })),
 }
 
+// Recordatorio diario (src/data/push.js)
+export const pushApi = {
+    key: safe('push.key', () => api.get('/push/key')),
+    subscribe: safe('push.subscribe', (sub) => api.post('/push/subscribe', sub)),
+    unsubscribe: safe('push.unsubscribe', (endpoint) => api.post('/push/unsubscribe', { endpoint })),
+    test: safe('push.test', (endpoint) => api.post('/push/test', { endpoint })),
+}
+
 export const reportsApi = {
     send: safe('reports.send', (report) => api.post('/reports', report)),
 }

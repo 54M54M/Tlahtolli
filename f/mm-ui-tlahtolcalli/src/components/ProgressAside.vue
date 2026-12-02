@@ -41,6 +41,9 @@
         </div>
       </div>
 
+      <!-- Racha: fuego, semana, reto y récord (gris si hoy falta estudiar) -->
+      <StreakCard :user="authStore.user" :best-streak="rawStats?.bestStreak || 0" />
+
       <!-- Estadísticas -->
       <div class="md:pt-[1px] rounded-lg">
         <LearningStats :stats="stats" />
@@ -61,10 +64,11 @@ import { useAuthStore } from '../stores/auth.js'
 import { getStatsByLanguage } from '../data/stats.js'
 import LearningStats from './LearningStats.vue'
 import DialectProgress from './DialectProgress.vue'
+import StreakCard from './StreakCard.vue'
 
 export default {
   name: 'ProgressAside',
-  components: { LearningStats, DialectProgress },
+  components: { LearningStats, DialectProgress, StreakCard },
   setup() {
     const authStore = useAuthStore()
     const rawStats = ref(null)
@@ -96,10 +100,8 @@ export default {
         { label: 'Palabras aprendidas', value: s?.wordsLearned || 0 },
         { label: 'Lecciones completadas', value: s?.lessonsDone || 0 },
         { label: 'Lecciones perfectas', value: s?.perfectLess || 0 },
-        //{ label: 'Días estudiados', value: s?.daysStudied || 0 },
-        // Racha actual: días seguidos en cualquier idioma (usuario); mejor racha: en este idioma
-        { label: 'Dia(s) de racha', value: authStore.user?.streak || 0 },
-        //{ label: 'Mejor racha', value: s?.bestStreak || 0 },
+        // La racha tiene su propia tarjeta (StreakCard); aquí, los días estudiados en este idioma
+        { label: 'Días estudiados', value: s?.daysStudied || 0 },
       ]
     })
 
@@ -130,7 +132,7 @@ export default {
     onBeforeUnmount(offRefresh)
 
     return {
-      isLanguageReady, selectedLanguageData, stats, languageProgress,
+      isLanguageReady, selectedLanguageData, stats, languageProgress, authStore, rawStats,
     }
   },
 }
