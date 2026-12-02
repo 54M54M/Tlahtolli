@@ -93,7 +93,7 @@ export default {
             const base = 'hidden lg:block border-l border-gray-700 fixed z-20 right-0 w-96 bg-surface-0'
 
             if (screenHeight.value >= 700) {
-                return `${base} h-screen lg:top-0 lg:translate-y-0 lg:pt-24`
+                return `${base} h-screen lg:top-0 lg:translate-y-0 lg:pt-4`
             } else {
                 return `${base} h-full`
             }
