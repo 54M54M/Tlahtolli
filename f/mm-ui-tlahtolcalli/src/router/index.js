@@ -135,6 +135,12 @@ const appRoutes = [
         meta: { hideNav: true, requiresAuth: true },
     },
     {
+        path: '/app/perfil/preferencias',
+        name: 'Preferencias',
+        component: () => import('../views/PreferencesView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/app/perfil',
         name: 'Perfil',
         component: () => import('../views/ProfileView.vue'),
@@ -190,6 +196,7 @@ const ROUTE_TITLES = {
     Glosario: 'Glosario',
     'Estadísticas': 'Estadísticas',
     EditarPerfil: 'Editar perfil',
+    Preferencias: 'Preferencias',
     VerificarCorreo: 'Verificar correo',
     RestablecerContrasena: 'Nueva contraseña',
     Bienvenida: 'Bienvenida',

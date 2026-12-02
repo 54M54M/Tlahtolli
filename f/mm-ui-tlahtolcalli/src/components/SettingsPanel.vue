@@ -26,12 +26,13 @@
                 <span class="tl-choice is-correct px-3 py-2 text-sm">Correcta</span>
             </div>
 
-            <!-- Recordatorio diario (src/data/push.js): por dispositivo, solo si el servidor lo tiene configurado -->
+            <!-- Recordatorio diario (src/data/push.js): de la cuenta (todos los idiomas), se activa por dispositivo;
+                 solo si el servidor lo tiene configurado -->
             <div v-if="pushState !== 'hidden'" class="pt-4 border-t border-gray-700 space-y-3">
                 <div class="flex items-center justify-between gap-4">
                     <div class="min-w-0">
                         <label for="pref-reminder" class="block cursor-pointer">Recordatorio diario</label>
-                        <p class="text-xs text-gray-400">Un aviso al día si aún no has estudiado, en este dispositivo.</p>
+                        <p class="text-xs text-gray-400">Hasta 3 avisos al día (9 a. m., 3 p. m. y 8 p. m.) mientras ese día no estudies en ningún idioma. Nunca de noche.</p>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer shrink-0">
                         <input id="pref-reminder" type="checkbox" class="sr-only peer"
@@ -46,16 +47,10 @@
                     </label>
                 </div>
 
-                <div v-if="reminder.on" class="flex items-center justify-between gap-3">
-                    <label for="pref-reminder-at" class="text-sm text-gray-300">Hora</label>
-                    <div class="flex items-center gap-2">
-                        <input id="pref-reminder-at" type="time" step="900" :value="reminder.at" :disabled="pushBusy"
-                            class="bg-surface-0 border border-gray-600 rounded-lg px-3 py-1.5 text-white focus:outline-none focus:border-turquesa"
-                            @change="changeTime($event.target.value)">
-                        <button type="button" :disabled="pushBusy"
-                            class="text-sm px-3 py-1.5 rounded-lg border border-gray-600 hover:border-turquesa disabled:opacity-50"
-                            @click="testReminder">Probar</button>
-                    </div>
+                <div v-if="reminder.on" class="flex justify-end">
+                    <button type="button" :disabled="pushBusy"
+                        class="text-sm px-3 py-1.5 rounded-lg border border-gray-600 hover:border-turquesa disabled:opacity-50"
+                        @click="testReminder">Probar aviso</button>
                 </div>
 
                 <p v-if="pushState === 'ios-install'" class="text-xs text-gray-400">
@@ -129,7 +124,7 @@
 import { onMounted, ref } from 'vue';
 import Card from './Card.vue';
 import { duoButtons } from '../data/uiPrefs.js';
-import { reminder, support, serverEnabled, enable, disable, sendTest } from '../data/push.js';
+import { reminder, support, serverEnabled, enable, disable, sendTest, syncReminder } from '../data/push.js';
 
 // 'hidden' (el servidor no tiene recordatorios) | 'ok' | 'ios-install' | 'denied' | 'unsupported'
 const pushState = ref('hidden');
@@ -140,6 +135,7 @@ const pushErr = ref(false);
 onMounted(async () => {
     if (!(await serverEnabled())) return;
     pushState.value = support();
+    syncReminder();   // muestra el estado real de este dispositivo
 });
 
 async function busy(fn, ok) {
@@ -162,13 +158,8 @@ const toggleReminder = (e) => {
     const on = e.target.checked;
     e.target.checked = reminder.value.on;   // se marca cuando el servidor confirma
     return on
-        ? busy(() => enable(), `Listo: te avisamos a las ${reminder.value.at} si no has estudiado.`)
+        ? busy(() => enable(), 'Listo: si un día no has estudiado, te mandamos un aviso.')
         : busy(() => disable(), 'Recordatorio desactivado en este dispositivo.');
-};
-
-const changeTime = (at) => {
-    if (!/^\d{2}:\d{2}$/.test(at)) return;
-    busy(() => enable(at), `Hora guardada: ${at}.`);
 };
 
 const testReminder = () => busy(() => sendTest(), 'Enviado. Si no lo ves, revisa que las notificaciones estén permitidas.');

@@ -13,6 +13,8 @@ export const CHANGELOG = [
         items: [
             { type: 'nuevo', text: 'En Estadísticas, la racha tiene su propia tarjeta: fuego, los días de la semana, el reto de días y tu mejor racha. Se ve en gris si hoy todavía no estudias, y los días de una racha pasada salen con el fuego apagado.' },
             { type: 'nuevo', text: 'Al terminar una lección o un nivel rápido, el fuego se enciende y suma tu día de racha.' },
+            { type: 'mejora', text: 'Preferencias de aprendizaje en su propia pantalla (Perfil → Ajustes).' },
+            { type: 'mejora', text: 'Recordatorio diario sin elegir hora: hasta 3 avisos al día (9 a. m., 3 p. m. y 8 p. m.) mientras no hayas estudiado en ningún idioma. Al entrar te preguntamos si lo quieres activar.' },
             { type: 'mejora', text: 'En Estadísticas, la casilla de la racha ahora muestra los días estudiados en el idioma.' },
         ],
     },

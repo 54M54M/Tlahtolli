@@ -3,6 +3,7 @@ package com.tlahtolli.api.push;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -16,20 +17,24 @@ class ReminderJobTest {
 
     private static final ZoneId MX = ZoneId.of("America/Mexico_City");
 
-    @ParameterizedTest(name = "hora {0}, ahora {1}, último {2} → {3}")
+    @ParameterizedTest(name = "ahora {0}, último aviso {1} → {2}")
     @CsvSource({
-            "19:00, 18:59, ,           false",   // todavía no
-            "19:00, 19:00, ,           true",
-            "19:00, 21:50, ,           true",
-            "19:00, 22:00, ,           false",   // fuera de la ventana de 3 h
-            "19:00, 19:30, 2026-12-01, false",   // ya se mandó hoy
-            "19:00, 19:30, 2026-11-30, true",
-            "22:30, 23:59, ,           true",    // la ventana cruza la medianoche
+            "06:30, ,                 false",   // nunca antes de las 7:00
+            "08:59, ,                 false",   // antes del primer aviso
+            "09:00, ,                 true",
+            "13:00, 2026-12-01T09:00, false",   // el de las 9 ya salió
+            "15:00, 2026-12-01T09:00, true",
+            "15:30, 2026-12-01T15:00, false",
+            "20:10, 2026-12-01T15:00, true",
+            "21:59, 2026-12-01T20:00, false",
+            "22:00, 2026-12-01T15:00, false",   // después de las 22:00 nunca
+            "16:00, 2026-12-01T14:30, false",   // el servidor despertó tarde: al menos 2 h entre avisos
+            "16:40, 2026-12-01T14:30, true",
+            "09:05, 2026-11-30T20:00, true",    // día nuevo
     })
-    void due(String at, String now, String last, boolean expected) {
+    void due(String now, String last, boolean expected) {
         PushSubscription s = new PushSubscription();
-        s.setRemindAt(LocalTime.parse(at));
-        s.setLastSent(last == null ? null : LocalDate.parse(last));
+        s.setLastSentAt(last == null ? null : LocalDateTime.parse(last).atZone(MX).toInstant());
         ZonedDateTime t = ZonedDateTime.of(LocalDate.of(2026, 12, 1), LocalTime.parse(now), MX);
         assertThat(ReminderJob.due(s, t)).isEqualTo(expected);
     }

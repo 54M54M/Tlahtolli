@@ -36,6 +36,8 @@
         </div>
 
         <!-- Aviso de correo sin verificar (modal, se monta en <body>) -->
+        <!-- Invitación al recordatorio diario (una vez, antes del aviso de correo) -->
+        <NotificationsPrompt />
         <VerifyEmailModal />
 
         <!-- Mobile Navigation (hidden en desktop, language selection y lesson) -->
@@ -54,6 +56,7 @@ import DesktopAside from '../components/DesktopAside.vue'
 import DesktopProgressAside from '../components/ProgressAside.vue'
 import MobileNav from '../components/MobileNav.vue'
 import VerifyEmailModal from '../components/VerifyEmailModal.vue'
+import NotificationsPrompt from '../components/NotificationsPrompt.vue'
 import { useAuthStore } from '../stores/auth'
 import { viewEpoch } from '../offline/status.js'
 import { computed, ref, onMounted, onUnmounted } from 'vue'
@@ -66,7 +69,8 @@ export default {
         DesktopAside,
         MobileNav,
         DesktopProgressAside,
-        VerifyEmailModal
+        VerifyEmailModal,
+        NotificationsPrompt
     },
     setup() {
         const authStore = useAuthStore()

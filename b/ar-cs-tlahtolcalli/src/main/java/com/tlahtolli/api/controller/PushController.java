@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.tlahtolli.api.entity.PushSubscription;
+import com.tlahtolli.api.push.ReminderJob;
+import com.tlahtolli.api.push.ReminderJob;
 import com.tlahtolli.api.push.WebPushService;
 import com.tlahtolli.api.repository.PushSubscriptionRepository;
 import com.tlahtolli.api.security.CurrentUser;
@@ -47,7 +49,10 @@ public class PushController {
         return m;
     }
 
-    /** Alta o cambio de hora. Si el endpoint era de otra cuenta en el mismo navegador, pasa a esta. */
+    /**
+     * Alta, o actualizar la hora (el front manda la hora local de la última lección). La hora se ajusta a 7:00–21:30.
+     * Si el endpoint era de otra cuenta en el mismo navegador, pasa a esta.
+     */
     @PostMapping("/subscribe")
     public Map<String, Object> subscribe(@RequestBody SubscribeRequest body) {
         if (!push.enabled()) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Los recordatorios no están disponibles");
@@ -66,11 +71,20 @@ public class PushController {
         s.setUserId(userId);
         s.setP256dh(cut(body.keys().p256dh()));
         s.setAuthKey(cut(body.keys().auth()));
+        boolean isNew = s.getId() == null;
         s.setRemindAt(time(body.remindAt()));
         s.setTimeZone(zone(body.timeZone()));
-        s.setLastSent(null);
+        if (isNew) s.setLastSent(null);
         subs.save(s);
         return Map.of("remindAt", s.getRemindAt().toString(), "timeZone", s.getTimeZone());
+    }
+
+    /** ¿Este dispositivo (endpoint) tiene el recordatorio activo para esta cuenta? */
+    @PostMapping("/status")
+    public Map<String, Object> status(@RequestBody EndpointRequest body) {
+        boolean on = body != null && body.endpoint() != null && subs.findByEndpoint(body.endpoint())
+                .map(s -> s.getUserId().equals(me())).orElse(false);
+        return Map.of("subscribed", on);
     }
 
     @PostMapping("/unsubscribe")
@@ -92,7 +106,7 @@ public class PushController {
 
     static LocalTime time(String v) {
         try {
-            return blank(v) ? LocalTime.of(19, 0) : LocalTime.parse(v.trim()).withSecond(0).withNano(0);
+            return ReminderJob.clamp(blank(v) ? null : LocalTime.parse(v.trim()).withSecond(0).withNano(0));
         } catch (DateTimeParseException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Hora inválida");
         }

@@ -78,11 +78,18 @@
         </div>
 
         <div v-if="currentTab === 'settings'" class="mt-3 md:mt-4 space-y-3 md:space-y-4">
-          <SettingsPanel :preferredLanguage="preferredLanguage" :soundEffects="soundEffects"
-                         :autoPronunciation="autoPronunciation" :darkMode="darkMode"
-                         @update:preferredLanguage="preferredLanguage = $event"
-                         @update:soundEffects="soundEffects = $event"
-                         @update:autoPronunciation="autoPronunciation = $event" @update:darkMode="darkMode = $event" />
+          <!-- Preferencias de aprendizaje en su propia vista (PreferencesView) -->
+          <router-link to="/app/perfil/preferencias"
+                       class="flex items-center justify-between gap-3 bg-gray-800 hover:bg-gray-700/70 rounded-lg p-4 transition-colors">
+            <span class="min-w-0">
+              <span class="block font-bold">Preferencias de aprendizaje</span>
+              <span class="block text-xs text-gray-400">Relieve de las opciones y recordatorio diario</span>
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </router-link>
 
           <Card class="bg-gray-800 rounded-lg p-4">
             <h3 class="font-bold mb-3">Información de la cuenta</h3>
@@ -136,17 +143,12 @@ import Header from '../components/vHeader.vue';
 import Card from '../components/Card.vue';
 import Tab from '../components/Tab.vue';
 import UserProfile from '../components/UserProfile.vue';
-import SettingsPanel from '../components/SettingsPanel.vue';
 import AchievementsList from '../components/AchievementsList.vue';
 
 import { getAchievementsWithStatus } from '../data/achievements.js';
 
 // ── Estado ──────────────────────────────────────────────────────────────────
 const currentTab = ref('achievements');
-const preferredLanguage = ref(useAuthStore().selectedLanguage ?? null);
-const soundEffects = ref(true);
-const autoPronunciation = ref(true);
-const darkMode = ref(true);
 const loading = ref(false);
 const allAchievements = ref([]);  // [{achievement: {...}, earned: bool, earnedAt: date}]
 const selectedAchievement = ref(null);

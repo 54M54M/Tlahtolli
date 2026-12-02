@@ -1,12 +1,19 @@
 // Recordatorio diario (Web Push). Lo carga el service worker de Workbox (vite.config.js → importScripts).
 // El servidor manda el aviso sin contenido: el texto vive aquí.
+// Hasta 3 al día (9, 15 y 20 h): el texto cambia con la hora local del teléfono
+function reminderText(hour = new Date().getHours()) {
+    if (hour < 12) return '¿Empezamos el día con una lección? Son solo unos minutos.'
+    if (hour < 18) return 'Una lección rápida y tu racha sigue viva.'
+    return 'Último aviso de hoy: haz una lección antes de que se apague tu racha.'
+}
+
 self.addEventListener('push', (event) => {
     event.waitUntil(self.registration.showNotification('Tlahtolcalli', {
-        body: '¿Una lección rápida? Tu racha te espera.',
+        body: reminderText(),
         icon: '/android-chrome-192x192.png',
         badge: '/favicon-96x96.png',
         tag: 'recordatorio',   // uno nuevo reemplaza al anterior
-        renotify: false,
+        renotify: true,       // el de la tarde también suena aunque siga el de la mañana
         data: { url: '/app' },
     }))
 })

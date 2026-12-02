@@ -46,6 +46,7 @@
 <script setup>
 import { computed, ref, watch, nextTick, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { pushPrompt } from '../data/push.js'
 import { useAuthStore } from '../stores/auth'
 import { accountApi } from '../api/apiClient'
 
@@ -92,6 +93,8 @@ const visible = computed(() =>
     authStore.isLanguageReady &&
     (authStore.user.emailVerified !== true || pending.value) &&
     !dismissed.value &&
+    // Primero la invitación al recordatorio (NotificationsPrompt): espera a que se decida y se cierre
+    pushPrompt.value.decided && !pushPrompt.value.open &&
     !HIDDEN_ON.includes(route.name))
 
 watch(visible, async (v) => {

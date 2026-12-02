@@ -320,6 +320,7 @@ create table if not exists ta_push_subs (
     remind_at    time          not null default '19:00',
     time_zone    varchar(64)   not null default 'America/Mexico_City',
     last_sent    date,                                            -- día local del último recordatorio
+    last_sent_at timestamptz,                                     -- momento del último (hay hasta 3 al día)
     created_at   timestamptz   not null default now(),
     constraint pk_push_subs           primary key (id),
     constraint uq_push_subs_endpoint  unique (endpoint),
@@ -351,6 +352,9 @@ create index if not exists idx_email_tokens_user         on ta_email_tokens (use
 create index if not exists idx_email_tokens_user_purpose on ta_email_tokens (user_id, purpose, created_at);
 create index if not exists idx_sync_ops_created          on ta_sync_ops (created_at);
 create index if not exists idx_push_subs_user            on ta_push_subs (user_id);
+
+-- recordatorio: varios avisos al día (bases donde ta_push_subs ya existía)
+alter table ta_push_subs add column if not exists last_sent_at timestamptz;
 
 -- ─────────────────────────────────────────────
 --  ajustes para bases que ya existían (re-ejecutables)

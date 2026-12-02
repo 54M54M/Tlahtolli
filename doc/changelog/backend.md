@@ -7,6 +7,11 @@
 ### Added
 - `GET /api/streak/days?days=14`: días estudiados recientes del usuario (cualquier idioma, máx. 62) para la semana de la
   racha; los que no son de la racha actual se ven con el fuego apagado.
+- `POST /api/push/status`: si el dispositivo tiene el recordatorio activo con esta cuenta.
+
+### Changed
+- Recordatorio: hasta 3 avisos al día (9:00, 15:00 y 20:00 locales) mientras no se haya estudiado en ningún idioma;
+  nunca antes de 7:00 ni después de 22:00 y al menos 2 h entre avisos. Nueva columna `ta_push_subs.last_sent_at`.
 
 ## [4.7.0] - 2026-12-01 - Recordatorio diario
 

@@ -1,18 +1,18 @@
-// Recordatorio diario con Web Push. El servidor guarda a dónde mandar el aviso y la hora local;
-// el texto lo pone el service worker (public/sw-push.js). Funciona por dispositivo.
+// Recordatorio diario con Web Push. Es de la cuenta, no del idioma: mientras ese día no se haya estudiado en
+// ningún idioma, el servidor avisa hasta 3 veces (9, 15 y 20 h locales; nunca antes de 7 ni después de 22).
+// El texto lo pone el service worker (public/sw-push.js). Se activa por dispositivo (cada navegador o teléfono).
 import { ref } from 'vue'
 import { pushApi } from '../api/apiClient.js'
 
-const KEY = 'tl:reminder'   // { on, at } de este dispositivo
+const KEY = 'tl:reminder'   // { on } de este dispositivo; la verdad la tiene la suscripción (syncReminder)
 
 export const reminder = ref(read())
 
 function read() {
     try {
-        const v = JSON.parse(localStorage.getItem(KEY) || 'null')
-        return { on: !!v?.on, at: /^\d{2}:\d{2}$/.test(v?.at) ? v.at : '19:00' }
+        return { on: !!JSON.parse(localStorage.getItem(KEY) || 'null')?.on }
     } catch {
-        return { on: false, at: '19:00' }
+        return { on: false }
     }
 }
 
@@ -72,8 +72,8 @@ function zone() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch { return 'America/Mexico_City' }
 }
 
-/** Activa o cambia la hora. Pide permiso si hace falta. Lanza Error con mensaje para la interfaz. */
-export async function enable(at = reminder.value.at) {
+/** Activa el recordatorio en este dispositivo. Pide permiso si hace falta. Lanza Error con mensaje para la interfaz. */
+export async function enable() {
     if (!(await serverEnabled())) throw new Error('Los recordatorios no están disponibles por ahora.')
     const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission()
     if (perm !== 'granted') throw new Error('Necesitamos tu permiso para mandarte notificaciones. Revísalo en los ajustes del navegador.')
@@ -82,12 +82,12 @@ export async function enable(at = reminder.value.at) {
     let sub = await reg.pushManager.getSubscription()
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(serverKey) })
     const json = sub.toJSON()
-    await pushApi.subscribe({ endpoint: json.endpoint, keys: json.keys, remindAt: at, timeZone: zone() })
-    save({ on: true, at })
+    await pushApi.subscribe({ endpoint: json.endpoint, keys: json.keys, timeZone: zone() })
+    save({ on: true })
 }
 
 export async function disable() {
-    save({ ...reminder.value, on: false })
+    save({ on: false })
     try {
         const reg = await registration()
         const sub = await reg.pushManager.getSubscription()
@@ -109,10 +109,44 @@ export async function sendTest() {
 /** Al cerrar sesión: este dispositivo deja de recibir avisos de esa cuenta (el servidor la borra al primer 410). */
 export function forgetDevice() {
     if (!reminder.value.on) return
-    save({ ...reminder.value, on: false })
+    save({ on: false })
     if (typeof navigator === 'undefined' || !navigator.serviceWorker) return
     navigator.serviceWorker.getRegistration()
         .then((reg) => reg?.pushManager.getSubscription())
         .then((sub) => sub?.unsubscribe())
         .catch(() => {})
+}
+
+/**
+ * Estado real de este dispositivo: hay suscripción en el navegador, permiso concedido y el servidor la tiene
+ * con esta cuenta. Corrige lo guardado si no coincide (p. ej. se quitó el permiso o se activó con otra cuenta).
+ */
+export async function syncReminder() {
+    try {
+        if (support() !== 'ok' || Notification.permission !== 'granted') { save({ on: false }); return false }
+        const reg = await registration()
+        const sub = await reg.pushManager.getSubscription()
+        if (!sub) { save({ on: false }); return false }
+        const r = await pushApi.status(sub.endpoint)
+        save({ on: !!r?.subscribed })
+        return !!r?.subscribed
+    } catch {
+        return reminder.value.on   // sin conexión: se deja como estaba
+    }
+}
+
+// ─────────────────────────────────────────────
+// Invitación al entrar (NotificationsPrompt.vue): una vez por cuenta y dispositivo, después de la
+// bienvenida y antes del aviso de verificar correo. decided=false detiene ese aviso mientras se decide.
+// ─────────────────────────────────────────────
+export const pushPrompt = ref({ decided: false, open: false })
+
+const promptKey = (userId) => `tl:push-prompted:${userId}`
+
+export function wasPrompted(userId) {
+    try { return localStorage.getItem(promptKey(userId)) === '1' } catch { return true }
+}
+
+export function markPrompted(userId) {
+    try { localStorage.setItem(promptKey(userId), '1') } catch { /* sin almacenamiento */ }
 }

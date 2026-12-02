@@ -1,5 +1,6 @@
 package com.tlahtolli.api.entity;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
@@ -48,6 +49,10 @@ public class PushSubscription {
 
 	@Column(name = "LAST_SENT")
 	private LocalDate lastSent;
+
+	/** Momento del último recordatorio (hay varios al día). */
+	@Column(name = "LAST_SENT_AT")
+	private Instant lastSentAt;
 
 	@Column(name = "CREATED_AT", insertable = false, updatable = false)
 	private OffsetDateTime createdAt;

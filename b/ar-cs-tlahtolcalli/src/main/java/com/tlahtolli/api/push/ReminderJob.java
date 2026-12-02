@@ -1,11 +1,14 @@
 package com.tlahtolli.api.push;
 
 import java.time.DateTimeException;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -20,14 +23,23 @@ import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.util.AppTime;
 
 /**
- * Cada 10 minutos revisa a quién le toca el recordatorio: ya pasó su hora local (con 3 h de margen por si el
- * servidor estaba dormido), hoy no ha estudiado y hoy no se le ha mandado. Máximo uno al día por dispositivo.
+ * Cada 10 minutos revisa a quién le toca un recordatorio. Mientras ese día no haya estudiado (en ningún idioma)
+ * recibe hasta 3 avisos: 9:00, 15:00 y 20:00 (hora local de su dispositivo), nunca antes de las 7:00 ni después de
+ * las 22:00. Si el servidor estaba dormido a la hora, el aviso sale al despertar, con al menos 2 h entre uno y otro.
+ * En cuanto termina una lección ese día, ya no recibe más.
  */
 @Component
 public class ReminderJob {
 
     private static final Logger log = LoggerFactory.getLogger(ReminderJob.class);
-    static final int WINDOW_MINUTES = 180;
+
+    /** Horario permitido (hora local). */
+    public static final LocalTime FIRST = LocalTime.of(7, 0);
+    public static final LocalTime LAST = LocalTime.of(22, 0);
+    /** Horas de los avisos del día. */
+    static final List<LocalTime> SLOTS = List.of(LocalTime.of(9, 0), LocalTime.of(15, 0), LocalTime.of(20, 0));
+    /** Separación mínima entre dos avisos (cuando uno salió tarde porque el servidor dormía). */
+    static final Duration MIN_GAP = Duration.ofHours(2);
 
     private final PushSubscriptionRepository subs;
     private final UserRepository users;
@@ -53,7 +65,12 @@ public class ReminderJob {
             if (studied != null && !studied.isBefore(today)) continue;   // ya estudió hoy
 
             switch (push.send(s.getEndpoint())) {
-                case SENT -> { s.setLastSent(today); subs.save(s); sent++; }
+                case SENT -> {
+                    s.setLastSent(today);
+                    s.setLastSentAt(now.toInstant());
+                    subs.save(s);
+                    sent++;
+                }
                 case GONE -> subs.delete(s);                         // desinstaló o quitó el permiso
                 case FAILED -> { /* se reintenta en la siguiente vuelta */ }
             }
@@ -61,14 +78,24 @@ public class ReminderJob {
         if (sent > 0) log.info("Recordatorios enviados: {}", sent);
     }
 
-    /** ¿Le toca ahora? Dentro de [hora, hora + 3 h) y hoy no se le ha mandado. */
+    /** ¿Le toca ahora? Ya pasó una de las horas del día, el aviso de esa hora no ha salido y van 2 h del anterior. */
     static boolean due(PushSubscription s, ZonedDateTime now) {
-        LocalDate today = now.toLocalDate();
-        if (today.equals(s.getLastSent())) return false;
-        LocalTime at = s.getRemindAt() != null ? s.getRemindAt() : LocalTime.of(19, 0);
         LocalTime t = now.toLocalTime();
-        if (t.isBefore(at)) return false;
-        return t.isBefore(at.plusMinutes(WINDOW_MINUTES)) || at.plusMinutes(WINDOW_MINUTES).isBefore(at);
+        if (t.isBefore(FIRST) || !t.isBefore(LAST)) return false;
+        LocalTime slot = null;
+        for (LocalTime x : SLOTS) if (!t.isBefore(x)) slot = x;
+        if (slot == null) return false;                                   // antes del primer aviso
+        Instant last = s.getLastSentAt();
+        if (last == null) return true;
+        if (!last.isBefore(now.with(slot).toInstant())) return false;    // el de esta hora ya salió
+        return Duration.between(last, now.toInstant()).compareTo(MIN_GAP) >= 0;
+    }
+
+    /** Hora dentro del horario permitido (remind_at ya no decide los avisos; se guarda por compatibilidad). */
+    public static LocalTime clamp(LocalTime at) {
+        if (at == null) return SLOTS.get(SLOTS.size() - 1);
+        if (at.isBefore(FIRST)) return FIRST;
+        return at.isBefore(LAST) ? at : LAST.minusHours(1);
     }
 
     static ZoneId zone(String id) {

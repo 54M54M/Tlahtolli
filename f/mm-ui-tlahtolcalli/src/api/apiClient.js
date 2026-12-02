@@ -180,6 +180,7 @@ export const pushApi = {
     key: safe('push.key', () => api.get('/push/key')),
     subscribe: safe('push.subscribe', (sub) => api.post('/push/subscribe', sub)),
     unsubscribe: safe('push.unsubscribe', (endpoint) => api.post('/push/unsubscribe', { endpoint })),
+    status: safe('push.status', (endpoint) => api.post('/push/status', { endpoint })),
     test: safe('push.test', (endpoint) => api.post('/push/test', { endpoint })),
 }
 
