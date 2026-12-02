@@ -55,18 +55,73 @@ export function normalize(text) {
     return tokenize(text).join(' ').toLocaleLowerCase('es')
 }
 
+// Pronombres que se escriben en pareja ("él / ella"): no son dos traducciones distintas sino la misma frase
+// en masculino y femenino, así que se vuelven dos versiones completas de la frase.
+const PRONOUN = '(?:él|ella|ellos|ellas|nosotros|nosotras|ustedes|usted|tú|yo)'
+const PRONOUN_PAIR = new RegExp(`(^|[\\s¿¡(])(${PRONOUN})\\s*/\\s*(${PRONOUN})(?=$|[\\s?!.,)])`, 'giu')
+const PAIR_IN_TEXT = new RegExp(`(^|[\\s¿¡])(${PRONOUN})/(${PRONOUN})(?=$|[\\s?!.,])`, 'iu')
+const FEMININE = /^(ella|ellas|nosotras)$/i
+const MASCULINE = /^(él|ellos|nosotros)$/i
+
+/** "él / ella se llama Juan" → "él/ella se llama Juan" (si no, el "/" la partía en "él" y "ella se llama Juan"). */
+export function joinPronouns(text) {
+    return String(text ?? '').replace(PRONOUN_PAIR, (_, pre, a, b) => `${pre}${a}/${b}`)
+}
+
+/** Concordancia con el pronombre: "cansado(a)" → "cansada" con ella, "cansado" con él; "cansados(as)" igual. */
+function agree(text, pronoun) {
+    if (FEMININE.test(pronoun)) {
+        return text
+            .replace(/(\p{L}+)os\(as\)/gu, '$1as')
+            .replace(/(\p{L}+)o\(a\)/gu, '$1a')
+            .replace(/(\p{L}+)\(a\)/gu, '$1a')
+    }
+    if (MASCULINE.test(pronoun)) return text.replace(/(\p{L}+)\((?:a|as)\)/gu, '$1')
+    return text
+}
+
 /**
- * Traducciones aceptadas de una entrada de vocabulario (ya listas para fichas, ver tileText):
- *   "¿cómo estás? (lit. ¿cómo vives?)" → ["¿cómo estás?"]
- *   "pase / bienvenido(a)"             → ["pase", "bienvenido(a)"]
- *   "su nombre (de él o ella)"         → ["el nombre de él/ella"]
+ * Versiones de una frase con pareja de pronombres, cada una con su concordancia:
+ *   "él/ella está cansado(a)" → ["él está cansado", "ella está cansada"]
+ *   "el nombre de él/ella"    → ["el nombre de él", "el nombre de ella"]
+ *   "pase"                    → ["pase"]
  */
-export function translationsOf(translation) {
-    return String(translation ?? '')
-        .replace(/\(lit\.[^)]*\)/gi, '')
-        .split('/')
+export function genderVariants(text) {
+    const t = String(text ?? '')
+    const m = t.match(PAIR_IN_TEXT)
+    if (!m) return [t]
+    const at = m.index + m[1].length
+    const whole = m[2].length + 1 + m[3].length
+    return [m[2], m[3]].map(p => agree(t.slice(0, at) + p + t.slice(at + whole), p))
+}
+
+const splitAlternatives = (translation) =>
+    joinPronouns(String(translation ?? '').replace(/\(lit\.[^)]*\)/gi, ''))
+        .split(/\s+\/\s*|\s*\/\s+/)
         .map(s => tileText(s))
         .filter(Boolean)
+
+/**
+ * Traducciones aceptadas de una entrada de vocabulario (ya listas para fichas, ver tileText).
+ * Solo separa en el "/" con espacios; "él / ella" da la frase en masculino y en femenino:
+ *   "¿cómo estás? (lit. ¿cómo vives?)" → ["¿cómo estás?"]
+ *   "pase / bienvenido(a)"             → ["pase", "bienvenido(a)"]
+ *   "su nombre (de él o ella)"         → ["el nombre de él", "el nombre de ella"]
+ *   "él / ella está cansado(a)"        → ["él está cansado", "ella está cansada"]
+ */
+export function translationsOf(translation) {
+    return splitAlternatives(translation).flatMap(genderVariants)
+}
+
+/**
+ * La traducción que se muestra o se arma en un ejercicio: la primera forma; si es "él / ella", una de las dos
+ * al azar (así salen las dos a lo largo del curso). Las demás siguen siendo respuestas aceptadas.
+ */
+export function mainTranslation(translation, rnd = Math.random) {
+    const first = splitAlternatives(translation)[0]
+    if (first === undefined) return ''
+    const options = genderVariants(first)
+    return options[Math.floor(rnd() * options.length)] ?? options[0]
 }
 
 /**
@@ -165,9 +220,8 @@ const stripQuestion = (text) => String(text ?? '').replace(/[¿?]/g, '').replace
 
 /** Significados de una traducción sin aclaraciones entre paréntesis: "bien (forma común) / bueno" → ["bien", "bueno"]. */
 function meaningKeys(translation) {
-    return String(translation ?? '')
-        .replace(/\([^)]*\)/g, '')
-        .split('/')
+    return joinPronouns(String(translation ?? '').replace(/\([^)]*\)/g, ''))
+        .split(/\s+\/\s*|\s*\/\s+/)
         .map(s => normalize(s))
         .filter(Boolean)
 }
@@ -246,7 +300,8 @@ function cleanTiles(ex) {
 
 /** Palabra nueva: la frase en la lengua; se arma la traducción al español con fichas. */
 function introExercise(v, all, ctx) {
-    const [main, ...alts] = translationsOf(v.translation)
+    const main = mainTranslation(v.translation, ctx.rnd)
+    const alts = translationsOf(v.translation).filter(t => t !== main)
     const answer = tokenize(main).map(t => t.toLocaleLowerCase('es'))
     const others = all.filter(o => o !== v).flatMap(o => translationsOf(o.translation))
     return {
@@ -267,7 +322,7 @@ function introExercise(v, all, ctx) {
 /** Opción múltiple generada. direction 'to-target': español → lengua; 'to-native': lengua → español. */
 function choiceExercise(v, all, ctx, direction, badge) {
     const toTarget = direction === 'to-target'
-    const label = x => toTarget ? x.word : translationsOf(x.translation)[0]
+    const label = x => toTarget ? x.word : mainTranslation(x.translation, ctx.rnd)
     const correct = label(v)
     // Fuera los sinónimos: "bien" (xneza) y "bien (forma común)" (galán) no pueden ser correcta y distractor a la vez
     const mine = new Set(meaningKeys(v.translation))
@@ -276,7 +331,7 @@ function choiceExercise(v, all, ctx, direction, badge) {
         .map(label)
     const others = pickDistractors(correct, candidates, OPTIONS - 1, ctx.rnd)
     if (others.length < OPTIONS - 1) return null // sin 4 opciones distintas no se muestra
-    const prompt = toTarget ? translationsOf(v.translation)[0] : v.word
+    const prompt = toTarget ? mainTranslation(v.translation, ctx.rnd) : v.word
     const options = matchQuestions(shuffle([correct, ...others], ctx.rnd), prompt, !toTarget)
     return {
         type: 'multiple-choice',
@@ -302,7 +357,7 @@ function buildExercise(v, all, ctx) {
         generated: true,
         badge: null,
         question: `Arma la frase en ${ctx.languageName}`,
-        answer: translationsOf(v.translation)[0],
+        answer: mainTranslation(v.translation, ctx.rnd),
         note: splitNote(v.translation).note,       // p. ej. "forma común": dice cuál de las formas se pide
         tiles: shuffle([...answer, ...distractorTiles(answer, others, LIMITS.distractors, ctx.rnd)], ctx.rnd),
         accepted: [v.word],

@@ -13,6 +13,8 @@ export const CHANGELOG = [
         items: [
             { type: 'nuevo', text: 'En Estadísticas, la racha tiene su propia tarjeta: fuego, los días de la semana, el reto de días y tu mejor racha. Se ve en gris si hoy todavía no estudias, y los días de una racha pasada salen con el fuego apagado.' },
             { type: 'nuevo', text: 'Al terminar una lección o un nivel rápido, el fuego se enciende y suma tu día de racha.' },
+            { type: 'correccion', text: 'Frases con «él / ella» ya no se cortan en «él»: salen completas en masculino o femenino («él está cansado», «ella está cansada») y se acepta cualquiera de las dos.' },
+            { type: 'mejora', text: 'Los avisos del recordatorio traen al conejo: con lupa en la mañana y con megáfono en el último aviso del día.' },
             { type: 'mejora', text: 'Preferencias de aprendizaje en su propia pantalla (Perfil → Ajustes).' },
             { type: 'mejora', text: 'Recordatorio diario sin elegir hora: hasta 3 avisos al día (9 a. m., 3 p. m. y 8 p. m.) mientras no hayas estudiado en ningún idioma. Al entrar te preguntamos si lo quieres activar.' },
             { type: 'mejora', text: 'En Estadísticas, la casilla de la racha ahora muestra los días estudiados en el idioma.' },
@@ -20,7 +22,7 @@ export const CHANGELOG = [
     },
     {
         version: '4.7.0',
-        date: '2026-11-30',
+        date: '2026-12-01',
         title: 'Recordatorio diario',
         items: [
             { type: 'nuevo', text: 'Recordatorio diario: en Perfil → Preferencias elige la hora y te avisamos si ese día aún no has estudiado. En iPhone, primero instala la app.' },

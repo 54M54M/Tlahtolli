@@ -1,16 +1,24 @@
 // Recordatorio diario (Web Push). Lo carga el service worker de Workbox (vite.config.js → importScripts).
 // El servidor manda el aviso sin contenido: el texto vive aquí.
-// Hasta 3 al día (9, 15 y 20 h): el texto cambia con la hora local del teléfono
-function reminderText(hour = new Date().getHours()) {
-    if (hour < 12) return '¿Empezamos el día con una lección? Son solo unos minutos.'
-    if (hour < 18) return 'Una lección rápida y tu racha sigue viva.'
-    return 'Último aviso de hoy: haz una lección antes de que se apague tu racha.'
+// Hasta 3 al día (9, 15 y 20 h): texto y conejo cambian con la hora local del teléfono.
+// Mañana: conejo con lupa (curioso) · tarde: cualquiera · noche: con megáfono (último aviso).
+const BUNNIES = {
+    lupa: ['/notif/lupa-1.png', '/notif/lupa-2.png'],
+    megafono: ['/notif/megafono-1.png', '/notif/megafono-2.png'],
+}
+const pick = (list) => list[Math.floor(Math.random() * list.length)]
+
+function reminder(hour = new Date().getHours()) {
+    if (hour < 12) return { body: '¿Empezamos el día con una lección? Son solo unos minutos.', icon: pick(BUNNIES.lupa) }
+    if (hour < 18) return { body: 'Una lección rápida y tu racha sigue viva.', icon: pick([...BUNNIES.lupa, ...BUNNIES.megafono]) }
+    return { body: 'Último aviso de hoy: haz una lección antes de que se apague tu racha.', icon: pick(BUNNIES.megafono) }
 }
 
 self.addEventListener('push', (event) => {
+    const { body, icon } = reminder()
     event.waitUntil(self.registration.showNotification('Tlahtolcalli', {
-        body: reminderText(),
-        icon: '/android-chrome-192x192.png',
+        body,
+        icon,                                  // imagen grande de la notificación (a la derecha en Android)
         badge: '/favicon-96x96.png',
         tag: 'recordatorio',   // uno nuevo reemplaza al anterior
         renotify: true,       // el de la tarde también suena aunque siga el de la mañana

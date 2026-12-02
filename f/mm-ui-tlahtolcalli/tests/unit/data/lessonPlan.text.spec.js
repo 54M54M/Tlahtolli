@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
     tokenize, normalize, translationsOf, splitNote, withNote, tileText, vocabList,
-    isQuestion, matchQuestions, checkWordBank, shuffle,
+    isQuestion, matchQuestions, checkWordBank, shuffle, mainTranslation,
 } from '@/data/lessonPlan.js'
 import { seeded } from '../helpers.js'
 
@@ -132,5 +132,25 @@ describe('shuffle', () => {
         const out = shuffle(list, seeded(7))
         expect(list).toEqual([1, 2, 3, 4, 5])
         expect([...out].sort()).toEqual(list)
+    })
+})
+
+describe('parejas de pronombres (él / ella)', () => {
+    it.each([
+        ['él / ella se llama Juan', ['él se llama Juan', 'ella se llama Juan']],
+        ['él / ella está cansado(a)', ['él está cansado', 'ella está cansada']],
+        ['¿cómo está él / ella?', ['¿cómo está él?', '¿cómo está ella?']],
+        ['ellos / ellas están cansados(as)', ['ellos están cansados', 'ellas están cansadas']],
+        ['él / ella', ['él', 'ella']],
+        ['su nombre (de él o ella)', ['el nombre de él', 'el nombre de ella']],
+        ['pase / bienvenido(a)', ['pase', 'bienvenido(a)']],
+    ])('%s', (text, expected) => {
+        expect(translationsOf(text)).toEqual(expected)
+    })
+
+    it('la forma que se muestra sale en masculino o femenino', () => {
+        expect(mainTranslation('él / ella está cansado(a)', () => 0)).toBe('él está cansado')
+        expect(mainTranslation('él / ella está cansado(a)', () => 0.99)).toBe('ella está cansada')
+        expect(mainTranslation('pase / bienvenido(a)', () => 0.99)).toBe('pase')
     })
 })
