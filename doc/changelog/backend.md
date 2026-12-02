@@ -2,6 +2,12 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.8.0] - 2026-12-01 - Semana de la racha
+
+### Added
+- `GET /api/streak/days?days=14`: días estudiados recientes del usuario (cualquier idioma, máx. 62) para la semana de la
+  racha; los que no son de la racha actual se ven con el fuego apagado.
+
 ## [4.7.0] - 2026-12-01 - Recordatorio diario
 
 ### Added

@@ -54,11 +54,38 @@ export function streakStart(s) {
     return addDays(parseDay(s.lastStudyDate), -(s.streak - 1))
 }
 
+// Días estudiados (ISO) de las últimas dos semanas, de cualquier idioma: los días que no son de la racha
+// actual se ven con el fuego apagado. null = aún no se cargan (o sin conexión): solo se ve la racha actual.
+export const studyDays = ref(null)
+let studyDaysAt = 0
+
+export async function loadStudyDays(force = false) {
+    if (!force && studyDays.value && Date.now() - studyDaysAt < 60_000) return studyDays.value
+    try {
+        const { streakApi } = await import('../api/apiClient.js')
+        const r = await streakApi.days(14)
+        studyDays.value = new Set(Array.isArray(r?.days) ? r.days : [])
+        studyDaysAt = Date.now()
+    } catch {
+        /* sin conexión: se queda lo que había */
+    }
+    return studyDays.value
+}
+
+/** Al terminar una lección: hoy cuenta aunque no se haya vuelto a pedir la lista. */
+export function markStudiedToday(now = new Date()) {
+    const set = new Set(studyDays.value || [])
+    set.add(isoDay(now))
+    studyDays.value = set
+}
+
 /**
  * Los 7 días de la semana actual (domingo a sábado):
- *   done (con número de día de racha) · pending (hoy, falta estudiar) · missed (pasó sin racha) · future
+ *   done (racha actual, con número) · off (estudió, pero esa racha ya se apagó: fuego gris)
+ *   pending (hoy, falta estudiar) · missed (pasó sin estudiar) · future
+ * @param studied Set de días ISO estudiados (opcional)
  */
-export function streakWeek(s, now = new Date()) {
+export function streakWeek(s, now = new Date(), studied = null) {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
     const sunday = addDays(today, -today.getDay())
     const start = streakStart(s)
@@ -69,7 +96,7 @@ export function streakWeek(s, now = new Date()) {
         let state = 'future'
         if (inRun) state = 'done'
         else if (d.getTime() === today.getTime()) state = 'pending'
-        else if (d < today) state = 'missed'
+        else if (d < today) state = studied?.has?.(isoDay(d)) ? 'off' : 'missed'
         return {
             label, name: WEEK_NAMES[i], iso: isoDay(d), state,
             n: inRun ? Math.round((d - start) / 86400000) + 1 : null,

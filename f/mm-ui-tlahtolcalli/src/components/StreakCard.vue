@@ -46,10 +46,11 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
+import { onAccountRefresh } from '../data/freshness.js'
 import StreakFlame from './StreakFlame.vue'
 import StreakWeek from './StreakWeek.vue'
-import { streakSnapshot, streakTier, streakGoal, streakStart } from '../data/streak.js'
+import { streakSnapshot, streakTier, streakGoal, streakStart, loadStudyDays } from '../data/streak.js'
 
 const props = defineProps({
     /** Usuario del store (streak, studiedToday, lastStudyDate) */
@@ -59,6 +60,11 @@ const props = defineProps({
 })
 
 const s = computed(() => streakSnapshot(props.user))
+
+// Días estudiados de la semana (fuego gris en los que ya no son de la racha actual)
+onMounted(() => loadStudyDays())
+const offRefresh = onAccountRefresh(() => loadStudyDays(true))
+onBeforeUnmount(offRefresh)
 const lit = computed(() => s.value.streak > 0 && s.value.today)
 const tier = computed(() => streakTier(s.value.streak))
 const goal = computed(() => streakGoal(s.value.streak))

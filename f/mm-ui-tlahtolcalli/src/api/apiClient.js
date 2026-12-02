@@ -170,6 +170,11 @@ export const progressApi = {
     init: safe('progress.init', (userId, firstUnitId) => api.post('/user-progress/init', { userId, firstUnitId })),
 }
 
+// Días estudiados recientes, en cualquier idioma (semana de la racha, src/data/streak.js)
+export const streakApi = {
+    days: safe('streak.days', (days = 14) => api.get(`/streak/days?days=${days}`)),
+}
+
 // Recordatorio diario (src/data/push.js)
 export const pushApi = {
     key: safe('push.key', () => api.get('/push/key')),

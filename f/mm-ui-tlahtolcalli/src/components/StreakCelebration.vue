@@ -56,7 +56,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import StreakFlame from './StreakFlame.vue'
 import StreakWeek from './StreakWeek.vue'
-import { streakTier, streakMessage, streakButtonText } from '../data/streak.js'
+import { streakTier, streakMessage, streakButtonText, loadStudyDays } from '../data/streak.js'
 
 const props = defineProps({
     /** lastStreak de src/data/streak.js: { before, after, lit, offline } */
@@ -80,6 +80,7 @@ const buttonText = streakButtonText(props.result)
 
 const timers = []
 onMounted(() => {
+    loadStudyDays()
     if (!lit.value) return
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (reduce) { on.value = true; counted.value = true; return }

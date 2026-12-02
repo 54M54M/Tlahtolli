@@ -1,6 +1,7 @@
 <template>
   <aside class="md:w-[380px] bg-surface-0 text-white p-4 fixed right-0 top-0 h-full overflow-hidden flex flex-col">
-    <div class="flex-1 overflow-y-auto scrollbar-hide md:mt-[-53px]">
+    <!-- min-h-0: sin esto el flex crece con el contenido y en escritorio no hay scroll -->
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-hide md:mt-[-53px]">
       <div class="h-12"></div>
 
       <!-- Loading -->
@@ -139,12 +140,14 @@ export default {
 </script>
 
 <style scoped>
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* Móvil: sin barra (se desliza con el dedo). Escritorio: barra delgada para usar con el mouse. */
+@media (max-width: 1023px) {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@media (min-width: 1024px) {
+  .scrollbar-hide { scrollbar-width: thin; scrollbar-color: rgb(75 85 99) transparent; }
+  .scrollbar-hide::-webkit-scrollbar { width: 6px; }
+  .scrollbar-hide::-webkit-scrollbar-thumb { background: rgb(75 85 99); border-radius: 9999px; }
 }
 </style>

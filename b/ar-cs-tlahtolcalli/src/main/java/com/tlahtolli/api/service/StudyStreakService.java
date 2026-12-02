@@ -35,6 +35,13 @@ public class StudyStreakService {
                 userId, languageId, Date.valueOf(day));
     }
 
+    /** Días estudiados (cualquier idioma) desde {@code from} inclusive, en orden. Para la semana de la racha. */
+    public java.util.List<LocalDate> daysSince(Integer userId, LocalDate from) {
+        return jdbc.queryForList(
+                "select distinct study_date from ta_study_days where user_id = ? and study_date >= ? order by study_date",
+                Date.class, userId, Date.valueOf(from)).stream().map(Date::toLocalDate).toList();
+    }
+
     public int daysStudied(Integer userId, Integer languageId) {
         Integer n = jdbc.queryForObject("select count(1) from ta_study_days where user_id = ? and language_id = ?",
                 Integer.class, userId, languageId);

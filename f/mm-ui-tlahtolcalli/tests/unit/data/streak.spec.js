@@ -19,6 +19,13 @@ describe('streakWeek', () => {
         expect(w[0]).toMatchObject({ state: 'done', n: 1 })
     })
 
+    it('días estudiados de una racha apagada: fuego gris', () => {
+        const studied = new Set(['2026-11-29', '2026-11-30'])
+        const w = streakWeek({ streak: 0, today: false, lastStudyDate: '2026-11-30' }, NOW, studied)
+        expect(w.map((d) => d.state)).toEqual(['off', 'off', 'missed', 'pending', 'future', 'future', 'future'])
+        expect(w[0].n).toBeNull()
+    })
+
     it('sin racha: todo vacío y hoy pendiente', () => {
         const w = streakWeek({ streak: 0, today: false, lastStudyDate: null }, NOW)
         expect(w.filter((d) => d.state === 'done')).toHaveLength(0)
