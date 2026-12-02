@@ -41,17 +41,6 @@
                     </div>
                 </div>
             </div>
-
-            <div class="grid grid-cols-2 rounded-xl border border-white/10 bg-gray-900/40 divide-x divide-white/10 text-center">
-                <div class="p-3">
-                    <p class="text-sm font-bold">{{ startedText }}</p>
-                    <p class="text-[11px] text-gray-400">Racha iniciada</p>
-                </div>
-                <div class="p-3">
-                    <p class="text-sm font-bold">{{ best }} {{ best === 1 ? 'día' : 'días' }}</p>
-                    <p class="text-[11px] text-gray-400">Mejor racha</p>
-                </div>
-            </div>
         </div>
     </section>
 </template>
