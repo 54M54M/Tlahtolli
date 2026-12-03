@@ -11,6 +11,8 @@ export const CHANGELOG = [
         date: '2026-12-01',
         title: 'Tu racha, a la vista',
         items: [
+            { type: 'nuevo', text: 'Página de créditos (Perfil → Ajustes, o al pie de la página): las personas hablantes que dieron y revisaron el material de cada curso.' },
+            { type: 'mejora', text: 'Si tienes el recordatorio activo, la app se actualiza sola al llegar un aviso, aunque no la abras.' },
             { type: 'nuevo', text: 'En Estadísticas, la racha tiene su propia tarjeta: fuego, los días de la semana, el reto de días y tu mejor racha. Se ve en gris si hoy todavía no estudias, y los días de una racha pasada salen con el fuego apagado.' },
             { type: 'nuevo', text: 'Al terminar una lección o un nivel rápido, el fuego se enciende y suma tu día de racha.' },
             { type: 'correccion', text: 'Frases con «él / ella» ya no se cortan en «él»: salen completas en masculino o femenino («él está cansado», «ella está cansada») y se acepta cualquiera de las dos.' },

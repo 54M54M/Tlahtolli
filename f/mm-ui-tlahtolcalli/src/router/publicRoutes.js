@@ -34,6 +34,16 @@ export const publicRoutes = [
         },
     },
     {
+        path: '/creditos',
+        name: 'Creditos',
+        component: () => import('../views/public/CreditsView.vue'),
+        meta: {
+            public: true,
+            title: 'Créditos · Tlahtolcalli',
+            description: 'Las personas hablantes que dieron y revisaron el material de cada curso de Tlahtolcalli.',
+        },
+    },
+    {
         path: '/privacidad',
         name: 'Privacidad',
         component: () => import('../views/public/PrivacyView.vue'),

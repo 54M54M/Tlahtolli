@@ -72,6 +72,33 @@ function zone() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch { return 'America/Mexico_City' }
 }
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/**
+ * Suscripción del navegador. Si falla ("Registration failed - push service error": el servicio de avisos del
+ * teléfono no respondió, o quedó una suscripción vieja de otra llave), borra la que haya y reintenta 2 veces.
+ */
+async function subscribe(reg) {
+    const opts = { userVisibleOnly: true, applicationServerKey: keyBytes(serverKey) }
+    let last
+    for (let i = 0; i < 3; i++) {
+        try {
+            const current = await reg.pushManager.getSubscription()
+            if (current && i === 0) return current
+            if (current) await current.unsubscribe().catch(() => {})
+            return await reg.pushManager.subscribe(opts)
+        } catch (e) {
+            last = e
+            await wait(1500 * (i + 1))
+        }
+    }
+    console.warn('[push] subscribe', last)
+    throw new Error(
+        'El servicio de notificaciones del teléfono no respondió. Intenta en unos minutos; si sigue, revisa que '
+        + 'Chrome tenga permiso de notificaciones y que Servicios de Google Play esté actualizado.',
+    )
+}
+
 /** Activa el recordatorio en este dispositivo. Pide permiso si hace falta. Lanza Error con mensaje para la interfaz. */
 export async function enable() {
     if (!(await serverEnabled())) throw new Error('Los recordatorios no están disponibles por ahora.')
@@ -79,8 +106,7 @@ export async function enable() {
     if (perm !== 'granted') throw new Error('Necesitamos tu permiso para mandarte notificaciones. Revísalo en los ajustes del navegador.')
     let reg
     try { reg = await registration() } catch { throw new Error('Recarga la app e intenta de nuevo.') }
-    let sub = await reg.pushManager.getSubscription()
-    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(serverKey) })
+    const sub = await subscribe(reg)
     const json = sub.toJSON()
     await pushApi.subscribe({ endpoint: json.endpoint, keys: json.keys, timeZone: zone() })
     save({ on: true })

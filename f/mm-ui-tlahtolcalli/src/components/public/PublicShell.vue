@@ -137,6 +137,7 @@ const FOOTER = [
     ] },
     { title: 'Recursos', links: [
         { label: 'Novedades', to: '/novedades' },
+        { label: 'Créditos', to: '/creditos' },
         { label: 'Estado del servicio', href: 'https://stats.uptimerobot.com/iG8x8aeb43' },
         { label: 'X · @tlahtolcalli', href: 'https://x.com/tlahtolcalli', rel: 'noopener me' },
     ] },

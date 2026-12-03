@@ -16,14 +16,17 @@ function reminder(hour = new Date().getHours()) {
 
 self.addEventListener('push', (event) => {
     const { body, icon } = reminder()
-    event.waitUntil(self.registration.showNotification('Tlahtolcalli', {
+    // De paso busca versión nueva de la app: si la hay, se descarga ahora y, como la app está cerrada,
+    // queda instalada sin esperar al aviso de «Nueva versión». Si falla no pasa nada.
+    const update = self.registration.update().catch(() => {})
+    event.waitUntil(Promise.all([update, self.registration.showNotification('Tlahtolcalli', {
         body,
         icon,                                  // imagen grande de la notificación (a la derecha en Android)
         badge: '/favicon-96x96.png',
         tag: 'recordatorio',   // uno nuevo reemplaza al anterior
         renotify: true,       // el de la tarde también suena aunque siga el de la mañana
         data: { url: '/app' },
-    }))
+    })]))
 })
 
 // Al tocarla: enfoca la app si ya está abierta; si no, la abre en /app

@@ -114,6 +114,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                     .requestMatchers(POST, "/api/users").permitAll()                 // registro
                     .requestMatchers(GET, CATALOGO).permitAll()
                     .requestMatchers(GET, "/api/learning/units/**").permitAll()      // ejercicios y vocabulario
+                    .requestMatchers(GET, "/api/credits").permitAll()                 // créditos de los cursos
                     // Solo administrador
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
                     .requestMatchers(POST, CATALOGO).hasRole("ADMIN")

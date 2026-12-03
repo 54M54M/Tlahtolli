@@ -8,6 +8,8 @@
 - `GET /api/streak/days?days=14`: días estudiados recientes del usuario (cualquier idioma, máx. 62) para la semana de la
   racha; los que no son de la racha actual se ven con el fuego apagado.
 - `POST /api/push/status`: si el dispositivo tiene el recordatorio activo con esta cuenta.
+- Créditos de los cursos: tabla `ct_credits` (solo se muestra con `consent = true`), `GET /api/credits` público con la
+  misma visibilidad que los cursos y `mantenimiento/creditos.sql`.
 
 ### Changed
 - Recordatorio: hasta 3 avisos al día (9:00, 15:00 y 20:00 locales) mientras no se haya estudiado en ningún idioma;

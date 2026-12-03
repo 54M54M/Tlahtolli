@@ -149,6 +149,11 @@ export const emailApi = {
     confirm: safe('email.confirm', (token) => api.post('/auth/email/confirm', { token })),
 }
 
+// Créditos de los cursos (página pública /creditos)
+export const creditsApi = {
+    all: safe('credits.all', () => api.get('/credits')),
+}
+
 export const languagesApi = {
     getAll: safe('languages.getAll', () => api.get('/languages')),
     getById: safe('languages.getById', (id) => api.get(`/languages/${id}`)),

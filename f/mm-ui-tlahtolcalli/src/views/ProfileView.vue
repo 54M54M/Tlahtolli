@@ -91,6 +91,19 @@
             </svg>
           </router-link>
 
+          <!-- Quiénes dieron el material de cada lengua -->
+          <router-link to="/creditos"
+                       class="mt-3 flex items-center justify-between gap-3 bg-gray-800 hover:bg-gray-700/70 rounded-lg p-4 transition-colors">
+            <span class="min-w-0">
+              <span class="block font-bold">Créditos</span>
+              <span class="block text-xs text-gray-400">Hablantes que dieron y revisaron cada curso</span>
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </router-link>
+
           <Card class="bg-gray-800 rounded-lg p-4">
             <h3 class="font-bold mb-3">Información de la cuenta</h3>
             <div class="space-y-2">

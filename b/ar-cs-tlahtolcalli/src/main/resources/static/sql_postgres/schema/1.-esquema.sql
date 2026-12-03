@@ -327,6 +327,23 @@ create table if not exists ta_push_subs (
     constraint fk_push_subs_user      foreign key (user_id) references ta_users (id) on delete cascade
 );
 
+-- créditos de los cursos: hablantes y colaboradores que dieron o revisaron el material de cada lengua.
+-- solo se muestran con consent = true (aceptaron aparecer, con ese nombre y ese enlace).
+create table if not exists ct_credits (
+    id            serial,
+    language_id   integer       not null,
+    display_name  varchar(120)  not null,                         -- como quiere aparecer (puede ser su usuario)
+    role          varchar(200)  not null,                         -- qué hizo: «revisó y corrigió el nivel 1»
+    variant       varchar(120),                                   -- pueblo o variante, si lo quiere mostrar
+    links         jsonb         not null default '[]',            -- redes o sitio: [{"label": "Instagram", "url": "https://…"}]
+    sort_order    integer       not null default 0,
+    consent       boolean       not null default false,
+    created_at    timestamptz   not null default now(),
+    constraint pk_credits           primary key (id),
+    constraint fk_credits_language  foreign key (language_id) references ct_languages (id) on delete cascade,
+    constraint chk_credits_links    check (jsonb_typeof(links) = 'array')
+);
+
 -- ─────────────────────────────────────────────
 --  índices
 -- ─────────────────────────────────────────────
@@ -352,6 +369,12 @@ create index if not exists idx_email_tokens_user         on ta_email_tokens (use
 create index if not exists idx_email_tokens_user_purpose on ta_email_tokens (user_id, purpose, created_at);
 create index if not exists idx_sync_ops_created          on ta_sync_ops (created_at);
 create index if not exists idx_push_subs_user            on ta_push_subs (user_id);
+create index if not exists idx_credits_language          on ct_credits (language_id);
+
+-- créditos: varias redes por persona (bases donde ct_credits se creó con un solo enlace)
+alter table ct_credits add column if not exists links jsonb not null default '[]';
+alter table ct_credits drop column if exists link_url;
+alter table ct_credits drop column if exists link_label;
 
 -- recordatorio: varios avisos al día (bases donde ta_push_subs ya existía)
 alter table ta_push_subs add column if not exists last_sent_at timestamptz;
@@ -370,5 +393,5 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 20 tablas
+-- verificación: deben salir 21 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';
