@@ -3,7 +3,7 @@
 --  tlahtolcalli  [postgresql]
 --
 --  · solo aparece quien aceptó (consent = true), con el nombre y las redes que eligió.
---  · el texto (role) dice en qué ayudó, sin entrar en detalle.
+--  · el texto (role) dice en qué ayudó, sin entrar en detalle. la invitación a colaborar la pone la página.
 --  · los correos y nombres completos no van aquí si la persona no lo pidió.
 --  · enlaces sin parámetros de rastreo (?igsh=…, ?_r=…) y siempre https.
 --  · re-ejecutable: borra y vuelve a crear los créditos de cada persona de este script.
@@ -42,7 +42,7 @@ delete from ct_credits
 insert into ct_credits (language_id, display_name, role, variant, links, sort_order, consent)
 select id,
        'Hablante de náhuatl central',
-       'Revisó el curso y dio observaciones sobre la escritura y el vocabulario. ¿Hablas náhuatl? ¡Ayúdanos a extender y corregir el curso!',
+       'Revisó el curso y dio observaciones sobre la escritura y el vocabulario.',
        null,
        '[]',
        1,

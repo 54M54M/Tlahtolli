@@ -43,7 +43,13 @@
                 </ul>
                 <p v-else class="!m-0 text-sm text-gray-400">
                     Armado a partir de investigación, todavía sin revisión de hablantes.
-                    <a class="lnk" :href="mail(`[Proponer] Colaborar en ${l.name}`)">¿Hablas {{ l.name.toLowerCase() }}?</a>
+                </p>
+
+                <!-- Invitación a colaborar en cada curso (tenga o no créditos) -->
+                <p class="!mt-3 !mb-0 text-sm">
+                    <a class="lnk font-semibold" :href="mail(`[Proponer] Colaborar en ${l.name}`)">
+                        ¿Hablas {{ l.name.toLowerCase() }}? ¡Ayúdanos a extender y corregir el curso!
+                    </a>
                 </p>
             </li>
         </ul>
