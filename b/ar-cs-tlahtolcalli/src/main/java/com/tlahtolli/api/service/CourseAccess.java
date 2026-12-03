@@ -120,6 +120,11 @@ public class CourseAccess {
         return drafts == null || drafts.contains(languageId);
     }
 
+    /** Olvida los cursos asignados en memoria (el monitor los acaba de cambiar). */
+    public void forgetAssigned(Integer userId) {
+        if (userId != null) assigned.remove(userId);
+    }
+
     /** Cursos asignados al tester (ta_user_course_access). */
     private Set<Integer> assignedTo(Integer userId) {
         if (userId == null) return Set.of();

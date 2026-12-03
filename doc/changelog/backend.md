@@ -5,6 +5,9 @@
 ## [4.8.0] - 2026-12-01 - Semana de la racha
 
 ### Added
+- Monitor: rol (user/tester/admin), correo verificado y cursos en pruebas de cada usuario (Usuarios → Acceso,
+  `GET/PUT /api/admin/users/{id}/access`; al cambiar el rol se cierran sus sesiones); pestaña Créditos
+  (`/api/admin/credits`, también los ocultos) y pestaña Recordatorios (`/api/admin/push`: ver, probar y quitar).
 - `GET /api/streak/days?days=14`: días estudiados recientes del usuario (cualquier idioma, máx. 62) para la semana de la
   racha; los que no son de la racha actual se ven con el fuego apagado.
 - `POST /api/push/status`: si el dispositivo tiene el recordatorio activo con esta cuenta.

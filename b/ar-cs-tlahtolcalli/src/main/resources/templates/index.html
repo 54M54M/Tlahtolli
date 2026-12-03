@@ -806,6 +806,7 @@
       <button class="nav-btn" data-label="Usuarios" onclick="showTab('users')"><span class="icon">👤</span><span class="nav-text">Usuarios</span></button>
       <button class="nav-btn" data-label="Vocabulario" onclick="showTab('vocabulary')"><span class="icon">📖</span><span class="nav-text">Vocabulario</span></button>
       <button class="nav-btn" data-label="Logros" onclick="showTab('achievements')"><span class="icon">🏆</span><span class="nav-text">Logros</span></button>
+      <button class="nav-btn" data-label="Créditos" onclick="showTab('credits')"><span class="icon">🤝</span><span class="nav-text">Créditos</span></button>
     </div>
     <div class="nav-section">
       <span class="nav-label">Contenido</span>
@@ -828,6 +829,7 @@
     </div>
     <div class="nav-section">
       <span class="nav-label">Sistema</span>
+      <button class="nav-btn" data-label="Recordatorios" onclick="showTab('push')"><span class="icon">🔔</span><span class="nav-text">Recordatorios</span></button>
       <button class="nav-btn" data-label="Métricas" onclick="showTab('metrics')"><span class="icon">📡</span><span class="nav-text">Métricas</span></button>
       <button class="nav-btn" data-label="Configuración" onclick="showTab('config')"><span class="icon">⚙️</span><span class="nav-text">Configuración</span></button>
     </div>
@@ -990,6 +992,41 @@
           <h3>Usuarios</h3>
         </div>
         <div id="users-body">
+          <div class="loading"><span class="spinner"></span>Cargando…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRÉDITOS (ct_credits) -->
+    <div class="tab-pane" id="tab-credits">
+      <div class="filter-bar">
+        <input class="input-search" type="text" placeholder="Buscar crédito…"
+               oninput="filterTable('credits-table',this.value)" />
+        <button class="btn btn-primary" onclick="openModalCredit()">+ Nuevo crédito</button>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Créditos de los cursos</h3>
+          <span style="color:var(--muted);font-size:.72rem">Página pública /creditos · solo se muestran los que tienen «Aceptó aparecer»</span>
+        </div>
+        <div id="credits-body">
+          <div class="loading"><span class="spinner"></span>Cargando…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECORDATORIOS (ta_push_subs) -->
+    <div class="tab-pane" id="tab-push">
+      <div class="filter-bar">
+        <input class="input-search" type="text" placeholder="Buscar usuario…"
+               oninput="filterTable('push-table',this.value)" />
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Dispositivos con recordatorio</h3>
+          <span id="push-status" style="color:var(--muted);font-size:.72rem"></span>
+        </div>
+        <div id="push-body">
           <div class="loading"><span class="spinner"></span>Cargando…</div>
         </div>
       </div>
@@ -1309,6 +1346,67 @@
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModal('modal-user');resetModal('modal-user')">Cancelar</button>
       <button class="btn btn-primary" onclick="saveUser()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Acceso del usuario: rol, correo verificado y cursos en pruebas (ta_user_course_access) -->
+<div class="modal-overlay" id="modal-access">
+  <div class="modal">
+    <p class="modal-title" id="modal-access-title">Acceso</p>
+    <input type="hidden" id="access-user-id" />
+    <div class="form-grid">
+      <div class="form-group"><label>Rol</label><select class="form-sel" id="access-role">
+        <option value="user">user · normal</option>
+        <option value="tester">tester · prueba cursos en dev</option>
+        <option value="admin">admin · todo</option>
+      </select></div>
+      <div class="form-group"><label>Correo</label>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:.8rem;margin-top:8px">
+          <input type="checkbox" id="access-verified" style="width:auto" /> Verificado
+        </label>
+      </div>
+      <div class="form-group full"><label>Cursos en pruebas que puede ver (solo tester, en dev)</label>
+        <div id="access-langs" style="display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:6px"></div>
+        <small style="color:var(--muted);font-size:.7rem;margin-top:6px;display:block">
+          Sin ninguno marcado, el tester ve todos los cursos en pruebas. El admin siempre ve todos.
+          Si cambias el rol se cierran sus sesiones y tiene que volver a entrar.
+        </small>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-access')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveAccess()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Crédito (ct_credits) -->
+<div class="modal-overlay" id="modal-credit">
+  <div class="modal">
+    <p class="modal-title" id="modal-credit-title">Nuevo crédito</p>
+    <input type="hidden" id="credit-id" />
+    <div class="form-grid">
+      <div class="form-group"><label>Idioma</label><select class="form-sel" id="credit-lang">
+        <option value="">— Selecciona —</option>
+      </select></div>
+      <div class="form-group"><label>Cómo aparece</label><input type="text" id="credit-name" maxlength="120" placeholder="Nombre o usuario que eligió" /></div>
+      <div class="form-group full"><label>En qué ayudó</label><input type="text" id="credit-role" maxlength="200" placeholder="Compartió su lengua y revisó las lecciones del curso." /></div>
+      <div class="form-group"><label>Pueblo o variante (opcional)</label><input type="text" id="credit-variant" maxlength="120" /></div>
+      <div class="form-group"><label>Orden</label><input type="number" id="credit-sort" min="0" /></div>
+      <div class="form-group full"><label>Redes o sitio (https://)</label>
+        <div id="credit-links" style="display:flex;flex-direction:column;gap:6px;margin-top:4px"></div>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:6px;align-self:flex-start" onclick="addCreditLink()">+ Enlace</button>
+      </div>
+      <div class="form-group full">
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:.8rem">
+          <input type="checkbox" id="credit-consent" style="width:auto" /> Aceptó aparecer con este nombre y estos enlaces
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-credit');resetModal('modal-credit')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveCredit()">Guardar</button>
     </div>
   </div>
 </div>
@@ -1645,7 +1743,11 @@
       const token = getToken();
       const res = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', 'X-Tlahtolcalli-Env': 'monitor', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...opts.headers } });
       if (res.status === 401) { sessionExpired(); throw new Error('HTTP 401'); }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try { const j = await res.json(); msg = j?.error && j.error !== 'Bad Request' ? j.error : (j?.message || msg); } catch { }
+        throw new Error(msg);
+      }
       return res.status === 204 ? null : res.json();
     } catch (e) { toast('Error: ' + e.message, true); throw e; }
   }
@@ -1670,7 +1772,8 @@
     const defaults = {
       'modal-language': 'Nuevo idioma', 'modal-user': 'Nuevo usuario', 'modal-vocab': 'Nueva palabra',
       'modal-achievement': 'Nuevo logro', 'modal-level': 'Nuevo nivel', 'modal-unit': 'Nueva unidad',
-      'modal-lesson': 'Nueva lección', 'modal-exercise': 'Nuevo ejercicio', 'modal-writing-system': 'Nuevo Sistema de Escritura'
+      'modal-lesson': 'Nueva lección', 'modal-exercise': 'Nuevo ejercicio', 'modal-writing-system': 'Nuevo Sistema de Escritura',
+      'modal-credit': 'Nuevo crédito'
     };
     const titleEl = modal.querySelector('.modal-title');
     if (titleEl && defaults[id]) titleEl.textContent = defaults[id];
@@ -1794,13 +1897,15 @@
     overview: 'Overview', languages: 'Idiomas', users: 'Usuarios', vocabulary: 'Vocabulario',
     achievements: 'Logros', levels: 'Niveles', units: 'Unidades', lessons: 'Lecciones', exercises: 'Ejercicios',
     lesson_history: 'Historial', user_stats: 'Estadísticas', user_progress: 'Progreso de Usuario',
-    user_energy: 'Energía', user_achievements: 'Logros de Usuario', writing_systems: 'Sistemas de Escritura', metrics: 'Métricas', config: 'Configuración'
+    user_energy: 'Energía', user_achievements: 'Logros de Usuario', writing_systems: 'Sistemas de Escritura', metrics: 'Métricas', config: 'Configuración',
+    credits: 'Créditos', push: 'Recordatorios'
   };
   const TAB_LOADERS = {
     overview: loadOverview, languages: loadLanguages, users: loadUsers, vocabulary: loadVocabulary,
     achievements: loadAchievements, levels: loadLevels, units: loadUnits, lessons: loadLessons, exercises: loadExercises,
     lesson_history: loadHistory, user_stats: loadStats, user_progress: loadUserProgress,
-    user_energy: loadUserEnergy, user_achievements: loadUserAchievements, writing_systems: loadWritingSystems, metrics: loadMetrics, config: loadConfig
+    user_energy: loadUserEnergy, user_achievements: loadUserAchievements, writing_systems: loadWritingSystems, metrics: loadMetrics, config: loadConfig,
+    credits: loadCredits, push: loadPush
   };
 
   function showTab(name) {
@@ -2029,11 +2134,12 @@
       const data = await apiFetch('/users'); const rows = data?.content ?? data ?? []; usersCache = rows;
       if (!rows.length) { body.innerHTML = emptyHTML(); return; }
       body.innerHTML = `<table id="users-table">
-          <thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Email</th><th>Idioma</th><th>Level</th><th>XP / Total</th><th>Streak</th><th>Alta</th><th>Acciones</th></tr></thead>
+          <thead><tr><th>ID</th><th>Usuario</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Idioma</th><th>Level</th><th>XP / Total</th><th>Streak</th><th>Alta</th><th>Acciones</th></tr></thead>
           <tbody>${rows.map(r => `<tr>
             <td style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--muted)">${r.id}</td>
             <td><div class="u-cell">${avatarHTML(r.username)}<strong>${esc(r.username)}</strong></div></td><td>${esc(r.fullName ?? r.full_name ?? '')}</td>
-            <td style="color:var(--muted);font-size:.78rem">${esc(r.email)}</td>
+            <td style="color:var(--muted);font-size:.78rem">${esc(r.email)}${r.emailVerified ? ' <span title="Correo verificado" style="color:var(--jade)">✓</span>' : ''}</td>
+            <td>${roleChip(r.role)}</td>
             <td>${(r.currentLang ?? r.current_lang) ? `<span class="chip chip-green">${getLangCode(r.currentLang ?? r.current_lang)}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
             <td><span class="chip chip-blue">Lv ${r.userLevel ?? r.user_level ?? 1}</span></td>
             <td style="font-family:'IBM Plex Mono',monospace;color:var(--amber)">${(r.xp || 0).toLocaleString()} <span style="color:var(--muted)">/ ${(r.totalXp ?? r.total_xp ?? 0).toLocaleString()}</span></td>
@@ -2041,6 +2147,7 @@
             <td style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted)">${fmtDate(r.joinDate ?? r.join_date)}</td>
             <td><div style="display:flex;gap:6px">
               <button class="btn btn-ghost btn-sm" onclick='editUser(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Editar</button>
+              <button class="btn btn-ghost btn-sm" onclick="openAccess(${r.id})">Acceso</button>
               <button class="btn btn-danger btn-sm" onclick="deleteRecord('users',${r.id},'loadUsers')">Eliminar</button>
             </div></td></tr>`).join('')}</tbody></table>`;
     } catch { body.innerHTML = errorHTML(); }
@@ -2063,6 +2170,161 @@
       else await apiFetch('/users', { method: 'POST', body: JSON.stringify(payload) });
       toast(id ? 'Usuario actualizado ✓' : 'Usuario creado ✓'); closeModal('modal-user'); resetModal('modal-user'); loadUsers();
     } catch { }
+  }
+
+  /* ── ACCESO DE USUARIO (rol, correo verificado, cursos en pruebas) ── */
+  function roleChip(role) {
+    const r = role || 'user';
+    const c = r === 'admin' ? 'chip-red' : r === 'tester' ? 'chip-amber' : 'chip-blue';
+    return `<span class="chip ${c}">${esc(r)}</span>`;
+  }
+  async function openAccess(userId) {
+    try {
+      if (!languagesCache.length) await loadLanguages();
+      const a = await apiFetch(`/admin/users/${userId}/access`);
+      document.getElementById('access-user-id').value = userId;
+      document.getElementById('modal-access-title').textContent = 'Acceso · ' + userName(userId);
+      document.getElementById('access-role').value = a.role || 'user';
+      document.getElementById('access-verified').checked = !!a.emailVerified;
+      const mine = new Set(a.languageIds || []);
+      document.getElementById('access-langs').innerHTML = languagesCache.map(l => `
+        <label style="display:flex;gap:6px;align-items:center;text-transform:none;font-size:.8rem;cursor:pointer">
+          <input type="checkbox" value="${l.id}" ${mine.has(l.id) ? 'checked' : ''} style="width:auto" />
+          <span class="chip ${l.status === 'draft' ? 'chip-amber' : 'chip-green'}">${esc(l.code)}</span> ${esc(l.langName ?? l.lang_name ?? '')}
+        </label>`).join('');
+      openModal('modal-access');
+    } catch { }
+  }
+  async function saveAccess() {
+    const id = strVal('access-user-id');
+    const languageIds = [...document.querySelectorAll('#access-langs input:checked')].map(i => +i.value);
+    const payload = { role: strVal('access-role'), emailVerified: document.getElementById('access-verified').checked, languageIds };
+    try {
+      const r = await apiFetch(`/admin/users/${id}/access`, { method: 'PUT', body: JSON.stringify(payload) });
+      toast(r?.sessionsClosed ? 'Acceso guardado ✓ · debe volver a iniciar sesión' : 'Acceso guardado ✓ · los cursos se aplican en ≤ 5 min');
+      closeModal('modal-access'); loadUsers();
+    } catch { }
+  }
+
+  /* ── CRÉDITOS (ct_credits) ── */
+  let creditsCache = [];
+  async function loadCredits() {
+    const body = document.getElementById('credits-body'); body.innerHTML = loadingHTML();
+    try {
+      if (!languagesCache.length) await loadLanguages();
+      const rows = await apiFetch('/admin/credits') ?? []; creditsCache = rows;
+      if (!rows.length) { body.innerHTML = emptyHTML(); return; }
+      body.innerHTML = `<table id="credits-table">
+          <thead><tr><th>Idioma</th><th>Cómo aparece</th><th>En qué ayudó</th><th>Variante</th><th>Enlaces</th><th>Orden</th><th>Aceptó</th><th>Acciones</th></tr></thead>
+          <tbody>${rows.map(r => `<tr>
+            <td><span class="chip chip-green">${esc(r.code)}</span></td>
+            <td><div class="u-cell">${avatarHTML(r.displayName)}<strong>${esc(r.displayName)}</strong></div></td>
+            <td style="font-size:.78rem;max-width:320px">${esc(r.role)}</td>
+            <td style="color:var(--muted);font-size:.78rem">${esc(r.variant ?? '—')}</td>
+            <td style="font-size:.75rem">${(r.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--jade);margin-right:8px">${esc(l.label)} ↗</a>`).join('') || '<span style="color:var(--muted)">—</span>'}</td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted)">${r.sortOrder ?? 0}</td>
+            <td>${r.consent ? '<span class="chip chip-green">Sí</span>' : '<span class="chip chip-amber">Oculto</span>'}</td>
+            <td><div style="display:flex;gap:6px">
+              <button class="btn btn-ghost btn-sm" onclick="editCredit(${r.id})">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCredit(${r.id})">Eliminar</button>
+            </div></td></tr>`).join('')}</tbody></table>`;
+    } catch { body.innerHTML = errorHTML(); }
+  }
+  function creditLinkRow(l = {}) {
+    const row = document.createElement('div');
+    row.className = 'credit-link';
+    row.style.cssText = 'display:grid;grid-template-columns:120px 1fr auto;gap:6px';
+    row.innerHTML = `<input type="text" class="cl-label" placeholder="Instagram" maxlength="40" value="${esc(l.label ?? '')}" />
+      <input type="text" inputmode="url" class="cl-url" placeholder="https://…" maxlength="300" value="${esc(l.url ?? '')}" />
+      <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>`;
+    return row;
+  }
+  function addCreditLink(l) { document.getElementById('credit-links').appendChild(creditLinkRow(l)); }
+  function fillCreditLangs() {
+    const sel = document.getElementById('credit-lang');
+    sel.innerHTML = '<option value="">— Selecciona —</option>' + languagesCache.map(l =>
+      `<option value="${l.id}">${esc(l.code)} · ${esc(l.langName ?? l.lang_name ?? '')}</option>`).join('');
+  }
+  function openModalCredit() {
+    resetModal('modal-credit'); fillCreditLangs();
+    document.getElementById('credit-links').innerHTML = ''; addCreditLink();
+    document.getElementById('credit-consent').checked = false;
+    openModal('modal-credit');
+  }
+  function editCredit(id) {
+    const r = creditsCache.find(c => c.id === id); if (!r) return;
+    resetModal('modal-credit'); fillCreditLangs();
+    document.getElementById('credit-id').value = r.id;
+    document.getElementById('credit-lang').value = r.languageId;
+    document.getElementById('credit-name').value = r.displayName ?? '';
+    document.getElementById('credit-role').value = r.role ?? '';
+    document.getElementById('credit-variant').value = r.variant ?? '';
+    document.getElementById('credit-sort').value = r.sortOrder ?? 0;
+    document.getElementById('credit-consent').checked = !!r.consent;
+    const box = document.getElementById('credit-links'); box.innerHTML = '';
+    (r.links?.length ? r.links : [{}]).forEach(addCreditLink);
+    document.getElementById('modal-credit-title').textContent = 'Editar crédito'; openModal('modal-credit');
+  }
+  async function saveCredit() {
+    const id = strVal('credit-id');
+    const links = [...document.querySelectorAll('#credit-links .credit-link')]
+      .map(r => ({ label: r.querySelector('.cl-label').value.trim(), url: r.querySelector('.cl-url').value.trim() }))
+      .filter(l => l.url);
+    const payload = {
+      languageId: selVal('credit-lang') ? +selVal('credit-lang') : null, displayName: strVal('credit-name'),
+      role: strVal('credit-role'), variant: strVal('credit-variant') || null, links,
+      sortOrder: numVal('credit-sort'), consent: document.getElementById('credit-consent').checked
+    };
+    try {
+      if (id) await apiFetch('/admin/credits/' + id, { method: 'PUT', body: JSON.stringify(payload) });
+      else await apiFetch('/admin/credits', { method: 'POST', body: JSON.stringify(payload) });
+      toast(id ? 'Crédito actualizado ✓' : 'Crédito creado ✓'); closeModal('modal-credit'); resetModal('modal-credit'); loadCredits();
+    } catch { }
+  }
+  async function deleteCredit(id) {
+    const r = creditsCache.find(c => c.id === id);
+    if (!confirm(`¿Eliminar el crédito de "${r?.displayName ?? id}"?\n\nDeja de aparecer en /creditos.`)) return;
+    try { await apiFetch('/admin/credits/' + id, { method: 'DELETE' }); toast('Crédito eliminado ✓'); loadCredits(); } catch { }
+  }
+
+  /* ── RECORDATORIOS (ta_push_subs) ── */
+  async function loadPush() {
+    const body = document.getElementById('push-body'); body.innerHTML = loadingHTML();
+    try {
+      if (!usersCache.length) { try { usersCache = (await apiFetch('/users'))?.content ?? []; } catch { } }
+      const r = await apiFetch('/admin/push');
+      document.getElementById('push-status').innerHTML = r.enabled
+        ? '<span class="chip chip-green">Activo</span> 9:00 · 15:00 · 20:00 (hora del dispositivo), mientras no haya estudiado'
+        : '<span class="chip chip-red">Sin llaves VAPID</span> los avisos no salen';
+      const rows = r.devices ?? [];
+      if (!rows.length) { body.innerHTML = emptyHTML(); return; }
+      const mono = "font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted)";
+      body.innerHTML = `<table id="push-table">
+          <thead><tr><th>ID</th><th>Usuario</th><th>Navegador</th><th>Zona horaria</th><th>Último aviso</th><th>Alta</th><th>Acciones</th></tr></thead>
+          <tbody>${rows.map(d => `<tr>
+            <td style="${mono}">${d.id}</td>
+            <td>${userCell(d.userId)}</td>
+            <td><span class="chip chip-blue">${esc(d.service)}</span></td>
+            <td style="${mono}">${esc(d.timeZone)}</td>
+            <td style="${mono}">${d.lastSentAt ? new Date(d.lastSentAt).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }) : '—'}</td>
+            <td style="${mono}">${fmtDate(d.createdAt)}</td>
+            <td><div style="display:flex;gap:6px">
+              <button class="btn btn-ghost btn-sm" onclick="testPush(${d.id})">Probar</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePush(${d.id})">Quitar</button>
+            </div></td></tr>`).join('')}</tbody></table>`;
+    } catch { body.innerHTML = errorHTML(); }
+  }
+  async function testPush(id) {
+    try {
+      const r = await apiFetch(`/admin/push/${id}/test`, { method: 'POST' });
+      if (r.sent) toast('Aviso enviado ✓');
+      else if (r.result === 'GONE') { toast('Ese dispositivo ya no existe; se quitó', true); loadPush(); }
+      else toast('No se pudo enviar (' + r.result + ')', true);
+    } catch { }
+  }
+  async function deletePush(id) {
+    if (!confirm('¿Quitar este dispositivo?\n\nDeja de recibir recordatorios hasta que el usuario los vuelva a activar.')) return;
+    try { await apiFetch('/admin/push/' + id, { method: 'DELETE' }); toast('Dispositivo quitado ✓'); loadPush(); } catch { }
   }
 
   async function loadVocabulary() {

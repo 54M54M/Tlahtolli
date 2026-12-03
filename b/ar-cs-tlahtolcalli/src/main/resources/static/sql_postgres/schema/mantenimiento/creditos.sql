@@ -25,7 +25,8 @@ select id,
        'Hablante de diidxazá. Compartió su lengua y revisó las lecciones del curso.',
        null,
        '[{"label": "Instagram", "url": "https://www.instagram.com/ternurabbit_lexumuxe"},
-         {"label": "TikTok", "url": "https://www.tiktok.com/@ternurabbit"}]',
+         {"label": "TikTok", "url": "https://www.tiktok.com/@ternurabbit"},
+         {"label": "YouTube", "url": "https://www.youtube.com/@ternurabbit_lexumuxe"}]',
        1,
        true
   from ct_languages where code = 'zai';
