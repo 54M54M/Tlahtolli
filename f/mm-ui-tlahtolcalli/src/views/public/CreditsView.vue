@@ -27,9 +27,7 @@
 
                 <ul v-if="l.credits.length" class="space-y-3">
                     <li v-for="c in l.credits" :key="c.name" class="flex gap-3 items-start">
-                        <span class="shrink-0 w-9 h-9 rounded-full bg-turquesa/15 text-turquesa font-bold flex items-center justify-center" aria-hidden="true">
-                            {{ initial(c.name) }}
-                        </span>
+                        <UserAvatar :name="c.name" :size="40" class="shrink-0" />
                         <div class="min-w-0">
                             <p class="!m-0 font-semibold text-gray-100">
                                 {{ c.name }}
@@ -57,11 +55,11 @@
 // front de desarrollo para tester/admin, igual que en el selector de idiomas.
 import { onMounted, ref } from 'vue'
 import DocPage from '../../components/public/DocPage.vue'
+import UserAvatar from '../../components/UserAvatar.vue'
 import { creditsApi } from '../../api/apiClient.js'
 
 const MAIL = 'contacto.tlahtolcalli@gmail.com'
 const mail = (subject) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`
-const initial = (name) => String(name || '?').trim().charAt(0).toUpperCase()
 // Redes de la persona; solo enlaces https
 const safeLinks = (c) => (Array.isArray(c.links) ? c.links : []).filter((l) => /^https:\/\//.test(l?.url || ''))
 

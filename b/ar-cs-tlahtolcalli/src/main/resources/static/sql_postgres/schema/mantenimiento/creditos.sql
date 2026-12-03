@@ -30,6 +30,25 @@ select id,
        true
   from ct_languages where code = 'zai';
 
+-- ─────────────────────────────────────────────
+--  náhuatl central (nhn, nāwatlajtōlli)
+--  revisión rápida de un hablante (sept. 2026). sin nombre: aún no confirma si quiere aparecer.
+--  si acepta, cambia display_name y agrega sus redes en links.
+-- ─────────────────────────────────────────────
+delete from ct_credits
+ where language_id = (select id from ct_languages where code = 'nhn')
+   and display_name = 'Hablante de náhuatl central';
+
+insert into ct_credits (language_id, display_name, role, variant, links, sort_order, consent)
+select id,
+       'Hablante de náhuatl central',
+       'Revisó el curso y dio observaciones sobre la escritura y el vocabulario. ¿Hablas náhuatl? ¡Ayúdanos a extender y corregir el curso!',
+       null,
+       '[]',
+       1,
+       true
+  from ct_languages where code = 'nhn';
+
 -- plantilla para otra persona:
 -- insert into ct_credits (language_id, display_name, role, variant, links, sort_order, consent)
 -- select id, 'nombre', 'en qué ayudó', 'pueblo o variante',
