@@ -8,10 +8,10 @@
                     <span class="text-xl font-bold font-display">Tlahtolcalli</span>
                 </router-link>
 
-                <nav class="hidden md:flex items-center gap-8 text-gray-400">
+                <nav class="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 text-gray-400 whitespace-nowrap">
                     <template v-for="s in SECTIONS" :key="s.id">
-                        <router-link v-if="s.to" :to="s.to" class="nav-item hover:text-gray-100" active-class="text-gray-100">{{ s.label }}</router-link>
-                        <a v-else :href="`/#${s.id}`" @click="goSection($event, s.id)" class="nav-item hover:text-gray-100">{{ s.label }}</a>
+                        <router-link v-if="s.to" :to="s.to" class="nav-item hover:text-gray-100" :class="s.from" active-class="text-gray-100">{{ s.label }}</router-link>
+                        <a v-else :href="`/#${s.id}`" @click="goSection($event, s.id)" class="nav-item hover:text-gray-100" :class="s.from">{{ s.label }}</a>
                     </template>
                     <AccountButtons />
                 </nav>
@@ -83,11 +83,18 @@
         <!-- Navegación inferior (móvil) -->
         <nav class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-surface-3 border-t border-line">
             <div class="flex justify-between py-2 px-2">
-                <a v-for="s in SECTIONS.filter((s) => !s.desktopOnly).slice(0, 3)" :key="s.id" :href="`/#${s.id}`" @click="goSection($event, s.id)"
-                    class="flex-1 text-center text-gray-400 hover:text-gray-100 text-xs py-2">{{ s.label }}</a>
+                <template v-for="s in MOBILE.map((id) => SECTIONS.find((x) => x.id === id))" :key="s.id">
+                    <router-link v-if="s.to" :to="s.to" class="mnav text-gray-400 hover:text-gray-100"
+                        active-class="!text-gray-100">
+                        <component :is="s.icon" class="w-5 h-5" aria-hidden="true" />{{ s.label }}
+                    </router-link>
+                    <a v-else :href="`/#${s.id}`" @click="goSection($event, s.id)" class="mnav text-gray-400 hover:text-gray-100">
+                        <component :is="s.icon" class="w-5 h-5" aria-hidden="true" />{{ s.label }}
+                    </a>
+                </template>
                 <router-link :to="authStore.user ? '/app' : { query: { auth: 'register' } }"
-                    class="flex-1 text-center text-turquesa font-semibold text-xs py-2">
-                    {{ authStore.user ? 'Continuar' : 'Empezar' }}
+                    class="mnav text-turquesa font-semibold">
+                    <Rocket class="w-5 h-5" aria-hidden="true" />{{ authStore.user ? 'Continuar' : 'Empezar' }}
                 </router-link>
             </div>
         </nav>
@@ -98,18 +105,25 @@
 
 <script setup>
 import { h } from 'vue'
+import { HeartHandshake, Languages, Rocket, Sparkles } from 'lucide-vue-next'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
 import UserAvatar from '../UserAvatar.vue'
 
+// Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
-    { id: 'caracteristicas', label: 'Características' },
-    { id: 'metodo', label: 'Método' },
-    { id: 'guia', label: 'Cómo se usa', to: '/como-se-usa', desktopOnly: true },
-    { id: 'idiomas', label: 'Idiomas' },
-    { id: 'colabora', label: 'Colabora' },
+    { id: 'caracteristicas', label: 'Características', icon: Sparkles },
+    // Móvil: Créditos en lugar de Método (Método sigue en escritorio y en el pie)
+    { id: 'metodo', label: 'Método', desktopOnly: true, from: 'hidden lg:inline' },
+    { id: 'guia', label: 'Cómo se usa', to: '/como-se-usa', desktopOnly: true, from: 'hidden xl:inline' },
+    { id: 'idiomas', label: 'Idiomas', icon: Languages },
+    { id: 'colabora', label: 'Colabora', from: 'hidden xl:inline' },
+    { id: 'creditos', label: 'Créditos', to: '/creditos', icon: HeartHandshake },
 ]
+
+// Barra inferior del teléfono: Características · Créditos · Idiomas (+ Empezar)
+const MOBILE = ['caracteristicas', 'creditos', 'idiomas']
 
 const MAIL = 'contacto.tlahtolcalli@gmail.com'
 const mail = (subject) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`
@@ -179,6 +193,16 @@ AccountButtons.props = { compact: Boolean }
 </script>
 
 <style scoped>
+.mnav {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 0 4px;
+    font-size: 11px;
+    line-height: 1.2;
+}
 .pie-link { display: block; padding: 0.45rem 0.5rem; margin-left: -0.5rem; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 600; color: rgb(243 244 246); }
 .pie-link:hover { color: rgb(var(--turquesa)); }
 .nav-item { position: relative; }
