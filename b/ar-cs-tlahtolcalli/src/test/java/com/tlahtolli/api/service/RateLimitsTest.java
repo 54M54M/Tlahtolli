@@ -7,6 +7,8 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.Instant;
@@ -27,6 +29,7 @@ class RateLimitsTest {
     void setUp() {
         settings = mock(AppSettings.class);
         when(settings.getInt(anyString(), anyInt())).thenAnswer(inv -> inv.getArgument(1));   // valores por defecto
+        when(settings.getCachedInt(anyString(), anyInt())).thenAnswer(inv -> inv.getArgument(1));
         limits = new RateLimits(settings);
     }
 
@@ -77,13 +80,23 @@ class RateLimitsTest {
         limits.check("search", 3);
         ReflectionTestUtils.setField(limits, "lastReset", Instant.now().minusSeconds(3600));
 
-        when(settings.getInt(eq("limit.reset_min"), anyInt())).thenReturn(0);
+        when(settings.getCachedInt(eq("limit.reset_min"), anyInt())).thenReturn(0);
         limits.tick();
         assertThatThrownBy(() -> limits.check("search", 3)).isInstanceOf(ResponseStatusException.class);
 
-        when(settings.getInt(eq("limit.reset_min"), anyInt())).thenReturn(30);
+        when(settings.getCachedInt(eq("limit.reset_min"), anyInt())).thenReturn(30);
         limits.tick();
         assertThatCode(() -> limits.check("search", 3)).doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("la revisión de cada minuto no consulta la base (Neon debe poder apagarse)")
+    void tickDoesNotQuery() {
+        limits.tick();
+        limits.tick();
+        verify(settings, never()).getInt(anyString(), anyInt());
+        verify(settings, never()).all();
+        verify(settings, never()).reload();
     }
 
     @Test

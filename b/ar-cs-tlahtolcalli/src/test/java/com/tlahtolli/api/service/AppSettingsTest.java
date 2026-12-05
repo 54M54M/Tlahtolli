@@ -44,4 +44,21 @@ class AppSettingsTest {
         };
         assertThat(new AppSettings(jdbc).getInt("limit.search.max", 30)).isEqualTo(30);
     }
+
+    @Test
+    @DisplayName("getCachedInt nunca consulta la base")
+    void cachedDoesNotQuery() {
+        int[] queries = { 0 };
+        JdbcTemplate jdbc = new JdbcTemplate() {
+            @Override
+            public void query(String sql, RowCallbackHandler rch) {
+                queries[0]++;
+            }
+        };
+        AppSettings s = new AppSettings(jdbc);
+        assertThat(s.getCachedInt("limit.reset_min", 1440)).isEqualTo(1440);
+        assertThat(queries[0]).isZero();
+        s.getInt("limit.reset_min", 1440);
+        assertThat(queries[0]).isEqualTo(1);
+    }
 }

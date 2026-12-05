@@ -12,7 +12,9 @@ import org.springframework.stereotype.Service;
 
 /**
  * Ajustes que se cambian desde el monitor sin reiniciar el servicio (ct_settings: key → value).
- * Se leen de la base cada minuto como máximo; si la tabla aún no existe se usan los valores por defecto.
+ * Se leen de la base cada minuto como máximo y SOLO cuando una petición los pide (getInt): las tareas programadas
+ * usan getCachedInt, que nunca consulta, para no mantener encendida la base (Neon se suspende sin consultas).
+ * Si la tabla aún no existe se usan los valores por defecto.
  */
 @Service
 public class AppSettings {
@@ -30,6 +32,17 @@ public class AppSettings {
 
     public int getInt(String key, int fallback) {
         String v = all().get(key);
+        if (v == null) return fallback;
+        try {
+            return Integer.parseInt(v.trim());
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
+    /** Lo último que se leyó, sin consultar la base (para tareas programadas). */
+    public int getCachedInt(String key, int fallback) {
+        String v = values.get(key);
         if (v == null) return fallback;
         try {
             return Integer.parseInt(v.trim());

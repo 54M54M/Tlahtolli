@@ -87,10 +87,14 @@ public class RateLimits {
         LOGGER.info("[límite] contadores reiniciados");
     }
 
-    /** Cada minuto: reinicio periódico (intervalo del monitor) y limpieza de contadores vacíos. */
+    /**
+     * Cada minuto: reinicio periódico (intervalo del monitor) y limpieza de contadores vacíos.
+     * No consulta la base: usa el intervalo ya leído (se actualiza cuando hay peticiones o se cambia en el monitor).
+     * Una consulta por minuto mantendría Neon encendido todo el día.
+     */
     @Scheduled(fixedDelay = 60_000L, initialDelay = 60_000L)
     public void tick() {
-        int every = resetMin();
+        int every = Math.max(0, settings.getCachedInt("limit.reset_min", DEFAULT_RESET_MIN));
         if (every > 0 && lastReset.plusSeconds(every * 60L).isBefore(Instant.now())) {
             reset();
             return;

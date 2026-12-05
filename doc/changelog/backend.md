@@ -27,6 +27,8 @@
   `DataExportServiceTest`, `AdminLimitsControllerTest` y reportes guardados en `ReportServiceTest` (`support/FakeJdbc`).
 
 ### Changed
+- `RateLimits.tick` (cada minuto) ya no consulta `ct_settings`: usa el valor en memoria (`AppSettings.getCachedInt`).
+  Con una consulta por minuto Neon nunca se suspendía.
 - Seguir ya no cuenta en la base los seguimientos de la última hora: usa `RateLimits` («follow»).
 
 ## [4.9.0] - 2026-12-03 - Perfiles y seguidores
