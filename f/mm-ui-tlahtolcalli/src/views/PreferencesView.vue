@@ -1,8 +1,8 @@
 <template>
-    <div class="bg-surface-0 text-white pt-4">
+    <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" title="Preferencias" show-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
-        <main class="py-1 md:py-2 pb-20 md:pb-8 w-full max-w-md mx-auto">
+        <main class="pt-0 md:py-2 pb-20 md:pb-8 w-full md:max-w-md mx-auto">
             <SettingsPanel />
         </main>
     </div>

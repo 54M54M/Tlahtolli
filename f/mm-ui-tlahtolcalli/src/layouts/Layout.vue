@@ -20,11 +20,16 @@
                 class="hidden md:block border-r border-line/90 fixed h-full z-20 w-60 bg-surface-0 shadow-none" />
 
             <!-- Main Content Area -->
-            <main class="flex-grow pt-16 pb-20 md:pt-8 md:pb-4 mb-2 relative z-10 w-full" :class="{
+            <!-- Móvil y tablet: 50 px deja 16 px entre la parte baja de las letras del título del encabezado y la
+                 primera tarjeta, igual que el margen lateral (px-4, a todo lo ancho hasta md). Lección y elegir
+                 idioma conservan su espacio (pt-16). -->
+            <main class="flex-grow pb-20 md:pt-8 md:pb-4 mb-2 relative z-10 w-full" :class="{
+                'pt-16': isLanguageSelectionRoute || isLessonRoute,
+                'pt-[50px]': !isLanguageSelectionRoute && !isLessonRoute,
                 'md:ml-0 lg:mr-0': isLanguageSelectionRoute || isLessonRoute,
                 'md:ml-60 lg:mr-96': !isLanguageSelectionRoute && !isLessonRoute
             }">
-                <div class="w-full px-4 mx-auto max-w-xl">
+                <div class="w-full px-4 mx-auto md:max-w-xl">
                     <!-- viewEpoch cambia al volver la conexión si a la vista le faltaban datos: se vuelve a montar -->
                     <router-view :key="viewEpoch" />
                 </div>
@@ -94,7 +99,8 @@ export default {
         // ============================================================================
 
         const asideClasses = computed(() => {
-            const base = 'hidden lg:block border-l border-gray-700 fixed z-20 right-0 w-96 bg-surface-0'
+            // lg:flex (no lg:block): el aside es flex columna; con block la lista crece con el contenido y no hay scroll
+            const base = 'hidden lg:flex border-l border-gray-700 fixed z-20 right-0 w-96 bg-surface-0'
 
             if (screenHeight.value >= 700) {
                 return `${base} h-screen lg:top-0 lg:translate-y-0 lg:pt-4`

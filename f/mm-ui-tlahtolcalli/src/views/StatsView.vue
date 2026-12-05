@@ -32,12 +32,11 @@ export default {
 
         // Computed para las clases del ProgressAside
         const statsClasses = computed(() => {
-            const base = 'pt-4 pb-20'
-
+            // Móvil: 16 px entre el título y la primera tarjeta, igual que el margen lateral
             if (screenWidth.value >= 768) {
-                return `${base} max-w-lg mx-auto`
+                return 'pt-4 pb-20 max-w-lg mx-auto'
             } else {
-                return `${base} w-full`
+                return 'pt-[2px] pb-20 w-full'
             }
         })
 

@@ -1,8 +1,8 @@
 <template>
   <!-- Titulo views -->
   <header v-if="variant === 'simple'"
-          class="py-3 px-4 text-white w-full fixed top-0 left-0 md:left-[-70px] right-20 z-20 bg-surface-0">
-    <div class="max-w-xl mx-auto flex justify-center items-center relative">
+          class="pt-3 pb-2 md:pb-3 px-4 text-white w-full fixed top-0 left-0 md:left-[-70px] right-20 z-20 bg-surface-0">
+    <div class="md:max-w-xl mx-auto flex justify-center items-center relative">
       <!-- Botón de regreso opcional (p. ej. Editar perfil → Perfil) -->
       <router-link v-if="showBack" :to="backRoute" custom v-slot="{ href, navigate }">
         <a :href="href" aria-label="Volver" @click="goBack($event, navigate)"
@@ -21,7 +21,7 @@
        class="py-3 text-white w-full z-20">
     <!-- Tres columnas: los lados (1fr) miden lo mismo, así el título queda centrado aunque el botón de idioma
          y el de energía tengan anchos distintos; en pantallas angostas el título pasa a dos líneas en vez de empujar la energía -->
-    <div class="max-w-xl mx-auto grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2">
+    <div class="md:max-w-xl mx-auto grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2">
       <!-- Izquierda - Botón para cambiar idioma -->
       <div class="justify-self-start">
         <div class="flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-300 hover:scale-105 cursor-pointer"
@@ -62,7 +62,7 @@
   <!-- Niveles views -->
   <div v-else-if="variant === 'levels'"
        :class="['text-white w-full fixed top-0 left-0 md:left-[-70px] right-0 z-10 bg-surface-0 pt-4 pl-4 pr-4 pb-0']">
-    <div class="max-w-xl mx-auto bg-surface-2 rounded-xl px-4 py-3">
+    <div class="md:max-w-xl mx-auto bg-surface-2 rounded-xl px-4 py-3">
 
       <div class="flex justify-between items-center">
 

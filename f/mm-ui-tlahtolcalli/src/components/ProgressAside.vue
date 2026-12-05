@@ -48,8 +48,7 @@
       <!-- Estadísticas -->
       <div class="md:pt-[1px] rounded-lg">
         <LearningStats :stats="stats" />
-        <br class="md:hidden">
-        <DialectProgress class="md:mt-4 -mt-1" :dialects="languageProgress" />
+        <DialectProgress class="mt-4" :dialects="languageProgress" />
       </div>
 
       <div class="h-4"></div>
@@ -140,14 +139,7 @@ export default {
 </script>
 
 <style scoped>
-/* Móvil: sin barra (se desliza con el dedo). Escritorio: barra delgada para usar con el mouse. */
-@media (max-width: 1023px) {
-  .scrollbar-hide::-webkit-scrollbar { display: none; }
-  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-}
-@media (min-width: 1024px) {
-  .scrollbar-hide { scrollbar-width: thin; scrollbar-color: rgb(75 85 99) transparent; }
-  .scrollbar-hide::-webkit-scrollbar { width: 6px; }
-  .scrollbar-hide::-webkit-scrollbar-thumb { background: rgb(75 85 99); border-radius: 9999px; }
-}
+/* Sin barra de scroll (igual que Inicio): se desliza con el dedo, la rueda o el touchpad */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
 </style>

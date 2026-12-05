@@ -1,6 +1,6 @@
 <template>
     <!-- NAHUATL CENTRAL -->
-    <div v-if="writingSystem === 'syllabary'" class="space-y-6">
+    <div v-if="writingSystem === 'syllabary'" class="space-y-4">
         <!-- Sección de Vocales -->
         <div v-if="availableVowels.length > 0" class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
             <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Vocales</h3>
@@ -109,7 +109,7 @@
     </div>
 
     <!-- TEENEK OCCIDENTAL -->
-    <div v-else-if="writingSystem === 'alphabet'" class="space-y-6">
+    <div v-else-if="writingSystem === 'alphabet'" class="space-y-4">
         <!-- Sección de Vocales -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
             <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Vocales</h3>

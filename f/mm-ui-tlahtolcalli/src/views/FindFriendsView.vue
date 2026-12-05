@@ -1,8 +1,8 @@
 <template>
-    <div class="bg-surface-0 text-white pt-4">
+    <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" title="Agregar amigos" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
-        <main class="py-1 md:py-2 pb-20 md:pb-8 w-full max-w-xl mx-auto space-y-3">
+        <main class="pt-0 md:py-2 pb-20 md:pb-8 w-full md:max-w-xl mx-auto space-y-4">
             <section class="bg-gray-800 rounded-lg p-3 md:p-4">
                 <label for="ff-q" class="sr-only">Nombre de usuario</label>
                 <div class="relative">

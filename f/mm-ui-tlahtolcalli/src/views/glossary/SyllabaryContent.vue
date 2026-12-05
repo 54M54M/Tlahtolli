@@ -6,7 +6,7 @@
             :alphabet-by-type="alphabetByType" :vowels-data="vowelsData" :long-vowels="longVowels"
             :basic-consonants="basicConsonants" :special-combinations="specialCombinations" @select-vowel="selectVowel"
             @select-syllable="selectSyllable" @select-letter="selectLetter" @select-empty="selectEmpty"
-            @select-long-vowel="selectLongVowel" @select-alphabet-letter="selectAlphabetLetter" class="mb-7" />
+            @select-long-vowel="selectLongVowel" @select-alphabet-letter="selectAlphabetLetter" class="mb-4" />
 
         <!-- ========== PANEL DE INFORMACIÓN DEL SISTEMA DE ESCRITURA ========== -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6 mb-14 md:mb-[-30px]">

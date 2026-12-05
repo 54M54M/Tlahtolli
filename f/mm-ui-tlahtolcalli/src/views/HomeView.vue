@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col items-center text-white min-h-screen mt-[-47px] md:mt-[-20px] md:pt-1">
+  <div class="flex flex-col items-center text-white min-h-screen mt-[-46px] md:mt-[-20px] md:pt-1">
 
     <Header variant="homeview" title="¿Qué vamos a aprender hoy?" class="mt-[-3%] md:mt-3"
             @show-all="goToLanguageSelection" @energy-click="() => { }" @language-changed="handleLanguageUpdate" />
@@ -18,7 +18,7 @@
     </div>
 
     <!-- Niveles -->
-    <div v-else class="w-full mb-16 md:mb-4 pt-[1%]">
+    <div v-else class="w-full mb-16 md:mb-4 pt-1 md:pt-[1%]">
       <div class="space-y-4">
 
         <!-- Niveles desbloqueados -->

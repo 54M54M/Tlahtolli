@@ -1,13 +1,13 @@
 <template>
-  <div class="bg-surface-0 text-white pt-4">
+  <div class="bg-surface-0 text-white md:pt-4">
     <Header variant="simple" title="Perfil" class="md:hidden pt-6 md:pt-5" />
 
     <EditProfileModal v-if="showEditModal" @close="showEditModal = false" @updated="onProfileUpdated" />
 
-    <main class="container mx-auto py-1 md:py-2 pb-16 md:pb-20">
+    <main class="mx-auto pt-0 md:py-2 pb-16 md:pb-20">
       <div class="md:w-full">
         <!-- ✅ CORRECCIÓN: Mostrar solo si userData existe -->
-        <div v-if="userData" class="bg-gray-800 rounded-lg p-3 pb-[1px] md:p-4 md:pb-[2px] mb-3 md:mb-4">
+        <div v-if="userData" class="bg-gray-800 rounded-lg p-3 pb-[1px] md:p-4 md:pb-[2px] mb-4">
           <UserProfile :user="userData" />
           <!-- Colaborador y contadores (seguidores) -->
           <div v-if="social" class="space-y-3 pb-3">
@@ -29,9 +29,9 @@
                 ]" v-model="currentTab" />
 
         <!-- logros con progreso (1%-99%) -->
-        <div v-if="currentTab === 'achievements'" class="mt-3 md:mt-4">
+        <div v-if="currentTab === 'achievements'" class="mt-4">
           <!-- Sección de "Mis logros" con grid -->
-          <Card class="bg-gray-800 rounded-lg p-3 md:p-4 mb-3 md:mb-4">
+          <Card class="bg-gray-800 rounded-lg p-3 md:p-4 mb-4">
             <h3 class="font-bold mb-2 md:mb-3 flex items-center gap-2">
               <span>🏆</span>
               Mis logros
@@ -85,11 +85,11 @@
         </div>
 
         <!-- Amigos: siguiendo, seguidores y solicitudes -->
-        <div v-if="currentTab === 'friends' && userData" class="mt-3 md:mt-4">
-          <FriendsCard :username="userData.username" is-me :initial="friendsTab" :key="friendsTab" @changed="loadSocial" />
+        <div v-if="currentTab === 'friends' && userData" class="mt-4">
+          <FriendsCard :username="userData.username" is-me :is-private="social?.isPublic === false" :initial="friendsTab" :key="friendsTab" @changed="loadSocial" />
         </div>
 
-        <div v-if="currentTab === 'settings'" class="mt-3 md:mt-4 space-y-3 md:space-y-4">
+        <div v-if="currentTab === 'settings'" class="mt-4 space-y-4">
           <!-- Preferencias de aprendizaje en su propia vista (PreferencesView) -->
           <router-link to="/app/perfil/preferencias"
                        class="flex items-center justify-between gap-3 bg-gray-800 hover:bg-gray-700/70 rounded-lg p-4 transition-colors">

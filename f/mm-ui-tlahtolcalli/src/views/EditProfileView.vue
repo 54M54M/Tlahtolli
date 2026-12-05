@@ -1,13 +1,13 @@
 <template>
-    <div class="bg-surface-0 text-white pt-4">
+    <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" title="Editar perfil" show-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
-        <main class="container mx-auto py-1 md:py-2 pb-16 md:pb-20">
+        <main class="mx-auto pt-0 md:py-2 pb-16 md:pb-20">
             <div v-if="loadingInfo" class="flex justify-center py-16">
                 <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-white"></div>
             </div>
 
-            <div v-else class="w-full max-w-md mx-auto space-y-6">
+            <div v-else class="w-full md:max-w-md mx-auto space-y-4">
                 <!-- Avatar -->
                 <div class="flex flex-col items-center">
                     <UserAvatar :name="profile.username || info.username" :size="96" />
