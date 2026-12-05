@@ -26,6 +26,45 @@
                 <span class="tl-choice is-correct px-3 py-2 text-sm">Correcta</span>
             </div>
 
+            <!-- Privacidad: perfil público (cualquiera con sesión lo ve y lo sigue) o privado (seguir pide permiso) -->
+            <div v-if="profilePublic !== null" class="pt-4 border-t border-gray-700 space-y-2">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <label for="pref-public" class="block cursor-pointer">Perfil público</label>
+                        <p class="text-xs text-gray-400">
+                            {{ profilePublic
+                                ? 'Cualquier persona con cuenta puede ver tu progreso y seguirte.'
+                                : 'Solo tus seguidores aprobados ven tu progreso; quien quiera seguirte te envía una solicitud.' }}
+                        </p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input id="pref-public" type="checkbox" class="sr-only peer" :checked="profilePublic" :disabled="publicBusy"
+                            @change="togglePublic">
+                        <div class="w-11 h-6 bg-gray-700 peer-focus-visible:ring-2 peer-focus-visible:ring-turquesa rounded-full peer
+                        peer-disabled:opacity-50
+                        peer-checked:after:translate-x-full peer-checked:after:border-white
+                        after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+                        after:bg-white after:border-gray-300 after:border after:rounded-full
+                        after:h-5 after:w-5 after:transition-all peer-checked:bg-turquesa-deep">
+                        </div>
+                    </label>
+                </div>
+                <p v-if="publicMsg" class="text-xs text-turquesa" role="status">{{ publicMsg }}</p>
+
+                <!-- Usuarios bloqueados: no ven tu perfil ni te siguen, y no aparecen en tus listas -->
+                <details v-if="blocked.length" class="pt-2">
+                    <summary class="cursor-pointer text-sm text-gray-300">Usuarios bloqueados ({{ blocked.length }})</summary>
+                    <ul class="mt-2 divide-y divide-gray-700">
+                        <li v-for="b in blocked" :key="b.username" class="flex items-center justify-between gap-3 py-2">
+                            <span class="text-sm truncate">@{{ b.username }}</span>
+                            <button type="button" :disabled="unblocking === b.username"
+                                class="text-xs px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 font-semibold disabled:opacity-50"
+                                @click="unblock(b.username)">Desbloquear</button>
+                        </li>
+                    </ul>
+                </details>
+            </div>
+
             <!-- Recordatorio diario (src/data/push.js): de la cuenta (todos los idiomas), se activa por dispositivo;
                  solo si el servidor lo tiene configurado -->
             <div v-if="pushState !== 'hidden'" class="pt-4 border-t border-gray-700 space-y-3">
@@ -124,6 +163,7 @@
 import { onMounted, ref } from 'vue';
 import Card from './Card.vue';
 import { duoButtons } from '../data/uiPrefs.js';
+import { profilesApi } from '../api/apiClient.js';
 import { reminder, support, serverEnabled, enable, disable, sendTest, syncReminder } from '../data/push.js';
 
 // 'hidden' (el servidor no tiene recordatorios) | 'ok' | 'ios-install' | 'denied' | 'unsupported'
@@ -131,6 +171,41 @@ const pushState = ref('hidden');
 const pushBusy = ref(false);
 const pushMsg = ref('');
 const pushErr = ref(false);
+
+// Perfil público/privado (GET /profiles/me); null mientras carga o sin conexión
+const profilePublic = ref(null);
+const publicBusy = ref(false);
+const publicMsg = ref('');
+const blocked = ref([]);
+const unblocking = ref('');
+onMounted(async () => {
+    try { profilePublic.value = (await profilesApi.me())?.isPublic !== false; } catch { /* sin conexión */ }
+    try { blocked.value = (await profilesApi.blocks()) || []; } catch { /* sin conexión */ }
+});
+async function unblock(username) {
+    unblocking.value = username;
+    try {
+        await profilesApi.unblock(username);
+        blocked.value = blocked.value.filter((b) => b.username !== username);
+    } catch { } finally {
+        unblocking.value = '';
+    }
+}
+async function togglePublic(e) {
+    const value = e.target.checked;
+    e.target.checked = profilePublic.value;   // se marca cuando el servidor confirma
+    publicBusy.value = true;
+    publicMsg.value = '';
+    try {
+        const r = await profilesApi.setPublic(value);
+        profilePublic.value = r?.profilePublic ?? value;
+        publicMsg.value = profilePublic.value
+            ? 'Tu perfil es público. Las solicitudes pendientes se aceptaron.'
+            : 'Tu perfil es privado. Quien ya te sigue lo sigue viendo.';
+    } catch { } finally {
+        publicBusy.value = false;
+    }
+}
 
 onMounted(async () => {
     if (!(await serverEnabled())) return;

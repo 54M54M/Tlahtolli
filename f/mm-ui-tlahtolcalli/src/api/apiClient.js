@@ -149,6 +149,26 @@ export const emailApi = {
     confirm: safe('email.confirm', (token) => api.post('/auth/email/confirm', { token })),
 }
 
+// Perfiles y seguidores (src/components/social, views/UserProfileView.vue)
+const u = (name) => encodeURIComponent(name)
+export const profilesApi = {
+    me: safe('profiles.me', () => api.get('/profiles/me')),
+    get: safe('profiles.get', (username) => api.get(`/profiles/${u(username)}`)),
+    follow: safe('profiles.follow', (username) => api.post(`/profiles/${u(username)}/follow`, {})),
+    unfollow: safe('profiles.unfollow', (username) => api.delete(`/profiles/${u(username)}/follow`)),
+    followers: safe('profiles.followers', (username, offset = 0) => api.get(`/profiles/${u(username)}/followers?offset=${offset}`)),
+    following: safe('profiles.following', (username, offset = 0) => api.get(`/profiles/${u(username)}/following?offset=${offset}`)),
+    requests: safe('profiles.requests', () => api.get('/profiles/me/requests')),
+    accept: safe('profiles.accept', (username) => api.post(`/profiles/me/requests/${u(username)}`, {})),
+    removeFollower: safe('profiles.removeFollower', (username) => api.delete(`/profiles/me/followers/${u(username)}`)),
+    setPublic: safe('profiles.setPublic', (profilePublic) => api.put('/profiles/me/privacy', { profilePublic })),
+    search: safe('profiles.search', (q) => api.get(`/profiles?q=${encodeURIComponent(q)}`)),
+    block: safe('profiles.block', (username) => api.post(`/profiles/${u(username)}/block`, {})),
+    unblock: safe('profiles.unblock', (username) => api.delete(`/profiles/${u(username)}/block`)),
+    blocks: safe('profiles.blocks', () => api.get('/profiles/me/blocks')),
+    report: safe('profiles.report', (username, body) => api.post(`/profiles/${u(username)}/report`, body)),
+}
+
 // Créditos de los cursos (página pública /creditos)
 export const creditsApi = {
     all: safe('credits.all', () => api.get('/credits')),

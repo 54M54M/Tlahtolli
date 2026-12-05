@@ -27,10 +27,12 @@ public class AccountService {
     private final PasswordEncoder encoder;
     private final EmailVerificationService verification;
     private final int cooldownDays;
+    private final UsernamePolicy usernames;
 
     public AccountService(UserRepository userRepo, PasswordEncoder encoder,
-                          EmailVerificationService verification, Environment env) {
+                          EmailVerificationService verification, Environment env, UsernamePolicy usernames) {
         this.userRepo = userRepo;
+        this.usernames = usernames;
         this.encoder = encoder;
         this.verification = verification;
         this.cooldownDays = Integer.parseInt(env.getProperty("USERNAME_COOLDOWN_DAYS", "30"));
@@ -67,7 +69,9 @@ public class AccountService {
     public String usernameProblem(String username, Integer selfId) {
         if (username == null || !USERNAME.matcher(username).matches())
             return "Usa de 3 a 30 caracteres: letras, números, punto o guion bajo";
-        return userRepo.findByUsername(username).filter(o -> !o.getId().equals(selfId)).isPresent()
+        // Ocupado o no permitido (ofensivo/reservado, ver UsernamePolicy): mismo mensaje
+        return !usernames.allowed(username)
+                || userRepo.findByUsername(username).filter(o -> !o.getId().equals(selfId)).isPresent()
                 ? "Ese usuario ya está ocupado" : null;
     }
 

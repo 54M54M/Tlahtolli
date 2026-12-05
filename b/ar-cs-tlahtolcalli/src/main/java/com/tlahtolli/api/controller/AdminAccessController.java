@@ -41,7 +41,9 @@ public class AdminAccessController {
         this.sessions = sessions;
     }
 
-    public record AccessRequest(String role, Boolean emailVerified, List<Integer> languageIds) {}
+    public record AccessRequest(String role, Boolean emailVerified, List<Integer> languageIds, String username) {}
+
+    private static final java.util.regex.Pattern USERNAME = java.util.regex.Pattern.compile("^[\\p{L}\\p{N}._]{3,30}$");
 
     /** { role, emailVerified, languageIds } */
     @GetMapping("/{id}/access")
@@ -51,8 +53,17 @@ public class AdminAccessController {
         if (rows.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado");
         List<Integer> langs = jdbc.queryForList(
                 "select language_id from ta_user_course_access where user_id = ? order by language_id", Integer.class, id);
-        return Map.of("role", rows.get(0).get("role"), "emailVerified", rows.get(0).get("email_verified"),
-                "languageIds", langs);
+        Map<String, Object> m = new java.util.LinkedHashMap<>();
+        m.put("role", rows.get(0).get("role"));
+        m.put("emailVerified", rows.get(0).get("email_verified"));
+        m.put("languageIds", langs);
+        m.put("username", jdbc.queryForObject("select username from ta_users where id = ?", String.class, id));
+        m.put("followers", jdbc.queryForObject(
+                "select count(1) from ta_follows where followed_id = ? and status = 'accepted'", Integer.class, id));
+        m.put("following", jdbc.queryForObject(
+                "select count(1) from ta_follows where follower_id = ? and status = 'accepted'", Integer.class, id));
+        m.put("blockedBy", jdbc.queryForObject("select count(1) from ta_blocks where blocked_id = ?", Integer.class, id));
+        return m;
     }
 
     /**
@@ -73,9 +84,28 @@ public class AdminAccessController {
         if (id.equals(CurrentUser.get().userId()) && !"admin".equals(role))
             throw new IllegalArgumentException("No puedes quitarte el rol de administrador");
 
+        // Cambiar el usuario (p. ej. uno ofensivo que ya existía): va dentro del token, así que también cierra sesiones
+        boolean nameChanged = false;
+        if (body.username() != null && !body.username().isBlank()) {
+            String nu = body.username().trim();
+            String old = jdbc.queryForObject("select username from ta_users where id = ?", String.class, id);
+            if (!nu.equals(old)) {
+                if (!USERNAME.matcher(nu).matches())
+                    throw new IllegalArgumentException("Usuario: de 3 a 30 caracteres (letras, números, punto o guion bajo)");
+                Integer taken = jdbc.queryForObject(
+                        "select count(1) from ta_users where lower(username) = lower(?) and id <> ?", Integer.class, nu, id);
+                if (taken != null && taken > 0) throw new IllegalArgumentException("Ese usuario ya está ocupado");
+                jdbc.update("update ta_users set username = ? where id = ?", nu, id);
+                nameChanged = true;
+            }
+        }
+
         boolean roleChanged = !role.equals(current);
         if (roleChanged) {
-            jdbc.update("update ta_users set role = ?, token_version = token_version + 1 where id = ?", role, id);
+            jdbc.update("update ta_users set role = ? where id = ?", role, id);
+        }
+        if (roleChanged || nameChanged) {
+            jdbc.update("update ta_users set token_version = token_version + 1 where id = ?", id);
             Integer tv = jdbc.queryForObject("select token_version from ta_users where id = ?", Integer.class, id);
             sessions.update(id, tv == null ? 0 : tv);
         }
@@ -100,7 +130,7 @@ public class AdminAccessController {
             courses.forgetAssigned(id);
         }
         Map<String, Object> out = new java.util.LinkedHashMap<>(get(id));
-        out.put("sessionsClosed", roleChanged);
+        out.put("sessionsClosed", roleChanged || nameChanged);
         return out;
     }
 }

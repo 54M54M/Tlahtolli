@@ -19,10 +19,12 @@ public class UserService {
 
 	private final UserRepository userRepo;
 	private final EnergyService energyService;
+	private final UsernamePolicy usernames;
 	private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-	public UserService(UserRepository userRepo, EnergyService energyService) {
+	public UserService(UserRepository userRepo, EnergyService energyService, UsernamePolicy usernames) {
 		this.userRepo = userRepo;
+		this.usernames = usernames;
 		this.energyService = energyService;
 	}
 
@@ -45,6 +47,10 @@ public class UserService {
 	@Transactional
 	public User create(User user) {
 		log.info("Creating user username={}", user.getUsername());
+		// Ocupado o no permitido (ofensivo/reservado): para quien se registra es lo mismo
+		if (!usernames.allowed(user.getUsername())) {
+			throw new IllegalArgumentException("Ese usuario ya está ocupado");
+		}
 		if (userRepo.existsByUsername(user.getUsername())) {
 			log.warn("Username already exists: {}", user.getUsername());
 			throw new IllegalArgumentException("Ese usuario ya está en uso. Si es tuyo, inicia sesión o recupera tu contraseña.");

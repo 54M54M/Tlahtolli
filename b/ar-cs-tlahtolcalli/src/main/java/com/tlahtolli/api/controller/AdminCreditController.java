@@ -38,15 +38,16 @@ public class AdminCreditController {
     }
 
     public record CreditRequest(Integer languageId, String displayName, String role, String variant,
-            List<CreditController.Link> links, Integer sortOrder, Boolean consent) {}
+            List<CreditController.Link> links, Integer sortOrder, Boolean consent, String username) {}
 
     @GetMapping
     public List<Map<String, Object>> list() {
         return jdbc.query("""
                 select c.id, c.language_id, l.code, c.display_name, c.role, c.variant, c.links::text as links,
-                       c.sort_order, c.consent, c.created_at
+                       c.sort_order, c.consent, c.created_at, u.username
                   from ct_credits c
                   join ct_languages l on l.id = c.language_id
+                  left join ta_users u on u.id = c.user_id
                  order by l.code, c.sort_order, c.id
                 """, (rs, i) -> {
                     Map<String, Object> m = new java.util.LinkedHashMap<>();
@@ -60,6 +61,7 @@ public class AdminCreditController {
                     m.put("sortOrder", rs.getInt("sort_order"));
                     m.put("consent", rs.getBoolean("consent"));
                     m.put("createdAt", rs.getTimestamp("created_at"));
+                    m.put("username", rs.getString("username"));
                     return m;
                 });
     }
@@ -68,9 +70,9 @@ public class AdminCreditController {
     public ResponseEntity<Map<String, Object>> create(@RequestBody CreditRequest b) {
         Valid v = validate(b);
         Integer id = jdbc.queryForObject("""
-                insert into ct_credits (language_id, display_name, role, variant, links, sort_order, consent)
-                values (?, ?, ?, ?, ?::jsonb, ?, ?) returning id
-                """, Integer.class, b.languageId(), v.name, v.role, v.variant, v.links, v.sort, v.consent);
+                insert into ct_credits (language_id, display_name, role, variant, links, sort_order, consent, user_id)
+                values (?, ?, ?, ?, ?::jsonb, ?, ?, ?) returning id
+                """, Integer.class, b.languageId(), v.name, v.role, v.variant, v.links, v.sort, v.consent, v.userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", id));
     }
 
@@ -80,9 +82,9 @@ public class AdminCreditController {
         int n = jdbc.update("""
                 update ct_credits
                    set language_id = ?, display_name = ?, role = ?, variant = ?, links = ?::jsonb,
-                       sort_order = ?, consent = ?
+                       sort_order = ?, consent = ?, user_id = ?
                  where id = ?
-                """, b.languageId(), v.name, v.role, v.variant, v.links, v.sort, v.consent, id);
+                """, b.languageId(), v.name, v.role, v.variant, v.links, v.sort, v.consent, v.userId, id);
         if (n == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Crédito no encontrado");
         return Map.of("id", id);
     }
@@ -93,7 +95,7 @@ public class AdminCreditController {
                 ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 
-    private record Valid(String name, String role, String variant, String links, int sort, boolean consent) {}
+    private record Valid(String name, String role, String variant, String links, int sort, boolean consent, Integer userId) {}
 
     private Valid validate(CreditRequest b) {
         if (b == null || b.languageId() == null) throw bad("Elige el idioma");
@@ -110,9 +112,18 @@ public class AdminCreditController {
             links.add(new CreditController.Link(label == null ? "Perfil" : label, url));
         }
         if (links.size() > MAX_LINKS) throw bad("Máximo " + MAX_LINKS + " enlaces");
+        // Cuenta ligada (opcional), por nombre de usuario: insignia de colaborador en su perfil
+        Integer userId = null;
+        String username = trim(b.username(), 51);
+        if (username != null) {
+            String clean = username.startsWith("@") ? username.substring(1) : username;
+            List<Integer> ids = jdbc.queryForList("select id from ta_users where lower(username) = lower(?)", Integer.class, clean);
+            if (ids.isEmpty()) throw bad("No existe el usuario " + clean);
+            userId = ids.get(0);
+        }
         try {
             return new Valid(name, role, trim(b.variant(), 120), JSON.writeValueAsString(links),
-                    b.sortOrder() == null ? 0 : b.sortOrder(), Boolean.TRUE.equals(b.consent()));
+                    b.sortOrder() == null ? 0 : b.sortOrder(), Boolean.TRUE.equals(b.consent()), userId);
         } catch (JsonProcessingException e) {
             throw bad("Enlaces inválidos");
         }

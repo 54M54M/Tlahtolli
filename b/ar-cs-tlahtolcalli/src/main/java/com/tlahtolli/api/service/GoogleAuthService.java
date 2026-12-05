@@ -34,9 +34,12 @@ public class GoogleAuthService {
     private final GoogleTokenVerifier verifier;
     private final UserRepository userRepo;
     private final EnergyService energyService;
+    private final UsernamePolicy usernames;
 
-    public GoogleAuthService(GoogleTokenVerifier verifier, UserRepository userRepo, EnergyService energyService) {
+    public GoogleAuthService(GoogleTokenVerifier verifier, UserRepository userRepo, EnergyService energyService,
+                             UsernamePolicy usernames) {
         this.verifier = verifier;
+        this.usernames = usernames;
         this.userRepo = userRepo;
         this.energyService = energyService;
     }
@@ -99,6 +102,7 @@ public class GoogleAuthService {
         if (base.length() < 3) base = slug(g.email().substring(0, g.email().indexOf('@')));
         if (base.length() < 3) base = "usuario";
         if (base.length() > 26) base = base.substring(0, 26);
+        if (!usernames.allowed(base)) base = "estudiante";   // nombre de Google no permitido; de todos modos elige el suyo
         String candidate = base;
         for (int i = 2; userRepo.existsByUsernameIgnoreCase(candidate); i++) candidate = base + i;
         return candidate;

@@ -37,7 +37,8 @@ public class CreditController {
     }
 
     public record Link(String label, String url) {}
-    public record Credit(String name, String role, String variant, List<Link> links) {}
+    /** username: su cuenta en la app, si está ligada (la página enlaza a su perfil). */
+    public record Credit(String name, String role, String variant, List<Link> links, String username) {}
 
     private static final ObjectMapper JSON = new ObjectMapper();
 
@@ -61,13 +62,14 @@ public class CreditController {
     @GetMapping
     public List<Map<String, Object>> all() {
         Map<Integer, List<Credit>> byLanguage = jdbc.query("""
-                select language_id, display_name, role, variant, links::text as links
-                  from ct_credits
-                 where consent = true
-                 order by language_id, sort_order, id
+                select c.language_id, c.display_name, c.role, c.variant, c.links::text as links, u.username
+                  from ct_credits c
+                  left join ta_users u on u.id = c.user_id
+                 where c.consent = true
+                 order by c.language_id, c.sort_order, c.id
                 """, (rs, i) -> Map.entry(rs.getInt("language_id"), new Credit(
                         rs.getString("display_name"), rs.getString("role"), rs.getString("variant"),
-                        links(rs.getString("links")))))
+                        links(rs.getString("links")), rs.getString("username"))))
                 .stream()
                 .collect(Collectors.groupingBy(Map.Entry::getKey, LinkedHashMap::new,
                         Collectors.mapping(Map.Entry::getValue, Collectors.toList())));

@@ -9,6 +9,12 @@
         <!-- ✅ CORRECCIÓN: Mostrar solo si userData existe -->
         <div v-if="userData" class="bg-gray-800 rounded-lg p-3 pb-[1px] md:p-4 md:pb-[2px] mb-3 md:mb-4">
           <UserProfile :user="userData" />
+          <!-- Colaborador y contadores (seguidores) -->
+          <div v-if="social" class="space-y-3 pb-3">
+            <CollaboratorBadge :items="social.collaborator" />
+            <SocialCounts :courses="social.courses" :following="social.following" :followers="social.followers"
+                          @open="openFriends" />
+          </div>
         </div>
 
         <!-- ✅ Mostrar loading mientras se carga -->
@@ -18,6 +24,7 @@
 
         <Tab :tabs="[
                     { value: 'achievements', label: 'Logros' },
+                    { value: 'friends', label: social?.pendingRequests ? `Amigos (${social.pendingRequests})` : 'Amigos' },
                     { value: 'settings', label: 'Ajustes' }
                 ]" v-model="currentTab" />
 
@@ -77,13 +84,18 @@
 
         </div>
 
+        <!-- Amigos: siguiendo, seguidores y solicitudes -->
+        <div v-if="currentTab === 'friends' && userData" class="mt-3 md:mt-4">
+          <FriendsCard :username="userData.username" is-me :initial="friendsTab" :key="friendsTab" @changed="loadSocial" />
+        </div>
+
         <div v-if="currentTab === 'settings'" class="mt-3 md:mt-4 space-y-3 md:space-y-4">
           <!-- Preferencias de aprendizaje en su propia vista (PreferencesView) -->
           <router-link to="/app/perfil/preferencias"
                        class="flex items-center justify-between gap-3 bg-gray-800 hover:bg-gray-700/70 rounded-lg p-4 transition-colors">
             <span class="min-w-0">
               <span class="block font-bold">Preferencias de aprendizaje</span>
-              <span class="block text-xs text-gray-400">Relieve de las opciones y recordatorio diario</span>
+              <span class="block text-xs text-gray-400">Relieve, recordatorio diario y privacidad del perfil</span>
             </span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24"
                  stroke="currentColor" aria-hidden="true">
@@ -129,10 +141,10 @@
                       class="w-full bg-gray-700 border-gray-600 hover:bg-gray-600 rounded p-2">
                 Editar perfil
               </button>
-              <button
+              <!--button
                   class="w-full bg-gray-700 border-gray-600 hover:bg-gray-600 rounded p-2 cursor-no-drop">
                 Cambiar contraseña
-              </button>
+              </button-->
 
               <button @click="logout" class="w-full bg-error-deep hover:bg-error-deep/90 rounded p-2 md:hidden">
                 Cerrar sesión
@@ -157,11 +169,26 @@ import Card from '../components/Card.vue';
 import Tab from '../components/Tab.vue';
 import UserProfile from '../components/UserProfile.vue';
 import AchievementsList from '../components/AchievementsList.vue';
+import SocialCounts from '../components/social/SocialCounts.vue';
+import CollaboratorBadge from '../components/social/CollaboratorBadge.vue';
+import FriendsCard from '../components/social/FriendsCard.vue';
+import { profilesApi } from '../api/apiClient.js';
 
 import { getAchievementsWithStatus } from '../data/achievements.js';
 
 // ── Estado ──────────────────────────────────────────────────────────────────
 const currentTab = ref('achievements');
+
+// Seguidores, cursos e insignia de colaborador (GET /profiles/me)
+const social = ref(null);
+const friendsTab = ref('following');
+async function loadSocial() {
+  try { social.value = await profilesApi.me(); } catch { /* sin conexión: no se muestra */ }
+}
+function openFriends(tab) {
+  friendsTab.value = tab;
+  currentTab.value = 'friends';
+}
 const loading = ref(false);
 const allAchievements = ref([]);  // [{achievement: {...}, earned: bool, earnedAt: date}]
 const selectedAchievement = ref(null);
@@ -229,8 +256,9 @@ const logout = () => {
 // ── Montaje ──────────────────────────────────────────────────────────────────
 onMounted(() => {
   loadAchievements();
+  loadSocial();
 });
-// Al volver a la app: logros al día (pudieron cambiar en otro dispositivo)
-const offRefresh = onAccountRefresh(loadAchievements);
+// Al volver a la app: logros y seguidores al día (pudieron cambiar en otro dispositivo)
+const offRefresh = onAccountRefresh(() => { loadAchievements(); loadSocial(); });
 onBeforeUnmount(offRefresh);
 </script>

@@ -34,7 +34,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-1 text-gray-300">Usuario</label>
-                    <input v-model="form.username" type="text"
+                    <input v-model="form.username" type="text" v-bind="USERNAME_INPUT"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors" />
                 </div>
                 <div>
@@ -66,10 +66,11 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import { useAuthStore } from '../stores/auth'
 import { usersApi } from '../api/apiClient'
 import UserAvatar from './UserAvatar.vue'
+import { noSpaces, USERNAME_INPUT } from '../data/username.js'
 
 const emit = defineEmits(['close', 'updated'])
 
@@ -87,6 +88,7 @@ const form = reactive({
     username: u?.username || '',
     email: u?.email || '',
 })
+watch(() => form.username, (v) => { const c = noSpaces(v); if (c !== v) form.username = c })
 
 const save = async () => {
     if (!form.firstName || !form.lastName || !form.username || !form.email) {

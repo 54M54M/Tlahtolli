@@ -74,14 +74,41 @@ public class ReportService {
 
         String subject = "[Revisar] Ejercicio · " + (r.language() == null || r.language().isBlank() ? "app" : cut(r.language(), 20))
                 + " · " + (reasons.isEmpty() ? "comentario" : reasons.get(0));
-        String html = html(reasons, comment, rows);
-        String text = text(reasons, comment, rows);
+        String html = html("Reporte de un ejercicio", reasons, comment, rows);
+        String text = text("Reporte de un ejercicio", reasons, comment, rows);
 
         CompletableFuture.runAsync(() -> {
             try {
                 sender.send(to, "Tlahtolcalli", subject, html, text);
             } catch (Exception e) {
                 log.warn("[reportes] no se pudo enviar el reporte de {}: {}", userId, e.getMessage());
+            }
+        });
+    }
+
+    /** Reporte de un perfil (usuario ofensivo, suplantación, spam…). Mismo correo y mismo límite por hora. */
+    public void sendProfile(Integer userId, String username, Integer reportedId, String reportedUsername,
+                            List<String> reasonsIn, String commentIn, String appVersion) {
+        List<String> reasons = reasonsIn == null ? List.of()
+                : reasonsIn.stream().filter(x -> x != null && !x.isBlank()).limit(6).map(x -> cut(x, 200)).toList();
+        String comment = cut(commentIn, MAX_COMMENT);
+        if (reasons.isEmpty() && comment.isEmpty())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Marca un motivo o escribe un comentario");
+        limit(userId);
+
+        Map<String, String> rows = new LinkedHashMap<>();
+        rows.put("Perfil reportado", "@" + cut(reportedUsername, 100) + " (id " + reportedId + ")");
+        rows.put("Reporta", cut(username, 100) + " (id " + userId + ")");
+        rows.put("Versión", cut(appVersion, 30));
+        rows.put("Fecha", ZonedDateTime.now(ZoneId.of("America/Mexico_City")).format(WHEN));
+        String subject = "[Reportar] Perfil · @" + cut(reportedUsername, 40) + " · " + (reasons.isEmpty() ? "comentario" : reasons.get(0));
+        String html = html("Reporte de un perfil", reasons, comment, rows);
+        String text = text("Reporte de un perfil", reasons, comment, rows);
+        CompletableFuture.runAsync(() -> {
+            try {
+                sender.send(to, "Tlahtolcalli", subject, html, text);
+            } catch (Exception e) {
+                log.warn("[reportes] no se pudo enviar el reporte de perfil de {}: {}", userId, e.getMessage());
             }
         });
     }
@@ -97,8 +124,8 @@ public class ReportService {
         }
     }
 
-    private static String html(List<String> reasons, String comment, Map<String, String> rows) {
-        StringBuilder b = new StringBuilder("<h2 style=\"margin:0 0 12px\">Reporte de un ejercicio</h2>");
+    private static String html(String title, List<String> reasons, String comment, Map<String, String> rows) {
+        StringBuilder b = new StringBuilder("<h2 style=\"margin:0 0 12px\">" + esc(title) + "</h2>");
         b.append("<p><b>Motivos</b></p><ul>");
         if (reasons.isEmpty()) b.append("<li>(ninguno)</li>");
         reasons.forEach(s -> b.append("<li>").append(esc(s)).append("</li>"));
@@ -113,8 +140,8 @@ public class ReportService {
         return b.append("</table>").toString();
     }
 
-    private static String text(List<String> reasons, String comment, Map<String, String> rows) {
-        StringBuilder b = new StringBuilder("Reporte de un ejercicio\n\nMotivos:\n");
+    private static String text(String title, List<String> reasons, String comment, Map<String, String> rows) {
+        StringBuilder b = new StringBuilder(title + "\n\nMotivos:\n");
         if (reasons.isEmpty()) b.append("- (ninguno)\n");
         reasons.forEach(s -> b.append("- ").append(s).append('\n'));
         b.append("\nComentario:\n").append(comment.isEmpty() ? "(sin comentario)" : comment).append("\n\n");

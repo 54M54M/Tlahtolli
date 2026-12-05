@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { publicRoutes } from './publicRoutes'
+import { rememberDestination, takeDestination, hasDestination } from '../data/afterLogin.js'
 import { isWelcomePending } from '../data/welcome.js'
 import { dataMissing } from '../offline/status.js'
 
@@ -135,6 +136,20 @@ const appRoutes = [
         meta: { hideNav: true, requiresAuth: true },
     },
     {
+        // Perfil de otro usuario (seguir, seguidores)
+        path: '/app/u/:username',
+        name: 'PerfilUsuario',
+        component: () => import('../views/UserProfileView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
+        // Buscar amigos por nombre de usuario
+        path: '/app/amigos/buscar',
+        name: 'BuscarAmigos',
+        component: () => import('../views/FindFriendsView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/app/perfil/preferencias',
         name: 'Preferencias',
         component: () => import('../views/PreferencesView.vue'),
@@ -197,6 +212,8 @@ const ROUTE_TITLES = {
     'Estadísticas': 'Estadísticas',
     EditarPerfil: 'Editar perfil',
     Preferencias: 'Preferencias',
+    PerfilUsuario: 'Perfil',
+    BuscarAmigos: 'Agregar amigos',
     VerificarCorreo: 'Verificar correo',
     RestablecerContrasena: 'Nueva contraseña',
     Bienvenida: 'Bienvenida',
@@ -249,8 +266,11 @@ router.beforeEach((to) => {
         return true
     }
 
-    // 1. Sin sesión → landing con el modal de inicio de sesión
-    if (to.meta.requiresAuth && !user) return LOGIN
+    // 1. Sin sesión → landing con el modal de inicio de sesión (recuerda el perfil que quería ver)
+    if (to.meta.requiresAuth && !user) {
+        rememberDestination(to.path)
+        return LOGIN
+    }
 
     // 2. Cuenta nueva de Google → primero confirma o cambia su usuario (antes que el idioma)
     if (user?.mustPickUsername) return to.name === 'ElegirUsuario' ? true : '/app/elegir-usuario'
@@ -264,6 +284,9 @@ router.beforeEach((to) => {
 
     // 5. Lección de bienvenida pendiente: no se puede saltar
     if (to.meta.requiresAuth && to.name !== 'Bienvenida' && isWelcomePending()) return '/app/bienvenida'
+
+    // 6. Entró desde el enlace de un perfil: al llegar al inicio, va a ese perfil
+    if (to.path === '/app' && hasDestination()) return takeDestination() || true
 
     return true
 })

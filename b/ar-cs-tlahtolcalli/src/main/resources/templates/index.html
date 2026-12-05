@@ -829,6 +829,7 @@
     </div>
     <div class="nav-section">
       <span class="nav-label">Sistema</span>
+      <button class="nav-btn" data-label="Palabras bloqueadas" onclick="showTab('words')"><span class="icon">🚫</span><span class="nav-text">Palabras bloqueadas</span></button>
       <button class="nav-btn" data-label="Recordatorios" onclick="showTab('push')"><span class="icon">🔔</span><span class="nav-text">Recordatorios</span></button>
       <button class="nav-btn" data-label="Métricas" onclick="showTab('metrics')"><span class="icon">📡</span><span class="nav-text">Métricas</span></button>
       <button class="nav-btn" data-label="Configuración" onclick="showTab('config')"><span class="icon">⚙️</span><span class="nav-text">Configuración</span></button>
@@ -1012,6 +1013,27 @@
         <div id="credits-body">
           <div class="loading"><span class="spinner"></span>Cargando…</div>
         </div>
+      </div>
+    </div>
+
+    <!-- PALABRAS BLOQUEADAS (ct_blocked_words) -->
+    <div class="tab-pane" id="tab-words">
+      <div class="filter-bar">
+        <input class="input-search" type="text" id="word-new" placeholder="Palabra (sin acentos)" maxlength="60" style="max-width:260px" />
+        <select class="form-sel" id="word-match" style="max-width:200px">
+          <option value="exact">exacta · el usuario o una parte</option>
+          <option value="contains">contiene · en cualquier parte</option>
+        </select>
+        <button class="btn btn-primary" onclick="addWord()">+ Agregar</button>
+        <input class="input-search" type="text" placeholder="Buscar…" oninput="filterTable('words-table',this.value)" />
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Palabras no permitidas en usuarios</h3>
+          <span style="color:var(--muted);font-size:.72rem">Quien elige una ve «Ese usuario ya está ocupado» · se compara sin acentos, signos ni números tipo leet</span>
+        </div>
+        <div id="words-matches" style="padding:0 16px"></div>
+        <div id="words-body"><div class="loading"><span class="spinner"></span>Cargando…</div></div>
       </div>
     </div>
 
@@ -1355,7 +1377,11 @@
   <div class="modal">
     <p class="modal-title" id="modal-access-title">Acceso</p>
     <input type="hidden" id="access-user-id" />
+    <p id="access-social" style="color:var(--muted);font-size:.75rem;margin:-4px 0 12px"></p>
     <div class="form-grid">
+      <div class="form-group full"><label>Usuario</label><input type="text" id="access-username" maxlength="30" />
+        <small style="color:var(--muted);font-size:.7rem;margin-top:4px;display:block">Para cambiar uno ofensivo que ya existía. Cierra sus sesiones.</small>
+      </div>
       <div class="form-group"><label>Rol</label><select class="form-sel" id="access-role">
         <option value="user">user · normal</option>
         <option value="tester">tester · prueba cursos en dev</option>
@@ -1393,7 +1419,9 @@
       <div class="form-group"><label>Cómo aparece</label><input type="text" id="credit-name" maxlength="120" placeholder="Nombre o usuario que eligió" /></div>
       <div class="form-group full"><label>En qué ayudó</label><input type="text" id="credit-role" maxlength="200" placeholder="Compartió su lengua y revisó las lecciones del curso." /></div>
       <div class="form-group"><label>Pueblo o variante (opcional)</label><input type="text" id="credit-variant" maxlength="120" /></div>
+      <div class="form-group"><label>Su cuenta en la app (opcional)</label><input type="text" id="credit-username" maxlength="51" placeholder="usuario · insignia en su perfil" /></div>
       <div class="form-group"><label>Orden</label><input type="number" id="credit-sort" min="0" /></div>
+      <div class="form-group"></div>
       <div class="form-group full"><label>Redes o sitio (https://)</label>
         <div id="credit-links" style="display:flex;flex-direction:column;gap:6px;margin-top:4px"></div>
         <button type="button" class="btn btn-ghost btn-sm" style="margin-top:6px;align-self:flex-start" onclick="addCreditLink()">+ Enlace</button>
@@ -1898,14 +1926,14 @@
     achievements: 'Logros', levels: 'Niveles', units: 'Unidades', lessons: 'Lecciones', exercises: 'Ejercicios',
     lesson_history: 'Historial', user_stats: 'Estadísticas', user_progress: 'Progreso de Usuario',
     user_energy: 'Energía', user_achievements: 'Logros de Usuario', writing_systems: 'Sistemas de Escritura', metrics: 'Métricas', config: 'Configuración',
-    credits: 'Créditos', push: 'Recordatorios'
+    credits: 'Créditos', push: 'Recordatorios', words: 'Palabras bloqueadas'
   };
   const TAB_LOADERS = {
     overview: loadOverview, languages: loadLanguages, users: loadUsers, vocabulary: loadVocabulary,
     achievements: loadAchievements, levels: loadLevels, units: loadUnits, lessons: loadLessons, exercises: loadExercises,
     lesson_history: loadHistory, user_stats: loadStats, user_progress: loadUserProgress,
     user_energy: loadUserEnergy, user_achievements: loadUserAchievements, writing_systems: loadWritingSystems, metrics: loadMetrics, config: loadConfig,
-    credits: loadCredits, push: loadPush
+    credits: loadCredits, push: loadPush, words: loadWords
   };
 
   function showTab(name) {
@@ -2186,6 +2214,9 @@
       document.getElementById('modal-access-title').textContent = 'Acceso · ' + userName(userId);
       document.getElementById('access-role').value = a.role || 'user';
       document.getElementById('access-verified').checked = !!a.emailVerified;
+      document.getElementById('access-username').value = a.username ?? '';
+      document.getElementById('access-social').textContent =
+        `Sigue a ${a.following ?? 0} · lo siguen ${a.followers ?? 0} · lo han bloqueado ${a.blockedBy ?? 0}`;
       const mine = new Set(a.languageIds || []);
       document.getElementById('access-langs').innerHTML = languagesCache.map(l => `
         <label style="display:flex;gap:6px;align-items:center;text-transform:none;font-size:.8rem;cursor:pointer">
@@ -2198,7 +2229,8 @@
   async function saveAccess() {
     const id = strVal('access-user-id');
     const languageIds = [...document.querySelectorAll('#access-langs input:checked')].map(i => +i.value);
-    const payload = { role: strVal('access-role'), emailVerified: document.getElementById('access-verified').checked, languageIds };
+    const payload = { role: strVal('access-role'), emailVerified: document.getElementById('access-verified').checked, languageIds,
+      username: strVal('access-username') || null };
     try {
       const r = await apiFetch(`/admin/users/${id}/access`, { method: 'PUT', body: JSON.stringify(payload) });
       toast(r?.sessionsClosed ? 'Acceso guardado ✓ · debe volver a iniciar sesión' : 'Acceso guardado ✓ · los cursos se aplican en ≤ 5 min');
@@ -2218,7 +2250,7 @@
           <thead><tr><th>Idioma</th><th>Cómo aparece</th><th>En qué ayudó</th><th>Variante</th><th>Enlaces</th><th>Orden</th><th>Aceptó</th><th>Acciones</th></tr></thead>
           <tbody>${rows.map(r => `<tr>
             <td><span class="chip chip-green">${esc(r.code)}</span></td>
-            <td><div class="u-cell">${avatarHTML(r.displayName)}<strong>${esc(r.displayName)}</strong></div></td>
+            <td><div class="u-cell">${avatarHTML(r.displayName)}<div><strong>${esc(r.displayName)}</strong>${r.username ? `<div style="font-size:.7rem;color:var(--muted)">@${esc(r.username)}</div>` : ''}</div></div></td>
             <td style="font-size:.78rem;max-width:320px">${esc(r.role)}</td>
             <td style="color:var(--muted);font-size:.78rem">${esc(r.variant ?? '—')}</td>
             <td style="font-size:.75rem">${(r.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--jade);margin-right:8px">${esc(l.label)} ↗</a>`).join('') || '<span style="color:var(--muted)">—</span>'}</td>
@@ -2259,6 +2291,7 @@
     document.getElementById('credit-name').value = r.displayName ?? '';
     document.getElementById('credit-role').value = r.role ?? '';
     document.getElementById('credit-variant').value = r.variant ?? '';
+    document.getElementById('credit-username').value = r.username ?? '';
     document.getElementById('credit-sort').value = r.sortOrder ?? 0;
     document.getElementById('credit-consent').checked = !!r.consent;
     const box = document.getElementById('credit-links'); box.innerHTML = '';
@@ -2273,7 +2306,8 @@
     const payload = {
       languageId: selVal('credit-lang') ? +selVal('credit-lang') : null, displayName: strVal('credit-name'),
       role: strVal('credit-role'), variant: strVal('credit-variant') || null, links,
-      sortOrder: numVal('credit-sort'), consent: document.getElementById('credit-consent').checked
+      sortOrder: numVal('credit-sort'), consent: document.getElementById('credit-consent').checked,
+      username: strVal('credit-username') || null
     };
     try {
       if (id) await apiFetch('/admin/credits/' + id, { method: 'PUT', body: JSON.stringify(payload) });
@@ -2285,6 +2319,37 @@
     const r = creditsCache.find(c => c.id === id);
     if (!confirm(`¿Eliminar el crédito de "${r?.displayName ?? id}"?\n\nDeja de aparecer en /creditos.`)) return;
     try { await apiFetch('/admin/credits/' + id, { method: 'DELETE' }); toast('Crédito eliminado ✓'); loadCredits(); } catch { }
+  }
+
+  /* ── PALABRAS BLOQUEADAS (ct_blocked_words) ── */
+  async function loadWords() {
+    const body = document.getElementById('words-body'); body.innerHTML = loadingHTML();
+    try {
+      const [rows, matches] = await Promise.all([apiFetch('/admin/blocked-words'), apiFetch('/admin/blocked-words/matches')]);
+      document.getElementById('words-matches').innerHTML = (matches ?? []).length
+        ? `<p style="font-size:.78rem;color:var(--amber);margin:10px 0">Usuarios que ya existen y no pasarían el filtro: ${matches.map(m =>
+            `<a href="#" onclick="openAccess(${m.id});return false" style="color:var(--jade)">@${esc(m.username)}</a>`).join(', ')} · cámbialos en Usuarios → Acceso</p>`
+        : '';
+      if (!rows?.length) { body.innerHTML = emptyHTML(); return; }
+      body.innerHTML = `<table id="words-table">
+          <thead><tr><th>Palabra</th><th>Tipo</th><th>Alta</th><th>Acciones</th></tr></thead>
+          <tbody>${rows.map(r => `<tr>
+            <td><strong>${esc(r.word)}</strong></td>
+            <td>${r.match === 'contains' ? '<span class="chip chip-red">contiene</span>' : '<span class="chip chip-blue">exacta</span>'}</td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted)">${fmtDate(r.created_at ?? r.createdAt)}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteWord(${r.id},'${esc(r.word)}')">Quitar</button></td></tr>`).join('')}</tbody></table>`;
+    } catch { body.innerHTML = errorHTML(); }
+  }
+  async function addWord() {
+    const word = strVal('word-new'); if (!word) return;
+    try {
+      await apiFetch('/admin/blocked-words', { method: 'POST', body: JSON.stringify({ word, match: strVal('word-match') }) });
+      document.getElementById('word-new').value = ''; toast('Palabra agregada ✓'); loadWords();
+    } catch { }
+  }
+  async function deleteWord(id, word) {
+    if (!confirm(`¿Quitar "${word}"?\n\nSe podrá volver a usar en nombres de usuario.`)) return;
+    try { await apiFetch('/admin/blocked-words/' + id, { method: 'DELETE' }); toast('Palabra quitada ✓'); loadWords(); } catch { }
   }
 
   /* ── RECORDATORIOS (ta_push_subs) ── */

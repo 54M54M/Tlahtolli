@@ -23,7 +23,7 @@
                     </div>
                     <div>
                         <label class="lbl">Usuario</label>
-                        <input v-model="profile.username" type="text" maxlength="30" class="inp"
+                        <input v-model="profile.username" type="text" v-bind="USERNAME_INPUT" class="inp"
                             :disabled="!!info.usernameChangeAvailableAt" autocomplete="username" @input="checkUsername" />
                         <p v-if="info.usernameChangeAvailableAt" class="hint text-gray-400">
                             Podrás cambiarlo de nuevo el {{ fmtDate(info.usernameChangeAvailableAt) }}.
@@ -141,12 +141,13 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, h } from 'vue'
+import { ref, reactive, computed, onMounted, h, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { accountApi } from '../api/apiClient'
 import UserAvatar from '../components/UserAvatar.vue'
 import Header from '../components/vHeader.vue'
+import { noSpaces, USERNAME_INPUT } from '../data/username.js'
 
 // Mensaje de éxito o error por sección
 const Msg = (props) => props.m?.text
@@ -165,6 +166,7 @@ const authStore = useAuthStore()
 const loadingInfo = ref(true)
 const info = ref({})
 const profile = reactive({ fullName: '', username: '' })
+watch(() => profile.username, (v) => { const c = noSpaces(v); if (c !== v) { profile.username = c; checkUsername() } })
 const emailForm = reactive({ email: '', password: '' })
 const emailFormOpen = ref(route.query.correo === '1')   // viene del aviso "Cambiar correo"
 const pwd = reactive({ current: '', next: '', confirm: '' })

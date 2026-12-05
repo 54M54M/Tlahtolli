@@ -173,6 +173,7 @@ create table if not exists ta_users (
     must_pick_username   boolean       not null default false,
     last_study_date      date,
     token_version        integer       not null default 0,   -- sube al restablecer contraseña: cierra sesiones
+    profile_public       boolean       not null default true, -- perfil público: cualquiera con sesión lo ve y lo sigue sin pedir permiso
     constraint pk_users             primary key (id),
     constraint uq_users_username    unique (username),
     constraint uq_users_email       unique (email),
@@ -338,10 +339,51 @@ create table if not exists ct_credits (
     links         jsonb         not null default '[]',            -- redes o sitio: [{"label": "Instagram", "url": "https://…"}]
     sort_order    integer       not null default 0,
     consent       boolean       not null default false,
+    user_id       integer,                                        -- su cuenta en la app (insignia de colaborador en su perfil)
     created_at    timestamptz   not null default now(),
     constraint pk_credits           primary key (id),
     constraint fk_credits_language  foreign key (language_id) references ct_languages (id) on delete cascade,
+    constraint fk_credits_user      foreign key (user_id)     references ta_users (id)     on delete set null,
     constraint chk_credits_links    check (jsonb_typeof(links) = 'array')
+);
+
+-- seguir a otros usuarios. con perfil público se sigue directo (accepted); con privado queda en solicitud
+-- (pending) hasta que la persona la acepta. amigos = se siguen los dos.
+create table if not exists ta_follows (
+    follower_id  integer      not null,                          -- quien sigue
+    followed_id  integer      not null,                          -- a quien sigue
+    status       varchar(10)  not null default 'accepted',
+    created_at   timestamptz  not null default now(),
+    constraint pk_follows           primary key (follower_id, followed_id),
+    constraint fk_follows_follower  foreign key (follower_id) references ta_users (id) on delete cascade,
+    constraint fk_follows_followed  foreign key (followed_id) references ta_users (id) on delete cascade,
+    constraint chk_follows_self     check (follower_id <> followed_id),
+    constraint chk_follows_status   check (status in ('accepted', 'pending'))
+);
+
+-- bloqueos entre usuarios: quien bloquea deja de ser visto, seguido y encontrado por el bloqueado (y al revés).
+create table if not exists ta_blocks (
+    blocker_id  integer      not null,                           -- quien bloquea
+    blocked_id  integer      not null,                           -- a quien bloquea
+    created_at  timestamptz  not null default now(),
+    constraint pk_blocks          primary key (blocker_id, blocked_id),
+    constraint fk_blocks_blocker  foreign key (blocker_id) references ta_users (id) on delete cascade,
+    constraint fk_blocks_blocked  foreign key (blocked_id) references ta_users (id) on delete cascade,
+    constraint chk_blocks_self    check (blocker_id <> blocked_id)
+);
+
+-- catálogo de palabras que no se permiten en nombres de usuario (ofensivas o reservadas).
+-- se compara sin acentos, sin mayúsculas, sin signos y con números tipo leet (p0t0 = poto).
+--   exact    : el usuario completo o una de sus partes (separadas por . _ o números) es la palabra
+--   contains : la palabra aparece en cualquier parte (solo para palabras que no salen dentro de palabras normales)
+create table if not exists ct_blocked_words (
+    id          serial,
+    word        varchar(60)  not null,
+    match       varchar(10)  not null default 'exact',
+    created_at  timestamptz  not null default now(),
+    constraint pk_blocked_words        primary key (id),
+    constraint uq_blocked_words_word   unique (word),
+    constraint chk_blocked_words_match check (match in ('exact', 'contains'))
 );
 
 -- ─────────────────────────────────────────────
@@ -370,11 +412,23 @@ create index if not exists idx_email_tokens_user_purpose on ta_email_tokens (use
 create index if not exists idx_sync_ops_created          on ta_sync_ops (created_at);
 create index if not exists idx_push_subs_user            on ta_push_subs (user_id);
 create index if not exists idx_credits_language          on ct_credits (language_id);
+create index if not exists idx_follows_followed          on ta_follows (followed_id, status);
+create index if not exists idx_blocks_blocked            on ta_blocks (blocked_id);
+create index if not exists idx_users_username_lower      on ta_users (lower(username) varchar_pattern_ops);
 
 -- créditos: varias redes por persona (bases donde ct_credits se creó con un solo enlace)
 alter table ct_credits add column if not exists links jsonb not null default '[]';
 alter table ct_credits drop column if exists link_url;
 alter table ct_credits drop column if exists link_label;
+
+-- perfiles y seguidores (bases existentes)
+alter table ta_users add column if not exists profile_public boolean not null default true;
+alter table ct_credits add column if not exists user_id integer;
+do $$ begin
+    if not exists (select 1 from pg_constraint where conname = 'fk_credits_user') then
+        alter table ct_credits add constraint fk_credits_user foreign key (user_id) references ta_users (id) on delete set null;
+    end if;
+end $$;
 
 -- recordatorio: varios avisos al día (bases donde ta_push_subs ya existía)
 alter table ta_push_subs add column if not exists last_sent_at timestamptz;
@@ -393,5 +447,5 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 21 tablas
+-- verificación: deben salir 24 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

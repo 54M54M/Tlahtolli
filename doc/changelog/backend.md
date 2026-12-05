@@ -2,6 +2,27 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.9.0] - 2026-12-03 - Perfiles y seguidores
+
+### Added
+- `ta_follows` (seguir; `pending` mientras un perfil privado no acepta), `ta_users.profile_public` y `ct_credits.user_id`
+  (insignia de colaborador). `1.-esquema.sql` los agrega también en bases existentes.
+- `/api/profiles`: `GET /me`, `PUT /me/privacy`, `GET /me/requests`, `POST /me/requests/{u}` (aceptar),
+  `DELETE /me/followers/{u}` (rechazar o quitar), `GET /{u}`, `POST|DELETE /{u}/follow`, `GET /{u}/followers|following`.
+  Nunca devuelve nombre completo ni correo; los cursos en pruebas solo a quien puede verlos; máx. 60 seguimientos por hora.
+- `GET /api/credits` devuelve el usuario ligado; el monitor liga un crédito a una cuenta por nombre de usuario.
+- Bloquear: `ta_blocks`, `POST|DELETE /api/profiles/{u}/block`, `GET /api/profiles/me/blocks`. Bloquear borra el
+  seguimiento en ambos sentidos; quien te bloqueó recibe 404 en tu perfil y no te ve en listas ni búsquedas.
+- Reportar perfil: `POST /api/profiles/{u}/report` (motivos + comentario) llega por correo como
+  `[Reportar] Perfil · @usuario`; mismo límite por hora que los reportes de ejercicios.
+- Buscar: `GET /api/profiles?q=` por usuario que empieza con el texto (mín. 3 letras, 20 resultados, 30 búsquedas
+  por minuto); índice `idx_users_username_lower`.
+- Catálogo de usuarios no permitidos `ct_blocked_words` (`exact` por palabra o `contains`) y `UsernamePolicy`: ignora
+  acentos, mayúsculas, números/símbolos tipo leet y letras repetidas. Registro, cambio de usuario y Google responden
+  «Ese usuario ya está ocupado». Semilla en `mantenimiento/palabras_bloqueadas.sql`; caché de 5 min.
+- Monitor: pestaña «Palabras bloqueadas» (`/api/admin/blocked-words`, con los usuarios existentes que ya no
+  pasarían el filtro) y, en Usuarios → Acceso, renombrar al usuario y ver seguidores, seguidos y bloqueos.
+
 ## [4.8.0] - 2026-12-01 - Semana de la racha
 
 ### Added

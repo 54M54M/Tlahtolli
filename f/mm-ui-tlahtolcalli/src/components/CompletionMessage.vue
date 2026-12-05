@@ -29,8 +29,7 @@
 
         <!-- Terminada sin conexión: se envía al reconectar -->
         <div v-if="pendingSync" role="status" class="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/40 text-sm text-amber-200">
-            Sin conexión: tu avance quedó guardado en este dispositivo y se enviará cuando vuelva el internet.
-            La experiencia y los desbloqueos se actualizan en ese momento.
+          Parece que estas offline. Tranquilo, tu avance está guardado, nosotros nos encargamos del resto.
         </div>
 
         <!-- Sección de desbloqueo -->
@@ -70,6 +69,7 @@ import TochImage from './TochImage.vue';
 import StreakCelebration from './StreakCelebration.vue';
 import { leaveTo } from '../router/leave.js';
 import { lastStreak } from '../data/streak.js';
+import {pendingCount} from "../offline/status.js";
 
 export default {
     name: "CompletionMessage",
@@ -201,6 +201,7 @@ export default {
         }
     },
     methods: {
+      pendingCount,
         /** Tras EXP, aciertos y tiempo: la racha; si no hay datos de racha, salir. */
         next() {
             if (this.step === 'results' && this.streak) {

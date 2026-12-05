@@ -13,7 +13,7 @@
 
             <div>
                 <label class="block text-sm font-medium mb-1 text-gray-300">Usuario</label>
-                <input v-model="username" @input="check" type="text" maxlength="30" autocomplete="username"
+                <input v-model="username" @input="check" type="text" v-bind="USERNAME_INPUT" autocomplete="username"
                     class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                     @keyup.enter="save" />
                 <p v-if="state === 'checking'" class="mt-1 text-xs text-gray-400">Revisando…</p>
@@ -37,17 +37,19 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { accountApi } from '../api/apiClient'
 import AvatarStage from '../components/AvatarStage.vue'
+import { noSpaces, USERNAME_INPUT } from '../data/username.js'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
 const current = authStore.user?.username || ''
 const username = ref(current)
+watch(username, (v) => { const c = noSpaces(v); if (c !== v) { username.value = c; check() } })
 const state = ref('')          // '' | checking | ok | bad
 const reason = ref('')
 const saving = ref(false)

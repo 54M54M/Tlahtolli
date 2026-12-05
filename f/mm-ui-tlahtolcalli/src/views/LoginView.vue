@@ -57,7 +57,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-1 text-gray-300">Usuario</label>
-                    <input v-model="username" type="text" placeholder="mi_usuario"
+                    <input v-model="username" type="text" placeholder="mi_usuario" v-bind="USERNAME_INPUT"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                         @keyup.enter="login" />
                 </div>
@@ -123,7 +123,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium mb-1 text-gray-300">Usuario <span class="text-error">*</span></label>
-                    <input v-model="newUsername" type="text" placeholder="mi_usuario"
+                    <input v-model="newUsername" type="text" placeholder="mi_usuario" v-bind="USERNAME_INPUT"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                         @keyup.enter="register" />
                 </div>
@@ -217,6 +217,7 @@ import { useRouter } from 'vue-router'
 import UserAvatar from '../components/UserAvatar.vue'
 import AvatarStage from '../components/AvatarStage.vue'
 import GoogleButton from '../components/GoogleButton.vue'
+import { noSpaces, USERNAME_INPUT } from '../data/username.js'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -239,6 +240,9 @@ const password = ref('')
 
 // Register
 const newUsername = ref('')
+// El usuario no lleva espacios (se quitan al escribir o pegar)
+watch(username, (v) => { const c = noSpaces(v); if (c !== v) username.value = c })
+watch(newUsername, (v) => { const c = noSpaces(v); if (c !== v) newUsername.value = c })
 const newFirstName = ref('')
 const newLastName = ref('')
 const newEmail = ref('')

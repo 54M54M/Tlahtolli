@@ -30,7 +30,8 @@
                         <UserAvatar :name="c.name" :size="40" class="shrink-0" />
                         <div class="min-w-0">
                             <p class="!m-0 font-semibold text-gray-100">
-                                {{ c.name }}
+                                <router-link v-if="c.username" :to="`/app/u/${c.username}`" class="hover:underline">{{ c.name }}</router-link>
+                                <template v-else>{{ c.name }}</template>
                                 <span v-if="c.variant" class="font-normal text-gray-400"> · {{ c.variant }}</span>
                             </p>
                             <p class="!m-0 text-sm">{{ c.role }}</p>

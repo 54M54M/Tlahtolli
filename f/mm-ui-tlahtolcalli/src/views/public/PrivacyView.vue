@@ -1,5 +1,5 @@
 <template>
-    <DocPage title="Aviso de privacidad" updated="1 de diciembre de 2026">
+    <DocPage title="Aviso de privacidad" updated="3 de diciembre de 2026">
         <template #intro>
             <p><strong>En corto:</strong> guardamos lo mínimo para que tengas una cuenta y no pierdas tu avance.
                 No vendemos tus datos, no mostramos publicidad y no usamos cookies ni rastreadores que te identifiquen.
@@ -27,6 +27,9 @@
         <ul class="list">
             <li>Idioma que estudias, unidades completadas, historial de lecciones (fecha, aciertos, tiempo y XP).</li>
             <li>XP, nivel, racha, energía, logros y estadísticas por idioma.</li>
+            <li>A quién sigues y quién te sigue, a quién bloqueaste, y si tu perfil es público o privado.</li>
+            <li>Si reportas un perfil: tu usuario, el usuario reportado, los motivos y tu comentario. El reporte
+                nos llega por correo; la persona reportada no sabe quién la reportó.</li>
             <li>Si activas el recordatorio diario: la dirección de avisos que da tu navegador, la hora que elegiste y tu
                 zona horaria. Se borra al desactivarlo o al quitar el permiso de notificaciones.</li>
         </ul>
@@ -52,7 +55,13 @@
             <li>Enviarte correos <strong>necesarios para tu cuenta</strong>: verificar tu correo y avisarte si alguien
                 cambia el correo de tu cuenta. No enviamos publicidad.</li>
             <li>Si lo activas, mandarte un aviso al día para estudiar; el aviso no lleva datos tuyos.</li>
-            <li>Mantener el servicio funcionando, encontrar errores y prevenir abusos.</li>
+            <li>Mostrar tu perfil a otras personas con cuenta: tu <strong>usuario</strong>, avatar, año de registro, cursos,
+                nivel, XP, racha, número de logros y a quién sigues. <strong>Nunca</strong> tu nombre completo ni tu correo.
+                Si tu perfil es privado (Perfil → Ajustes → Preferencias de aprendizaje), solo lo ven tus seguidores
+                aprobados; los demás solo ven tu usuario, avatar, año de registro y cuántos sigues y te siguen.
+                Otras personas pueden encontrarte <strong>solo por tu usuario</strong>, nunca por tu nombre ni tu correo,
+                y quien bloqueas deja de verte por completo.</li>
+            <li>Mantener el servicio funcionando, encontrar errores y prevenir abusos (por ejemplo, revisar reportes y no permitir usuarios ofensivos).</li>
         </ul>
         <p>No usamos tus datos para publicidad, no hacemos perfiles comerciales y no los vendemos ni rentamos.</p>
 
@@ -74,7 +83,7 @@
         <ul class="list">
             <li>Los datos de tu cuenta y tu progreso, mientras tengas la cuenta.</li>
             <li>Los enlaces de verificación de correo vencen en 24 horas y no se pueden reutilizar.</li>
-            <li>Al borrar tu cuenta se eliminan tu cuenta, tu progreso, historial, logros, estadísticas, energía y recordatorios.
+            <li>Al borrar tu cuenta se eliminan tu cuenta, tu progreso, historial, logros, estadísticas, energía, recordatorios, seguidores y a quién seguías.
                 Las copias de seguridad del proveedor de base de datos pueden conservarlos por un tiempo limitado
                 antes de desaparecer.</li>
         </ul>

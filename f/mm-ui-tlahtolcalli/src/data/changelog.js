@@ -7,8 +7,23 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.9.0',
+        date: '2026-12-05',
+        title: 'Perfiles y amigos',
+        items: [
+            { type: 'nuevo', text: 'Perfiles: entra al perfil de otras personas para ver su racha, nivel, XP y cursos. Solo se muestra el usuario; nunca el nombre ni el correo.' },
+            { type: 'nuevo', text: 'Seguir: sigue a otras personas y mira tus seguidores y a quién sigues en Perfil → Amigos. Si se siguen los dos, son amigos.' },
+            { type: 'nuevo', text: 'Perfil privado (Perfil → Ajustes → Preferencias de aprendizaje): solo te ven tus seguidores y quien quiera seguirte te manda una solicitud.' },
+            { type: 'nuevo', text: 'Insignia de colaborador para las personas hablantes que dieron material a un curso; desde Créditos se llega a su perfil.' },
+            { type: 'nuevo', text: 'Agregar amigos: busca a otras personas por su usuario desde Perfil → Amigos.' },
+            { type: 'nuevo', text: 'Bloquear y reportar desde el menú ⋯ del perfil de otra persona. Quien bloqueas deja de verte y de seguirte; desbloquéalo en Preferencias de aprendizaje.' },
+            { type: 'mejora', text: 'Si abres el enlace de un perfil sin haber iniciado sesión, al entrar te lleva a ese perfil.' },
+            { type: 'mejora', text: 'El usuario ya no admite espacios: se quitan mientras escribes o pegas.' },
+        ],
+    },
+    {
         version: '4.8.0',
-        date: '2026-12-01',
+        date: '2026-12-03',
         title: 'Tu racha, a la vista',
         items: [
             { type: 'nuevo', text: 'Página de créditos (Perfil → Ajustes, o al pie de la página): las personas hablantes que dieron y revisaron el material de cada curso.' },

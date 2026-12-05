@@ -21,4 +21,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     Optional<User> findByGoogleSub(String googleSub);
 
     boolean existsByUsernameIgnoreCase(String username);
+
+    Optional<User> findByUsernameIgnoreCase(String username);
 }
