@@ -1,13 +1,16 @@
 package com.tlahtolli.api.controller;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.tlahtolli.api.security.CurrentUser;
+
 import com.tlahtolli.api.service.AccountService;
 import com.tlahtolli.api.service.DataExportService;
+import com.tlahtolli.api.service.UserCoursesService;
 import com.tlahtolli.api.service.EmailVerificationService;
 
 /** Cuenta propia. Siempre usa el usuario del token, nunca un id del cliente. */
@@ -24,11 +27,26 @@ public class AccountController {
     private final EmailVerificationService verification;
 
     private final DataExportService exports;
+    private final UserCoursesService courses;
 
-    public AccountController(AccountService account, EmailVerificationService verification, DataExportService exports) {
+    public AccountController(AccountService account, EmailVerificationService verification, DataExportService exports,
+                             UserCoursesService courses) {
         this.account = account;
         this.verification = verification;
         this.exports = exports;
+        this.courses = courses;
+    }
+
+    /** «Mis cursos»: idioma seleccionado primero y los que ya empezó. */
+    @GetMapping("/courses")
+    public List<Map<String, Object>> courses() {
+        return courses.list(me());
+    }
+
+    /** Quitar un idioma: borra su avance. No el seleccionado, y siempre queda al menos uno. */
+    @DeleteMapping("/courses/{languageId}")
+    public List<Map<String, Object>> removeCourse(@PathVariable Integer languageId) {
+        return courses.remove(me(), languageId);
     }
 
     /** «Descargar mis datos»: JSON con todo lo que guarda la app de la cuenta (como archivo adjunto). */

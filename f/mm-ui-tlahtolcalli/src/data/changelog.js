@@ -15,6 +15,7 @@ export const CHANGELOG = [
             { type: 'nuevo', text: 'Puntito rojo en Perfil cuando alguien empieza a seguirte o te manda una solicitud; dentro de Perfil se pasa a la pestaña Amigos.' },
             { type: 'nuevo', text: 'Descargar mis datos (Perfil → Editar perfil): un archivo con todo lo que la app guarda de tu cuenta.' },
             { type: 'mejora', text: 'Los perfiles privados dicen «Solicitar» en lugar de «Seguir».' },
+            { type: 'nuevo', text: 'Mis cursos (toca «Cursos» en tu perfil): cambia de idioma o quita los que ya no estudias. Quitar uno borra tu avance en él; tu XP, nivel y logros se quedan.' },
             { type: 'mejora', text: 'Si tu perfil es privado, las solicitudes para seguirte tienen su propia pestaña en Amigos, con el número de pendientes.' },
             { type: 'mejora', text: 'Quitar a un seguidor pide confirmación con el diseño de la app.' },
             { type: 'mejora', text: 'Después de reportar un perfil puedes bloquearlo desde el mismo aviso.' },

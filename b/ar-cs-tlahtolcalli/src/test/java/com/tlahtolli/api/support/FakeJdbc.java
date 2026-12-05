@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
 
 /**
@@ -108,8 +109,30 @@ public class FakeJdbc extends JdbcTemplate {
         return out;
     }
 
+    /** La regla devuelve List<Map<columna, valor>> (en orden); también se leen por posición (getInt(1)…). */
+    @Override
+    @SuppressWarnings("unchecked")
+    public void query(String sql, RowCallbackHandler handler, Object... args) {
+        Object v = answer(sql, args);
+        if (v == null) return;
+        for (Map<String, Object> row : (List<Map<String, Object>>) v) {
+            try {
+                handler.processRow(resultSet(row));
+            } catch (SQLException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+    }
+
     private static ResultSet resultSet(Map<String, Object> row) throws SQLException {
         ResultSet rs = mock(ResultSet.class);
+        List<Object> byIndex = new ArrayList<>(row.values());
+        when(rs.getInt(org.mockito.ArgumentMatchers.anyInt())).thenAnswer(inv ->
+                byIndex.get(inv.<Integer>getArgument(0) - 1) instanceof Number n ? n.intValue() : 0);
+        when(rs.getString(org.mockito.ArgumentMatchers.anyInt())).thenAnswer(inv -> {
+            Object o = byIndex.get(inv.<Integer>getArgument(0) - 1);
+            return o == null ? null : o.toString();
+        });
         when(rs.getObject(anyString())).thenAnswer(inv -> row.get(inv.<String>getArgument(0)));
         when(rs.getString(anyString())).thenAnswer(inv -> {
             Object o = row.get(inv.<String>getArgument(0));

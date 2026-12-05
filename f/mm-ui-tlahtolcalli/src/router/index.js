@@ -150,6 +150,13 @@ const appRoutes = [
         meta: { requiresAuth: true },
     },
     {
+        // Mis cursos: quitar idiomas (Perfil → Cursos)
+        path: '/app/perfil/cursos',
+        name: 'MisCursos',
+        component: () => import('../views/CoursesView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/app/perfil/preferencias',
         name: 'Preferencias',
         component: () => import('../views/PreferencesView.vue'),
@@ -212,6 +219,7 @@ const ROUTE_TITLES = {
     'Estadísticas': 'Estadísticas',
     EditarPerfil: 'Editar perfil',
     Preferencias: 'Preferencias',
+    MisCursos: 'Mis cursos',
     PerfilUsuario: 'Perfil',
     BuscarAmigos: 'Agregar amigos',
     VerificarCorreo: 'Verificar correo',

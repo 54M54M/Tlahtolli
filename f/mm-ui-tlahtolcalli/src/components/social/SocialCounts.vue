@@ -1,7 +1,9 @@
 <template>
     <!-- Cursos · Siguiendo · Seguidores (al tocar un número abre esa lista) -->
     <dl class="grid grid-cols-3 gap-2 text-left">
-        <div>
+        <component :is="coursesLink ? 'router-link' : 'div'" :to="coursesLink || undefined"
+            :class="coursesLink ? 'text-left rounded hover:bg-white/5 -m-1 p-1' : ''"
+            :aria-label="coursesLink ? 'Mis cursos' : undefined">
             <dd class="flex items-center gap-1 text-lg font-bold min-h-[1.75rem]">
                 <template v-if="courses?.length">
                     <span v-for="c in courses.slice(0, 2)" :key="c.code" :title="c.name" aria-hidden="true">{{ c.flag }}</span>
@@ -10,7 +12,7 @@
                 <span v-else class="text-gray-500">—</span>
             </dd>
             <dt class="text-xs text-gray-400">{{ courses?.length === 1 ? 'Curso' : 'Cursos' }}</dt>
-        </div>
+        </component>
         <button type="button" class="text-left rounded hover:bg-white/5 -m-1 p-1" @click="$emit('open', 'following')">
             <dd class="text-lg font-bold">{{ following ?? 0 }}</dd>
             <dt class="text-xs text-gray-400">Siguiendo</dt>
@@ -27,6 +29,8 @@ defineProps({
     courses: { type: Array, default: () => [] },
     following: { type: Number, default: 0 },
     followers: { type: Number, default: 0 },
+    /** En mi perfil: tocar «Cursos» abre Mis cursos */
+    coursesLink: { type: String, default: '' },
 })
 defineEmits(['open'])
 </script>

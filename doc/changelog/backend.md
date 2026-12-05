@@ -19,6 +19,9 @@
 - Límites de uso configurables (`ct_settings`, `AppSettings`, `RateLimits`): búsquedas, seguimientos, reportes y
   descargas de datos. Máximo, ventana y reinicio periódico de contadores desde la pestaña Límites
   (`/api/admin/limits`), sin reiniciar el servicio.
+- Mis cursos: `GET /api/account/courses` (idioma actual primero y los que ya empezó) y
+  `DELETE /api/account/courses/{languageId}`, que borra el avance de ese idioma (historial, unidades, días estudiados y
+  estadísticas). No permite quitar el idioma actual y siempre deja al menos uno (`UserCoursesService`).
 - `GET /api/account/export`: «Descargar mis datos» en JSON (sin contraseña, tokens ni llaves de avisos).
 - Tests: `ProfileServiceTest` (seguir, bloquear, buscar, sugerencias, avisos), `RateLimitsTest`, `AppSettingsTest`,
   `DataExportServiceTest`, `AdminLimitsControllerTest` y reportes guardados en `ReportServiceTest` (`support/FakeJdbc`).

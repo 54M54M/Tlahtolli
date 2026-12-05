@@ -145,6 +145,10 @@ export const accountApi = {
     remove: safe('account.remove', (password) => api.post('/account/delete', { password })),
     /** «Descargar mis datos»: todo lo que guarda la app de la cuenta (JSON). No se guarda copia sin conexión. */
     exportData: safe('account.exportData', () => api.get('/account/export', { optional: true })),
+    /** Mis cursos: [{ id, code, name, nativeName, flag, color, current, unitsCompleted }] */
+    courses: safe('account.courses', () => api.get('/account/courses')),
+    /** Quitar un idioma (borra su avance); devuelve la lista actualizada */
+    removeCourse: safe('account.removeCourse', (languageId) => api.delete(`/account/courses/${languageId}`)),
 }
 
 export const emailApi = {

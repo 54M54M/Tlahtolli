@@ -12,7 +12,7 @@
           <!-- Colaborador y contadores (seguidores) -->
           <div v-if="social" class="space-y-3 pb-3">
             <CollaboratorBadge :items="social.collaborator" />
-            <SocialCounts :courses="social.courses" :following="social.following" :followers="social.followers"
+            <SocialCounts courses-link="/app/perfil/cursos" :courses="social.courses" :following="social.following" :followers="social.followers"
                           @open="openFriends" />
           </div>
         </div>
