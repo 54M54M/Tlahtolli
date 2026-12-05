@@ -14,29 +14,30 @@
                 <p class="text-xs text-gray-400 mt-2">Busca por nombre de usuario (mínimo 3 letras).</p>
             </section>
 
-            <section class="bg-gray-800 rounded-lg p-3 md:p-4" aria-live="polite">
-                <p v-if="state === 'idle'" class="py-6 text-center text-sm text-gray-400">
-                    Escribe el usuario de la persona que quieres seguir, o comparte el tuyo.
+            <!-- Sin búsqueda: personas que quizá conozcas -->
+            <section v-if="state === 'idle'" class="bg-gray-800 rounded-lg p-3 md:p-4" aria-labelledby="ff-sug">
+                <h3 id="ff-sug" class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Personas que quizá conozcas</h3>
+                <p v-if="sug.state === 'loading' && !sug.items.length" class="py-6 text-center text-sm text-gray-400" role="status">Cargando…</p>
+                <p v-else-if="!sug.items.length" class="py-6 text-center text-sm text-gray-400">
+                    Aún no hay sugerencias. Escribe el usuario de la persona que quieres seguir, o comparte el tuyo.
                 </p>
-                <p v-else-if="state === 'loading'" class="py-6 text-center text-sm text-gray-400" role="status">Buscando…</p>
+                <template v-else>
+                    <ul class="divide-y divide-gray-700/70">
+                        <PersonRow v-for="p in sug.items" :key="p.username" :person="p" suggestion />
+                    </ul>
+                    <button v-if="sug.hasMore" type="button" :disabled="sug.state === 'loading'"
+                        class="w-full mt-2 text-xs font-bold text-turquesa py-2 hover:underline disabled:opacity-50" @click="moreSuggestions">
+                        {{ sug.state === 'loading' ? 'Cargando…' : 'Ver más' }}
+                    </button>
+                </template>
+            </section>
+
+            <section v-else class="bg-gray-800 rounded-lg p-3 md:p-4" aria-live="polite">
+                <p v-if="state === 'loading'" class="py-6 text-center text-sm text-gray-400" role="status">Buscando…</p>
                 <p v-else-if="state === 'error'" class="py-6 text-center text-sm text-gray-400">{{ errorMsg }}</p>
                 <p v-else-if="!rows.length" class="py-6 text-center text-sm text-gray-300">Nadie con un usuario que empiece con «{{ term }}».</p>
                 <ul v-else class="divide-y divide-gray-700/70">
-                    <li v-for="r in rows" :key="r.username" class="flex items-center gap-3 py-2.5">
-                        <router-link :to="`/app/u/${r.username}`" class="flex items-center gap-3 min-w-0 flex-1">
-                            <UserAvatar :name="r.username" :size="40" />
-                            <span class="min-w-0">
-                                <span class="block truncate font-semibold">{{ r.username }}</span>
-                                <span class="block text-xs text-gray-400">
-                                    <span v-if="r.flag" class="mr-1" aria-hidden="true">{{ r.flag }}</span>Nivel {{ r.level }}
-                                    <span v-if="r.followsMe" class="text-gray-500"> · te sigue</span>
-                                </span>
-                            </span>
-                        </router-link>
-                        <FollowButton v-if="r.relation !== 'accepted'" compact :username="r.username" :relation="r.relation"
-                            :follows-me="r.followsMe" @change="(v) => (r.relation = v)" />
-                        <span v-else class="text-xs text-gray-400 px-2">Siguiendo</span>
-                    </li>
+                    <PersonRow v-for="r in rows" :key="r.username" :person="r" />
                 </ul>
             </section>
         </main>
@@ -45,12 +46,11 @@
 
 <script setup>
 // Buscar personas por nombre de usuario (empieza con…). Nunca por correo ni nombre real.
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Search } from 'lucide-vue-next'
 import Header from '../components/vHeader.vue'
-import UserAvatar from '../components/UserAvatar.vue'
-import FollowButton from '../components/social/FollowButton.vue'
+import PersonRow from '../components/social/PersonRow.vue'
 import { profilesApi } from '../api/apiClient.js'
 
 const route = useRoute()
@@ -63,6 +63,21 @@ const state = ref('idle')
 const errorMsg = ref('')
 let timer = null
 let seq = 0
+
+// Sugerencias de 10 en 10 (GET /profiles/me/suggestions)
+const sug = reactive({ items: [], hasMore: false, state: 'idle' })
+async function loadSuggestions(offset = 0) {
+    sug.state = 'loading'
+    try {
+        const r = await profilesApi.suggestions(offset)
+        const items = r?.items || []
+        sug.items = offset ? [...sug.items, ...items.filter((x) => !sug.items.some((y) => y.username === x.username))] : items
+        sug.hasMore = !!r?.hasMore
+    } catch { /* sin conexión: se queda lo que había */ } finally {
+        sug.state = 'idle'
+    }
+}
+const moreSuggestions = () => loadSuggestions(sug.items.length)
 
 
 async function run(value) {
@@ -91,6 +106,7 @@ watch(q, (v) => {
 onMounted(() => {
     input.value?.focus()
     if (q.value) run(q.value)
+    loadSuggestions()
 })
 onBeforeUnmount(() => clearTimeout(timer))
 </script>

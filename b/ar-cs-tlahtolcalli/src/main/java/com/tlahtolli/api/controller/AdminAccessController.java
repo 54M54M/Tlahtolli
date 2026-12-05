@@ -63,6 +63,8 @@ public class AdminAccessController {
         m.put("following", jdbc.queryForObject(
                 "select count(1) from ta_follows where follower_id = ? and status = 'accepted'", Integer.class, id));
         m.put("blockedBy", jdbc.queryForObject("select count(1) from ta_blocks where blocked_id = ?", Integer.class, id));
+        m.put("suspendedAt", jdbc.queryForObject("select suspended_at from ta_users where id = ?", java.sql.Timestamp.class, id));
+        m.put("reports", jdbc.queryForObject("select count(1) from ta_reports where reported_id = ?", Integer.class, id));
         return m;
     }
 
@@ -106,8 +108,7 @@ public class AdminAccessController {
         }
         if (roleChanged || nameChanged) {
             jdbc.update("update ta_users set token_version = token_version + 1 where id = ?", id);
-            Integer tv = jdbc.queryForObject("select token_version from ta_users where id = ?", Integer.class, id);
-            sessions.update(id, tv == null ? 0 : tv);
+            sessions.forget(id);   // se relee de la base (respeta si la cuenta está suspendida)
         }
         if (body.emailVerified() != null) {
             jdbc.update("""

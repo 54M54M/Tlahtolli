@@ -830,6 +830,8 @@
     <div class="nav-section">
       <span class="nav-label">Sistema</span>
       <button class="nav-btn" data-label="Palabras bloqueadas" onclick="showTab('words')"><span class="icon">🚫</span><span class="nav-text">Palabras bloqueadas</span></button>
+      <button class="nav-btn" data-label="Reportes" onclick="showTab('reports')"><span class="icon">🚩</span><span class="nav-text">Reportes <span id="reports-badge" class="chip chip-red" style="display:none;margin-left:4px"></span></span></button>
+      <button class="nav-btn" data-label="Límites" onclick="showTab('limits')"><span class="icon">⏱️</span><span class="nav-text">Límites</span></button>
       <button class="nav-btn" data-label="Recordatorios" onclick="showTab('push')"><span class="icon">🔔</span><span class="nav-text">Recordatorios</span></button>
       <button class="nav-btn" data-label="Métricas" onclick="showTab('metrics')"><span class="icon">📡</span><span class="nav-text">Métricas</span></button>
       <button class="nav-btn" data-label="Configuración" onclick="showTab('config')"><span class="icon">⚙️</span><span class="nav-text">Configuración</span></button>
@@ -1034,6 +1036,41 @@
         </div>
         <div id="words-matches" style="padding:0 16px"></div>
         <div id="words-body"><div class="loading"><span class="spinner"></span>Cargando…</div></div>
+      </div>
+    </div>
+
+    <!-- REPORTES (ta_reports) -->
+    <div class="tab-pane" id="tab-reports">
+      <div class="filter-bar">
+        <select class="form-sel" id="reports-status" style="max-width:180px" onchange="loadReports()">
+          <option value="pending">Pendientes</option>
+          <option value="resolved">Resueltos</option>
+          <option value="all">Todos</option>
+        </select>
+        <select class="form-sel" id="reports-kind" style="max-width:180px" onchange="loadReports()">
+          <option value="all">Perfiles y ejercicios</option>
+          <option value="profile">Solo perfiles</option>
+          <option value="exercise">Solo ejercicios</option>
+        </select>
+        <input class="input-search" type="text" placeholder="Buscar…" oninput="filterTable('reports-table',this.value)" />
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Reportes</h3>
+          <span style="color:var(--muted);font-size:.72rem">También llegan por correo · «Acceso» para renombrar · «Suspender» cierra sus sesiones y lo oculta</span>
+        </div>
+        <div id="reports-body"><div class="loading"><span class="spinner"></span>Cargando…</div></div>
+      </div>
+    </div>
+
+    <!-- LÍMITES DE USO (ct_settings) -->
+    <div class="tab-pane" id="tab-limits">
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Límites de uso por usuario</h3>
+          <span style="color:var(--muted);font-size:.72rem">Se aplican al guardar, sin reiniciar el servicio</span>
+        </div>
+        <div id="limits-body" style="padding:0 16px 16px"><div class="loading"><span class="spinner"></span>Cargando…</div></div>
       </div>
     </div>
 
@@ -1378,6 +1415,10 @@
     <p class="modal-title" id="modal-access-title">Acceso</p>
     <input type="hidden" id="access-user-id" />
     <p id="access-social" style="color:var(--muted);font-size:.75rem;margin:-4px 0 12px"></p>
+    <div id="access-suspend" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px">
+      <span id="access-suspend-text" style="font-size:.8rem"></span>
+      <button class="btn btn-sm" id="access-suspend-btn" onclick="toggleSuspend()"></button>
+    </div>
     <div class="form-grid">
       <div class="form-group full"><label>Usuario</label><input type="text" id="access-username" maxlength="30" />
         <small style="color:var(--muted);font-size:.7rem;margin-top:4px;display:block">Para cambiar uno ofensivo que ya existía. Cierra sus sesiones.</small>
@@ -1777,7 +1818,7 @@
         throw new Error(msg);
       }
       return res.status === 204 ? null : res.json();
-    } catch (e) { toast('Error: ' + e.message, true); throw e; }
+    } catch (e) { if (!opts.quiet) toast('Error: ' + e.message, true); throw e; }
   }
 
   function toast(msg, isError = false) {
@@ -1926,14 +1967,14 @@
     achievements: 'Logros', levels: 'Niveles', units: 'Unidades', lessons: 'Lecciones', exercises: 'Ejercicios',
     lesson_history: 'Historial', user_stats: 'Estadísticas', user_progress: 'Progreso de Usuario',
     user_energy: 'Energía', user_achievements: 'Logros de Usuario', writing_systems: 'Sistemas de Escritura', metrics: 'Métricas', config: 'Configuración',
-    credits: 'Créditos', push: 'Recordatorios', words: 'Palabras bloqueadas'
+    credits: 'Créditos', push: 'Recordatorios', words: 'Palabras bloqueadas', reports: 'Reportes', limits: 'Límites'
   };
   const TAB_LOADERS = {
     overview: loadOverview, languages: loadLanguages, users: loadUsers, vocabulary: loadVocabulary,
     achievements: loadAchievements, levels: loadLevels, units: loadUnits, lessons: loadLessons, exercises: loadExercises,
     lesson_history: loadHistory, user_stats: loadStats, user_progress: loadUserProgress,
     user_energy: loadUserEnergy, user_achievements: loadUserAchievements, writing_systems: loadWritingSystems, metrics: loadMetrics, config: loadConfig,
-    credits: loadCredits, push: loadPush, words: loadWords
+    credits: loadCredits, push: loadPush, words: loadWords, reports: loadReports, limits: loadLimits
   };
 
   function showTab(name) {
@@ -2216,7 +2257,8 @@
       document.getElementById('access-verified').checked = !!a.emailVerified;
       document.getElementById('access-username').value = a.username ?? '';
       document.getElementById('access-social').textContent =
-        `Sigue a ${a.following ?? 0} · lo siguen ${a.followers ?? 0} · lo han bloqueado ${a.blockedBy ?? 0}`;
+        `Sigue a ${a.following ?? 0} · lo siguen ${a.followers ?? 0} · lo han bloqueado ${a.blockedBy ?? 0} · reportes de su perfil ${a.reports ?? 0}`;
+      paintSuspend(!!a.suspendedAt, a.suspendedAt);
       const mine = new Set(a.languageIds || []);
       document.getElementById('access-langs').innerHTML = languagesCache.map(l => `
         <label style="display:flex;gap:6px;align-items:center;text-transform:none;font-size:.8rem;cursor:pointer">
@@ -2319,6 +2361,121 @@
     const r = creditsCache.find(c => c.id === id);
     if (!confirm(`¿Eliminar el crédito de "${r?.displayName ?? id}"?\n\nDeja de aparecer en /creditos.`)) return;
     try { await apiFetch('/admin/credits/' + id, { method: 'DELETE' }); toast('Crédito eliminado ✓'); loadCredits(); } catch { }
+  }
+
+  /* ── SUSPENDER (desde Acceso o Reportes) ── */
+  function paintSuspend(on, since) {
+    document.getElementById('access-suspend-text').innerHTML = on
+      ? `<span class="chip chip-red">Suspendida</span> desde ${fmtDate(since)} · no puede entrar y no aparece en la app`
+      : '<span class="chip chip-green">Activa</span>';
+    const b = document.getElementById('access-suspend-btn');
+    b.textContent = on ? 'Reactivar' : 'Suspender';
+    b.className = 'btn btn-sm ' + (on ? 'btn-ghost' : 'btn-danger');
+    b.dataset.on = on ? '1' : '';
+  }
+  async function setSuspended(id, on, name) {
+    if (on && !confirm(`¿Suspender a @${name}?\n\nSe cierran sus sesiones, no podrá iniciar sesión y deja de aparecer en perfiles, listas y búsquedas.`)) return false;
+    if (!on && !confirm(`¿Reactivar a @${name}?`)) return false;
+    try {
+      await apiFetch(`/admin/users/${id}/suspend`, { method: 'POST', body: JSON.stringify({ suspended: on }) });
+      toast(on ? 'Cuenta suspendida ✓' : 'Cuenta reactivada ✓');
+      return true;
+    } catch { return false; }
+  }
+  async function toggleSuspend() {
+    const id = strVal('access-user-id');
+    const on = !document.getElementById('access-suspend-btn').dataset.on;
+    if (await setSuspended(id, on, strVal('access-username'))) paintSuspend(on, new Date().toISOString());
+  }
+
+  /* ── REPORTES (ta_reports) ── */
+  let reportsCache = [];
+  async function loadReports() {
+    const body = document.getElementById('reports-body'); body.innerHTML = loadingHTML();
+    try {
+      const r = await apiFetch(`/admin/reports?status=${strVal('reports-status') || 'pending'}&kind=${strVal('reports-kind') || 'all'}`);
+      paintReportsBadge(r?.pending ?? 0);
+      const rows = reportsCache = r?.items ?? [];
+      if (!rows.length) { body.innerHTML = emptyHTML(); return; }
+      body.innerHTML = `<table id="reports-table">
+          <thead><tr><th>Fecha</th><th>Tipo</th><th>Qué se reportó</th><th>Motivos y comentario</th><th>Reporta</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>${rows.map(x => {
+            let d = {}; try { d = JSON.parse(x.details || '{}'); } catch { }
+            const target = x.kind === 'profile'
+              ? (x.reported
+                  ? `<strong>@${esc(x.reported)}</strong> ${x.reported_suspended_at ? '<span class="chip chip-red">suspendida</span>' : ''}
+                     <div style="font-size:.7rem;color:var(--muted)">${x.reported_total} reporte${x.reported_total == 1 ? '' : 's'} en total</div>`
+                  : '<span style="color:var(--muted)">cuenta borrada</span>')
+              : `<span style="font-size:.78rem">${esc(d['Idioma'] ?? '')} · ${esc(d['Ejercicio'] ?? '')}</span>
+                 <div style="font-size:.7rem;color:var(--muted);max-width:260px">${esc(d['Frase'] ?? d['Instrucción'] ?? '')}</div>`;
+            const actions = [];
+            if (x.kind === 'profile' && x.reported_id) {
+              actions.push(`<button class="btn btn-ghost btn-sm" onclick="openAccess(${x.reported_id})">Acceso</button>`);
+              actions.push(x.reported_suspended_at
+                ? `<button class="btn btn-ghost btn-sm" onclick="suspendFromReport(${x.reported_id}, false, '${esc(x.reported)}')">Reactivar</button>`
+                : `<button class="btn btn-danger btn-sm" onclick="suspendFromReport(${x.reported_id}, true, '${esc(x.reported)}')">Suspender</button>`);
+            }
+            actions.push(x.status === 'pending'
+              ? `<button class="btn btn-primary btn-sm" onclick="setReportStatus(${x.id}, 'resolved')">Resolver</button>`
+              : `<button class="btn btn-ghost btn-sm" onclick="setReportStatus(${x.id}, 'pending')">Reabrir</button>`);
+            return `<tr>
+              <td style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted);white-space:nowrap">${fmtDate(x.created_at)}</td>
+              <td>${x.kind === 'profile' ? '<span class="chip chip-amber">perfil</span>' : '<span class="chip chip-blue">ejercicio</span>'}</td>
+              <td>${target}</td>
+              <td style="font-size:.78rem;max-width:320px"><strong>${esc(x.reasons || '—')}</strong>${x.comment ? `<div style="color:var(--muted);white-space:pre-wrap">${esc(x.comment)}</div>` : ''}</td>
+              <td style="font-size:.78rem">${x.reporter ? '@' + esc(x.reporter) : '<span style="color:var(--muted)">—</span>'}</td>
+              <td>${x.status === 'pending' ? '<span class="chip chip-red">pendiente</span>' : '<span class="chip chip-green">resuelto</span>'}</td>
+              <td><div style="display:flex;gap:6px;flex-wrap:wrap">${actions.join('')}</div></td></tr>`;
+          }).join('')}</tbody></table>`;
+    } catch { body.innerHTML = errorHTML(); }
+  }
+  function paintReportsBadge(n) {
+    const b = document.getElementById('reports-badge'); if (!b) return;
+    b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
+  }
+  async function setReportStatus(id, status) {
+    try { await apiFetch('/admin/reports/' + id, { method: 'PUT', body: JSON.stringify({ status }) }); toast(status === 'resolved' ? 'Reporte resuelto ✓' : 'Reporte reabierto ✓'); loadReports(); } catch { }
+  }
+  async function suspendFromReport(userId, on, name) {
+    if (await setSuspended(userId, on, name)) loadReports();
+  }
+
+  /* ── LÍMITES DE USO (ct_settings) ── */
+  async function loadLimits() {
+    const body = document.getElementById('limits-body'); body.innerHTML = loadingHTML();
+    try {
+      const r = await apiFetch('/admin/limits');
+      body.innerHTML = `<table id="limits-table">
+          <thead><tr><th>Límite</th><th>Máximo</th><th>En (minutos)</th><th>Por defecto</th><th>Usuarios con cuenta</th></tr></thead>
+          <tbody>${(r.limits || []).map(l => `<tr>
+            <td><strong>${esc(l.label)}</strong><div style="font-size:.7rem;color:var(--muted)">${esc(l.name)}</div></td>
+            <td><input type="number" min="1" max="10000" id="lim-${l.name}-max" value="${l.max}" style="width:90px" /></td>
+            <td><input type="number" min="1" max="1440" id="lim-${l.name}-win" value="${l.windowMin}" style="width:90px" /></td>
+            <td style="font-size:.75rem;color:var(--muted)">${l.defaultMax} cada ${l.defaultWindowMin} min</td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:.75rem">${l.tracked}</td></tr>`).join('')}</tbody></table>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px">
+          <div class="form-group" style="margin:0"><label>Reiniciar todos los contadores cada (min, 0 = nunca)</label>
+            <input type="number" min="0" max="43200" id="lim-reset" value="${r.resetMin}" style="width:140px" /></div>
+          <span style="font-size:.75rem;color:var(--muted)">Último reinicio: ${fmtDate(r.lastReset)}${r.nextReset ? ' · siguiente: ' + fmtDate(r.nextReset) : ''}</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn btn-primary" onclick="saveLimits()">Guardar</button>
+          <button class="btn btn-ghost" onclick="resetLimits()">Reiniciar contadores ahora</button>
+        </div>`;
+      body.dataset.names = JSON.stringify((r.limits || []).map(l => l.name));
+    } catch { body.innerHTML = errorHTML(); }
+  }
+  async function saveLimits() {
+    const names = JSON.parse(document.getElementById('limits-body').dataset.names || '[]');
+    const limits = names.map(n => ({ name: n, max: +document.getElementById(`lim-${n}-max`).value, windowMin: +document.getElementById(`lim-${n}-win`).value }));
+    try {
+      await apiFetch('/admin/limits', { method: 'PUT', body: JSON.stringify({ limits, resetMin: +document.getElementById('lim-reset').value }) });
+      toast('Límites guardados ✓ · ya se aplican'); loadLimits();
+    } catch { }
+  }
+  async function resetLimits() {
+    if (!confirm('¿Reiniciar todos los contadores?\n\nQuien esté bloqueado por un límite podrá volver a intentarlo.')) return;
+    try { await apiFetch('/admin/limits/reset', { method: 'POST' }); toast('Contadores reiniciados ✓'); loadLimits(); } catch { }
   }
 
   /* ── PALABRAS BLOQUEADAS (ct_blocked_words) ── */
@@ -2871,6 +3028,8 @@
     try { const d = await apiFetch('/languages'); languagesCache = d?.content ?? d ?? []; refreshLangDropdowns(); } catch { }
     await refreshDropdowns();
     loadOverview();
+    // Reportes pendientes en el menú (sin bloquear el arranque)
+    apiFetch('/admin/reports?status=pending', { quiet: true }).then(r => paintReportsBadge(r?.pending ?? 0)).catch(() => { });
   }
 </script>
 </body>

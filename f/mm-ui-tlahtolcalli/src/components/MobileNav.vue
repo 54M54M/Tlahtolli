@@ -54,7 +54,8 @@
                 <router-link to="/app/perfil" class="flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
-                        class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
+                        class="relative w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
+                        <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -83,13 +84,20 @@
 
 <script>
 import { useAuthStore } from '../stores/auth'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { computed } from 'vue'
+import NoticeDot from './social/NoticeDot.vue'
+import { hasNotice } from '../data/socialNotice.js'
 
 export default {
     name: 'MobileNav',
+    components: { NoticeDot },
     setup() {
         const authStore = useAuthStore()
         const router = useRouter()
+        const route = useRoute()
+        // En Perfil el puntito se pasa a la pestaña Amigos
+        const navDot = computed(() => hasNotice.value && !route.path.startsWith('/app/perfil'))
 
         const logout = () => {
             authStore.logout()
@@ -97,7 +105,8 @@ export default {
         }
 
         return {
-            logout
+            logout,
+            navDot
         }
     }
 }

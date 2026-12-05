@@ -7,6 +7,17 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.10.0',
+        date: '2026-12-05',
+        title: 'Personas que quizá conozcas',
+        items: [
+            { type: 'nuevo', text: 'En Agregar amigos salen personas que quizá conozcas: quien te sigue, a quién siguen tus amigos (con cuántos de ellos lo siguen) y quien estudia tu mismo idioma. De 10 en 10.' },
+            { type: 'nuevo', text: 'Puntito rojo en Perfil cuando alguien empieza a seguirte o te manda una solicitud; dentro de Perfil se pasa a la pestaña Amigos.' },
+            { type: 'nuevo', text: 'Descargar mis datos (Perfil → Editar perfil): un archivo con todo lo que la app guarda de tu cuenta.' },
+            { type: 'mejora', text: 'Los perfiles privados dicen «Solicitar» en lugar de «Seguir».' },
+        ],
+    },
+    {
         version: '4.9.0',
         date: '2026-12-03',
         title: 'Perfiles y amigos',

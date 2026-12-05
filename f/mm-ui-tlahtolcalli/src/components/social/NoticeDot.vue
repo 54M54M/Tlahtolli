@@ -1,0 +1,22 @@
+<template>
+    <!-- Puntito rojo de Amigos (src/data/socialNotice.js) -->
+    <span v-if="show" class="absolute w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-0 pointer-events-none" :class="position"
+        role="status" :aria-label="label"></span>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { notice } from '../../data/socialNotice.js'
+
+defineProps({
+    show: { type: Boolean, default: false },
+    position: { type: String, default: '-top-0.5 -right-0.5' },
+})
+const label = computed(() => {
+    const n = notice.value || {}
+    const parts = []
+    if (n.requests) parts.push(`${n.requests} ${n.requests === 1 ? 'solicitud' : 'solicitudes'}`)
+    if (n.newFollowers) parts.push(`${n.newFollowers} ${n.newFollowers === 1 ? 'seguidor nuevo' : 'seguidores nuevos'}`)
+    return parts.join(' y ') || 'Novedades en Amigos'
+})
+</script>

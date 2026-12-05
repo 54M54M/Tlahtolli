@@ -34,7 +34,7 @@ const asking = ref(false)
 const label = computed(() => {
     if (props.relation === 'accepted') return 'Siguiendo'
     if (props.relation === 'pending') return 'Solicitado'
-    if (!props.isPublic) return 'Solicitar seguir'
+    if (!props.isPublic) return 'Solicitar'
     return props.followsMe ? 'Seguir también' : 'Seguir'
 })
 const icon = computed(() => (props.relation === 'accepted' ? UserCheck : props.relation === 'pending' ? Clock : UserPlus))

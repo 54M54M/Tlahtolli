@@ -13,6 +13,8 @@ drop table if exists ta_push_subs         cascade;
 drop table if exists ct_credits           cascade;
 drop table if exists ta_follows           cascade;
 drop table if exists ta_blocks            cascade;
+drop table if exists ta_reports           cascade;
+drop table if exists ct_settings          cascade;
 drop table if exists ct_blocked_words     cascade;
 drop table if exists ta_user_course_access cascade;
 drop table if exists ta_study_days        cascade;

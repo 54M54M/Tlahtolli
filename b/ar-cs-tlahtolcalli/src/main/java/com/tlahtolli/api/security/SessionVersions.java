@@ -27,6 +27,9 @@ public class SessionVersions {
 
     private record Entry(Integer version, Instant at) {}
 
+    /** Una cuenta suspendida tiene versión -1: ningún token coincide y se cierran todas sus sesiones. */
+    private static final String SQL = "select case when suspended_at is null then token_version else -1 end from ta_users where id = ?";
+
     private final JdbcTemplate jdbc;
     private final Map<Integer, Entry> cache = new ConcurrentHashMap<>();
 
@@ -39,7 +42,7 @@ public class SessionVersions {
         Entry e = cache.get(userId);
         if (e == null || e.at().plus(TTL).isBefore(Instant.now())) {
             try {
-                List<Integer> rows = jdbc.queryForList("select token_version from ta_users where id = ?", Integer.class, userId);
+                List<Integer> rows = jdbc.queryForList(SQL, Integer.class, userId);
                 e = new Entry(rows.isEmpty() ? null : (rows.get(0) == null ? 0 : rows.get(0)), Instant.now());
                 cache.put(userId, e);
             } catch (Exception ex) {
@@ -48,6 +51,11 @@ public class SessionVersions {
             }
         }
         return e.version() != null && e.version() == tv;
+    }
+
+    /** Vuelve a leer de la base en la siguiente petición (al suspender, reactivar o cambiar rol/usuario). */
+    public void forget(Integer userId) {
+        cache.remove(userId);
     }
 
     /** Al restablecer la contraseña: la nueva versión vale desde ya. */

@@ -2,6 +2,30 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.10.0] - 2026-12-05 - Sugerencias, reportes y límites
+
+### Added
+- `GET /api/profiles/me/suggestions?offset=`: personas que quizá conozcas, de 10 en 10 (`{ items, hasMore }`). Quien te
+  sigue, amigos de amigos ordenados por cuántos de tus seguidos lo siguen (solo listas de perfiles públicos) y, de
+  relleno, quien estudia tu mismo idioma y estudió en los últimos 30 días. Nunca tú, seguidos, solicitudes, bloqueos
+  ni suspendidos. Las filas de usuario traen `isPublic`.
+- Puntito rojo: `GET /api/profiles/me/notice` (`requests`, `newFollowers`, `total` desde `ta_users.social_seen_at`) y
+  `POST /api/profiles/me/notice/seen`.
+- Reportes guardados en `ta_reports` (además del correo). Monitor: pestaña Reportes (`GET /api/admin/reports`,
+  `PUT /api/admin/reports/{id}`) con accesos a Acceso y Suspender.
+- Suspender cuentas: `ta_users.suspended_at`, `POST /api/admin/users/{id}/suspend`. No inicia sesión (403), se cierran
+  sus sesiones (versión -1 en `SessionVersions`), se borran sus recordatorios y deja de aparecer en perfiles, listas,
+  búsquedas y sugerencias.
+- Límites de uso configurables (`ct_settings`, `AppSettings`, `RateLimits`): búsquedas, seguimientos, reportes y
+  descargas de datos. Máximo, ventana y reinicio periódico de contadores desde la pestaña Límites
+  (`/api/admin/limits`), sin reiniciar el servicio.
+- `GET /api/account/export`: «Descargar mis datos» en JSON (sin contraseña, tokens ni llaves de avisos).
+- Tests: `ProfileServiceTest` (seguir, bloquear, buscar, sugerencias, avisos), `RateLimitsTest`, `AppSettingsTest`,
+  `DataExportServiceTest`, `AdminLimitsControllerTest` y reportes guardados en `ReportServiceTest` (`support/FakeJdbc`).
+
+### Changed
+- Seguir ya no cuenta en la base los seguimientos de la última hora: usa `RateLimits` («follow»).
+
 ## [4.9.0] - 2026-12-03 - Perfiles y seguidores
 
 ### Added

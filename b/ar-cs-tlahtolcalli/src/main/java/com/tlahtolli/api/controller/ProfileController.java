@@ -65,6 +65,22 @@ public class ProfileController {
         return ResponseEntity.noContent().build();
     }
 
+    /** Personas que quizá conozcas, de 10 en 10: { items, hasMore } */
+    @GetMapping("/me/suggestions")
+    public Map<String, Object> suggestions(@RequestParam(defaultValue = "0") int offset) {
+        return profiles.suggestions(me(), offset);
+    }
+
+    /** Puntito rojo: { requests, newFollowers, total } desde la última vez que abrió Amigos */
+    @GetMapping("/me/notice")
+    public Map<String, Object> notice() { return profiles.notice(me()); }
+
+    @PostMapping("/me/notice/seen")
+    public ResponseEntity<Void> seen() {
+        profiles.seen(me());
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/me/blocks")
     public List<Map<String, Object>> blocks() { return profiles.blocked(me()); }
 

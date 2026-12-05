@@ -56,7 +56,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest dto) {
         return userService.login(dto.username(), dto.password())
-                .<ResponseEntity<?>>map(u -> ResponseEntity.ok(session(u, false)))
+                .<ResponseEntity<?>>map(u -> u.getSuspendedAt() != null ? suspended() : ResponseEntity.ok(session(u, false)))
                 .orElse(ResponseEntity.status(401).body(Map.of("error", "Usuario o contraseña incorrectos")));
     }
 
@@ -66,7 +66,14 @@ public class AuthController {
         if (!googleAuth.isEnabled())
             return ResponseEntity.status(503).body(Map.of("error", "El inicio con Google no está disponible"));
         GoogleAuthService.Result r = googleAuth.login(body.credential());
+        if (r.user().getSuspendedAt() != null) return suspended();
         return ResponseEntity.ok(session(r.user(), r.created()));
+    }
+
+    /** Cuenta suspendida desde el monitor (reportes). */
+    private static ResponseEntity<?> suspended() {
+        return ResponseEntity.status(403).body(Map.of("error",
+                "Tu cuenta está suspendida. Si crees que es un error, escríbenos a contacto.tlahtolcalli@gmail.com"));
     }
 
     private Map<String, Object> session(User u, boolean created) {

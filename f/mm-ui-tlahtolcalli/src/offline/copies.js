@@ -6,8 +6,9 @@
 const KEY = 'tl-offline-copies'
 const MAX_ENTRIES = 150
 
-// No se guardan: la energía la lleva su store; el resto no tiene sentido sin conexión
-const SKIP = ['/energy/', '/auth/', '/health', '/account/username-available', '/admin/']
+// No se guardan: la energía la lleva su store; el resto no tiene sentido sin conexión.
+// «Descargar mis datos» nunca se guarda en el teléfono (son todos los datos de la cuenta).
+const SKIP = ['/energy/', '/auth/', '/health', '/account/username-available', '/admin/', '/account/export', '/profiles/me/notice']
 
 let memory = null
 

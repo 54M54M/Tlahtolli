@@ -7,6 +7,8 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyInt;
 
 import java.util.List;
 
@@ -19,16 +21,22 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.tlahtolli.api.controller.ReportController.ReportRequest;
 import com.tlahtolli.api.email.EmailSender;
+import com.tlahtolli.api.support.FakeJdbc;
 
 class ReportServiceTest {
 
     private EmailSender sender;
+    private FakeJdbc jdbc;
     private ReportService service;
 
     @BeforeEach
     void setUp() {
         sender = mock(EmailSender.class);
-        service = new ReportService(sender, new MockEnvironment().withProperty("REPORT_EMAIL", "reportes@test.mx"));
+        jdbc = new FakeJdbc();
+        AppSettings settings = mock(AppSettings.class);
+        when(settings.getInt(anyString(), anyInt())).thenAnswer(inv -> inv.getArgument(1));
+        service = new ReportService(sender, new MockEnvironment().withProperty("REPORT_EMAIL", "reportes@test.mx"),
+                jdbc, new RateLimits(settings));
     }
 
     private ReportRequest request(List<String> reasons, String comment) {
@@ -65,5 +73,38 @@ class ReportServiceTest {
         assertThatThrownBy(() -> service.send(2, "tester", r))
                 .isInstanceOf(ResponseStatusException.class)
                 .hasMessageContaining("429");
+    }
+
+    @Test
+    @DisplayName("guarda el reporte de ejercicio para el monitor")
+    void savesExercise() {
+        service.send(3, "tester", request(List.of("Error de escritura"), "falta acento"));
+        assertThat(jdbc.calls("insert into ta_reports")).singleElement().satisfies(c -> {
+            assertThat(c.args()[0]).isEqualTo("exercise");
+            assertThat(c.args()[1]).isEqualTo(3);
+            assertThat(c.args()[2]).isNull();
+            assertThat((String) c.args()[3]).startsWith("[Revisar] Ejercicio");
+            assertThat(c.args()[4]).isEqualTo("Error de escritura");
+            assertThat((String) c.args()[6]).contains("\"Idioma\":\"zai\"");
+        });
+    }
+
+    @Test
+    @DisplayName("guarda el reporte de perfil con la cuenta reportada")
+    void savesProfile() {
+        service.sendProfile(3, "tester", 9, "ofensivo", List.of("Usuario ofensivo", "Spam o publicidad"), "", "4.10.0");
+        assertThat(jdbc.calls("insert into ta_reports")).singleElement().satisfies(c -> {
+            assertThat(c.args()[0]).isEqualTo("profile");
+            assertThat(c.args()[2]).isEqualTo(9);
+            assertThat(c.args()[4]).isEqualTo("Usuario ofensivo | Spam o publicidad");
+        });
+    }
+
+    @Test
+    @DisplayName("si no se puede guardar, el correo se envía de todos modos")
+    void emailEvenIfSaveFails() {
+        jdbc.on("insert into ta_reports", args -> { throw new IllegalStateException("sin tabla"); });
+        service.send(4, "tester", request(List.of("Otro"), ""));
+        verify(sender, timeout(2000)).send(eq("reportes@test.mx"), eq("Tlahtolcalli"), anyString(), anyString(), anyString());
     }
 }

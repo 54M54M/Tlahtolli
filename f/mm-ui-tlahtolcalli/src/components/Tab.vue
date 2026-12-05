@@ -5,7 +5,12 @@
                 'bg-gray-700 text-white': modelValue === tab.value,
                 'text-gray-400 hover:text-gray-300': modelValue !== tab.value
             }" @click="$emit('update:modelValue', tab.value)">
-            {{ tab.label }}
+            <span class="relative inline-block">
+                {{ tab.label }}
+                <!-- tab.dot: aviso (p. ej. solicitudes o seguidores nuevos en Amigos) -->
+                <span v-if="tab.dot" class="absolute top-0 -right-2 w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+            </span>
+            <span v-if="tab.dot" class="sr-only">(novedades)</span>
         </button>
     </div>
 </template>

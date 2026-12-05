@@ -1,5 +1,5 @@
 <template>
-    <DocPage title="Aviso de privacidad" updated="3 de diciembre de 2026">
+    <DocPage title="Aviso de privacidad" updated="4 de diciembre de 2026">
         <template #intro>
             <p><strong>En corto:</strong> guardamos lo mínimo para que tengas una cuenta y no pierdas tu avance.
                 No vendemos tus datos, no mostramos publicidad y no usamos cookies ni rastreadores que te identifiquen.
@@ -28,8 +28,8 @@
             <li>Idioma que estudias, unidades completadas, historial de lecciones (fecha, aciertos, tiempo y XP).</li>
             <li>XP, nivel, racha, energía, logros y estadísticas por idioma.</li>
             <li>A quién sigues y quién te sigue, a quién bloqueaste, y si tu perfil es público o privado.</li>
-            <li>Si reportas un perfil: tu usuario, el usuario reportado, los motivos y tu comentario. El reporte
-                nos llega por correo; la persona reportada no sabe quién la reportó.</li>
+            <li>Si reportas un perfil o un ejercicio: tu usuario, lo que reportaste, los motivos y tu comentario. Lo
+                guardamos para revisarlo y también nos llega por correo; la persona reportada no sabe quién la reportó.</li>
             <li>Si activas el recordatorio diario: la dirección de avisos que da tu navegador, la hora que elegiste y tu
                 zona horaria. Se borra al desactivarlo o al quitar el permiso de notificaciones.</li>
         </ul>
@@ -60,8 +60,11 @@
                 Si tu perfil es privado (Perfil → Ajustes → Preferencias de aprendizaje), solo lo ven tus seguidores
                 aprobados; los demás solo ven tu usuario, avatar, año de registro y cuántos sigues y te siguen.
                 Otras personas pueden encontrarte <strong>solo por tu usuario</strong>, nunca por tu nombre ni tu correo,
-                y quien bloqueas deja de verte por completo.</li>
-            <li>Mantener el servicio funcionando, encontrar errores y prevenir abusos (por ejemplo, revisar reportes y no permitir usuarios ofensivos).</li>
+                y quien bloqueas deja de verte por completo. También puedes salir en «Personas que quizá conozcas» de
+                quien te sigue, de quien sigue a alguien que te sigue (si ese perfil es público) o de quien estudia tu
+                mismo idioma; solo se muestra tu usuario, avatar, idioma y nivel.</li>
+            <li>Mantener el servicio funcionando, encontrar errores y prevenir abusos (por ejemplo, revisar reportes, no
+                permitir usuarios ofensivos y, si hace falta, suspender una cuenta).</li>
         </ul>
         <p>No usamos tus datos para publicidad, no hacemos perfiles comerciales y no los vendemos ni rentamos.</p>
 
@@ -93,7 +96,8 @@
             <strong>oponerte</strong> a su uso, y retirar tu consentimiento:</p>
         <ul class="list">
             <li>En la app, en <strong>Perfil → Editar perfil</strong>, puedes cambiar tu nombre, usuario, correo y
-                contraseña, y <strong>eliminar tu cuenta</strong> con todos sus datos.</li>
+                contraseña, <strong>descargar tus datos</strong> en un archivo y <strong>eliminar tu cuenta</strong> con
+                todos sus datos.</li>
             <li>Para cualquier otra solicitud, escribe a <a class="lnk" :href="`mailto:${MAIL}`">{{ MAIL }}</a> desde el
                 correo de tu cuenta. Te respondemos lo antes posible.</li>
             <li>Si entraste con Google, también puedes quitarle el acceso a Tlahtolcalli desde

@@ -174,6 +174,8 @@ create table if not exists ta_users (
     last_study_date      date,
     token_version        integer       not null default 0,   -- sube al restablecer contraseña: cierra sesiones
     profile_public       boolean       not null default true, -- perfil público: cualquiera con sesión lo ve y lo sigue sin pedir permiso
+    social_seen_at       timestamptz,                         -- última vez que vio sus seguidores y solicitudes (puntito rojo)
+    suspended_at         timestamptz,                         -- cuenta suspendida desde el monitor: no inicia sesión ni aparece
     constraint pk_users             primary key (id),
     constraint uq_users_username    unique (username),
     constraint uq_users_email       unique (email),
@@ -386,6 +388,34 @@ create table if not exists ct_blocked_words (
     constraint chk_blocked_words_match check (match in ('exact', 'contains'))
 );
 
+-- reportes de ejercicios y de perfiles (también llegan por correo); se revisan en el monitor
+create table if not exists ta_reports (
+    id           serial,
+    kind         varchar(10)   not null,                     -- exercise · profile
+    reporter_id  integer,
+    reported_id  integer,                                    -- perfil reportado (solo kind = profile)
+    subject      varchar(200)  not null,
+    reasons      text          not null default '',          -- motivos separados por « | »
+    comment      text          not null default '',
+    details      jsonb         not null default '{}',        -- pantalla, ejercicio, respuestas, versión…
+    status       varchar(10)   not null default 'pending',
+    created_at   timestamptz   not null default now(),
+    resolved_at  timestamptz,
+    constraint pk_reports          primary key (id),
+    constraint fk_reports_reporter foreign key (reporter_id) references ta_users (id) on delete set null,
+    constraint fk_reports_reported foreign key (reported_id) references ta_users (id) on delete set null,
+    constraint chk_reports_kind    check (kind in ('exercise', 'profile')),
+    constraint chk_reports_status  check (status in ('pending', 'resolved'))
+);
+
+-- ajustes que se cambian desde el monitor sin reiniciar el servicio (límites de uso, …)
+create table if not exists ct_settings (
+    key         varchar(60)   not null,
+    value       varchar(200)  not null,
+    updated_at  timestamptz   not null default now(),
+    constraint pk_settings primary key (key)
+);
+
 -- ─────────────────────────────────────────────
 --  índices
 -- ─────────────────────────────────────────────
@@ -415,6 +445,8 @@ create index if not exists idx_credits_language          on ct_credits (language
 create index if not exists idx_follows_followed          on ta_follows (followed_id, status);
 create index if not exists idx_blocks_blocked            on ta_blocks (blocked_id);
 create index if not exists idx_users_username_lower      on ta_users (lower(username) varchar_pattern_ops);
+create index if not exists idx_reports_status            on ta_reports (status, created_at desc);
+create index if not exists idx_reports_reported          on ta_reports (reported_id);
 
 -- créditos: varias redes por persona (bases donde ct_credits se creó con un solo enlace)
 alter table ct_credits add column if not exists links jsonb not null default '[]';
@@ -424,6 +456,8 @@ alter table ct_credits drop column if exists link_label;
 -- perfiles y seguidores (bases existentes)
 alter table ta_users add column if not exists profile_public boolean not null default true;
 alter table ct_credits add column if not exists user_id integer;
+alter table ta_users add column if not exists social_seen_at timestamptz;
+alter table ta_users add column if not exists suspended_at timestamptz;
 do $$ begin
     if not exists (select 1 from pg_constraint where conname = 'fk_credits_user') then
         alter table ct_credits add constraint fk_credits_user foreign key (user_id) references ta_users (id) on delete set null;
@@ -447,5 +481,5 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 24 tablas
+-- verificación: deben salir 26 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

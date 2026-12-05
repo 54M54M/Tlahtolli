@@ -112,6 +112,19 @@
                     </button>
                 </section>
 
+                <!-- ── Descargar mis datos ────────────────────────────────── -->
+                <section class="bg-surface-1 rounded-xl p-4 space-y-3">
+                    <h2 class="font-bold">Tus datos</h2>
+                    <p class="text-sm text-gray-400">
+                        Descarga en un archivo todo lo que la app guarda de tu cuenta: perfil, progreso, historial, logros,
+                        a quién sigues y quién te sigue. No incluye tu contraseña.
+                    </p>
+                    <Msg :m="msgs.export" />
+                    <button @click="downloadData" :disabled="busy.export" class="tl-raise btn-outline inline-flex items-center justify-center gap-2">
+                        <Download class="w-4 h-4" aria-hidden="true" />{{ busy.export ? 'Preparando…' : 'Descargar mis datos' }}
+                    </button>
+                </section>
+
                 <!-- ── Eliminar cuenta ────────────────────────────────────── -->
                 <section class="rounded-xl p-4 space-y-3 border border-error/50">
                     <h2 class="font-bold text-error">Eliminar cuenta</h2>
@@ -147,6 +160,7 @@ import { useAuthStore } from '../stores/auth'
 import { accountApi } from '../api/apiClient'
 import UserAvatar from '../components/UserAvatar.vue'
 import Header from '../components/vHeader.vue'
+import { Download } from 'lucide-vue-next'
 import { noSpaces, USERNAME_INPUT } from '../data/username.js'
 
 // Mensaje de éxito o error por sección
@@ -172,8 +186,31 @@ const emailFormOpen = ref(route.query.correo === '1')   // viene del aviso "Camb
 const pwd = reactive({ current: '', next: '', confirm: '' })
 const delOpen = ref(false)
 const delPassword = ref('')
-const busy = reactive({ profile: false, email: false, password: false, del: false })
-const msgs = reactive({ profile: null, email: null, password: null, del: null, load: null })
+const busy = reactive({ profile: false, email: false, password: false, del: false, export: false })
+const msgs = reactive({ profile: null, email: null, password: null, del: null, load: null, export: null })
+
+// «Descargar mis datos» (GET /account/export): se arma el archivo en el navegador; no se guarda copia en el teléfono
+async function downloadData() {
+    busy.export = true
+    msgs.export = null
+    try {
+        const data = await accountApi.exportData()
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `tlahtolcalli-mis-datos-${new Date().toISOString().slice(0, 10)}.json`
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+        msgs.export = { ok: true, text: 'Listo: revisa tus descargas.' }
+    } catch (e) {
+        msgs.export = { ok: false, text: e?.message || 'No se pudo descargar. Intenta de nuevo.' }
+    } finally {
+        busy.export = false
+    }
+}
 
 const usernameState = ref('')      // '' | checking | ok | bad
 const usernameReason = ref('')

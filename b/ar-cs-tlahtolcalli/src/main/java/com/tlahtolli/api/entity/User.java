@@ -45,6 +45,10 @@ public class User {
     /** Sube al restablecer la contraseña: los tokens con una versión anterior dejan de valer (cierra sesiones). */
     @Column(name = "TOKEN_VERSION", nullable = false)
     private Integer tokenVersion = 0;
+
+    /** Cuenta suspendida desde el monitor. Solo lectura aquí: se cambia con SQL (AdminReportController). */
+    @Column(name = "SUSPENDED_AT", insertable = false, updatable = false)
+    private java.time.Instant suspendedAt;
  
     @Column(name = "JOIN_DATE")
     private LocalDate joinDate;
@@ -207,6 +211,7 @@ public class User {
 		if (tokenVersion == null) tokenVersion = 0;
 	}
 	public void setTokenVersion(Integer v) { this.tokenVersion = v; }
+	public java.time.Instant getSuspendedAt() { return suspendedAt; }
 
 	/** Racha vigente: la guardada si estudió hoy o ayer; si no, 0. */
 	public short currentStreak(LocalDate today) {

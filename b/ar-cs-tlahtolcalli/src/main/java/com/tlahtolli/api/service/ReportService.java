@@ -3,17 +3,16 @@ package com.tlahtolli.api.service;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.env.Environment;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,28 +21,32 @@ import com.tlahtolli.api.controller.ReportController.ReportRequest;
 import com.tlahtolli.api.email.EmailSender;
 
 /**
- * Reportes de ejercicios. No toca la BD: arma el correo y lo envía en segundo plano.
+ * Reportes de ejercicios y de perfiles: se guardan en ta_reports (pestaña Reportes del monitor) y además
+ * se envían por correo en segundo plano.
  *   REPORT_EMAIL  destino de los reportes (por defecto contacto.tlahtolcalli@gmail.com)
- * Límite: 10 reportes por hora por usuario (en memoria).
+ * Límite: RateLimits «report» (10 por hora por usuario por defecto; se cambia desde el monitor).
  * Asunto con [Revisar] para el filtro de Gmail (doc/gmail/filtros_gmail.xml).
  */
 @Service
 public class ReportService {
 
     private static final Logger log = LoggerFactory.getLogger(ReportService.class);
-    private static final int MAX_PER_HOUR = 10;
-    private static final long HOUR_MS = 3_600_000L;
     private static final int MAX_TEXT = 500;
     private static final int MAX_COMMENT = 1000;
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+    private static final ObjectMapper JSON = new ObjectMapper();
+
     private final EmailSender sender;
     private final String to;
-    private final Map<Integer, Deque<Long>> recent = new ConcurrentHashMap<>();
+    private final JdbcTemplate jdbc;
+    private final RateLimits limits;
 
-    public ReportService(EmailSender sender, Environment env) {
+    public ReportService(EmailSender sender, Environment env, JdbcTemplate jdbc, RateLimits limits) {
         this.sender = sender;
         this.to = env.getProperty("REPORT_EMAIL", "contacto.tlahtolcalli@gmail.com").trim();
+        this.jdbc = jdbc;
+        this.limits = limits;
     }
 
     public void send(Integer userId, String username, ReportRequest r) {
@@ -74,6 +77,7 @@ public class ReportService {
 
         String subject = "[Revisar] Ejercicio · " + (r.language() == null || r.language().isBlank() ? "app" : cut(r.language(), 20))
                 + " · " + (reasons.isEmpty() ? "comentario" : reasons.get(0));
+        save("exercise", userId, null, subject, reasons, comment, rows);
         String html = html("Reporte de un ejercicio", reasons, comment, rows);
         String text = text("Reporte de un ejercicio", reasons, comment, rows);
 
@@ -102,6 +106,7 @@ public class ReportService {
         rows.put("Versión", cut(appVersion, 30));
         rows.put("Fecha", ZonedDateTime.now(ZoneId.of("America/Mexico_City")).format(WHEN));
         String subject = "[Reportar] Perfil · @" + cut(reportedUsername, 40) + " · " + (reasons.isEmpty() ? "comentario" : reasons.get(0));
+        save("profile", userId, reportedId, subject, reasons, comment, rows);
         String html = html("Reporte de un perfil", reasons, comment, rows);
         String text = text("Reporte de un perfil", reasons, comment, rows);
         CompletableFuture.runAsync(() -> {
@@ -114,13 +119,22 @@ public class ReportService {
     }
 
     private void limit(Integer userId) {
-        long now = System.currentTimeMillis();
-        Deque<Long> times = recent.computeIfAbsent(userId, k -> new ArrayDeque<>());
-        synchronized (times) {
-            while (!times.isEmpty() && now - times.peekFirst() > HOUR_MS) times.pollFirst();
-            if (times.size() >= MAX_PER_HOUR)
-                throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Demasiados reportes, inténtalo más tarde");
-            times.addLast(now);
+        limits.check("report", userId);
+    }
+
+    /** Lo guarda para el monitor; si falla (p. ej. falta la tabla) el correo se envía de todos modos. */
+    private void save(String kind, Integer reporterId, Integer reportedId, String subject,
+                      List<String> reasons, String comment, Map<String, String> rows) {
+        try {
+            Map<String, String> details = new LinkedHashMap<>();
+            rows.forEach((k, v) -> { if (v != null && !v.isBlank()) details.put(k, v); });
+            jdbc.update("""
+                    insert into ta_reports (kind, reporter_id, reported_id, subject, reasons, comment, details)
+                    values (?, ?, ?, ?, ?, ?, ?::jsonb)
+                    """, kind, reporterId, reportedId, cut(subject, 200), String.join(" | ", reasons), comment,
+                    JSON.writeValueAsString(details));
+        } catch (Exception e) {
+            log.info("[reportes] no se pudo guardar el reporte de {}: {}", reporterId, e.getMessage());
         }
     }
 

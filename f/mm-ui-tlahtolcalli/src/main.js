@@ -1,4 +1,4 @@
-import { createApp } from 'vue'
+import { createApp, watch } from 'vue'
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import './style.css'
@@ -11,6 +11,7 @@ import { setupPWA } from './pwa.js'
 import { setupOfflineSync } from './offline/sync.js'
 import { setupUiPrefs, setupKeyboardInset } from './data/uiPrefs.js'
 import { setupAnalytics } from './data/analytics.js'
+import { startNotice, stopNotice } from './data/socialNotice.js'
 
 // Despertar el backend antes de que el usuario haga login
 warmUpBackend()
@@ -38,6 +39,9 @@ configureAuth({
         router.push('/login')
     },
 })
+
+// Puntito rojo de Amigos (solicitudes y seguidores nuevos): solo con sesión
+watch(() => authStore.token, (t) => { if (t) startNotice(); else stopNotice() }, { immediate: true })
 
 // Se monta cuando el router resolvió la primera ruta: así el HTML prerenderizado
 // (portada, cómo se usa, novedades, privacidad, términos) se reemplaza sin parpadeo en blanco

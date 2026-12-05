@@ -24,7 +24,7 @@
 
         <Tab :tabs="[
                     { value: 'achievements', label: 'Logros' },
-                    { value: 'friends', label: social?.pendingRequests ? `Amigos (${social.pendingRequests})` : 'Amigos' },
+                    { value: 'friends', label: social?.pendingRequests ? `Amigos (${social.pendingRequests})` : 'Amigos', dot: hasNotice },
                     { value: 'settings', label: 'Ajustes' }
                 ]" v-model="currentTab" />
 
@@ -158,7 +158,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { onAccountRefresh } from '../data/freshness.js';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
@@ -173,6 +173,7 @@ import SocialCounts from '../components/social/SocialCounts.vue';
 import CollaboratorBadge from '../components/social/CollaboratorBadge.vue';
 import FriendsCard from '../components/social/FriendsCard.vue';
 import { profilesApi } from '../api/apiClient.js';
+import { hasNotice, markNoticeSeen, refreshNotice } from '../data/socialNotice.js';
 
 import { getAchievementsWithStatus } from '../data/achievements.js';
 
@@ -189,6 +190,9 @@ function openFriends(tab) {
   friendsTab.value = tab;
   currentTab.value = 'friends';
 }
+// Al abrir Amigos se da por visto el puntito rojo; al entrar a Perfil se revisa si hay algo nuevo
+watch(currentTab, (t) => { if (t === 'friends') markNoticeSeen(); });
+refreshNotice();
 const loading = ref(false);
 const allAchievements = ref([]);  // [{achievement: {...}, earned: bool, earnedAt: date}]
 const selectedAchievement = ref(null);

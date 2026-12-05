@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.tlahtolli.api.security.CurrentUser;
 import com.tlahtolli.api.service.AccountService;
+import com.tlahtolli.api.service.DataExportService;
 import com.tlahtolli.api.service.EmailVerificationService;
 
 /** Cuenta propia. Siempre usa el usuario del token, nunca un id del cliente. */
@@ -22,9 +23,23 @@ public class AccountController {
     private final AccountService account;
     private final EmailVerificationService verification;
 
-    public AccountController(AccountService account, EmailVerificationService verification) {
+    private final DataExportService exports;
+
+    public AccountController(AccountService account, EmailVerificationService verification, DataExportService exports) {
         this.account = account;
         this.verification = verification;
+        this.exports = exports;
+    }
+
+    /** «Descargar mis datos»: JSON con todo lo que guarda la app de la cuenta (como archivo adjunto). */
+    @GetMapping("/export")
+    public ResponseEntity<Map<String, Object>> export() {
+        Map<String, Object> data = exports.export(me());
+        String day = java.time.LocalDate.now().toString();
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment; filename=\"tlahtolcalli-mis-datos-" + day + ".json\"")
+                .header("Cache-Control", "no-store")
+                .body(data);
     }
 
     private Integer me() { return CurrentUser.get().userId(); }

@@ -143,6 +143,8 @@ export const accountApi = {
     cancelEmailChange: safe('account.cancelEmailChange', () => api.delete('/account/email')),
     resendVerification: safe('account.resendVerification', () => api.post('/account/email/resend', {})),
     remove: safe('account.remove', (password) => api.post('/account/delete', { password })),
+    /** «Descargar mis datos»: todo lo que guarda la app de la cuenta (JSON). No se guarda copia sin conexión. */
+    exportData: safe('account.exportData', () => api.get('/account/export', { optional: true })),
 }
 
 export const emailApi = {
@@ -163,6 +165,9 @@ export const profilesApi = {
     removeFollower: safe('profiles.removeFollower', (username) => api.delete(`/profiles/me/followers/${u(username)}`)),
     setPublic: safe('profiles.setPublic', (profilePublic) => api.put('/profiles/me/privacy', { profilePublic })),
     search: safe('profiles.search', (q) => api.get(`/profiles?q=${encodeURIComponent(q)}`)),
+    suggestions: safe('profiles.suggestions', (offset = 0) => api.get(`/profiles/me/suggestions?offset=${offset}`, { optional: true })),
+    notice: safe('profiles.notice', () => api.get('/profiles/me/notice', { optional: true })),
+    noticeSeen: safe('profiles.noticeSeen', () => api.post('/profiles/me/notice/seen', {})),
     block: safe('profiles.block', (username) => api.post(`/profiles/${u(username)}/block`, {})),
     unblock: safe('profiles.unblock', (username) => api.delete(`/profiles/${u(username)}/block`)),
     blocks: safe('profiles.blocks', () => api.get('/profiles/me/blocks')),

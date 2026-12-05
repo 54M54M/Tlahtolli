@@ -28,16 +28,20 @@ import com.tlahtolli.api.util.AppTime;
 public class ProfileService {
 
     static final int PAGE = 30;
-    static final int MAX_FOLLOWS_PER_HOUR = 60;
+    static final int SUGGESTIONS_PAGE = 10;
+    /** Para «estudia tu mismo idioma»: activo en los últimos N días. */
+    static final int ACTIVE_DAYS = 30;
 
     private final JdbcTemplate jdbc;
     private final UserRepository users;
     private final CourseAccess courses;
+    private final RateLimits limits;
 
-    public ProfileService(JdbcTemplate jdbc, UserRepository users, CourseAccess courses) {
+    public ProfileService(JdbcTemplate jdbc, UserRepository users, CourseAccess courses, RateLimits limits) {
         this.jdbc = jdbc;
         this.users = users;
         this.courses = courses;
+        this.limits = limits;
     }
 
     // ── Perfil ───────────────────────────────────────────────────────────────
@@ -110,9 +114,7 @@ public class ProfileService {
         if (blockedEither(viewerId, u.getId())) throw notFound();
         String current = relation(viewerId, u.getId());
         if (!"none".equals(current)) return current;
-        if (count("select count(1) from ta_follows where follower_id = ? and created_at > now() - interval '1 hour'", viewerId)
-                >= MAX_FOLLOWS_PER_HOUR)
-            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Demasiados seguimientos; intenta más tarde");
+        limits.check("follow", viewerId);
         String status = isPublic(u.getId()) ? "accepted" : "pending";
         jdbc.update("""
                 insert into ta_follows (follower_id, followed_id, status) values (?, ?, ?)
@@ -212,27 +214,100 @@ public class ProfileService {
 
     // ── Buscar ───────────────────────────────────────────────────────────────
 
-    private final Map<Integer, long[]> searches = new java.util.concurrent.ConcurrentHashMap<>();
-    static final int MAX_SEARCHES_PER_MINUTE = 30;
-
     /** Por usuario (desde 3 letras; empieza con…); nunca por nombre ni correo. Sin mí ni bloqueados. */
     public List<Map<String, Object>> search(Integer viewerId, String q) {
         String term = q == null ? "" : q.trim().replaceFirst("^@", "");
         if (term.length() < 3) return List.of();
-        long now = System.currentTimeMillis();
-        long[] w = searches.compute(viewerId, (k, v) -> v == null || now - v[0] > 60_000 ? new long[] { now, 0 } : v);
-        synchronized (w) {
-            if (++w[1] > MAX_SEARCHES_PER_MINUTE)
-                throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Demasiadas búsquedas; espera un momento");
-        }
+        limits.check("search", viewerId);
         String like = term.toLowerCase(java.util.Locale.ROOT).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
         List<Integer> ids = jdbc.queryForList("""
                 select id from ta_users
-                 where lower(username) like ? and id <> ?
+                 where lower(username) like ? and id <> ? and suspended_at is null
                  order by (lower(username) = ?) desc, length(username), lower(username)
                  limit 20
                 """, Integer.class, like, viewerId, term.toLowerCase(java.util.Locale.ROOT));
         return render(viewerId, ids);
+    }
+
+    // ── Sugerencias ──────────────────────────────────────────────────────────
+
+    /**
+     * «Personas que quizá conozcas», de 10 en 10:
+     *  1. quien me sigue y yo no sigo («Te sigue»);
+     *  2. amigos de amigos: a quién siguen las personas que sigo, ordenado por cuántas de ellas lo siguen.
+     *     Solo se usan las listas de perfiles públicos (la de un perfil privado no se comparte);
+     *  3. de relleno (o si aún no sigo a nadie): quien estudia mi mismo idioma y estuvo activo hace poco.
+     * Nunca: yo, a quien ya sigo o le pedí seguir, cuentas suspendidas, ni bloqueos en cualquier sentido.
+     * Un perfil privado sí puede salir; el botón dice «Solicitar».
+     * @return { items: [fila + mutual], hasMore }
+     */
+    public Map<String, Object> suggestions(Integer viewerId, int offset) {
+        int from = Math.max(0, Math.min(offset, 200));
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                with mine as (
+                    select followed_id as id from ta_follows where follower_id = ? and status = 'accepted'
+                ), cand as (
+                    select f.follower_id as id, 0 as mutual, 1 as follows_me
+                      from ta_follows f
+                     where f.followed_id = ? and f.status = 'accepted'
+                    union all
+                    select f.followed_id, 1, 0
+                      from ta_follows f
+                      join mine m on m.id = f.follower_id
+                      join ta_users s on s.id = f.follower_id and s.profile_public = true
+                     where f.status = 'accepted'
+                    union all
+                    select u.id, 0, 0
+                      from ta_users u, ta_users me
+                     where me.id = ? and me.current_lang is not null and u.current_lang = me.current_lang
+                       and u.last_study_date >= current_date - ?
+                ), ranked as (
+                    select id, sum(mutual) as mutual, max(follows_me) as follows_me from cand group by id
+                )
+                select r.id, r.mutual
+                  from ranked r
+                  join ta_users u on u.id = r.id
+                 where r.id <> ?
+                   and u.suspended_at is null
+                   and not exists (select 1 from ta_follows x where x.follower_id = ? and x.followed_id = r.id)
+                   and not exists (select 1 from ta_blocks b
+                                    where (b.blocker_id = ? and b.blocked_id = r.id) or (b.blocker_id = r.id and b.blocked_id = ?))
+                 order by r.follows_me desc, r.mutual desc, u.last_study_date desc nulls last, r.id
+                 limit ? offset ?
+                """, viewerId, viewerId, viewerId, ACTIVE_DAYS, viewerId, viewerId, viewerId, viewerId,
+                SUGGESTIONS_PAGE + 1, from);
+        boolean hasMore = rows.size() > SUGGESTIONS_PAGE;
+        List<Map<String, Object>> page = hasMore ? rows.subList(0, SUGGESTIONS_PAGE) : rows;
+        Map<Integer, Integer> mutual = new LinkedHashMap<>();
+        page.forEach(r -> mutual.put(((Number) r.get("id")).intValue(), ((Number) r.get("mutual")).intValue()));
+        List<Map<String, Object>> items = renderWithIds(viewerId, new ArrayList<>(mutual.keySet())).stream()
+                .peek(m -> m.put("mutual", mutual.getOrDefault((Integer) m.remove("id"), 0)))
+                .toList();
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("items", items);
+        out.put("hasMore", hasMore);
+        return out;
+    }
+
+    // ── Avisos (puntito rojo) ────────────────────────────────────────────────
+
+    /** Solicitudes y seguidores nuevos desde la última vez que abrió Amigos. */
+    public Map<String, Object> notice(Integer meId) {
+        Map<String, Object> m = jdbc.queryForMap("""
+                select count(1) filter (where f.status = 'pending')  as requests,
+                       count(1) filter (where f.status = 'accepted') as followers
+                  from ta_follows f
+                  join ta_users me on me.id = f.followed_id
+                  join ta_users u on u.id = f.follower_id and u.suspended_at is null
+                 where f.followed_id = ? and (me.social_seen_at is null or f.created_at > me.social_seen_at)
+                """, meId);
+        int requests = ((Number) m.get("requests")).intValue();
+        int followers = ((Number) m.get("followers")).intValue();
+        return Map.of("requests", requests, "newFollowers", followers, "total", requests + followers);
+    }
+
+    public void seen(Integer meId) {
+        jdbc.update("update ta_users set social_seen_at = now() where id = ?", meId);
     }
 
     // ── Ayudantes ────────────────────────────────────────────────────────────
@@ -252,6 +327,11 @@ public class ProfileService {
 
     /** Filas de usuario (usuario, nivel, bandera, relación conmigo); sin los bloqueados en cualquier sentido. */
     private List<Map<String, Object>> render(Integer viewerId, List<Integer> all) {
+        return renderWithIds(viewerId, all).stream().peek(m -> m.remove("id")).toList();
+    }
+
+    /** Igual que render, pero cada fila conserva su "id" (para unir datos extra antes de quitarlo). */
+    private List<Map<String, Object>> renderWithIds(Integer viewerId, List<Integer> all) {
         java.util.Set<Integer> hidden = new java.util.HashSet<>(jdbc.queryForList("""
                 select blocked_id from ta_blocks where blocker_id = ?
                 union select blocker_id from ta_blocks where blocked_id = ?
@@ -266,11 +346,11 @@ public class ProfileService {
         args.add(viewerId);
         args.addAll(ids);
         Map<Integer, Map<String, Object>> byId = jdbc.query("""
-                select u.id, u.username, u.total_xp, u.user_level, u.current_lang,
+                select u.id, u.username, u.total_xp, u.user_level, u.current_lang, u.profile_public,
                        (select status from ta_follows x where x.follower_id = ? and x.followed_id = u.id) as relation,
                        exists (select 1 from ta_follows y where y.follower_id = u.id and y.followed_id = ? and y.status = 'accepted') as follows_me
                   from ta_users u
-                 where u.id in (%s)
+                 where u.id in (%s) and u.suspended_at is null
                 """.formatted(in), (rs, i) -> {
                     Map<String, Object> m = new LinkedHashMap<>();
                     int id = rs.getInt("id");
@@ -283,10 +363,11 @@ public class ProfileService {
                     String rel = rs.getString("relation");
                     m.put("relation", id == viewerId ? "self" : rel == null ? "none" : rel);
                     m.put("followsMe", rs.getBoolean("follows_me"));
+                    m.put("isPublic", rs.getBoolean("profile_public"));
                     return m;
                 }, args.toArray()).stream().collect(Collectors.toMap(m -> (Integer) m.get("id"), Function.identity()));
-        // En el orden de la lista (más recientes primero); el id no sale al front
-        return ids.stream().map(byId::get).filter(m -> m != null).peek(m -> m.remove("id")).toList();
+        // En el orden de la lista (más recientes primero)
+        return ids.stream().map(byId::get).filter(m -> m != null).toList();
     }
 
     private User viewable(Integer viewerId, String username) {
@@ -299,7 +380,9 @@ public class ProfileService {
 
     private User find(String username) {
         if (username == null || username.isBlank()) throw notFound();
-        return users.findByUsernameIgnoreCase(username.trim()).orElseThrow(ProfileService::notFound);
+        User u = users.findByUsernameIgnoreCase(username.trim()).orElseThrow(ProfileService::notFound);
+        if (u.getSuspendedAt() != null) throw notFound();          // suspendida desde el monitor: para los demás no existe
+        return u;
     }
 
     private boolean isPublic(Integer userId) {
