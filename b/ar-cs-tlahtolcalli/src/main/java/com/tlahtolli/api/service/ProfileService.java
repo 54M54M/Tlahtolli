@@ -90,10 +90,13 @@ public class ProfileService {
         m.put("streak", u.currentStreak(AppTime.today()));
         m.put("bestStreak", count("select coalesce(max(best_streak), 0) from ta_user_stats where user_id = ?", u.getId()));
         m.put("achievements", count("select count(1) from ta_user_achievements where user_id = ?", u.getId()));
-        m.put("courses", jdbc.queryForList("""
+        // Cursos: el idioma que tiene seleccionado (aunque aún no haga lecciones) y los que ya empezó
+        java.util.Set<Integer> ids = new java.util.LinkedHashSet<>();
+        if (u.getCurrentLang() != null) ids.add(u.getCurrentLang());
+        ids.addAll(jdbc.queryForList("""
                 select language_id from ta_user_stats where user_id = ? order by lessons_done desc, language_id
-                """, Integer.class, u.getId()).stream()
-                .map(visible::get).filter(l -> l != null).map(ProfileService::lang).toList());
+                """, Integer.class, u.getId()));
+        m.put("courses", ids.stream().map(visible::get).filter(l -> l != null).map(ProfileService::lang).toList());
         return m;
     }
 

@@ -20,6 +20,8 @@
 - Catálogo de usuarios no permitidos `ct_blocked_words` (`exact` por palabra o `contains`) y `UsernamePolicy`: ignora
   acentos, mayúsculas, números/símbolos tipo leet y letras repetidas. Registro, cambio de usuario y Google responden
   «Ese usuario ya está ocupado». Semilla en `mantenimiento/palabras_bloqueadas.sql`; caché de 5 min.
+- Perfil: `courses` incluye el idioma seleccionado (`current_lang`) aunque no tenga lecciones, primero, y después los
+  idiomas con avance.
 - Monitor: pestaña «Palabras bloqueadas» (`/api/admin/blocked-words`, con los usuarios existentes que ya no
   pasarían el filtro) y, en Usuarios → Acceso, renombrar al usuario y ver seguidores, seguidos y bloqueos.
 

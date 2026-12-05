@@ -7,12 +7,16 @@
         <component :is="icon" :class="compact ? 'w-4 h-4' : 'w-5 h-5'" aria-hidden="true" />
         <span>{{ label }}</span>
     </button>
+    <ConfirmDialog :open="asking" :title="`¿Dejar de seguir a @${username}?`"
+        :message="isPublic ? 'Dejarás de ver su progreso en tu lista de Siguiendo.' : 'Su perfil es privado: para volver a seguirlo tendrá que aceptar tu solicitud.'"
+        confirm-text="Dejar de seguir" danger @confirm="asking = false; run()" @cancel="asking = false" />
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
 import { UserPlus, UserCheck, Clock } from 'lucide-vue-next'
 import { profilesApi } from '../../api/apiClient.js'
+import ConfirmDialog from '../ConfirmDialog.vue'
 
 const props = defineProps({
     username: { type: String, required: true },
@@ -25,6 +29,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['change'])
 const busy = ref(false)
+const asking = ref(false)
 
 const label = computed(() => {
     if (props.relation === 'accepted') return 'Siguiendo'
@@ -39,8 +44,12 @@ const style = computed(() => (props.relation === 'none'
 const aria = computed(() => (props.relation === 'accepted' ? `Dejar de seguir a ${props.username}`
     : props.relation === 'pending' ? `Cancelar solicitud a ${props.username}` : `Seguir a ${props.username}`))
 
-async function toggle() {
-    if (props.relation === 'accepted' && !confirm(`¿Dejar de seguir a @${props.username}?`)) return
+function toggle() {
+    if (props.relation === 'accepted') { asking.value = true; return }
+    run()
+}
+
+async function run() {
     busy.value = true
     try {
         const r = props.relation === 'none'

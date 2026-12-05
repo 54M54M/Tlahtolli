@@ -4,8 +4,8 @@
         <div class="flex items-center justify-between gap-3 mb-3">
             <h3 id="friends-title" class="font-bold">Amigos</h3>
             <div v-if="isMe" class="flex items-center gap-3">
-                <button type="button" class="text-xs font-bold text-gray-300 hover:underline" @click="share">
-                    {{ copied ? '¡Enlace copiado!' : 'Compartir' }}
+                <button type="button" class="inline-flex items-center gap-1 text-xs font-bold text-gray-300 hover:underline" @click="sharing = true">
+                    <QrCode class="w-4 h-4" aria-hidden="true" />Compartir
                 </button>
                 <router-link to="/app/amigos/buscar"
                     class="inline-flex items-center gap-1 text-xs font-bold text-turquesa hover:underline">
@@ -70,12 +70,14 @@
         </ul>
         <button v-if="hasMore && state === 'ok'" type="button" class="w-full mt-2 text-xs font-bold text-turquesa py-2 hover:underline"
             @click="more">Ver más</button>
+        <ShareProfileModal v-if="isMe" :open="sharing" :username="username" @close="sharing = false" />
     </section>
 </template>
 
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { UserPlus } from 'lucide-vue-next'
+import { QrCode, UserPlus } from 'lucide-vue-next'
+import ShareProfileModal from './ShareProfileModal.vue'
 import UserAvatar from '../UserAvatar.vue'
 import FollowButton from './FollowButton.vue'
 import { profilesApi } from '../../api/apiClient.js'
@@ -96,7 +98,6 @@ const rows = ref([])
 const requests = ref([])
 const state = ref('loading')
 const hasMore = ref(false)
-const copied = ref(false)
 
 const emptyText = computed(() => {
     if (tab.value === 'following') return props.isMe ? 'Todavía no sigues a nadie.' : 'Todavía no sigue a nadie.'
@@ -140,13 +141,7 @@ async function reject(r, existing = false) {
     } catch { }
 }
 
-async function share() {
-    const url = `${window.location.origin}/app/u/${encodeURIComponent(props.username)}`
-    try {
-        if (navigator.share) await navigator.share({ title: 'Mi perfil en Tlahtolcalli', url })
-        else { await navigator.clipboard.writeText(url); copied.value = true; setTimeout(() => (copied.value = false), 2000) }
-    } catch { /* canceló */ }
-}
+const sharing = ref(false)
 
 defineExpose({ open: (t) => { tab.value = t } })
 watch(tab, () => load())

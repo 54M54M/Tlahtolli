@@ -1,6 +1,6 @@
 <template>
     <div class="bg-surface-0 text-white pt-4">
-        <Header variant="simple" :title="profile ? profile.username : 'Perfil'" show-back :back-route="backTo" class="pt-6 md:pt-5" />
+        <Header variant="simple" :title="profile ? profile.username : 'Perfil'" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
         <main class="py-1 md:py-2 pb-20 md:pb-8 w-full max-w-xl mx-auto space-y-3 md:space-y-4">
             <p v-if="state === 'loading'" class="text-center text-gray-400 py-16" role="status">Cargando perfil…</p>
@@ -130,7 +130,6 @@ const reporting = ref(false)
 const confirmBlock = ref(false)
 const busy = ref(false)
 
-const backTo = computed(() => (window.history.state?.back ? window.history.state.back : '/app/perfil'))
 const joinYear = computed(() => (profile.value?.joinDate ? String(profile.value.joinDate).slice(0, 4) : '—'))
 
 async function load() {

@@ -8,7 +8,7 @@
 export const CHANGELOG = [
     {
         version: '4.9.0',
-        date: '2026-12-05',
+        date: '2026-12-03',
         title: 'Perfiles y amigos',
         items: [
             { type: 'nuevo', text: 'Perfiles: entra al perfil de otras personas para ver su racha, nivel, XP y cursos. Solo se muestra el usuario; nunca el nombre ni el correo.' },
@@ -19,11 +19,15 @@ export const CHANGELOG = [
             { type: 'nuevo', text: 'Bloquear y reportar desde el menú ⋯ del perfil de otra persona. Quien bloqueas deja de verte y de seguirte; desbloquéalo en Preferencias de aprendizaje.' },
             { type: 'mejora', text: 'Si abres el enlace de un perfil sin haber iniciado sesión, al entrar te lleva a ese perfil.' },
             { type: 'mejora', text: 'El usuario ya no admite espacios: se quitan mientras escribes o pegas.' },
+            { type: 'nuevo', text: 'Compartir tu perfil con código QR y enlace para copiar (Perfil → Amigos → Compartir).' },
+            { type: 'mejora', text: 'En los cursos del perfil sale el idioma que elegiste aunque todavía no hagas lecciones.' },
+            { type: 'correccion', text: 'La flecha de volver entre perfiles y la búsqueda de amigos ya no se queda dando vueltas.' },
+            { type: 'mejora', text: 'Dejar de seguir pide confirmación con el diseño de la app.' },
         ],
     },
     {
         version: '4.8.0',
-        date: '2026-12-03',
+        date: '2026-12-01',
         title: 'Tu racha, a la vista',
         items: [
             { type: 'nuevo', text: 'Página de créditos (Perfil → Ajustes, o al pie de la página): las personas hablantes que dieron y revisaron el material de cada curso.' },

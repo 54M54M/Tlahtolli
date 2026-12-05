@@ -4,11 +4,13 @@
           class="py-3 px-4 text-white w-full fixed top-0 left-0 md:left-[-70px] right-20 z-20 bg-surface-0">
     <div class="max-w-xl mx-auto flex justify-center items-center relative">
       <!-- Botón de regreso opcional (p. ej. Editar perfil → Perfil) -->
-      <router-link v-if="showBack" :to="backRoute" aria-label="Volver"
-                   class="absolute left-0 text-gray-400 hover:text-white transition-colors">
+      <router-link v-if="showBack" :to="backRoute" custom v-slot="{ href, navigate }">
+        <a :href="href" aria-label="Volver" @click="goBack($event, navigate)"
+           class="absolute left-0 text-gray-400 hover:text-white transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
+        </a>
       </router-link>
       <h1 class="text-lg font-bold">{{ title }}</h1>
     </div>
@@ -249,6 +251,11 @@ export default {
       type: Boolean,
       default: false
     },
+    /** Con showBack: regresa en el historial (un solo paso) si se llegó desde la app; si no, va a backRoute. */
+    historyBack: {
+      type: Boolean,
+      default: false
+    },
     progressCurrent: {
       type: Number,
       default: 0
@@ -298,6 +305,15 @@ export default {
   },
 
   methods: {
+    goBack(e, navigate) {
+      // Sin esto, perfil → buscar → perfil hacía push del anterior y la flecha quedaba en bucle
+      if (this.historyBack && window.history.state?.back) {
+        e.preventDefault();
+        this.$router.back();
+        return;
+      }
+      navigate(e);
+    },
     checkScreenSize() {
       this.isMobile = window.innerWidth < 768;
     },

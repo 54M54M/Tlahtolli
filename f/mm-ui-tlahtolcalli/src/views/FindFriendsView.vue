@@ -1,6 +1,6 @@
 <template>
     <div class="bg-surface-0 text-white pt-4">
-        <Header variant="simple" title="Agregar amigos" show-back :back-route="backTo" class="pt-6 md:pt-5" />
+        <Header variant="simple" title="Agregar amigos" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
         <main class="py-1 md:py-2 pb-20 md:pb-8 w-full max-w-xl mx-auto space-y-3">
             <section class="bg-gray-800 rounded-lg p-3 md:p-4">
@@ -45,7 +45,7 @@
 
 <script setup>
 // Buscar personas por nombre de usuario (empieza con…). Nunca por correo ni nombre real.
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Search } from 'lucide-vue-next'
 import Header from '../components/vHeader.vue'
@@ -64,7 +64,6 @@ const errorMsg = ref('')
 let timer = null
 let seq = 0
 
-const backTo = computed(() => (window.history.state?.back ? window.history.state.back : '/app/perfil'))
 
 async function run(value) {
     const t = value.trim().replace(/^@/, '')
