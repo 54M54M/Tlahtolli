@@ -20,6 +20,7 @@ export const CHANGELOG = [
             { type: 'mejora', text: 'Quitar a un seguidor pide confirmación con el diseño de la app.' },
             { type: 'mejora', text: 'Después de reportar un perfil puedes bloquearlo desde el mismo aviso.' },
             { type: 'correccion', text: 'En computadora, el panel de la derecha (racha y estadísticas) vuelve a tener scroll, sin barra visible como en Inicio.' },
+            { type: 'mejora', text: 'Todos los botones con relieve tienen la misma base y el mismo alto, tengan fondo o borde.' },
             { type: 'mejora', text: 'Espaciado parejo en el celular: la misma distancia a los lados, bajo el título y entre tarjetas en Inicio, niveles, Glosario, Estadísticas y Perfil.' },
         ],
     },

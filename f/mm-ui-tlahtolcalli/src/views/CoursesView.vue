@@ -37,14 +37,15 @@
 
                 <p class="text-xs text-gray-400 px-1">
                     Tu idioma actual no se puede quitar: para quitarlo, primero empieza a estudiar otro.
-                    Al quitar un idioma se borra tu avance en él; tu XP, nivel y logros se quedan.
+                    Al quitar un idioma se borra tu avance en él; tu XP, nivel y logros.
                 </p>
                 <p v-if="msg" class="text-sm px-1" :class="msgOk ? 'text-turquesa' : 'text-error'" role="status">{{ msg }}</p>
             </template>
         </main>
 
         <ConfirmDialog :open="!!removing" :title="`¿Quitar ${removing?.name}?`"
-            message="Se borra tu avance en este idioma: unidades, historial de lecciones y días estudiados. Tu XP, nivel y logros se quedan. No se puede deshacer."
+            message="Se borrara tu avance en este idioma: unidades, historial y días estudiados, XP, nivel y logros.
+            Esto no se puede deshacer. ¡Ten cuidado!"
             confirm-text="Quitar" danger @confirm="remove" @cancel="removing = null" />
     </div>
 </template>
