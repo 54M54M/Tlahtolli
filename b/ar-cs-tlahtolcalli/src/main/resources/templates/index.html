@@ -1611,7 +1611,12 @@
         </select>
       </div>
       <div class="form-group"><label>Puntos</label><input type="number" id="ex-pts" value="15" min="0" /></div>
-      <div class="form-group"><label>Personaje</label><input type="text" id="ex-char" placeholder="citlali" /></div>
+      <div class="form-group"><label>Personaje</label><input type="text" id="ex-char" placeholder="citlali" list="ex-char-list" />
+        <datalist id="ex-char-list">
+          <option value="citlali"></option><option value="coltzin"></option><option value="neza"></option>
+          <option value="tonatiuh"></option><option value="xochitl"></option><option value="aquetzalli"></option>
+          <option value="yohualli"></option>
+        </datalist></div>
       <div class="form-group full"><label>Pregunta</label><input type="text" id="ex-question" /></div>
       <div class="form-group full"><label>Respuesta (answer / texto con hueco)</label><input type="text"
                                                                                              id="ex-answer" /></div>

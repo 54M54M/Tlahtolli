@@ -121,7 +121,7 @@ import { splitNote } from '../../data/lessonPlan.js'
 import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/toch.js'
 
 // Cada pregunta con un personaje al azar
-const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl']
+const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl', 'aquetzalli', 'yohualli']
 const tochIntro = toch(TOCH_BIENVENIDA)   // Toch con megáfono
 const tochEnd = toch(TOCH_FINAL)          // Toch celebrando
 const randomCharacter = () => CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]

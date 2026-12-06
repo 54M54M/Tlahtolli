@@ -11,6 +11,7 @@ export const CHANGELOG = [
         date: '2026-12-05',
         title: 'Personas que quizá conozcas',
         items: [
+            { type: 'mejora', text: 'Nuevas ilustraciones de los personajes de los ejercicios, completas y sin recortes.' },
             { type: 'nuevo', text: 'En Agregar amigos salen personas que quizá conozcas: quien te sigue, a quién siguen tus amigos (con cuántos de ellos lo siguen) y quien estudia tu mismo idioma. De 10 en 10.' },
             { type: 'nuevo', text: 'Puntito rojo en Perfil cuando alguien empieza a seguirte o te manda una solicitud; dentro de Perfil se pasa a la pestaña Amigos.' },
             { type: 'nuevo', text: 'Descargar mis datos (Perfil → Editar perfil): un archivo con todo lo que la app guarda de tu cuenta.' },
