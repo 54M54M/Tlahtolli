@@ -8,6 +8,7 @@ Archivos de apoyo que no son código de la app. Nada de esta carpeta se publica 
 | `changelog/backend.md` | Changelog técnico del backend (hasta la v0.0.4) |
 | `changelog/anotaciones.txt` | Notas y changelogs sueltos de abril 2026 (migración a la API) |
 | `despliegue.md` | Manual de despliegue desde cero (Netlify, Render, Neon) |
+| `respaldo-neon.md` | Respaldo de la base de Neon, copia en PostgreSQL local y conexión segura en DBeaver |
 | `frontend/integracion.md` | Guía de integración frontend ↔ backend |
 | `frontend/de-spa-a-pwa.md` | Pendientes para convertir la app en PWA instalable |
 | `frontend/pendientes.md` | Ideas y bugs pendientes |

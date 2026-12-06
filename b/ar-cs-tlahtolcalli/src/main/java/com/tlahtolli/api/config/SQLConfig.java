@@ -45,17 +45,23 @@ public class SQLConfig {
     @Primary
     public DataSource dataSource() {
         HikariConfig cfg = new HikariConfig();
+
         cfg.setJdbcUrl(required("DB_URL"));
         cfg.setUsername(required("DB_USERNAME"));
         cfg.setPassword(required("DB_PASSWORD"));
+
         cfg.setDriverClassName("org.postgresql.Driver");
+
         cfg.setMaximumPoolSize(env.getProperty("DB_POOL_SIZE", Integer.class, 5));
         cfg.setMinimumIdle(env.getProperty("DB_MIN_IDLE", Integer.class, 0));
+
         cfg.setConnectionTimeout(30_000);   // Neon puede tardar en despertar
         cfg.setIdleTimeout(Math.max(10_000L, env.getProperty("DB_IDLE_TIMEOUT_MS", Long.class, 60_000L)));
         cfg.setMaxLifetime(1_500_000);
         cfg.setKeepaliveTime(0);            // sin "pings" a conexiones inactivas: despertarían a Neon
+
         cfg.setPoolName("tlahtolcalli-pool");
+
         return new HikariDataSource(cfg);
     }
 
