@@ -8,7 +8,7 @@
 export const CHANGELOG = [
     {
         version: '4.10.0',
-        date: '2026-12-05',
+        date: '2026-12-06',
         title: 'Personas que quizá conozcas',
         items: [
             { type: 'nuevo', text: '«No puedo escribir ahora» en los ejercicios de escribir: los salta durante 15 minutos sin contar como error ni gastar energía. Útil en computadora, donde los macrones cuestan.' },
