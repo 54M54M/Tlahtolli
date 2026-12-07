@@ -476,10 +476,10 @@ export default {
                 const n = this.matchMistakes;
                 if (n === 0) {
                     const titles = ['¡Buen trabajo!', '¡Excelente!', '¡Muy bien!', '¡Lo hiciste perfecto!'];
-                    this.showFeedback(titles[Math.floor(Math.random() * titles.length)], 'Encontraste todos los pares sin errores.');
+                    this.showFeedback(titles[Math.floor(Math.random() * titles.length)], '¡Que buen ojo!');
                 } else {
                     this.showFeedback('¡Lo lograste!',
-                        `Encontraste todos los pares con ${n} ${n === 1 ? 'error' : 'errores'}. Los repasarás al final de la lección.`);
+                        `Equivocarse también es parte de aprender. ¡Sigue así!`);
                 }
             } else if (this.isAnswerCorrect) {
                 this.showFeedback('¡Buen trabajo!',
