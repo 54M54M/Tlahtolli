@@ -121,6 +121,11 @@
                         <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
                             md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
                             :class="{ 'md:hidden': showFeedbackModal }">
+                            <!-- «No puedo escribir ahora»: salta este y los de escribir por 15 min (src/data/typingPause.js) -->
+                            <button v-if="currentExercise.type === 'fill-blank' && !showResult" type="button" @click="skipTyping"
+                                class="tl-flat w-full mb-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
+                                No puedo escribir ahora
+                            </button>
                             <button @click="verifyAnswer" :disabled="(currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
                                 (currentExercise.type === 'fill-blank' && !textAnswer) ||
                                 (currentExercise.type === 'word-bank' && !wordBankSel.length)"
@@ -135,7 +140,7 @@
 
                     <!-- Mensaje de finalización - DISEÑO QUICKLEVEL -->
                     <CompletionMessage v-if="currentQuestion > quickExercises.length" title="¡Nivel Rápido Completado!"
-                        :back-route="`/app/nivel/${levelId}`" :show-stats="true"
+                        :back-route="afterQuickRoute" :show-stats="true"
                         :correct-answers-count="correctAnswersCount" :total-exercises="totalExercises"
                         :performance="performance" :lesson-time="lessonTime" :show-unlock-section="true"
                         :unlocked-next-level-unit="unlockedNextLevelUnit" :next-level-id="nextLevelId" :next-level-num="nextLevelNum"
@@ -168,6 +173,7 @@ import ProcessedText from '../../components/ProcessedText.vue';
 import ExerciseImage from '../../components/ExerciseImage.vue';
 import CompletionMessage from '../../components/CompletionMessage.vue';
 import { leaveTo } from '../../router/leave.js';
+import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '../../data/typingPause.js';
 import WordBank from '../../components/WordBank.vue';
 import { checkWordBank, completeChoices, vocabList, splitNote } from '../../data/lessonPlan.js';
 
@@ -212,7 +218,9 @@ export default {
             feedbackMessage: '',
             correctAnswersCount: 0,
             completedExercises: 0,
+            typingNotice: '',
             unlockedNextLevelUnit: false,
+            nextLevelOpen: false,     // el siguiente nivel quedó (o ya estaba) desbloqueado
             pendingSync: false,
             nextLevelId: null,
             nextLevelNum: null,
@@ -244,6 +252,10 @@ export default {
         totalExercises() {
             return this.quickExercises.length;
         },
+        /** Al terminar: al nivel que se desbloqueó; si no se abrió (o sin conexión), de vuelta a este nivel. */
+        afterQuickRoute() {
+            return this.nextLevelOpen && this.nextLevelId ? `/app/nivel/${this.nextLevelId}` : `/app/nivel/${this.levelId}`;
+        },
         currentLevelVocabulary() {
             return this.levelVocabulary;
         },
@@ -261,6 +273,7 @@ export default {
         this.lessonStartTime = Date.now();
         this.lessonInProgress = true;
         this.startEnergyMonitoring();
+        this.skipPausedTyping();
     },
 
     beforeUnmount() {
@@ -386,6 +399,31 @@ export default {
             if (this.currentQuestion > this.quickExercises.length) {
                 this.completeQuickLevel();
                 this.lessonInProgress = false;
+                return;
+            }
+            this.skipPausedTyping();
+        },
+
+        /** «No puedo escribir ahora»: no cuenta como error ni gasta energía; sale del total del nivel. */
+        skipTyping() {
+            pauseTyping();
+            this.typingNotice = `Listo: saltaremos los ejercicios de escribir durante ${TYPING_PAUSE_MIN} minutos.`;
+            clearTimeout(this.typingNoticeTimer);
+            this.typingNoticeTimer = setTimeout(() => { this.typingNotice = ''; }, 5000);
+            this.dropCurrentExercise();
+            this.skipPausedTyping();
+        },
+        dropCurrentExercise() {
+            this.quickExercises.splice(this.currentQuestion - 1, 1);
+            this.textAnswer = '';
+            if (this.currentQuestion > this.quickExercises.length) {
+                this.completeQuickLevel();
+                this.lessonInProgress = false;
+            }
+        },
+        skipPausedTyping() {
+            while (this.lessonInProgress && typingPaused() && isTypingExercise(this.currentExercise)) {
+                this.dropCurrentExercise();
             }
         },
 
@@ -429,6 +467,7 @@ export default {
                 this.nextLevelId = nextLevel?.id || null;
                 this.nextLevelNum = nextLevel?.levelNum || null;
                 this.unlockedNextLevelUnit = result?.nextLevelUnlocked === true;
+                this.nextLevelOpen = !!nextLevel && !nextLevel.locked;
             } catch (err) {
                 console.error('[QuickLevelView] completeQuickLevel:', err);
             }

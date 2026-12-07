@@ -202,9 +202,12 @@ export default {
     },
     methods: {
       pendingCount,
-        /** Tras EXP, aciertos y tiempo: la racha; si no hay datos de racha, salir. */
+        /**
+         * Tras EXP, aciertos y tiempo: la racha, solo si esta lección la encendió hoy (lit).
+         * Si ya estaba encendida no se vuelve a mostrar hasta que haga falta encenderla otra vez (otro día).
+         */
         next() {
-            if (this.step === 'results' && this.streak) {
+            if (this.step === 'results' && this.streak?.lit) {
                 this.step = 'streak';
                 window.scrollTo?.({ top: 0 });
                 document.getElementById('app')?.scrollTo?.({ top: 0 });

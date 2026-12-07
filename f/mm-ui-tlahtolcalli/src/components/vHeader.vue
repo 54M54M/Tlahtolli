@@ -17,11 +17,17 @@
   </header>
 
   <!-- HomeView header -->
+  <!-- Se queda pegado arriba al hacer scroll (sticky dentro de #app) y se vuelve tarjeta para no perder
+       idioma y energía. Mismo diseño que el encabezado de los niveles: tarjeta bg-surface-2 flotando, sin franja
+       opaca detrás, así las cards pasan completas por debajo.
+       El alto no cambia al pegarse (py-[7px] + borde de 1px = 8px): así nada brinca. -->
   <div v-else-if="variant === 'homeview'"
-       class="py-3 text-white w-full z-20">
+       class="sticky top-0 py-1 text-white w-full z-30">
     <!-- Tres columnas: los lados (1fr) miden lo mismo, así el título queda centrado aunque el botón de idioma
          y el de energía tengan anchos distintos; en pantallas angostas el título pasa a dos líneas en vez de empujar la energía -->
-    <div class="md:max-w-xl mx-auto grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2">
+    <div class="md:max-w-xl md:mx-auto">
+    <div class="grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 px-3 py-[7px] rounded-xl border transition-all duration-200"
+         :class="stuck ? 'mx-0 bg-surface-2 border-line shadow-lg shadow-black/40' : '-mx-3 bg-transparent border-transparent'">
       <!-- Izquierda - Botón para cambiar idioma -->
       <div class="justify-self-start">
         <div class="flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-300 hover:scale-105 cursor-pointer"
@@ -35,7 +41,9 @@
 
       <!-- Centro -->
       <div class="min-w-0 text-center">
-        <h1 class="text-base min-[420px]:text-lg md:text-xl font-semibold leading-tight [text-wrap:balance]">{{ title }}</h1>
+        <!-- Pegado (tarjeta) el título baja un punto para no pasar a dos líneas en celulares angostos -->
+        <h1 class="font-semibold leading-tight [text-wrap:balance] transition-[font-size] duration-200"
+            :class="stuck ? 'text-sm min-[420px]:text-base md:text-lg' : 'text-base min-[420px]:text-lg md:text-xl'">{{ title }}</h1>
       </div>
 
       <!-- Derecha -->
@@ -57,12 +65,15 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
 
   <!-- Niveles views -->
+  <!-- Flota sobre las unidades igual que el de Inicio: sin franja opaca, las cards pasan completas por debajo.
+       El contenedor no recibe clics (pointer-events-none) para no tapar las cards en el margen de arriba. -->
   <div v-else-if="variant === 'levels'"
-       :class="['text-white w-full fixed top-0 left-0 md:left-[-70px] right-0 z-10 bg-surface-0 pt-4 pl-4 pr-4 pb-0']">
-    <div class="md:max-w-xl mx-auto bg-surface-2 rounded-xl px-4 py-3">
+       :class="['text-white w-full fixed top-0 left-0 md:left-[-70px] right-0 z-30 pt-4 pl-4 pr-4 pb-0 pointer-events-none']">
+    <div class="md:max-w-xl mx-auto bg-surface-2 rounded-xl px-4 py-3 border border-line shadow-lg shadow-black/40 pointer-events-auto">
 
       <div class="flex justify-between items-center">
 
@@ -282,6 +293,7 @@ export default {
       showLanguageModal: false,
       showRecoveryAnimation: false,
       recoveryTimer: null,
+      stuck: false,     // encabezado de Inicio pegado arriba (tarjeta)
     };
   },
 
@@ -337,6 +349,11 @@ export default {
     },
 
     // Recibe el objeto idioma completo desde VariantSelection (con icon/emoji de la BD)
+    /** Encabezado de Inicio: tarjeta en cuanto la página baja un poco */
+    onScroll() {
+      this.stuck = (this.scroller?.scrollTop || 0) > 8;
+    },
+
     async onLanguageSelected(langObj) {
       this.showLanguageModal = false;
       // El store ya fue actualizado por VariantSelection (setLanguage).
@@ -348,6 +365,12 @@ export default {
   mounted() {
     this.checkScreenSize();
     window.addEventListener('resize', this.checkScreenSize);
+    if (this.variant === 'homeview') {
+      // La página se desplaza dentro de #app (html y body no tienen scroll)
+      this.scroller = document.getElementById('app');
+      this.scroller?.addEventListener('scroll', this.onScroll, { passive: true });
+      this.onScroll();
+    }
 
     this.recoveryTimer = setInterval(() => {
       if (this.energyStore.currentEnergy < this.energyStore.maxEnergy) {
@@ -358,6 +381,7 @@ export default {
 
   beforeUnmount() {
     window.removeEventListener('resize', this.checkScreenSize);
+    this.scroller?.removeEventListener('scroll', this.onScroll);
     if (this.recoveryTimer) {
       clearInterval(this.recoveryTimer);
     }

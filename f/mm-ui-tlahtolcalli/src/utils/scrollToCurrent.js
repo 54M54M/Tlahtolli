@@ -15,10 +15,13 @@ function scrollerOf(el) {
     return document.getElementById('app') || document.scrollingElement
 }
 
-/** No se mueve si se regresó con "atrás" (se queda donde estaba) ni si la card ya se ve completa. */
+/**
+ * No se mueve si la card ya se ve completa.
+ * También baja al regresar con "atrás": salir de una lección usa router.back() (src/router/leave.js) y el
+ * router deja el scroll en 0 al cambiar de ruta, así que antes se quedaba hasta arriba en vez de en tu unidad.
+ */
 export async function scrollToCurrent(root = document) {
     if (typeof window === 'undefined') return
-    if (window.history.state?.forward) return
     await nextTick()
     requestAnimationFrame(() => {
         const el = root.querySelector?.('[data-current]')

@@ -11,7 +11,13 @@ export const CHANGELOG = [
         date: '2026-12-05',
         title: 'Personas que quizá conozcas',
         items: [
+            { type: 'nuevo', text: '«No puedo escribir ahora» en los ejercicios de escribir: los salta durante 15 minutos sin contar como error ni gastar energía. Útil en computadora, donde los macrones cuestan.' },
             { type: 'mejora', text: 'Nuevas ilustraciones de los personajes de los ejercicios, completas y sin recortes.' },
+            { type: 'mejora', text: 'Al terminar «Selecciona los pares» aparece un mensaje de ánimo antes de seguir.' },
+            { type: 'correccion', text: 'La pantalla de racha solo aparece en la lección que la enciende ese día.' },
+            { type: 'mejora', text: 'Al pasar un nivel rápido te lleva directo al nivel que desbloqueaste.' },
+            { type: 'mejora', text: 'En Inicio, el idioma y la energía se quedan arriba al bajar; en Inicio y en cada nivel el encabezado flota y las tarjetas pasan completas por detrás.' },
+            { type: 'correccion', text: 'Al salir de una lección (al terminarla, sin energía o al cerrarla) vuelves al nivel con la vista en la unidad en la que vas.' },
             { type: 'nuevo', text: 'En Agregar amigos salen personas que quizá conozcas: quien te sigue, a quién siguen tus amigos (con cuántos de ellos lo siguen) y quien estudia tu mismo idioma. De 10 en 10.' },
             { type: 'nuevo', text: 'Puntito rojo en Perfil cuando alguien empieza a seguirte o te manda una solicitud; dentro de Perfil se pasa a la pestaña Amigos.' },
             { type: 'nuevo', text: 'Descargar mis datos (Perfil → Editar perfil): un archivo con todo lo que la app guarda de tu cuenta.' },

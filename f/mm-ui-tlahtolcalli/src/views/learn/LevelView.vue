@@ -1,5 +1,5 @@
 <template>
-    <div class="md:mt-[70px] mt-[54px] md:mb-[-15px]">
+    <div class="md:mt-[70px] mt-[56px] md:mb-[-15px]">
 
         <!-- Loading -->
         <div v-if="loading" class="space-y-4">

@@ -144,6 +144,11 @@
                         <div v-if="currentExercise.type !== 'match'" class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
                             md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
                             :class="{ 'md:hidden': showFeedbackModal }">
+                            <!-- «No puedo escribir ahora»: salta este y los de escribir por 15 min (src/data/typingPause.js) -->
+                            <button v-if="currentExercise.type === 'fill-blank' && !showResult" type="button" @click="skipTyping"
+                                class="tl-flat w-full mb-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
+                                No puedo escribir ahora
+                            </button>
                             <button @click="verifyAnswer" :disabled="isVerifying || (currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
                                 (currentExercise.type === 'fill-blank' && !textAnswer) ||
                                 (currentExercise.type === 'word-bank' && !wordBankSel.length)"
@@ -153,7 +158,7 @@
                         </div>
 
                         <FeedbackModal :show="showFeedbackModal" :title="feedbackTitle" :message="feedbackMessage"
-                            :is-correct="isAnswerCorrect" :report-context="reportContext" @continue="continueFromModal" />
+                            :is-correct="isAnswerCorrect || currentExercise.type === 'match'" :report-context="reportContext" @continue="continueFromModal" />
                     </Card>
                 </div>
             </div>
@@ -190,6 +195,7 @@ import PronunciationTooltip from '../../components/PronunciationTooltip.vue';
 import ExerciseImage from '../../components/ExerciseImage.vue';
 import CompletionMessage from '../../components/CompletionMessage.vue';
 import { leaveTo } from '../../router/leave.js';
+import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '../../data/typingPause.js';
 import WordBank from '../../components/WordBank.vue';
 import MatchPairs from '../../components/MatchPairs.vue';
 import { buildLessonPlan, mistakeRetry, checkWordBank, BADGE, splitNote } from '../../data/lessonPlan.js';
@@ -260,6 +266,7 @@ export default {
             // Secuencia (lessonPlan.js): cuántos pasos tenía el plan (sin repeticiones de errores),
             // aciertos al primer intento y XP de los ejercicios de la base
             plannedCount: 0,
+            typingNotice: '',
             firstTryCorrect: 0,
             authoredPoints: 0,
         };
@@ -373,6 +380,34 @@ export default {
             this.lessonInProgress = true;
             this.lessonStartTime = Date.now();
             this.startEnergyMonitoring();
+            this.skipPausedTyping();
+        },
+
+        /** «No puedo escribir ahora»: no cuenta como error ni gasta energía; sale del desempeño de la lección. */
+        skipTyping() {
+            pauseTyping();
+            this.typingNotice = `Listo: saltaremos los ejercicios de escribir durante ${TYPING_PAUSE_MIN} minutos.`;
+            clearTimeout(this.typingNoticeTimer);
+            this.typingNoticeTimer = setTimeout(() => { this.typingNotice = ''; }, 5000);
+            this.dropCurrentExercise();
+            this.skipPausedTyping();
+        },
+        /** Quita el ejercicio actual sin calificarlo (el siguiente ocupa su lugar). */
+        dropCurrentExercise() {
+            const ex = this.currentExercise;
+            if (!ex.isRetry) this.plannedCount = Math.max(0, this.plannedCount - 1);
+            this.currentExercises.splice(this.currentQuestion - 1, 1);
+            this.textAnswer = '';
+            if (this.currentQuestion > this.currentExercises.length) {
+                this.completeCurrentUnit();
+                this.lessonInProgress = false;
+            }
+        },
+        /** Con la pausa activa, los de escribir se saltan solos. */
+        skipPausedTyping() {
+            while (this.lessonInProgress && typingPaused() && isTypingExercise(this.currentExercise)) {
+                this.dropCurrentExercise();
+            }
         },
 
         selectAnswer(index) {
@@ -437,7 +472,15 @@ export default {
 
             const streakBonus = energyResult.streak >= 3 ? '' : '';
             if (this.currentExercise.type === 'match') {
-                // Sin cuadro de resultado: los pares ya se revisaron uno por uno
+                // Al terminar los pares: mensaje de ánimo (los pares ya se revisaron uno por uno)
+                const n = this.matchMistakes;
+                if (n === 0) {
+                    const titles = ['¡Buen trabajo!', '¡Excelente!', '¡Muy bien!', '¡Lo hiciste perfecto!'];
+                    this.showFeedback(titles[Math.floor(Math.random() * titles.length)], 'Encontraste todos los pares sin errores.');
+                } else {
+                    this.showFeedback('¡Lo lograste!',
+                        `Encontraste todos los pares con ${n} ${n === 1 ? 'error' : 'errores'}. Los repasarás al final de la lección.`);
+                }
             } else if (this.isAnswerCorrect) {
                 this.showFeedback('¡Buen trabajo!',
                     (this.currentExercise.explanation || 'Respuesta correcta.') + streakBonus);
@@ -452,7 +495,7 @@ export default {
             this.isVerifying = false;
         },
 
-        /** Terminó "Selecciona los pares": se califica (errores → se repite al final) y pasa al siguiente solo. */
+        /** Terminó "Selecciona los pares": se califica (errores → se repite al final) y muestra el mensaje; «Entendido» avanza. */
         async onMatchDone(mistakes) {
             this.matchMistakes = mistakes;
             await this.verifyAnswer();
@@ -472,7 +515,9 @@ export default {
             if (this.currentQuestion > this.currentExercises.length) {
                 this.completeCurrentUnit();
                 this.lessonInProgress = false;
+                return;
             }
+            this.skipPausedTyping();
         },
 
         async completeCurrentUnit() {
