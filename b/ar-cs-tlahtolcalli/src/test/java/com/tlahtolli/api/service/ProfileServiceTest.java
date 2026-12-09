@@ -6,6 +6,8 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.Instant;
@@ -24,6 +26,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.tlahtolli.api.entity.User;
+import com.tlahtolli.api.push.FollowNotifier;
 import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.support.FakeJdbc;
 
@@ -35,6 +38,7 @@ class ProfileServiceTest {
     private FakeJdbc jdbc;
     private UserRepository users;
     private AppSettings settings;
+    private FollowNotifier notifier;
     private ProfileService service;
     /** Pares bloqueador→bloqueado */
     private final Set<String> blocks = new HashSet<>();
@@ -47,7 +51,8 @@ class ProfileServiceTest {
         when(courses.visibleLanguages()).thenReturn(List.of());
         settings = mock(AppSettings.class);
         when(settings.getInt(anyString(), anyInt())).thenAnswer(inv -> inv.getArgument(1));
-        service = new ProfileService(jdbc, users, courses, new RateLimits(settings));
+        notifier = mock(FollowNotifier.class);
+        service = new ProfileService(jdbc, users, courses, new RateLimits(settings), notifier);
 
         blocks.clear();
         jdbc.on("from ta_blocks where blocker_id = ? and blocked_id = ?",
@@ -60,6 +65,7 @@ class ProfileServiceTest {
         u.setId(id);
         u.setUsername(name);
         when(users.findByUsernameIgnoreCase(name)).thenReturn(Optional.of(u));
+        when(users.findById(id)).thenReturn(Optional.of(u));
         return u;
     }
 
@@ -82,6 +88,7 @@ class ProfileServiceTest {
             assertThat(service.follow(ME, "nftl")).isEqualTo("accepted");
             assertThat(jdbc.calls("insert into ta_follows")).singleElement()
                     .satisfies(c -> assertThat(c.args()).containsExactly(ME, 2, "accepted"));
+            verify(notifier).followed(2, ME, "me", FollowNotifier.Kind.FOLLOW);
         }
 
         @Test
@@ -90,6 +97,24 @@ class ProfileServiceTest {
             user(3, "priv");
             privateProfile(3);
             assertThat(service.follow(ME, "priv")).isEqualTo("pending");
+            verify(notifier).followed(3, ME, "me", FollowNotifier.Kind.REQUEST);
+        }
+
+        @Test
+        @DisplayName("si no se insertó nada (ya existía) no avisa")
+        void noInsertNoNotice() {
+            user(2, "nftl");
+            jdbc.on("insert into ta_follows", 0);
+            service.follow(ME, "nftl");
+            verify(notifier, never()).followed(anyInt(), anyInt(), anyString(), org.mockito.ArgumentMatchers.any());
+        }
+
+        @Test
+        @DisplayName("dejar de seguir quita a la persona del aviso pendiente")
+        void unfollowCancels() {
+            user(2, "nftl");
+            service.unfollow(ME, "nftl");
+            verify(notifier).cancelled(2, ME);
         }
 
         @Test

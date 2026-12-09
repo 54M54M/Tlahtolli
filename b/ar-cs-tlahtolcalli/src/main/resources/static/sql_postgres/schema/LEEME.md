@@ -21,6 +21,7 @@ Todos se pueden volver a ejecutar: el esquema solo crea lo que falta y cada curs
 | `mantenimiento/publicar_curso.sql` | Publicar un curso, dar rol `tester` o limitar a un tester a ciertos cursos en pruebas |
 | `mantenimiento/borrar_curso.sql` | Quitar un idioma completo |
 | `mantenimiento/reiniciar_bd.sql` | Borrar todo y empezar de cero |
+| `mantenimiento/personajes_ejercicios.sql` | Repartir los 7 personajes en los ejercicios que ya existen (mismo orden que los scripts de cada curso) |
 
 ## Cambios de estructura a partir de ahora
 

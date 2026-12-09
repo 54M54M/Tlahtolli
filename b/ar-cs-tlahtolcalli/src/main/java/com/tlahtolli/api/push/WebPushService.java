@@ -5,6 +5,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 
 import org.slf4j.Logger;
@@ -12,7 +13,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * Manda Web Push sin contenido (el service worker muestra un texto fijo). Se activa solo si existen
+ * Manda Web Push. El recordatorio va sin contenido (el service worker elige el texto por la hora); los avisos de
+ * seguidores llevan título y texto cifrados (WebPushCrypto, RFC 8291). Se activa solo si existen
  * VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY; sin ellas la app sigue igual y el front oculta el recordatorio.
  */
 @Service
@@ -62,17 +64,48 @@ public class WebPushService {
         }
     }
 
+    /** Recordatorio diario: sin contenido. */
     public Result send(String endpoint) {
         if (signer == null || !validEndpoint(endpoint)) return Result.FAILED;
+        HttpRequest req = HttpRequest.newBuilder(URI.create(endpoint))
+                .timeout(Duration.ofSeconds(15))
+                .header("Authorization", signer.authorization(endpoint, Instant.now()))
+                .header("TTL", String.valueOf(6 * 3600))   // si el teléfono está apagado, hasta 6 h
+                .header("Urgency", "normal")
+                .header("Topic", "recordatorio")            // uno nuevo reemplaza al pendiente
+                .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
+        return post(req, endpoint);
+    }
+
+    /**
+     * Aviso con contenido (JSON que lee sw-push.js), cifrado para esa suscripción.
+     * topic: los avisos pendientes con el mismo topic se reemplazan (máx. 32 caracteres base64url).
+     */
+    public Result send(String endpoint, String p256dh, String auth, String topic, String json, int ttlSeconds) {
+        if (signer == null || !validEndpoint(endpoint)) return Result.FAILED;
+        byte[] body;
         try {
-            HttpRequest req = HttpRequest.newBuilder(URI.create(endpoint))
-                    .timeout(Duration.ofSeconds(15))
-                    .header("Authorization", signer.authorization(endpoint, Instant.now()))
-                    .header("TTL", String.valueOf(6 * 3600))   // si el teléfono está apagado, hasta 6 h
-                    .header("Urgency", "normal")
-                    .header("Topic", "recordatorio")            // uno nuevo reemplaza al pendiente
-                    .POST(HttpRequest.BodyPublishers.noBody())
-                    .build();
+            body = WebPushCrypto.encrypt(json.getBytes(StandardCharsets.UTF_8), p256dh, auth);
+        } catch (Exception e) {
+            log.warn("No se pudo cifrar el aviso (llaves de la suscripción inválidas): {}", e.getMessage());
+            return Result.FAILED;
+        }
+        HttpRequest req = HttpRequest.newBuilder(URI.create(endpoint))
+                .timeout(Duration.ofSeconds(15))
+                .header("Authorization", signer.authorization(endpoint, Instant.now()))
+                .header("TTL", String.valueOf(ttlSeconds))
+                .header("Urgency", "normal")
+                .header("Topic", topic)
+                .header("Content-Encoding", "aes128gcm")
+                .header("Content-Type", "application/octet-stream")
+                .POST(HttpRequest.BodyPublishers.ofByteArray(body))
+                .build();
+        return post(req, endpoint);
+    }
+
+    private Result post(HttpRequest req, String endpoint) {
+        try {
             int code = http.send(req, HttpResponse.BodyHandlers.discarding()).statusCode();
             if (code == 404 || code == 410) return Result.GONE;
             if (code >= 200 && code < 300) return Result.SENT;

@@ -7,8 +7,18 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.12.0',
+        date: '2026-12-09',
+        title: 'Avisos de seguidores',
+        items: [
+            { type: 'nuevo', text: 'Aviso en el teléfono cuando alguien empieza a seguirte o te manda una solicitud, aunque la app esté cerrada (si activaste los recordatorios). Si te siguen varias personas seguidas llega un solo aviso, y nunca entre las 10 de la noche y las 7 de la mañana.' },
+            { type: 'mejora', text: 'Al tocar el aviso se abre Perfil → Amigos en Seguidores o Solicitudes. Si estás a media lección, no te saca de ella.' },
+            { type: 'mejora', text: 'Aquetzalli y Yohualli aparecen en los ejercicios junto a los demás personajes.' },
+        ],
+    },
+    {
         version: '4.10.0',
-        date: '2026-12-06',
+        date: '2026-12-05',
         title: 'Personas que quizá conozcas',
         items: [
             { type: 'nuevo', text: '«No puedo escribir ahora» en los ejercicios de escribir: los salta durante 15 minutos sin contar como error ni gastar energía. Útil en computadora, donde los macrones cuestan.' },

@@ -22,7 +22,7 @@ import java.util.Base64;
  * Firma VAPID (RFC 8292) para Web Push, solo con el JDK: JWT ES256 en el encabezado Authorization.
  * Las llaves son las de `npx web-push generate-vapid-keys` (base64url):
  *   pública 65 bytes (punto sin comprimir, empieza con 0x04) · privada 32 bytes.
- * Los recordatorios se mandan sin contenido, así que no hace falta cifrar nada (RFC 8291).
+ * El contenido de los avisos que lo llevan se cifra aparte (WebPushCrypto, RFC 8291).
  */
 public final class VapidSigner {
 

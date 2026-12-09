@@ -160,7 +160,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { onAccountRefresh } from '../data/freshness.js';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import { VERSION_LABEL as appVersion } from '../version.js';
 
@@ -193,6 +193,10 @@ function openFriends(tab) {
 // Al abrir Amigos se da por visto el puntito rojo; al entrar a Perfil se revisa si hay algo nuevo
 watch(currentTab, (t) => { if (t === 'friends') markNoticeSeen(); });
 refreshNotice();
+// /app/perfil?amigos=seguidores|solicitudes (desde un aviso push): abre Amigos en esa pestaña
+const route = useRoute();
+const FRIENDS_QUERY = { seguidores: 'followers', solicitudes: 'requests', siguiendo: 'following' };
+watch(() => route.query.amigos, (q) => { if (FRIENDS_QUERY[q]) openFriends(FRIENDS_QUERY[q]); }, { immediate: true });
 const loading = ref(false);
 const allAchievements = ref([]);  // [{achievement: {...}, earned: bool, earnedAt: date}]
 const selectedAchievement = ref(null);

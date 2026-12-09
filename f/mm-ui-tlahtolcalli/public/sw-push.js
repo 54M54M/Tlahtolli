@@ -1,5 +1,7 @@
-// Recordatorio diario (Web Push). Lo carga el service worker de Workbox (vite.config.js → importScripts).
-// El servidor manda el aviso sin contenido: el texto vive aquí.
+// Web Push. Lo carga el service worker de Workbox (vite.config.js → importScripts).
+// · Recordatorio diario: llega sin contenido y el texto vive aquí.
+// · Seguidores («hernan empezó a seguirte», «hernan quiere seguirte»): llega con título, texto, tag y url
+//   (cifrados por el servidor; el navegador los descifra antes de este evento).
 // Hasta 3 al día (9, 15 y 20 h): texto y conejo cambian con la hora local del teléfono.
 // Mañana: conejo con lupa (curioso) · tarde: cualquiera · noche: con megáfono (último aviso).
 const BUNNIES = {
@@ -14,7 +16,29 @@ function reminder(hour = new Date().getHours()) {
     return { body: 'Último aviso de hoy: haz una lección antes de que se apague tu racha.', icon: pick(BUNNIES.megafono) }
 }
 
+// Contenido del aviso, si trae (JSON); si no, es el recordatorio
+function payload(event) {
+    try {
+        const d = event.data && event.data.json()
+        return d && d.body ? d : null
+    } catch {
+        return null
+    }
+}
+
 self.addEventListener('push', (event) => {
+    const msg = payload(event)
+    if (msg) {
+        event.waitUntil(self.registration.showNotification(msg.title || 'Tlahtolcalli', {
+            body: msg.body,
+            icon: pick(BUNNIES.lupa),
+            badge: '/favicon-96x96.png',
+            tag: msg.tag || 'seguidores',   // uno nuevo del mismo tipo reemplaza al anterior
+            renotify: true,
+            data: { url: msg.url || '/app' },
+        }))
+        return
+    }
     const { body, icon } = reminder()
     // De paso busca versión nueva de la app: si la hay, se descarga ahora y, como la app está cerrada,
     // queda instalada sin esperar al aviso de «Nueva versión». Si falla no pasa nada.
@@ -37,7 +61,9 @@ self.addEventListener('notificationclick', (event) => {
         const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
         for (const w of wins) {
             if (new URL(w.url).origin === self.location.origin && 'focus' in w) {
-                await w.focus()   // sin navegar: puede estar a media lección
+                await w.focus()
+                // Sin navegar a la fuerza (puede estar a media lección): la app decide (main.js, 'tl:open')
+                if (url !== '/app') w.postMessage({ type: 'tl:open', url })
                 return
             }
         }

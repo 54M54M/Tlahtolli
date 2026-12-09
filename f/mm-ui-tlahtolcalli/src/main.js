@@ -56,3 +56,14 @@ setupKeyboardInset()
 
 // Service worker: la app abre al instante, funciona instalada y avisa cuando hay versión nueva
 setupPWA()
+
+// Al tocar un aviso de seguidores con la app abierta: lleva a Amigos, salvo a media lección
+const BUSY_ROUTES = ['Leccion', 'NivelRapido', 'Bienvenida']
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', (e) => {
+        const d = e.data
+        if (!d || d.type !== 'tl:open' || typeof d.url !== 'string' || !d.url.startsWith('/app')) return
+        if (BUSY_ROUTES.includes(router.currentRoute.value.name)) return
+        router.push(d.url).catch(() => {})
+    })
+}

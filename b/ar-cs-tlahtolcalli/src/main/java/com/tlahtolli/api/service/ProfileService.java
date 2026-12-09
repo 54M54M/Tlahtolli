@@ -15,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.tlahtolli.api.entity.Language;
 import com.tlahtolli.api.entity.User;
+import com.tlahtolli.api.push.FollowNotifier;
 import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.util.AppTime;
 
@@ -36,12 +37,15 @@ public class ProfileService {
     private final UserRepository users;
     private final CourseAccess courses;
     private final RateLimits limits;
+    private final FollowNotifier notifier;
 
-    public ProfileService(JdbcTemplate jdbc, UserRepository users, CourseAccess courses, RateLimits limits) {
+    public ProfileService(JdbcTemplate jdbc, UserRepository users, CourseAccess courses, RateLimits limits,
+            FollowNotifier notifier) {
         this.jdbc = jdbc;
         this.users = users;
         this.courses = courses;
         this.limits = limits;
+        this.notifier = notifier;
     }
 
     // ── Perfil ───────────────────────────────────────────────────────────────
@@ -116,10 +120,15 @@ public class ProfileService {
         if (!"none".equals(current)) return current;
         limits.check("follow", viewerId);
         String status = isPublic(u.getId()) ? "accepted" : "pending";
-        jdbc.update("""
+        int added = jdbc.update("""
                 insert into ta_follows (follower_id, followed_id, status) values (?, ?, ?)
                 on conflict (follower_id, followed_id) do nothing
                 """, viewerId, u.getId(), status);
+        if (added > 0) {
+            String name = users.findById(viewerId).map(User::getUsername).orElse(null);
+            notifier.followed(u.getId(), viewerId, name,
+                    "accepted".equals(status) ? FollowNotifier.Kind.FOLLOW : FollowNotifier.Kind.REQUEST);
+        }
         return status;
     }
 
@@ -127,6 +136,7 @@ public class ProfileService {
     public void unfollow(Integer viewerId, String username) {
         User u = find(username);
         jdbc.update("delete from ta_follows where follower_id = ? and followed_id = ?", viewerId, u.getId());
+        notifier.cancelled(u.getId(), viewerId);
     }
 
     // ── Listas ───────────────────────────────────────────────────────────────
@@ -168,6 +178,7 @@ public class ProfileService {
     public void removeFollower(Integer meId, String username) {
         User u = find(username);
         jdbc.update("delete from ta_follows where follower_id = ? and followed_id = ?", u.getId(), meId);
+        notifier.cancelled(meId, u.getId());
     }
 
     /** Al hacer público el perfil se aceptan las solicitudes pendientes. */
@@ -190,6 +201,8 @@ public class ProfileService {
                 delete from ta_follows
                  where (follower_id = ? and followed_id = ?) or (follower_id = ? and followed_id = ?)
                 """, meId, u.getId(), u.getId(), meId);
+        notifier.cancelled(meId, u.getId());
+        notifier.cancelled(u.getId(), meId);
     }
 
     public void unblock(Integer meId, String username) {

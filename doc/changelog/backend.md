@@ -2,6 +2,25 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.12.0] - 2026-12-09 - Avisos de seguidores y personajes
+
+### Added
+- Avisos push de seguidores (`push/FollowNotifier`): «X empezó a seguirte» (perfil público) o «X quiere seguirte»
+  (privado). Espera 2 min y junta a quien siga en ese rato («X y 2 más…»); nunca entre 22:00 y 7:00 en la zona del
+  teléfono (sale a las 7:00 si el servidor sigue despierto); una sola vez cada 24 h por persona; si deja de seguir,
+  lo bloquean o lo quitan antes de que salga, se quita del aviso. Todo en memoria: la revisión (cada 30 s) no
+  consulta la base.
+- Contenido cifrado en Web Push (`push/WebPushCrypto`, RFC 8291 `aes128gcm`, solo JDK) y
+  `WebPushService.send(endpoint, p256dh, auth, topic, json, ttl)`. El recordatorio sigue sin contenido.
+- `mantenimiento/personajes_ejercicios.sql`: reparte los 7 personajes (con Aquetzalli y Yohualli) en los ejercicios
+  que ya existen, por idioma y en orden de carga.
+- Tests: `WebPushCryptoTest` (vector del apéndice A del RFC 8291 e ida y vuelta), `FollowNotifierTest` y avisos en
+  `ProfileServiceTest`.
+
+### Changed
+- Scripts de cursos (`3.-curso_nhn`, `4.-curso_hus`, `pruebas/curso_yua`, `pruebas/curso_zai`): personajes de los
+  ejercicios en rotación de 7 (citlali, coltzin, neza, tonatiuh, xochitl, aquetzalli, yohualli).
+
 ## [4.11.0] - 2026-12-08 - Limpieza y límites de cuenta
 
 ### Added
