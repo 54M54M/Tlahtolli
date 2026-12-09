@@ -36,15 +36,19 @@ public class LessonHistory {
 	private Integer timeSeconds;
 
 	@Column(name = "EARNED_EXP")
+	@Builder.Default
 	private Integer earnedExp = 0;
 
 	@Column(name = "CORRECT_ANS")
+	@Builder.Default
 	private Short correctAns = 0;
 
 	@Column(name = "TOTAL_EXERC")
+	@Builder.Default
 	private Short totalExerc = 0;
 
 	@Column(name = "WAS_PERFECT")
+	@Builder.Default
 	private Short wasPerfect = 0;
 
 	public Integer getId() {

@@ -39,12 +39,14 @@ public class Level {
 	private String color;
 
 	@Column(name = "TOTAL_UNITS")
+	@Builder.Default
 	private Short totalUnits = 0;
 
 	@Column(name = "UNLOCK_REQ", length = 500)
 	private String unlockReq;
 
 	@Column(name = "IS_FREE")
+	@Builder.Default
 	private Short isFree = 0;
 
 	public Integer getId() {

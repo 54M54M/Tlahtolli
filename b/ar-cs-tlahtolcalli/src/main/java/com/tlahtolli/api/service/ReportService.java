@@ -134,7 +134,7 @@ public class ReportService {
                     """, kind, reporterId, reportedId, cut(subject, 200), String.join(" | ", reasons), comment,
                     JSON.writeValueAsString(details));
         } catch (Exception e) {
-            log.info("[reportes] no se pudo guardar el reporte de {}: {}", reporterId, e.getMessage());
+            log.error("[reportes] no se pudo guardar el reporte de {}: {}", reporterId, e.getMessage());
         }
     }
 

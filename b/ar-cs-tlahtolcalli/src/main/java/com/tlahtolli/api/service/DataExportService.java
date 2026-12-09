@@ -102,7 +102,7 @@ public class DataExportService {
             String raw = jdbc.queryForObject(sql, String.class, userId);
             return JSON.readTree(raw == null ? "[]" : raw);
         } catch (Exception e) {
-            LOGGER.info("[cuenta] exportación: se omitió una sección ({})", e.getMessage());
+            LOGGER.warn("[cuenta] exportación: se omitió una sección ({})", e.getMessage());
             return JSON.createArrayNode();
         }
     }

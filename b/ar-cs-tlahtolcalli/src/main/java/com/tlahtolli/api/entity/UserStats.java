@@ -30,21 +30,27 @@ public class UserStats {
 	private Integer languageId;
 
 	@Column(name = "WORDS_LEARNED")
+	@Builder.Default
 	private Integer wordsLearned = 0;
 
 	@Column(name = "LESSONS_DONE")
+	@Builder.Default
 	private Integer lessonsDone = 0;
 
 	@Column(name = "PERFECT_LESS")
+	@Builder.Default
 	private Integer perfectLess = 0;
 
 	@Column(name = "DAYS_STUDIED")
+	@Builder.Default
 	private Integer daysStudied = 0;
 
 	@Column(name = "BEST_STREAK")
+	@Builder.Default
 	private Short bestStreak = 0;
 
 	@Column(name = "TOTAL_MINS")
+	@Builder.Default
 	private Integer totalMins = 0;
 
 	public Integer getId() {

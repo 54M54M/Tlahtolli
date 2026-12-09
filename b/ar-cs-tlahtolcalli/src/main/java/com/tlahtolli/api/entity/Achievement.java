@@ -33,6 +33,7 @@ public class Achievement {
 	private String icon;
 
 	@Column(name = "XP_REWARD")
+	@Builder.Default
 	private Integer xpReward = 0;
 
 	@Column(name = "REQUIREMENT", length = 500)

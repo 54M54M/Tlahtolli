@@ -36,9 +36,11 @@ public class Lesson {
 	private String description;
 
 	@Column(name = "IS_FREE")
+	@Builder.Default
 	private Short isFree = 0;
 
 	@Column(name = "XP_REWARD")
+	@Builder.Default
 	private Integer xpReward = 10;
 
 	public Integer getId() {

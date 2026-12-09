@@ -27,15 +27,19 @@ public class User {
     private String email;
  
     @Column(name = "USER_LEVEL")
+    @Builder.Default
     private Short userLevel = 1;
  
     @Column(name = "XP")
+    @Builder.Default
     private Integer xp = 0;
  
     @Column(name = "TOTAL_XP")
+    @Builder.Default
     private Integer totalXp = 0;
  
     @Column(name = "STREAK")
+    @Builder.Default
     private Short streak = 0;
 
     /** Último día (APP_TIMEZONE) con al menos una lección; si no es hoy ni ayer, la racha ya se rompió. */
@@ -44,6 +48,7 @@ public class User {
 
     /** Sube al restablecer la contraseña: los tokens con una versión anterior dejan de valer (cierra sesiones). */
     @Column(name = "TOKEN_VERSION", nullable = false)
+    @Builder.Default
     private Integer tokenVersion = 0;
 
     /** Cuenta suspendida desde el monitor. Solo lectura aquí: se cambia con SQL (AdminReportController). */
@@ -62,10 +67,12 @@ public class User {
 
     /** 'user' o 'admin'. Solo se cambia desde la base de datos, nunca desde la API. */
     @Column(name = "ROLE", nullable = false, length = 20)
+    @Builder.Default
     private String role = "user";
 
     /** El correo actual está verificado. */
     @Column(name = "EMAIL_VERIFIED", nullable = false)
+    @Builder.Default
     private Boolean emailVerified = false;
 
     @Column(name = "EMAIL_VERIFIED_AT")
@@ -85,6 +92,7 @@ public class User {
 
     /** Cuenta creada con Google: debe confirmar o cambiar su usuario generado (sin tiempo de espera). */
     @Column(name = "MUST_PICK_USERNAME", nullable = false)
+    @Builder.Default
     private Boolean mustPickUsername = false;
 
 	public Integer getId() {

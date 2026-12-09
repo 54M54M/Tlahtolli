@@ -47,6 +47,7 @@ public class Exercise {
 	private String explanation;
 
 	@Column(name = "POINTS")
+	@Builder.Default
 	private Short points = 10;
 
 	@Column(name = "DIFFICULTY", length = 20)

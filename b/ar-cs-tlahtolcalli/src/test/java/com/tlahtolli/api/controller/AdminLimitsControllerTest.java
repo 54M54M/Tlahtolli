@@ -14,8 +14,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import com.tlahtolli.api.controller.AdminLimitsController.AuthLimitValue;
 import com.tlahtolli.api.controller.AdminLimitsController.LimitValue;
 import com.tlahtolli.api.controller.AdminLimitsController.LimitsRequest;
+import com.tlahtolli.api.security.AuthRateLimitFilter;
 import com.tlahtolli.api.service.AppSettings;
 import com.tlahtolli.api.service.RateLimits;
 
@@ -29,7 +31,7 @@ class AdminLimitsControllerTest {
     void setUp() {
         settings = mock(AppSettings.class);
         when(settings.getInt(anyString(), anyInt())).thenAnswer(inv -> inv.getArgument(1));
-        controller = new AdminLimitsController(new RateLimits(settings), settings);
+        controller = new AdminLimitsController(new RateLimits(settings), new AuthRateLimitFilter(settings), settings);
     }
 
     @Test
@@ -57,5 +59,24 @@ class AdminLimitsControllerTest {
     void unknown() {
         assertThatThrownBy(() -> controller.put(new LimitsRequest(List.of(new LimitValue("nada", 1, 1)), null)))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("guarda los límites de cuenta: máximo, ventana y bloqueo")
+    void savesAuth() {
+        controller.put(new LimitsRequest(null, null, List.of(new AuthLimitValue("login", 8, 10, 30))));
+        verify(settings).put("auth.login.max", "8");
+        verify(settings).put("auth.login.window_min", "10");
+        verify(settings).put("auth.login.lock_min", "30");
+    }
+
+    @Test
+    @DisplayName("límite de cuenta fuera de rango o desconocido: no guarda nada")
+    void rejectsAuth() {
+        assertThatThrownBy(() -> controller.put(new LimitsRequest(List.of(new LimitValue("search", 50, 2)), null,
+                List.of(new AuthLimitValue("login", null, null, 0))))).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> controller.put(new LimitsRequest(null, null, List.of(new AuthLimitValue("nada", 1, 1, 1)))))
+                .isInstanceOf(IllegalArgumentException.class);
+        verify(settings, never()).put(anyString(), anyString());
     }
 }

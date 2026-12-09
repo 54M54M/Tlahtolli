@@ -71,7 +71,7 @@ public class AppSettings {
             jdbc.query("select key, value from ct_settings", rs -> { m.put(rs.getString(1), rs.getString(2)); });
             values = Map.copyOf(m);
         } catch (Exception e) {
-            LOGGER.info("[ajustes] no se pudo leer ct_settings, se usan los valores por defecto: {}", e.getMessage());
+            LOGGER.warn("[ajustes] no se pudo leer ct_settings, se usan los valores por defecto: {}", e.getMessage());
         }
         loadedAt = Instant.now();
     }

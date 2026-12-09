@@ -42,6 +42,7 @@ public class Unit {
 	private String grammar;
 
 	@Column(name = "IS_FREE")
+	@Builder.Default
 	private Short isFree = 0;
 
 	@Column(name = "UNLOCK_REQ", length = 500)

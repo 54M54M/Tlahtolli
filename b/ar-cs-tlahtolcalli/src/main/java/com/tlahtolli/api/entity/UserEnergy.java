@@ -29,18 +29,22 @@ public class UserEnergy {
 	private Integer userId;
 
 	@Column(name = "MAX_ENERGY")
+	@Builder.Default
 	private Short maxEnergy = 15;
 
 	@Column(name = "CURRENT_ENRG")
+	@Builder.Default
 	private Short currentEnergy = 15;
 
 	@Column(name = "STREAK_COUNT")
+	@Builder.Default
 	private Short streakCount = 0;
 
 	@Column(name = "LAST_UPDATE")
 	private LocalDateTime lastUpdate;
 
 	@Column(name = "DAILY_USAGE")
+	@Builder.Default
 	private Short dailyUsage = 0;
 
 	public Integer getId() {

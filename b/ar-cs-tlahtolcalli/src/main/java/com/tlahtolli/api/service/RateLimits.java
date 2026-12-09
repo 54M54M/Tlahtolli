@@ -57,7 +57,7 @@ public class RateLimits {
         synchronized (times) {
             while (!times.isEmpty() && now - times.peekFirst() > window) times.pollFirst();
             if (times.size() >= max) {
-                LOGGER.info("[límite] {} alcanzado por {}", b.name(), who);
+                LOGGER.warn("[límite] {} alcanzado por {}", b.name(), who);
                 throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, b.message());
             }
             times.addLast(now);

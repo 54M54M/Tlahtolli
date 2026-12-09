@@ -2,6 +2,25 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.11.0] - 2026-12-08 - Limpieza y límites de cuenta
+
+### Added
+- Límites de cuenta por IP configurables desde la pestaña Límites del monitor: inicio de sesión, nueva contraseña,
+  registro, correo de recuperación, Google y confirmar correo. Máximo, ventana y tiempo de bloqueo
+  (`ct_settings`: `auth.<nombre>.max`, `.window_min`, `.lock_min`); se ven las IP bloqueadas y «Reiniciar contadores
+  ahora» también las desbloquea. Una IP bloqueada se responde sin leer ajustes ni consultar la base.
+- Tests: valores del monitor, bloqueo sin consultas y reinicio en `AuthRateLimitFilterTest`; límites de cuenta en
+  `AdminLimitsControllerTest`.
+
+### Changed
+- `AuthRateLimitFilter`: al llegar al máximo bloquea la IP el tiempo configurado (antes, hasta que vencía el intento
+  más antiguo). Valores por defecto iguales a los de antes.
+- Logs con `info`, `warn` y `error` según el caso: límite alcanzado, ajustes no leídos y sección omitida en la
+  exportación pasan a `warn`; reporte no guardado pasa a `error`.
+- `@Builder.Default` en los campos con valor inicial de las entidades (sin avisos de Lombok; los objetos creados con
+  `builder()` ya traen esos valores).
+- `spring.jpa.open-in-view=false`: las entidades no tienen relaciones perezosas.
+
 ## [4.10.0] - 2026-12-05 - Sugerencias, reportes y límites
 
 ### Added

@@ -32,12 +32,15 @@ public class UserProgress {
 	private Integer unitId;
 
 	@Column(name = "COMPLETED")
+	@Builder.Default
 	private Short completed = 0; // 0 | 1
 
 	@Column(name = "IS_CURRENT")
+	@Builder.Default
 	private Short isCurrent = 0; // 0 | 1
 
 	@Column(name = "IS_LOCKED")
+	@Builder.Default
 	private Short isLocked = 1; // 0 | 1 (por defecto bloqueado)
 
 	@Column(name = "COMPLETED_AT")
