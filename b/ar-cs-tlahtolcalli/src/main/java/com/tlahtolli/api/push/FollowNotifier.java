@@ -14,6 +14,7 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -68,6 +69,7 @@ public class FollowNotifier {
     private final Map<String, Pending> pending = new HashMap<>();
     private final Map<String, Instant> recent = new HashMap<>();
 
+    @Autowired
     public FollowNotifier(PushSubscriptionRepository subsRepo, WebPushService push) {
         this(subsRepo, push, Clock.systemUTC());
     }
