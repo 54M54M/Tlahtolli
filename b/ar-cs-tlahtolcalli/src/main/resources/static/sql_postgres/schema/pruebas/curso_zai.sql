@@ -1,12 +1,14 @@
 -- ============================================================
---  curso — Zapoteco del Istmo (zai, diidxazá) · nivel 1 · en pruebas (status = 'draft')
+--  curso — Zapoteco del Istmo (zai, diidxazá) · niveles 1 y 2 · en pruebas (status = 'draft')
 --  tlahtolcalli  [postgresql]
 --
---  fuente: Tlahtolcalli_Diidxaza_Unidad_1_1.xlsx, revisado y corregido por un hablante.
---  la «unidad 1» del archivo es el nivel 1 de la app; sus 6 lecciones son las 6 unidades.
+--  fuente: Tlahtolcalli_Diidxaza_Unidad_1_1.xlsx y Tlahtolcalli_Diidxaza_Unidad_2.xlsx, revisados y corregidos
+--  por un hablante. la «unidad n» de cada archivo es el nivel n de la app; sus 6 lecciones son las 6 unidades.
 --  ejecutar después de 1.-esquema.sql y 2.-datos_generales.sql.
 --
---  contenido: 1 nivel · 6 unidades · 52 palabras y frases (todas con desglose) · 36 ejercicios
+--  contenido: 2 niveles · 12 unidades · 146 palabras y frases (todas con desglose) · 72 ejercicios
+--    nivel 1 · saluda y preséntate: 52 palabras y frases · 36 ejercicios
+--    nivel 2 · tu familia: 94 palabras y frases · 36 ejercicios
 --
 --  formas del hablante:
 --    · cuando dio dos formas se cargan las dos: la conservada (xi nuu xou') y la común (xi modo nuulu')
@@ -14,6 +16,12 @@
 --    · xquixepe' siempre con a quién va dirigido (lii, laatu); «muchas gracias» no tiene forma directa
 --    · se escribe xquixepe' sin acento en todas las frases (en la conversación venía xquíxepe')
 --    · no se incluyó «tica guixi, cadu'yanu» porque quedó sin revisar en la hoja de frases
+--    nivel 2:
+--    · solo frases que el hablante dio o marcó como correctas; las que corrigió van con su corrección
+--      (ñee nuutu xneza la?, badunguiiu nga ti binnidxiiña', bixhoze' nga ti binni runi dxiiña')
+--    · hermanos según quién habla: biché (entre hombres), benda' (entre mujeres), bizana' (sexo opuesto)
+--    · abuelos: se cargan la forma original (bixhozebida', jñaabida') y los préstamos (tata, nana, xhahuelo, xhahuela)
+--    · dentro de una frase, jñaa' y bixhoze' van en minúscula (en el archivo venían con mayúscula)
 --
 --  re-ejecutable y conserva el glosario:
 --    borra niveles, vocabulario y datos de usuarios de 'zai' y los vuelve a cargar;
@@ -689,6 +697,726 @@ select u.id, 'fill-blank', 'Completa la frase:',
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
 where la.code = 'zai' and l.level_num = 1 and u.unit_num = 6;
 
+-- ═════════════════════════════════════════════
+--  nivel 2 · tu familia (binni lidxe)
+--  fuente: Tlahtolcalli_Diidxaza_Unidad_2.xlsx, llenado por el hablante; frases combinadas solo las que marcó
+--  como correctas en «Frases para revisar» o con la corrección que él escribió.
+-- ═════════════════════════════════════════════
+insert into ct_levels (language_id, level_num, title, title_native, color, total_units, unlock_req, is_free)
+select id, 2, 'Tu familia', 'Binni lidxe', null, 6, 'Completar Nivel 1', 0
+from ct_languages where code = 'zai';
+
+insert into ct_units (level_id, unit_num, title, color, objective, grammar, is_free, unlock_req)
+select l.id, 1, 'Nosotros y ellos', null,
+       'Conocer los pronombres en plural y usarlos en frases cortas',
+       'Laanu: nosotros que te incluye (-nu). Laadu: nosotros sin ti (-du). Laatu: ustedes (-tu). Laacabe: ellos, ellas (personas); se acorta a -cabe al final del verbo: ma'' bidxágacabe. En preguntas cortas sin otra palabra de pregunta va ñee al inicio: ñee nuutu xneza la?', 0, 'Completar Nivel 1'
+from ct_levels l join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2;
+
+insert into ct_units (level_id, unit_num, title, color, objective, grammar, is_free, unlock_req)
+select l.id, 2, 'La familia', null,
+       'Nombrar a los miembros de la familia',
+       'Con mi (1.ª persona) la última vocal cambia: jñaa > jñaa'', bixhoze > bixhoze'', xhiiñi > xhiiñe. Casa es yoo, pero «la casa de» es lidxi y «mi casa» lidxe. Ca al inicio hace plural. Ndi'' = este, esta; nga = es. Tu papá: bixhozelu o bixhozo.', 0, 'Completar Unidad 1'
+from ct_levels l join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2;
+
+insert into ct_units (level_id, unit_num, title, color, objective, grammar, is_free, unlock_req)
+select l.id, 3, 'Cómo es mi familia', null,
+       'Describir a la familia con palabras sencillas',
+       'X nga Y = X es Y, para lo que se es desde siempre: jñaa'' nga sicarú. Para un oficio se dice nga ti binni runi dxiiña'' (es una persona que trabaja). Huiini'' empequeñece con cariño (jñaa'' huiini'' = mamita); nahuiini'' describe (chaparro). Nacha''hui'' = buena persona; xneza = bien, correcto.', 0, 'Completar Unidad 2'
+from ct_levels l join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2;
+
+insert into ct_units (level_id, unit_num, title, color, objective, grammar, is_free, unlock_req)
+select l.id, 4, 'Hermanos y amigos', null,
+       'Hablar de hermanos, hermanas y amigos',
+       'Cambia según quién habla: entre hombres biché (mi hermano, mi amigo), entre mujeres benda'' (mi hermana, mi amiga), y del sexo opuesto bizana''. Xhuncu es el más joven de la familia, también de cariño. Xhamigo/xhamiga vienen del español; con mi: xhamigua'', xhamiga''.', 0, 'Completar Unidad 3'
+from ct_levels l join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2;
+
+insert into ct_units (level_id, unit_num, title, color, objective, grammar, is_free, unlock_req)
+select l.id, 5, 'Los abuelos', null,
+       'Hablar de los abuelos y de las personas mayores con respeto',
+       'Bixhozebida'' y jñaabida'' son las formas originales (bida = anciano); tata y nana vienen del náhuatl, xhahuelo y xhahuela del español. Ta y Na son la forma educada para un señor o una señora. Binnigola = persona mayor; a los consejos de los mayores se les llama diidxagola.', 0, 'Completar Unidad 4'
+from ct_levels l join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2;
+
+insert into ct_units (level_id, unit_num, title, color, objective, grammar, is_free, unlock_req)
+select l.id, 6, 'Mi familia completa', null,
+       'Una conversación corta sobre la familia',
+       'Napa'' = tengo; qui gapa'' = no tengo (al negar, napa cambia a gapa). Ca = plural: ca xhiiñe = mis hijos. Ne = y, con. Nabeza'' = vivo (de residencia). Al preguntar a un hombre se dice bichilu; a una mujer, bendálu. Tu mamá: jñou'' o jñaalu.', 0, 'Completar Unidad 5'
+from ct_levels l join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2;
+
+-- nivel 2 · unidad 1: nosotros y ellos
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laanu', 'nosotros (te incluye)', 'laa-nu', null, 'laa = base del pronombre; -nu = nosotros inclusivo: te incluye a ti' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laadu', 'nosotros (sin ti)', 'laa-du', null, 'laa = base del pronombre; -du = nosotros exclusivo: solo nuestro grupo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laatu', 'ustedes', 'laa-tu', null, 'laa = base del pronombre; -tu = ustedes' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laacabe', 'ellos / ellas', 'laa-ca-be', null, 'laacabe = ellos, ellas (personas); al final del verbo se acorta a -cabe' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nuunu xneza', 'nosotros (contigo) estamos bien', 'nuu-nu xne-za', null, 'nuu = estar; -nu = nosotros (te incluye); xneza = bien' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nuudu xneza', 'nosotros (sin ti) estamos bien', 'nuu-du xne-za', null, 'nuu = estar; -du = nosotros (sin ti); xneza = bien' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nuutu nayeche', 'ustedes están contentos(as)', 'nuu-tu na-ye-che', null, 'nuu = estar; -tu = ustedes; nayeche = contento' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nuucabe nayeche', 'ellos / ellas están contentos(as)', 'nuu-ca-be na-ye-che', null, 'nuu = estar; -cabe = ellos, ellas; nayeche = contento' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ma'' bidxágacabe', 'ellos / ellas están cansados(as)', 'ma'' bi-dxá-ga-ca-be', null, 'ma'' = ya; bidxága = cansado; -cabe = ellos, ellas (de laacabe)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ma'' bidxágadu', 'nosotros (sin ti) ya estamos cansados', 'ma'' bi-dxá-ga-du', null, 'ma'' = ya; bidxága = cansado; -du = nosotros (sin ti)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ñee nuutu xneza la?', '¿ustedes están bien?', 'ñee nuu-tu xne-za la', null, 'ñee = marca de pregunta al inicio; nuu = estar; -tu = ustedes; xneza = bien; la = marca de pregunta' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xquixepe'' laatu, cadu''yanu guixi', 'gracias a ustedes, nos vemos mañana', 'xqui-xe-pe'' laa-tu ca-du''-ya-nu gui-xi', null, 'xquixepe'' laatu = gracias a ustedes; cadu''yanu = nos vemos (-nu, te incluye); guixi = mañana' from ct_languages where code = 'zai';
+
+-- nivel 2 · unidad 2: la familia
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaa''', 'mi mamá', 'jñaa''', null, 'jñaa = mamá; con mi la vocal se corta: jñaa''. La j antes de consonante suena nasal' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Bixhoze''', 'mi papá', 'bi-xho-ze''', null, 'bixhoze = papá; con mi la última vocal se corta: bixhoze''' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhiiñe', 'mi hijo / mi hija', 'xhii-ñe', null, 'xhiiñi = hijo, hija; con mi la i final cambia a e: xhiiñe' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Lidxe', 'mi casa', 'li-dxe', null, 'yoo = casa; lidxi = la casa de...; con mi: lidxe' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Binni lidxe', 'mi familia', 'bin-ni li-dxe', null, 'binni = persona, gente; lidxe = mi casa' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ca lisaa''', 'mi familia (mis parientes)', 'ca li-saa''', null, 'ca = plural; lisaa = pariente, miembro de la familia; con mi: lisaa''' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi''', 'este / esta (cerca)', 'ndi''', null, 'ndi'' = esto, esta (muy cerca); se usa más con objetos que con personas' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga jñaa''', 'esta es mi mamá', 'ndi'' nga jñaa''', null, 'ndi'' = esta; nga = es; jñaa'' = mi mamá' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga bixhoze''', 'este es mi papá', 'ndi'' nga bi-xho-ze''', null, 'ndi'' = este; nga = es; bixhoze'' = mi papá' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga lidxe', 'esta es mi casa', 'ndi'' nga li-dxe', null, 'ndi'' = esta; nga = es; lidxe = mi casa' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga binni lidxe', 'esta es mi familia', 'ndi'' nga bin-ni li-dxe', null, 'ndi'' = esta; nga = es; binni lidxe = mi familia' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga xhiiñe', 'este es mi hijo', 'ndi'' nga xhii-ñe', null, 'ndi'' = este; nga = es; xhiiñe = mi hijo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaa'' ne bixhoze''', 'mi mamá y mi papá', 'jñaa'' ne bi-xho-ze''', null, 'jñaa'' = mi mamá; ne = y; bixhoze'' = mi papá' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Tulá bixhozelu?', '¿cómo se llama tu papá?', 'tu-lá bi-xho-ze-lu', null, 'tu = quién; lá = nombre; bixhozelu = tu papá (-lu = tu; también bixhozo)' from ct_languages where code = 'zai';
+
+-- nivel 2 · unidad 3: cómo es mi familia
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Naroba', 'grande', 'na-ro-ba', null, 'naroba = grande' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Huiini''', 'pequeño(a) (de cariño)', 'huii-ni''', null, 'huiini'' = pequeño; empequeñece con cariño: biché huiini'' = hermanito' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nahuiini''', 'pequeño(a), chaparro(a)', 'na-huii-ni''', null, 'nahuiini'' = pequeño, chaparro (describe a alguien o algo)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nasoo', 'alto(a)', 'na-soo', null, 'nasoo = alto' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Sicarú', 'bonito(a)', 'si-ca-rú', null, 'sicarú = bonito, hermoso' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nacha''hui''', 'bueno(a) (persona)', 'na-cha''-hui''', null, 'nacha''hui'' = buena persona: bondadosa, amable, noble' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nadipa''', 'fuerte', 'na-di-pa''', null, 'nadipa'' = fuerte' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nandxo''', 'poderoso(a), fuerte', 'nan-dxo''', null, 'nandxo'' = poderoso; en algunos pueblos, como Unión Hidalgo, también fuerte' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Binnidxiiña''', 'trabajador(a)', 'bin-ni-dxii-ña''', null, 'binni = persona, gente; dxiiña'' = trabajo, oficio' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaa'' nga nacha''hui''', 'mi mamá es buena', 'jñaa'' nga na-cha''-hui''', null, 'jñaa'' = mi mamá; nga = es; nacha''hui'' = buena persona' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Bixhoze'' nga nadipa''', 'mi papá es fuerte', 'bi-xho-ze'' nga na-di-pa''', null, 'bixhoze'' = mi papá; nga = es; nadipa'' = fuerte' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Lidxe nga naroba', 'mi casa es grande', 'li-dxe nga na-ro-ba', null, 'lidxe = mi casa; nga = es; naroba = grande' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Lidxe nga nahuiini''', 'mi casa es pequeña', 'li-dxe nga na-huii-ni''', null, 'lidxe = mi casa; nga = es; nahuiini'' = pequeña' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhiiñe nga nasoo', 'mi hijo es alto', 'xhii-ñe nga na-soo', null, 'xhiiñe = mi hijo; nga = es; nasoo = alto' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaa'' nga sicarú', 'mi mamá es bonita', 'jñaa'' nga si-ca-rú', null, 'jñaa'' = mi mamá; nga = es; sicarú = bonita' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Binni lidxe nga naroba', 'mi familia es grande', 'bin-ni li-dxe nga na-ro-ba', null, 'binni lidxe = mi familia; nga = es; naroba = grande' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Bixhoze'' nga ti binni runi dxiiña''', 'mi papá es trabajador', 'bi-xho-ze'' nga ti bin-ni ru-ni dxii-ña''', null, 'bixhoze'' = mi papá; nga = es; ti binni = una persona; runi = hace; dxiiña'' = trabajo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaa'' huiini''', 'mi mamita', 'jñaa'' huii-ni''', null, 'jñaa'' = mi mamá; huiini'' = pequeña (de cariño)' from ct_languages where code = 'zai';
+
+-- nivel 2 · unidad 4: hermanos y amigos
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Biché', 'mi hermano / mi amigo (entre hombres)', 'bi-ché', null, 'bichi = hermano, amigo (entre hombres); con mi: biché' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Benda''', 'mi hermana / mi amiga (entre mujeres)', 'ben-da''', null, 'benda'' = hermana, amiga (entre mujeres)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Bizana''', 'mi hermano(a) (del sexo opuesto)', 'bi-za-na''', null, 'bizana = hermano o hermana del sexo opuesto; con mi: bizana''' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Biché naroba', 'mi hermano mayor (lo dice un hombre)', 'bi-ché na-ro-ba', null, 'biché = mi hermano (entre hombres); naroba = grande' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Biché huiini''', 'mi hermano menor (lo dice un hombre)', 'bi-ché huii-ni''', null, 'biché = mi hermano (entre hombres); huiini'' = pequeño' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhuncu', 'el más joven de la familia', 'xhun-cu', null, 'xhuncu = el miembro más joven de la familia; también es de cariño (xhunco, xhunca)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhamigua''', 'mi amigo', 'xha-mi-gua''', null, 'xhamigo = amigo (del español); con mi, la o final cambia a ua'': xhamigua''' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhamiga''', 'mi amiga', 'xha-mi-ga''', null, 'xhamiga = amiga (del español); con mi: xhamiga''' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Badunguiiu', 'muchacho, joven', 'ba-dun-guiiu', null, 'badunguiiu = muchacho, joven' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Badudxapa', 'muchacha, joven', 'ba-du-dxa-pa', null, 'badudxapa = muchacha, joven' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga xhamigua''', 'este es mi amigo', 'ndi'' nga xha-mi-gua''', null, 'ndi'' = este; nga = es; xhamigua'' = mi amigo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ndi'' nga biché', 'este es mi hermano (lo dice un hombre)', 'ndi'' nga bi-ché', null, 'ndi'' = este; nga = es; biché = mi hermano (entre hombres)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laabe nga benda''', 'ella es mi hermana o mi amiga (lo dice una mujer)', 'laa-be nga ben-da''', null, 'laabe = él, ella; nga = es; benda'' = mi hermana, mi amiga (entre mujeres)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laabe nga bizana''', 'ella es mi hermana (lo dice un hombre)', 'laa-be nga bi-za-na''', null, 'laabe = él, ella; nga = es; bizana'' = mi hermana (del sexo opuesto)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laabe nga xhamigua'', lá''be Juan', 'él es mi amigo, se llama Juan', 'laa-be nga xha-mi-gua'' lá''-be juan', null, 'laabe = él; nga = es; xhamigua'' = mi amigo; lá''be = su nombre' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Biché naroba nga nasoo', 'mi hermano mayor es alto', 'bi-ché na-ro-ba nga na-soo', null, 'biché naroba = mi hermano mayor; nga = es; nasoo = alto' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Badunguiiu nga ti binnidxiiña''', 'el muchacho es trabajador', 'ba-dun-guiiu nga ti bin-ni-dxii-ña''', null, 'badunguiiu = muchacho; nga = es; ti = un, una; binnidxiiña'' = persona trabajadora' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Badudxapa nga sicarú', 'la muchacha es bonita', 'ba-du-dxa-pa nga si-ca-rú', null, 'badudxapa = muchacha; nga = es; sicarú = bonita' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ca biché', 'mis hermanos (lo dice un hombre)', 'ca bi-ché', null, 'ca = plural; biché = mi hermano (entre hombres)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Laabe nga bichilu la?', '¿él es tu hermano? (lo pregunta un hombre)', 'laa-be nga bi-chi-lu la', null, 'laabe = él; nga = es; bichilu = tu hermano (-lu = tu); la = marca de pregunta' from ct_languages where code = 'zai';
+
+-- nivel 2 · unidad 5: los abuelos
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Bixhozebida''', 'mi abuelo', 'bi-xho-ze-bi-da''', null, 'bixhoze = papá; bida = anciano. Es la forma original' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Tata', 'abuelo (del náhuatl)', 'ta-ta', null, 'tata = abuelo (préstamo del náhuatl)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhahuelo', 'abuelo (del español)', 'xha-hue-lo', null, 'xhahuelo = abuelo (préstamo del español)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaabida''', 'mi abuela', 'jñaa-bi-da''', null, 'jñaa = mamá; bida = anciana. Es la forma original y más antigua' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nana', 'abuela (del náhuatl)', 'na-na', null, 'nana = abuela (préstamo del náhuatl)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xhahuela', 'abuela (del español)', 'xha-hue-la', null, 'xhahuela = abuela (préstamo del español)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ta', 'señor', 'ta', null, 'ta = señor; forma común y educada para un señor de cualquier edad' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Na', 'señora', 'na', null, 'na = señora; forma común y educada para una señora de cualquier edad' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Binnigola', 'persona mayor, anciano(a)', 'bin-ni-go-la', null, 'binni = persona; gola = grande, antiguo. La vejez se une con la sabiduría' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Binni nuuxpiaani''', 'persona sabia', 'bin-ni nuux-piaa-ni''', null, 'binni = persona; nuu = hay, tiene; xpiaani'' = entendimiento, sabiduría (de biaani = luz)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Binni nanna', 'persona que sabe, sabio(a)', 'bin-ni nan-na', null, 'binni = persona, gente; nanna = sabe' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaabida'' nuuxpiaani''', 'mi abuela es sabia', 'jñaa-bi-da'' nuux-piaa-ni''', null, 'jñaabida'' = mi abuela; nuuxpiaani'' = es sabia (nuu = hay; xpiaani'' = su luz)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Bixhozebida'' nuu ngola', 'mi abuelo es grande (de edad)', 'bi-xho-ze-bi-da'' nuu ngo-la', null, 'bixhozebida'' = mi abuelo; nuu = está; ngola = grande, antiguo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Xtale nadxiee jñaabida''', 'quiero mucho a mi abuela', 'xta-le na-dxiee jñaa-bi-da''', null, 'xtale = mucho; nadxiee = quiero (de nadxi: querer, amar); jñaabida'' = mi abuela' from ct_languages where code = 'zai';
+
+-- nivel 2 · unidad 6: mi familia completa
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Napa''', 'tengo', 'na-pa''', null, 'napa = tener; con '' es yo: napa'' = tengo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Qui gapa''', 'no tengo', 'qui ga-pa''', null, 'qui = negación; al negar, napa cambia a gapa' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Tobi', 'uno', 'to-bi', null, 'tobi = uno' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Chupa', 'dos', 'chu-pa', null, 'chupa = dos' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Chonna', 'tres', 'chon-na', null, 'chonna = tres' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ca xhiiñe', 'mis hijos', 'ca xhii-ñe', null, 'ca = plural; xhiiñe = mi hijo' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Napalu ca bichilu ne ca bizanalu la?', '¿tienes hermanos? (a un hombre)', 'na-pa-lu ca bi-chi-lu ne ca bi-za-na-lu la', null, 'napalu = tienes; ca = plural; bichilu = tus hermanos; ne = y; bizanalu = tus hermanas; la = marca de pregunta' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Napalu ca bendálu ne ca bizanalu la?', '¿tienes hermanos? (a una mujer)', 'na-pa-lu ca ben-dá-lu ne ca bi-za-na-lu la', null, 'napalu = tienes; ca = plural; bendálu = tus hermanas; ne = y; bizanalu = tus hermanos; la = marca de pregunta' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ya'', napa'' chupa biché', 'sí, tengo dos hermanos (lo dice un hombre)', 'ya'' na-pa'' chu-pa bi-ché', null, 'ya'' = sí; napa'' = tengo; chupa = dos; biché = mi hermano (entre hombres)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Ya'', napa'' chupa bizana''', 'sí, tengo dos hermanos (lo dice una mujer)', 'ya'' na-pa'' chu-pa bi-za-na''', null, 'ya'' = sí; napa'' = tengo; chupa = dos; bizana'' = mi hermano (del sexo opuesto)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Tulá jñou''?', '¿cómo se llama tu mamá?', 'tu-lá jñou''', null, 'tu = quién; lá = nombre; jñou'' = tu mamá' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Tulá jñaalu?', '¿cómo se llama tu mamá? (otra forma)', 'tu-lá jñaa-lu', null, 'tu = quién; lá = nombre; jñaalu = tu mamá (-lu = tu)' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Jñaa'' lá''be María', 'mi mamá se llama María', 'jñaa'' lá''-be ma-rí-a', null, 'jñaa'' = mi mamá; lá''be = su nombre' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Napa'' ti xhamigo, lá''be Juan', 'tengo un amigo, se llama Juan', 'na-pa'' ti xha-mi-go lá''-be juan', null, 'napa'' = tengo; ti = un; xhamigo = amigo; lá''be = su nombre' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nabeza'' ne binni lidxe', 'vivo con mi familia', 'na-be-za'' ne bin-ni li-dxe', null, 'nabeza'' = vivo (de residencia); ne = con; binni lidxe = mi familia' from ct_languages where code = 'zai';
+insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
+select id, 'Nabeza'' ne ca lisaa''', 'vivo con mi familia (mis parientes)', 'na-be-za'' ne ca li-saa''', null, 'nabeza'' = vivo (de residencia); ne = con; ca lisaa'' = mi familia' from ct_languages where code = 'zai';
+
+-- nivel 2 · unidad 1: nosotros y ellos
+insert into rl_unit_vocab (unit_id, vocab_id)
+select u.id, v.id from ct_units u
+join ct_levels l on u.level_id = l.id
+join ct_languages la on l.language_id = la.id
+join ct_vocabulary v on v.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1
+and v.word in ('Laanu', 'Laadu', 'Laatu', 'Laacabe', 'Nuunu xneza', 'Nuudu xneza', 'Nuutu nayeche', 'Nuucabe nayeche', 'Ma'' bidxágacabe', 'Ma'' bidxágadu', 'Ñee nuutu xneza la?', 'Xquixepe'' laatu, cadu''yanu guixi');
+
+-- nivel 2 · unidad 2: la familia
+insert into rl_unit_vocab (unit_id, vocab_id)
+select u.id, v.id from ct_units u
+join ct_levels l on u.level_id = l.id
+join ct_languages la on l.language_id = la.id
+join ct_vocabulary v on v.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2
+and v.word in ('Jñaa''', 'Bixhoze''', 'Xhiiñe', 'Lidxe', 'Binni lidxe', 'Ca lisaa''', 'Ndi''', 'Ndi'' nga jñaa''', 'Ndi'' nga bixhoze''', 'Ndi'' nga lidxe', 'Ndi'' nga binni lidxe', 'Ndi'' nga xhiiñe', 'Jñaa'' ne bixhoze''', 'Tulá bixhozelu?');
+
+-- nivel 2 · unidad 3: cómo es mi familia
+insert into rl_unit_vocab (unit_id, vocab_id)
+select u.id, v.id from ct_units u
+join ct_levels l on u.level_id = l.id
+join ct_languages la on l.language_id = la.id
+join ct_vocabulary v on v.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3
+and v.word in ('Naroba', 'Huiini''', 'Nahuiini''', 'Nasoo', 'Sicarú', 'Nacha''hui''', 'Nadipa''', 'Nandxo''', 'Binnidxiiña''', 'Jñaa'' nga nacha''hui''', 'Bixhoze'' nga nadipa''', 'Lidxe nga naroba', 'Lidxe nga nahuiini''', 'Xhiiñe nga nasoo', 'Jñaa'' nga sicarú', 'Binni lidxe nga naroba', 'Bixhoze'' nga ti binni runi dxiiña''', 'Jñaa'' huiini''');
+
+-- nivel 2 · unidad 4: hermanos y amigos
+insert into rl_unit_vocab (unit_id, vocab_id)
+select u.id, v.id from ct_units u
+join ct_levels l on u.level_id = l.id
+join ct_languages la on l.language_id = la.id
+join ct_vocabulary v on v.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4
+and v.word in ('Biché', 'Benda''', 'Bizana''', 'Biché naroba', 'Biché huiini''', 'Xhuncu', 'Xhamigua''', 'Xhamiga''', 'Badunguiiu', 'Badudxapa', 'Ndi'' nga xhamigua''', 'Ndi'' nga biché', 'Laabe nga benda''', 'Laabe nga bizana''', 'Laabe nga xhamigua'', lá''be Juan', 'Biché naroba nga nasoo', 'Badunguiiu nga ti binnidxiiña''', 'Badudxapa nga sicarú', 'Ca biché', 'Laabe nga bichilu la?');
+
+-- nivel 2 · unidad 5: los abuelos
+insert into rl_unit_vocab (unit_id, vocab_id)
+select u.id, v.id from ct_units u
+join ct_levels l on u.level_id = l.id
+join ct_languages la on l.language_id = la.id
+join ct_vocabulary v on v.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5
+and v.word in ('Bixhozebida''', 'Tata', 'Xhahuelo', 'Jñaabida''', 'Nana', 'Xhahuela', 'Ta', 'Na', 'Binnigola', 'Binni nuuxpiaani''', 'Binni nanna', 'Jñaabida'' nuuxpiaani''', 'Bixhozebida'' nuu ngola', 'Xtale nadxiee jñaabida''');
+
+-- nivel 2 · unidad 6: mi familia completa
+insert into rl_unit_vocab (unit_id, vocab_id)
+select u.id, v.id from ct_units u
+join ct_levels l on u.level_id = l.id
+join ct_languages la on l.language_id = la.id
+join ct_vocabulary v on v.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6
+and v.word in ('Napa''', 'Qui gapa''', 'Tobi', 'Chupa', 'Chonna', 'Ca xhiiñe', 'Napalu ca bichilu ne ca bizanalu la?', 'Napalu ca bendálu ne ca bizanalu la?', 'Ya'', napa'' chupa biché', 'Ya'', napa'' chupa bizana''', 'Tulá jñou''?', 'Tulá jñaalu?', 'Jñaa'' lá''be María', 'Napa'' ti xhamigo, lá''be Juan', 'Nabeza'' ne binni lidxe', 'Nabeza'' ne ca lisaa''');
+
+-- nivel 2 · unidad 1: nosotros y ellos
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Nosotros (te incluye)',
+       '["Laanu"]',
+       '["Laatu", "Laadu", "Jñaabida''", "Laanu"]',
+       'coltzin',
+       'Laanu significa nosotros (te incluye)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Nosotros (sin ti)',
+       '["Laadu"]',
+       '["Tobi", "Laanu", "Laadu", "Laatu"]',
+       'neza',
+       'Laadu significa nosotros (sin ti)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Ellos / ellas',
+       '["Laacabe"]',
+       '["Laatu", "Ndi''", "Laacabe", "Laadu"]',
+       'tonatiuh',
+       'Laacabe significa ellos / ellas',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Ustedes están contentos(as)',
+       '["Nuutu nayeche"]',
+       '["Jñaa'' ne bixhoze''", "Nuutu nayeche", "Ma'' bidxágadu", "Nuunu xneza"]',
+       'xochitl',
+       'Nuutu nayeche: nuu (estar) + -tu (ustedes) + nayeche (contento)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Ma'' ______',
+       '["bidxágacabe", "Ma'' bidxágacabe"]',
+       null,
+       'aquetzalli',
+       'bidxágacabe = ellos están cansados (bidxága = cansado; -cabe = ellos, ellas)',
+       20, 'medium',
+       'Ellos / ellas están cansados(as)'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Ñee ______ xneza la?',
+       '["nuutu", "Ñee nuutu xneza la?", "Ñee nuutu xneza la"]',
+       null,
+       'yohualli',
+       'nuutu = ustedes están (nuu = estar; -tu = ustedes)',
+       20, 'medium',
+       '¿Ustedes están bien?'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 1;
+
+-- nivel 2 · unidad 2: la familia
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi mamá',
+       '["Jñaa''"]',
+       '["Ndi''", "Benda''", "Bixhoze''", "Jñaa''"]',
+       'citlali',
+       'Jñaa'' significa mi mamá',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi hijo / mi hija',
+       '["Xhiiñe"]',
+       '["Nacha''hui''", "Lidxe", "Bixhoze''", "Xhiiñe"]',
+       'coltzin',
+       'Xhiiñe significa mi hijo / mi hija',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi familia',
+       '["Binni lidxe"]',
+       '["Ndi'' nga xhiiñe", "Lidxe nga nahuiini''", "Jñaa'' ne bixhoze''", "Binni lidxe"]',
+       'neza',
+       'Binni lidxe: binni (persona, gente) + lidxe (mi casa)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Este es mi papá',
+       '["Ndi'' nga bixhoze''"]',
+       '["Ndi'' nga xhiiñe", "Ca xhiiñe", "Binni lidxe", "Ndi'' nga bixhoze''"]',
+       'tonatiuh',
+       'Ndi'' nga bixhoze'': ndi'' (este) + nga (es) + bixhoze'' (mi papá)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Ndi'' nga ______',
+       '["jñaa''", "Ndi'' nga jñaa''"]',
+       null,
+       'xochitl',
+       'jñaa'' = mi mamá',
+       20, 'medium',
+       'Esta es mi mamá'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Jñaa'' ne ______',
+       '["bixhoze''", "Jñaa'' ne bixhoze''"]',
+       null,
+       'aquetzalli',
+       'bixhoze'' = mi papá',
+       20, 'medium',
+       'Mi mamá y mi papá'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
+
+-- nivel 2 · unidad 3: cómo es mi familia
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Grande',
+       '["Naroba"]',
+       '["Naroba", "Binnidxiiña''", "Sicarú", "Nana"]',
+       'yohualli',
+       'Naroba significa grande',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Alto(a)',
+       '["Nasoo"]',
+       '["Biché", "Nahuiini''", "Nasoo", "Binnidxiiña''"]',
+       'citlali',
+       'Nasoo significa alto(a)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Bueno(a) (persona)',
+       '["Nacha''hui''"]',
+       '["Nacha''hui''", "Sicarú", "Huiini''", "Biché"]',
+       'coltzin',
+       'Nacha''hui'' significa bueno(a) (persona)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi casa es pequeña',
+       '["Lidxe nga nahuiini''"]',
+       '["Ma'' bidxágacabe", "Jñaa'' nga sicarú", "Jñaa'' huiini''", "Lidxe nga nahuiini''"]',
+       'neza',
+       'Lidxe nga nahuiini'': lidxe (mi casa) + nga (es) + nahuiini'' (pequeña)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Bixhoze'' nga ______',
+       '["nadipa''", "Bixhoze'' nga nadipa''"]',
+       null,
+       'tonatiuh',
+       'nadipa'' = fuerte',
+       20, 'medium',
+       'Mi papá es fuerte'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Jñaa'' nga ______',
+       '["sicarú", "Jñaa'' nga sicarú"]',
+       null,
+       'xochitl',
+       'sicarú = bonita',
+       20, 'medium',
+       'Mi mamá es bonita'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 3;
+
+-- nivel 2 · unidad 4: hermanos y amigos
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi hermana / mi amiga (entre mujeres)',
+       '["Benda''"]',
+       '["Badunguiiu", "Benda''", "Xhuncu", "Jñaa''"]',
+       'aquetzalli',
+       'Benda'' significa mi hermana / mi amiga (entre mujeres)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi amigo',
+       '["Xhamigua''"]',
+       '["Xhamigua''", "Ta", "Badudxapa", "Xhuncu"]',
+       'yohualli',
+       'Xhamigua'' significa mi amigo',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Muchacha, joven',
+       '["Badudxapa"]',
+       '["Xhamigua''", "Xhuncu", "Badudxapa", "Bixhozebida''"]',
+       'citlali',
+       'Badudxapa significa muchacha, joven',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi hermano mayor es alto',
+       '["Biché naroba nga nasoo"]',
+       '["Badunguiiu nga ti binnidxiiña''", "Laabe nga benda''", "Nabeza'' ne ca lisaa''", "Biché naroba nga nasoo"]',
+       'coltzin',
+       'Biché naroba nga nasoo: biché naroba (mi hermano mayor) + nga (es) + nasoo (alto)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Ndi'' nga ______',
+       '["xhamigua''", "Ndi'' nga xhamigua''"]',
+       null,
+       'neza',
+       'xhamigua'' = mi amigo',
+       20, 'medium',
+       'Este es mi amigo'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Ca ______',
+       '["biché", "Ca biché"]',
+       null,
+       'tonatiuh',
+       'biché = mi hermano (entre hombres)',
+       20, 'medium',
+       'Mis hermanos (lo dice un hombre)'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 4;
+
+-- nivel 2 · unidad 5: los abuelos
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi abuelo',
+       '["Bixhozebida''"]',
+       '["Bixhozebida''", "Na", "Nana", "Xhamigua''"]',
+       'xochitl',
+       'Bixhozebida'' significa mi abuelo',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi abuela',
+       '["Jñaabida''"]',
+       '["Nahuiini''", "Jñaabida''", "Tata", "Bixhozebida''"]',
+       'aquetzalli',
+       'Jñaabida'' significa mi abuela',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Persona mayor, anciano(a)',
+       '["Binnigola"]',
+       '["Nadipa''", "Xhiiñe", "Binnigola", "Laadu"]',
+       'yohualli',
+       'Binnigola significa persona mayor, anciano(a)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Quiero mucho a mi abuela',
+       '["Xtale nadxiee jñaabida''"]',
+       '["Binni nanna", "Bixhozebida'' nuu ngola", "Laabe nga bizana''", "Xtale nadxiee jñaabida''"]',
+       'citlali',
+       'Xtale nadxiee jñaabida'': xtale (mucho) + nadxiee (quiero (de nadxi: querer, amar)) + jñaabida'' (mi abuela)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Jñaabida'' ______',
+       '["nuuxpiaani''", "Jñaabida'' nuuxpiaani''"]',
+       null,
+       'coltzin',
+       'nuuxpiaani'' = es sabia (nuu = hay, tiene; xpiaani'' = su luz, sabiduría)',
+       20, 'medium',
+       'Mi abuela es sabia'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Bixhozebida'' nuu ______',
+       '["ngola", "Bixhozebida'' nuu ngola"]',
+       null,
+       'neza',
+       'ngola = grande, antiguo',
+       20, 'medium',
+       'Mi abuelo es grande (de edad)'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
+
+-- nivel 2 · unidad 6: mi familia completa
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Tengo',
+       '["Napa''"]',
+       '["Napa''", "Chupa", "Chonna", "Ndi''"]',
+       'tonatiuh',
+       'Napa'' significa tengo',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'No tengo',
+       '["Qui gapa''"]',
+       '["Bixhoze'' nga ti binni runi dxiiña''", "Tulá jñou''?", "Qui gapa''", "Tulá jñaalu?"]',
+       'xochitl',
+       'Qui gapa'': qui (negación) + al negar, napa cambia a gapa',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Dos',
+       '["Chupa"]',
+       '["Chonna", "Nacha''hui''", "Chupa", "Napa''"]',
+       'aquetzalli',
+       'Chupa significa dos',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
+       'Mi mamá se llama María',
+       '["Jñaa'' lá''be María"]',
+       '["Nabeza'' ne binni lidxe", "Tulá bixhozelu?", "Jñaa'' lá''be María", "Napalu ca bichilu ne ca bizanalu la?"]',
+       'yohualli',
+       'Jñaa'' lá''be María: jñaa'' (mi mamá) + lá''be (su nombre)',
+       15, 'medium', null
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Napa'' ti ______, lá''be Juan',
+       '["xhamigo", "Napa'' ti xhamigo, lá''be Juan"]',
+       null,
+       'citlali',
+       'xhamigo = amigo',
+       20, 'medium',
+       'Tengo un amigo, se llama Juan'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6;
+
+insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
+select u.id, 'fill-blank', 'Completa la frase:',
+       'Nabeza'' ne ______',
+       '["binni lidxe", "Nabeza'' ne binni lidxe"]',
+       null,
+       'coltzin',
+       'binni lidxe = mi familia',
+       20, 'medium',
+       'Vivo con mi familia'
+from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
+where la.code = 'zai' and l.level_num = 2 and u.unit_num = 6;
+
+
 -- ─────────────────────────────────────────────
 --  7. sistema de escritura (glosario): solo si aún no existe
 -- ─────────────────────────────────────────────
@@ -1033,7 +1761,7 @@ commit;
 
 -- ─────────────────────────────────────────────
 --  verificación
---  esperado: ct_levels 1 · ct_units 6 · ct_vocabulary 52 · ct_exercises 36 · desglose 52 · status 1 (draft)
+--  esperado: ct_levels 2 · ct_units 12 · ct_vocabulary 146 · ct_exercises 72 · desglose 146 · status 1 (draft)
 -- ─────────────────────────────────────────────
 select 'ct_levels' as tabla, count(1) as registros from ct_levels where language_id = (select id from ct_languages where code = 'zai')
 union all

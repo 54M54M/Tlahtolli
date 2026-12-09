@@ -12,6 +12,9 @@
   consulta la base.
 - Contenido cifrado en Web Push (`push/WebPushCrypto`, RFC 8291 `aes128gcm`, solo JDK) y
   `WebPushService.send(endpoint, p256dh, auth, topic, json, ttl)`. El recordatorio sigue sin contenido.
+- Zapoteco del Istmo, nivel 2 «Tu familia» (6 unidades, 94 palabras y frases, 36 ejercicios) en `pruebas/curso_zai.sql`,
+  con el contenido del hablante, y `pruebas/curso_zai_nivel2.sql` para agregarlo a una base que ya tiene el nivel 1
+  (desbloquea la unidad 1 del nivel 2 a quien ya terminó el nivel 1).
 - `mantenimiento/personajes_ejercicios.sql`: reparte los 7 personajes (con Aquetzalli y Yohualli) en los ejercicios
   que ya existen, por idioma y en orden de carga.
 - Tests: `WebPushCryptoTest` (vector del apéndice A del RFC 8291 e ida y vuelta), `FollowNotifierTest` y avisos en
