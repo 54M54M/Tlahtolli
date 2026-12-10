@@ -1,29 +1,19 @@
 <template>
   <!-- Sin conexión (estado en src/offline/status.js, detección en src/offline/sync.js):
-       · Menús principales (Inicio, Glosario, Estadísticas, Perfil) sin datos guardados: la pantalla tapa solo el
-         contenido; el menú (abajo en móvil, a los lados en escritorio) sigue a la mano para ir a otra sección.
-       · Las demás vistas sin datos guardados (nivel, lección…): pantalla completa con Reintentar / Volver.
+       · Vistas con menú (Inicio, Glosario, Estadísticas, Perfil, perfil de otra persona, Mis cursos…) sin datos
+         guardados: la pantalla tapa solo el contenido; el menú (abajo en móvil, a los lados en escritorio) sigue a la
+         mano. Reintentar siempre; Volver fuera de las secciones principales.
+       · Vistas sin menú (lección, nivel rápido, editar perfil…): pantalla completa con Reintentar / Volver.
+       · meta.offline = 'inline' (Agregar amigos): no hay pantalla; la vista avisa en la parte que no cargó.
        · Si la vista ya estaba cargada: solo el aviso pequeño de arriba; se puede seguir (lecciones incluidas).
        · Páginas públicas: barra arriba.
        Todo se quita solo cuando vuelve la conexión. -->
   <Transition name="off">
-    <div v-if="showMenuScreen" role="alertdialog" aria-labelledby="off-title"
-         class="fixed inset-0 md:left-60 lg:right-96 z-[25] bg-surface-0/95 backdrop-blur-sm flex items-center justify-center px-6 pb-16 md:pb-0">
-      <div class="max-w-sm w-full text-center space-y-4">
-        <img :src="image" alt="" class="mx-auto h-44 object-contain">
-        <h2 id="off-title" class="text-2xl font-bold font-display text-white">
-          Esta pantalla no esta disponible en este momento
-        </h2>
-        <p class="text-gray-400">
-          Parece que estas offline. ¡Revisa tu conexión!
-        </p>
-        <p v-if="pendingCount > 0" class="text-sm text-amber-200">
-          Tranquilo, tu avance está guardado, se enviará al recuperar la conexión.
-        </p>
-      </div>
-    </div>
-    <div v-else-if="showFullScreen" role="alertdialog" aria-labelledby="off-title"
-         class="fixed inset-0 z-[150] bg-surface-0/95 backdrop-blur-sm flex items-center justify-center px-6">
+    <div v-if="showScreen" role="alertdialog" aria-labelledby="off-title"
+         :class="keepMenu
+           ? 'fixed inset-0 md:left-60 lg:right-96 z-[25] pb-16 md:pb-0'
+           : 'fixed inset-0 z-[150]'"
+         class="bg-surface-0/95 backdrop-blur-sm flex items-center justify-center px-6">
       <div class="max-w-sm w-full text-center space-y-4">
         <img :src="image" alt="" class="mx-auto h-44 object-contain">
         <h2 id="off-title" class="text-2xl font-bold font-display text-white">
@@ -36,7 +26,7 @@
           Tranquilo, tu avance está guardado, se enviará al recuperar la conexión.
         </p>
         <button @click="retry" :disabled="checking"
-                class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-60 text-white font-bold py-3 rounded-lg">
+                class="tl-duo w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-60 text-white font-bold py-3 rounded-lg">
           {{ checking ? 'Comprobando…' : 'Reintentar' }}
         </button>
         <button v-if="canGoBack" @click="goBack"
@@ -76,9 +66,12 @@ const router = useRouter()
 const isAppRoute = computed(() => !route.meta.public)
 const isLessonRoute = computed(() => LESSON_ROUTES.includes(route.name))
 const isMenuRoute = computed(() => MENU_ROUTES.includes(route.name))
-const showMenuScreen = computed(() => dataMissing.value && isAppRoute.value && isMenuRoute.value)
-const showFullScreen = computed(() => dataMissing.value && isAppRoute.value && !isMenuRoute.value)
-const canGoBack = computed(() => typeof window !== 'undefined' && window.history.length > 1 && route.name !== 'Inicio')
+// Mismas reglas que Layout.vue para mostrar el menú
+const keepMenu = computed(() => !isLessonRoute.value && !route.meta.hideNav && route.name !== 'LanguageSelection'
+  && !route.path.includes('/leccion/') && !route.path.includes('/nivel-rapido/'))
+const showScreen = computed(() => dataMissing.value && isAppRoute.value && route.meta.offline !== 'inline')
+const showFullScreen = computed(() => showScreen.value && !keepMenu.value)
+const canGoBack = computed(() => typeof window !== 'undefined' && window.history.length > 1 && !isMenuRoute.value)
 const image = toch(TOCH_SIN_CONEXION)
 const checking = ref(false)
 

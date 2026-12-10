@@ -93,10 +93,13 @@ async function subscribe(reg) {
         }
     }
     console.warn('[push] subscribe', last)
-    throw new Error(
+    const err = new Error(
         'El servicio de notificaciones del teléfono no respondió. Intenta en unos minutos; si sigue, revisa que '
         + 'Chrome tenga permiso de notificaciones y que Servicios de Google Play esté actualizado.',
     )
+    // Detalle técnico del navegador (p. ej. «AbortError: Registration failed - push service error»), para diagnosticar
+    err.detail = [last?.name, last?.message].filter(Boolean).join(': ')
+    throw err
 }
 
 /** Activa el recordatorio en este dispositivo. Pide permiso si hace falta. Lanza Error con mensaje para la interfaz. */

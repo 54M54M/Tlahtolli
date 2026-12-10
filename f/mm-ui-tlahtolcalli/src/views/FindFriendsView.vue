@@ -17,7 +17,12 @@
             <!-- Sin búsqueda: personas que quizá conozcas -->
             <section v-if="state === 'idle'" class="bg-gray-800 rounded-lg p-3 md:p-4" aria-labelledby="ff-sug">
                 <h3 id="ff-sug" class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Personas que quizá conozcas</h3>
-                <p v-if="sug.state === 'loading' && !sug.items.length" class="py-6 text-center text-sm text-gray-400" role="status">Cargando…</p>
+                <div v-if="offline && !sug.items.length" class="py-6 text-center space-y-1" role="status">
+                    <img :src="offImage" alt="" class="mx-auto h-24 object-contain">
+                    <p class="text-sm font-semibold text-white">Sin conexión</p>
+                    <p class="text-xs text-gray-400">Las sugerencias aparecerán cuando vuelva el internet.</p>
+                </div>
+                <p v-else-if="sug.state === 'loading' && !sug.items.length" class="py-6 text-center text-sm text-gray-400" role="status">Cargando…</p>
                 <p v-else-if="!sug.items.length" class="py-6 text-center text-sm text-gray-400">
                     Aún no hay sugerencias. Escribe el usuario de la persona que quieres seguir, o comparte el tuyo.
                 </p>
@@ -52,6 +57,10 @@ import { Search } from 'lucide-vue-next'
 import Header from '../components/vHeader.vue'
 import PersonRow from '../components/social/PersonRow.vue'
 import { profilesApi } from '../api/apiClient.js'
+import { offline } from '../offline/status.js'
+import { toch, TOCH_SIN_CONEXION } from '../data/toch.js'
+
+const offImage = toch(TOCH_SIN_CONEXION)
 
 const route = useRoute()
 const router = useRouter()
@@ -78,6 +87,8 @@ async function loadSuggestions(offset = 0) {
     }
 }
 const moreSuggestions = () => loadSuggestions(sug.items.length)
+// Al volver el internet se cargan las sugerencias que faltaron
+watch(offline, (off) => { if (!off && !sug.items.length) loadSuggestions() })
 
 
 async function run(value) {

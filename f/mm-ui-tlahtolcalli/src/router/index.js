@@ -147,7 +147,7 @@ const appRoutes = [
         path: '/app/amigos/buscar',
         name: 'BuscarAmigos',
         component: () => import('../views/FindFriendsView.vue'),
-        meta: { requiresAuth: true },
+        meta: { requiresAuth: true, offline: 'inline' },   // sin conexión: solo avisa en las sugerencias
     },
     {
         // Mis cursos: quitar idiomas (Perfil → Cursos)

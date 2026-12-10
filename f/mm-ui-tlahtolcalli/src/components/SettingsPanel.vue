@@ -102,6 +102,7 @@
                     Este navegador no permite recordatorios.
                 </p>
                 <p v-if="pushMsg" class="text-xs" :class="pushErr ? 'text-red-400' : 'text-turquesa'" role="status">{{ pushMsg }}</p>
+                <p v-if="pushErr && pushDetail" class="text-[11px] text-gray-500 font-mono break-words">Detalle: {{ pushDetail }}</p>
             </div>
 
             <!-- <div class="flex items-center justify-between">
@@ -170,6 +171,7 @@ import { reminder, support, serverEnabled, enable, disable, sendTest, syncRemind
 const pushState = ref('hidden');
 const pushBusy = ref(false);
 const pushMsg = ref('');
+const pushDetail = ref('');   // detalle técnico del navegador cuando falla la suscripción
 const pushErr = ref(false);
 
 // Perfil público/privado (GET /profiles/me); null mientras carga o sin conexión
@@ -216,6 +218,7 @@ onMounted(async () => {
 async function busy(fn, ok) {
     pushBusy.value = true;
     pushMsg.value = '';
+    pushDetail.value = '';
     try {
         await fn();
         pushErr.value = false;
@@ -223,6 +226,7 @@ async function busy(fn, ok) {
     } catch (e) {
         pushErr.value = true;
         pushMsg.value = e?.message || 'No se pudo guardar. Intenta de nuevo.';
+        pushDetail.value = e?.detail || '';
         pushState.value = support();
     } finally {
         pushBusy.value = false;
