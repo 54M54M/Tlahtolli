@@ -39,6 +39,17 @@ class ReportServiceTest {
                 jdbc, new RateLimits(settings));
     }
 
+    @Test
+    @DisplayName("usa el usuario actual, no el del token (si lo cambió después de iniciar sesión)")
+    void usesCurrentUsername() {
+        jdbc.on("select username from ta_users", List.of("Itzcuin_Tlatoani"));
+        service.send(27, "anthony", request(List.of("Mi respuesta debió ser aceptada"), ""));
+
+        ArgumentCaptor<String> html = ArgumentCaptor.forClass(String.class);
+        verify(sender, timeout(2000)).send(anyString(), anyString(), anyString(), html.capture(), anyString());
+        assertThat(html.getValue()).contains("Itzcuin_Tlatoani (id 27)").doesNotContain("anthony");
+    }
+
     private ReportRequest request(List<String> reasons, String comment) {
         return new ReportRequest(reasons, comment, "Leccion", 3, null, 12, "multiple-choice",
                 "Selecciona", "hola", List.of("Padiuxi", "<b>Guixi</b>"), "Guixi", "Padiuxi", false, "zai", "4.6.2");

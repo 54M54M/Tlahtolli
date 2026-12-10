@@ -49,7 +49,8 @@ public class ReportService {
         this.limits = limits;
     }
 
-    public void send(Integer userId, String username, ReportRequest r) {
+    public void send(Integer userId, String tokenUsername, ReportRequest r) {
+        String username = currentUsername(userId, tokenUsername);
         List<String> reasons = r.reasons() == null ? List.of()
                 : r.reasons().stream().filter(s -> s != null && !s.isBlank()).limit(6).map(s -> cut(s, 200)).toList();
         String comment = cut(r.comment(), MAX_COMMENT);
@@ -91,8 +92,9 @@ public class ReportService {
     }
 
     /** Reporte de un perfil (usuario ofensivo, suplantación, spam…). Mismo correo y mismo límite por hora. */
-    public void sendProfile(Integer userId, String username, Integer reportedId, String reportedUsername,
+    public void sendProfile(Integer userId, String tokenUsername, Integer reportedId, String reportedUsername,
                             List<String> reasonsIn, String commentIn, String appVersion) {
+        String username = currentUsername(userId, tokenUsername);
         List<String> reasons = reasonsIn == null ? List.of()
                 : reasonsIn.stream().filter(x -> x != null && !x.isBlank()).limit(6).map(x -> cut(x, 200)).toList();
         String comment = cut(commentIn, MAX_COMMENT);
@@ -171,5 +173,19 @@ public class ReportService {
 
     private static String esc(String s) {
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+
+    /**
+     * Usuario actual de quien reporta. El del token es el que tenía al iniciar sesión: si después lo cambió
+     * (p. ej. al entrar con Google y elegir su usuario) el token trae el viejo. Si la consulta falla, se usa el del token.
+     */
+    private String currentUsername(Integer userId, String fallback) {
+        try {
+            List<String> r = jdbc.queryForList("select username from ta_users where id = ?", String.class, userId);
+            return r.isEmpty() || r.get(0) == null ? fallback : r.get(0);
+        } catch (Exception e) {
+            log.warn("[reportes] no se pudo leer el usuario actual de userId={}: {}", userId, e.getMessage());
+            return fallback;
+        }
     }
 }

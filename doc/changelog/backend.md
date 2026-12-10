@@ -21,6 +21,10 @@
 - Tests: `WebPushCryptoTest` (vector del apéndice A del RFC 8291 e ida y vuelta), `FollowNotifierTest` y avisos en
   `ProfileServiceTest`.
 
+### Fixed
+- Reportes: muestran el usuario actual de quien reporta (antes, el del token: el que tenía al iniciar sesión, p. ej.
+  el que pone Google antes de elegir uno). `GET /users/by-username` compara por id por la misma razón.
+
 ### Changed
 - Scripts de cursos (`3.-curso_nhn`, `4.-curso_hus`, `pruebas/curso_yua`, `pruebas/curso_zai`): personajes de los
   ejercicios en rotación de 7 (citlali, coltzin, neza, tonatiuh, xochitl, aquetzalli, yohualli).

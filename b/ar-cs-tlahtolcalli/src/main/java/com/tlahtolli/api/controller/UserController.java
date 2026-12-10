@@ -49,10 +49,11 @@ public class UserController {
 
     @GetMapping("/by-username/{username}")
     public ResponseEntity<UserResponse> getByUsername(@PathVariable String username) {
-        if (!CurrentUser.isAdmin() && !username.equalsIgnoreCase(CurrentUser.get().username()))
+        // Por id, no por el usuario del token: el token trae el usuario que tenía al iniciar sesión
+        var found = userService.getByUsername(username);
+        if (!CurrentUser.isAdmin() && found.map(u -> !u.getId().equals(CurrentUser.get().userId())).orElse(true))
             return ResponseEntity.status(403).build();
-        return userService.getByUsername(username).map(UserResponse::from).map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return found.map(UserResponse::from).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
