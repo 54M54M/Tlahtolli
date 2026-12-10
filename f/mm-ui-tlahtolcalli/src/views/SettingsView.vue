@@ -30,6 +30,20 @@
                 </svg>
               </router-link>
 
+              <!-- Versión y Buscar actualizaciones (src/pwa.js): si hay versión nueva se aplica y la app se recarga -->
+              <Card class="bg-gray-800 rounded-lg p-4">
+                <h3 class="font-bold mb-3">Actualizaciones</h3>
+                <div class="flex justify-between">
+                  <span class="text-gray-400">Versión de la app</span>
+                  <router-link to="/novedades" class="font-mono text-sm text-gray-300 hover:text-white">{{ appVersion }}</router-link>
+                </div>
+                <button type="button" :disabled="updateBusy" @click="searchUpdates"
+                        class="w-full mt-4 border border-turquesa/60 text-turquesa hover:bg-turquesa/10 disabled:opacity-50 rounded p-2 font-semibold">
+                  {{ updateBusy ? 'Buscando…' : 'Buscar actualizaciones' }}
+                </button>
+                <p v-if="updateMsg" class="mt-2 text-xs text-gray-400 text-center" role="status">{{ updateMsg }}</p>
+              </Card>
+
               <Card class="bg-gray-800 rounded-lg p-4">
                 <h3 class="font-bold mb-3">Información de la cuenta</h3>
                 <div class="space-y-2">
@@ -44,19 +58,6 @@
                   <div class="flex justify-between">
                     <span class="text-gray-400">Idioma actual</span>
                     <span>{{ currentLanguageName }}</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span class="text-gray-400">Versión de la app</span>
-                    <router-link to="/novedades" class="font-mono text-sm text-gray-300 hover:text-white">{{ appVersion }}</router-link>
-                  </div>
-                  <!-- Buscar actualizaciones (src/pwa.js): si hay versión nueva se aplica y la app se recarga -->
-                  <div class="flex items-center justify-end gap-3 flex-wrap">
-                    <span v-if="updateMsg" class="text-xs text-gray-400" role="status">{{ updateMsg }}</span>
-                    <button type="button" :disabled="updateBusy"
-                            class="text-xs font-bold text-turquesa hover:underline disabled:opacity-50"
-                            @click="searchUpdates">
-                      {{ updateBusy ? 'Buscando…' : 'Buscar actualizaciones' }}
-                    </button>
                   </div>
                 </div>
                 <div class="mt-4 space-y-2">

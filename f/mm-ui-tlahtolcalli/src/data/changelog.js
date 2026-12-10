@@ -14,6 +14,9 @@ export const CHANGELOG = [
             { type: 'nuevo', text: 'Aviso en el teléfono cuando alguien empieza a seguirte o te manda una solicitud, aunque la app esté cerrada (si activaste los recordatorios). Si te siguen varias personas seguidas llega un solo aviso, y nunca entre las 10 de la noche y las 7 de la mañana.' },
             { type: 'mejora', text: 'Al tocar el aviso se abre Perfil → Amigos en Seguidores o Solicitudes. Si estás a media lección, no te saca de ella.' },
             { type: 'mejora', text: 'Aquetzalli y Yohualli aparecen en los ejercicios junto a los demás personajes.' },
+            { type: 'nuevo', text: 'Nivel 2 de diidxazá: «Tu familia», con el contenido de Ternurabbit.' },
+            { type: 'mejora', text: 'Ajustes ahora tiene su propio botón (el engrane arriba de tu perfil), con «Buscar actualizaciones» para traer la versión más reciente al momento.' },
+            { type: 'mejora', text: 'Sin conexión, el menú de abajo sigue a la mano en todas las pantallas que lo tienen; en Agregar amigos solo se avisa en las sugerencias.' },
         ],
     },
     {
