@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { streakWeek, streakGoal, projectStreak, streakSnapshot, streakMessage, streakButtonText } from '../../../src/data/streak.js'
+import { streakWeek, streakGoal, projectStreak, streakSnapshot, streakMessage, streakButtonText } from '../../../src/data/learning/streak.js'
 
 // Miércoles 2 dic 2026
 const NOW = new Date(2026, 11, 2, 18, 0)

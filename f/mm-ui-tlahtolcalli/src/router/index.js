@@ -1,15 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { publicRoutes } from './publicRoutes'
-import { rememberDestination, takeDestination, hasDestination } from '../data/afterLogin.js'
-import { isWelcomePending } from '../data/welcome.js'
+import { rememberDestination, takeDestination, hasDestination } from '../data/account/afterLogin.js'
+import { isWelcomePending } from '../data/learning/welcome.js'
 import { dataMissing } from '../offline/status.js'
 
 // Niveles y lecciones bloqueados (o de otro idioma) no se abren escribiendo la URL: vuelven al inicio.
 // Si la API falla, se deja pasar y la vista muestra su propio error; el backend valida al completar.
 const allowIf = (check) => async (to) => {
     try {
-        const { [check]: fn } = await import('../data/learning.js')
+        const { [check]: fn } = await import('../data/learning/learning.js')
         const id = to.params.id ?? to.params.unitId ?? to.params.levelId
         return (await fn(id)) ? true : '/app'
     } catch (e) {
@@ -35,7 +35,7 @@ const fromLanguage = (name) => async (to) => {
     const authStore = useAuthStore()
     if (to.params.lang !== authStore.selectedLanguage) return '/app'
     try {
-        const learning = await import('../data/learning.js')
+        const learning = await import('../data/learning/learning.js')
         const saved = window.history.state?.tl
         let id = saved?.kind === kind && saved.seg === seg ? saved.id : null
         if (id == null) id = kind === 'unit' ? await learning.currentUnitId() : await learning.currentLevelId()
@@ -55,31 +55,31 @@ const appRoutes = [
     {
         path: '/verificar',
         name: 'VerificarCorreo',
-        component: () => import('../views/VerifyEmailView.vue'),
+        component: () => import('../views/auth/VerifyEmailView.vue'),
         meta: { public: true, hideNav: true }
     },
     {
         path: '/restablecer',
         name: 'RestablecerContrasena',
-        component: () => import('../views/ResetPasswordView.vue'),
+        component: () => import('../views/auth/ResetPasswordView.vue'),
         meta: { public: true, hideNav: true }
     },
     {
         path: '/app',
         name: 'Inicio',
-        component: () => import('../views/HomeView.vue'),
+        component: () => import('../views/home/HomeView.vue'),
         meta: { requiresAuth: true }
     },
     {
         path: '/app/elegir-usuario',
         name: 'ElegirUsuario',
-        component: () => import('../views/ChooseUsernameView.vue'),
+        component: () => import('../views/auth/ChooseUsernameView.vue'),
         meta: { requiresAuth: true, standalone: true, hideNav: true }
     },
     {
         path: '/app/idioma',
         name: 'LanguageSelection',
-        component: () => import('../views/VariantSelection.vue'),
+        component: () => import('../views/home/VariantSelection.vue'),
         meta: { requiresAuth: true }
     },
     // Rutas que ve el usuario (idioma en lugar del id)
@@ -120,59 +120,59 @@ const appRoutes = [
     {
         path: '/app/glosario',
         name: 'Glosario',
-        component: () => import('../views/GlossaryView.vue'),
+        component: () => import('../views/glossary/GlossaryView.vue'),
         meta: { requiresAuth: true }
     },
     {
         path: '/app/estadisticas',
         name: 'Estadísticas',
-        component: () => import('../views/StatsView.vue'),
+        component: () => import('../views/stats/StatsView.vue'),
         meta: { requiresAuth: true }
     },
     {
         path: '/app/perfil/editar',
         name: 'EditarPerfil',
-        component: () => import('../views/EditProfileView.vue'),
+        component: () => import('../views/account/EditProfileView.vue'),
         meta: { hideNav: true, requiresAuth: true },
     },
     {
         // Perfil de otro usuario (seguir, seguidores)
         path: '/app/u/:username',
         name: 'PerfilUsuario',
-        component: () => import('../views/UserProfileView.vue'),
+        component: () => import('../views/social/UserProfileView.vue'),
         meta: { requiresAuth: true },
     },
     {
         // Buscar amigos por nombre de usuario
         path: '/app/amigos/buscar',
         name: 'BuscarAmigos',
-        component: () => import('../views/FindFriendsView.vue'),
+        component: () => import('../views/social/FindFriendsView.vue'),
         meta: { requiresAuth: true, offline: 'inline' },   // sin conexión: solo avisa en las sugerencias
     },
     {
         // Mis cursos: quitar idiomas (Perfil → Cursos)
         path: '/app/perfil/cursos',
         name: 'MisCursos',
-        component: () => import('../views/CoursesView.vue'),
+        component: () => import('../views/account/CoursesView.vue'),
         meta: { requiresAuth: true },
     },
     {
         // Ajustes (engrane en Perfil)
         path: '/app/perfil/ajustes',
         name: 'Ajustes',
-        component: () => import('../views/SettingsView.vue'),
+        component: () => import('../views/account/SettingsView.vue'),
         meta: { requiresAuth: true },
     },
     {
         path: '/app/perfil/preferencias',
         name: 'Preferencias',
-        component: () => import('../views/PreferencesView.vue'),
+        component: () => import('../views/account/PreferencesView.vue'),
         meta: { requiresAuth: true },
     },
     {
         path: '/app/perfil',
         name: 'Perfil',
-        component: () => import('../views/ProfileView.vue'),
+        component: () => import('../views/account/ProfileView.vue'),
         meta: { requiresAuth: true }
     },
 ]

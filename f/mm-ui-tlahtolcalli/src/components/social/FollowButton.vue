@@ -16,7 +16,7 @@
 import { computed, ref } from 'vue'
 import { UserPlus, UserCheck, Clock } from 'lucide-vue-next'
 import { profilesApi } from '../../api/apiClient.js'
-import ConfirmDialog from '../ConfirmDialog.vue'
+import ConfirmDialog from '../ui/ConfirmDialog.vue'
 
 const props = defineProps({
     username: { type: String, required: true },

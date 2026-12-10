@@ -51,7 +51,7 @@
 import { computed, ref, watch } from 'vue'
 import QRCode from 'qrcode'
 import { Check, Copy, Share2, X } from 'lucide-vue-next'
-import UserAvatar from '../UserAvatar.vue'
+import UserAvatar from '../ui/UserAvatar.vue'
 
 const props = defineProps({
     open: { type: Boolean, default: false },

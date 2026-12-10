@@ -13,12 +13,12 @@
 <script>
 import { onMounted } from 'vue'
 import Layout from './layouts/Layout.vue'
-import UpdatePrompt from './components/UpdatePrompt.vue'
-import OfflineScreen from './components/OfflineScreen.vue'
+import UpdatePrompt from './components/layout/UpdatePrompt.vue'
+import OfflineScreen from './components/layout/OfflineScreen.vue'
 import { useAuthStore } from './stores/auth.js'
 import { useEnergyStore } from './stores/energy.js'
 import { IS_DEV_SITE } from './api/apiClient.js'
-import { setupRefreshOnReturn } from './data/freshness.js'
+import { setupRefreshOnReturn } from './data/account/freshness.js'
 
 export default {
   name: 'App',

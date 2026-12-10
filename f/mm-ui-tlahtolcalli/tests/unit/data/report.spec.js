@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { exerciseReport, reportReasons } from '@/data/report.js'
+import { exerciseReport, reportReasons } from '@/data/app/report.js'
 
 describe('exerciseReport', () => {
     it('opción múltiple: respuesta elegida y correcta por índice', () => {

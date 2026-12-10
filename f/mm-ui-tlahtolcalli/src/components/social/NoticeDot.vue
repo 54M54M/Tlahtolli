@@ -1,12 +1,12 @@
 <template>
-    <!-- Puntito rojo de Amigos (src/data/socialNotice.js) -->
+    <!-- Puntito rojo de Amigos (src/data/social/socialNotice.js) -->
     <span v-if="show" class="absolute w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-0 pointer-events-none" :class="position"
         role="status" :aria-label="label"></span>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import { notice } from '../../data/socialNotice.js'
+import { notice } from '../../data/social/socialNotice.js'
 
 defineProps({
     show: { type: Boolean, default: false },

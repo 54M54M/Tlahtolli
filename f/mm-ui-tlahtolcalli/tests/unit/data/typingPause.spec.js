@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
-import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '@/data/typingPause.js'
+import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '@/data/learning/typingPause.js'
 
 describe('«No puedo escribir ahora»', () => {
     beforeEach(() => { localStorage.clear(); vi.useFakeTimers() })

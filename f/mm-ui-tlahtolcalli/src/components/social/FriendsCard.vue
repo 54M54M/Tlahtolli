@@ -95,9 +95,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { QrCode, UserPlus } from 'lucide-vue-next'
 import ShareProfileModal from './ShareProfileModal.vue'
-import UserAvatar from '../UserAvatar.vue'
+import UserAvatar from '../ui/UserAvatar.vue'
 import FollowButton from './FollowButton.vue'
-import ConfirmDialog from '../ConfirmDialog.vue'
+import ConfirmDialog from '../ui/ConfirmDialog.vue'
 import { profilesApi } from '../../api/apiClient.js'
 
 const PAGE = 30

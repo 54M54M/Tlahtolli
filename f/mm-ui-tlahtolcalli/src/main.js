@@ -9,9 +9,9 @@ import { useAuthStore } from './stores/auth.js'
 import { palettePlugin } from './utils/palette.js'
 import { setupPWA } from './pwa.js'
 import { setupOfflineSync } from './offline/sync.js'
-import { setupUiPrefs, setupKeyboardInset } from './data/uiPrefs.js'
-import { setupAnalytics } from './data/analytics.js'
-import { startNotice, stopNotice } from './data/socialNotice.js'
+import { setupUiPrefs, setupKeyboardInset } from './data/account/uiPrefs.js'
+import { setupAnalytics } from './data/app/analytics.js'
+import { startNotice, stopNotice } from './data/social/socialNotice.js'
 
 // Despertar el backend antes de que el usuario haga login
 warmUpBackend()

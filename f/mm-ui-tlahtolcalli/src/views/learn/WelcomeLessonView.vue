@@ -112,13 +112,13 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
-import { loadWelcome, markWelcomeDone } from '../../data/welcome.js'
-import ExerciseImage from '../../components/ExerciseImage.vue'
-import ProcessedText from '../../components/ProcessedText.vue'
-import FeedbackModal from '../../components/FeedbackModal.vue'
-import { exerciseReport } from '../../data/report.js'
-import { splitNote } from '../../data/lessonPlan.js'
-import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/toch.js'
+import { loadWelcome, markWelcomeDone } from '../../data/learning/welcome.js'
+import ExerciseImage from '../../components/lesson/ExerciseImage.vue'
+import ProcessedText from '../../components/lesson/ProcessedText.vue'
+import FeedbackModal from '../../components/lesson/FeedbackModal.vue'
+import { exerciseReport } from '../../data/app/report.js'
+import { splitNote } from '../../data/learning/lessonPlan.js'
+import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/app/toch.js'
 
 // Cada pregunta con un personaje al azar
 const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl', 'aquetzalli', 'yohualli']

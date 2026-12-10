@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
     buildLessonPlan, completeChoices, pickDistractors, matchExercise, mistakeRetry,
     normalize, isQuestion, translationsOf, OPTIONS, BADGE,
-} from '@/data/lessonPlan.js'
+} from '@/data/learning/lessonPlan.js'
 import { seeded } from '../helpers.js'
 
 // Vocabulario de prueba (zapoteco del Istmo, nivel 1)

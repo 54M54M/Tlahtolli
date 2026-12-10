@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { clearCopies } from '../offline/copies.js'
-import { forgetDevice } from '../data/push.js'
+import { forgetDevice } from '../data/account/push.js'
 import { usersApi, authApi, languagesApi, progressApi, learningApi } from '../api/apiClient.js'
 
 // "Verificar más tarde" del modal de correo: dura hasta cerrar sesión o volver a iniciarla

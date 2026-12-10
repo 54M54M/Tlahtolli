@@ -43,7 +43,7 @@ import { computed } from 'vue';
 import { BookOpen, Volume2 } from 'lucide-vue-next';
 
 // TODO: reimplementar con data/learning.js cuando se desarrolle esta vista
-// import { getLevels, getUnits } from '../../data/learning.js';
+// import { getLevels, getUnits } from '../../data/learning/learning.js';
 
 const props = defineProps({
     language: String,

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import MatchPairs from '@/components/MatchPairs.vue'
+import MatchPairs from '@/components/lesson/MatchPairs.vue'
 
 const pairs = [
     { word: 'Padiuxi', meaning: 'hola' },

@@ -109,7 +109,7 @@ import { HeartHandshake, Languages, Rocket, Sparkles } from 'lucide-vue-next'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
-import UserAvatar from '../UserAvatar.vue'
+import UserAvatar from '../ui/UserAvatar.vue'
 
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [

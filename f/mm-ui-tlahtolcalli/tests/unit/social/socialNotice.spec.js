@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const api = vi.hoisted(() => ({ notice: vi.fn(), noticeSeen: vi.fn() }))
 vi.mock('@/api/apiClient.js', () => ({ profilesApi: api }))
 
-import { notice, hasNotice, refreshNotice, markNoticeSeen, stopNotice } from '@/data/socialNotice.js'
+import { notice, hasNotice, refreshNotice, markNoticeSeen, stopNotice } from '@/data/social/socialNotice.js'
 
 describe('puntito rojo de Amigos', () => {
     beforeEach(() => {

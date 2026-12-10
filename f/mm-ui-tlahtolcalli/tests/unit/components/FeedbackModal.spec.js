@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import FeedbackModal from '@/components/FeedbackModal.vue'
+import FeedbackModal from '@/components/lesson/FeedbackModal.vue'
 
 const mountModal = (props = {}) => mount(FeedbackModal, {
     props: { show: true, title: '¡Correcto!', message: 'Padiuxi: hola', isCorrect: true, ...props },

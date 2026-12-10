@@ -18,7 +18,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import UserAvatar from '../UserAvatar.vue'
+import UserAvatar from '../ui/UserAvatar.vue'
 import FollowButton from './FollowButton.vue'
 
 const props = defineProps({

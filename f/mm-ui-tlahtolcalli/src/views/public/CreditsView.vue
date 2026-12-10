@@ -62,7 +62,7 @@
 // front de desarrollo para tester/admin, igual que en el selector de idiomas.
 import { onMounted, ref } from 'vue'
 import DocPage from '../../components/public/DocPage.vue'
-import UserAvatar from '../../components/UserAvatar.vue'
+import UserAvatar from '../../components/ui/UserAvatar.vue'
 import { creditsApi } from '../../api/apiClient.js'
 
 const MAIL = 'contacto.tlahtolcalli@gmail.com'

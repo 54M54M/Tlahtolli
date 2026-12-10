@@ -19,7 +19,7 @@
                 <div class="w-full">
                     <!-- QUESTION DESKTOP -->
                     <div class="hidden md:block ml-20">
-                        <!-- Etiqueta del paso (src/data/lessonPlan.js): palabra nueva, repaso o error anterior -->
+                        <!-- Etiqueta del paso (src/data/learning/lessonPlan.js): palabra nueva, repaso o error anterior -->
                         <p v-if="badgeInfo" class="text-xs font-bold tracking-widest uppercase mb-1 flex items-center gap-1"
                             :class="badgeInfo.cls">
                             <span aria-hidden="true">{{ badgeInfo.icon }}</span>{{ badgeInfo.label }}
@@ -34,7 +34,7 @@
 
                         <!-- QUESTION MOBILE -->
                         <div class="md:hidden">
-                        <!-- Etiqueta del paso (src/data/lessonPlan.js): palabra nueva, repaso o error anterior -->
+                        <!-- Etiqueta del paso (src/data/learning/lessonPlan.js): palabra nueva, repaso o error anterior -->
                         <p v-if="badgeInfo" class="text-xs font-bold tracking-widest uppercase mb-1 flex items-center gap-1"
                             :class="badgeInfo.cls">
                             <span aria-hidden="true">{{ badgeInfo.icon }}</span>{{ badgeInfo.label }}
@@ -144,7 +144,7 @@
                         <div v-if="currentExercise.type !== 'match'" class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
                             md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
                             :class="{ 'md:hidden': showFeedbackModal }">
-                            <!-- «No puedo escribir ahora»: salta este y los de escribir por 15 min (src/data/typingPause.js) -->
+                            <!-- «No puedo escribir ahora»: salta este y los de escribir por 15 min (src/data/learning/typingPause.js) -->
                             <button v-if="currentExercise.type === 'fill-blank' && !showResult" type="button" @click="skipTyping"
                                 class="tl-flat w-full mb-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
                                 No puedo escribir ahora
@@ -183,26 +183,26 @@
 </template>
 
 <script>
-import Card from '../../components/Card.vue';
-import Header from '../../components/vHeader.vue';
-import FeedbackModal from '../../components/FeedbackModal.vue';
-import { exerciseReport } from '../../data/report.js';
-import WarningModal from '../../components/WarningModal.vue';
-import ExitConfirmModal from '../../components/ExitConfirmModal.vue';
-import NoEnergyModal from '../../components/NoEnergyModal.vue';
-import ProcessedText from '../../components/ProcessedText.vue';
-import PronunciationTooltip from '../../components/PronunciationTooltip.vue';
-import ExerciseImage from '../../components/ExerciseImage.vue';
-import CompletionMessage from '../../components/CompletionMessage.vue';
+import Card from '../../components/ui/Card.vue';
+import Header from '../../components/layout/vHeader.vue';
+import FeedbackModal from '../../components/lesson/FeedbackModal.vue';
+import { exerciseReport } from '../../data/app/report.js';
+import WarningModal from '../../components/ui/WarningModal.vue';
+import ExitConfirmModal from '../../components/lesson/ExitConfirmModal.vue';
+import NoEnergyModal from '../../components/lesson/NoEnergyModal.vue';
+import ProcessedText from '../../components/lesson/ProcessedText.vue';
+import PronunciationTooltip from '../../components/lesson/PronunciationTooltip.vue';
+import ExerciseImage from '../../components/lesson/ExerciseImage.vue';
+import CompletionMessage from '../../components/lesson/CompletionMessage.vue';
 import { leaveTo } from '../../router/leave.js';
-import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '../../data/typingPause.js';
-import WordBank from '../../components/WordBank.vue';
-import MatchPairs from '../../components/MatchPairs.vue';
-import { buildLessonPlan, mistakeRetry, checkWordBank, BADGE, splitNote } from '../../data/lessonPlan.js';
+import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '../../data/learning/typingPause.js';
+import WordBank from '../../components/lesson/WordBank.vue';
+import MatchPairs from '../../components/lesson/MatchPairs.vue';
+import { buildLessonPlan, mistakeRetry, checkWordBank, BADGE, splitNote } from '../../data/learning/lessonPlan.js';
 
 import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
-import { loadLessonData, completeLesson } from './lessonApi.js';
+import { loadLessonData, completeLesson } from '../../api/lessonApi.js';
 
 export default {
     name: "Lesson",

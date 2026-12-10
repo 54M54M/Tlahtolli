@@ -155,7 +155,7 @@ export const emailApi = {
     confirm: safe('email.confirm', (token) => api.post('/auth/email/confirm', { token })),
 }
 
-// Perfiles y seguidores (src/components/social, views/UserProfileView.vue)
+// Perfiles y seguidores (src/components/social, views/social/UserProfileView.vue)
 const u = (name) => encodeURIComponent(name)
 export const profilesApi = {
     me: safe('profiles.me', () => api.get('/profiles/me')),
@@ -204,12 +204,12 @@ export const progressApi = {
     init: safe('progress.init', (userId, firstUnitId) => api.post('/user-progress/init', { userId, firstUnitId })),
 }
 
-// Días estudiados recientes, en cualquier idioma (semana de la racha, src/data/streak.js)
+// Días estudiados recientes, en cualquier idioma (semana de la racha, src/data/learning/streak.js)
 export const streakApi = {
     days: safe('streak.days', (days = 14) => api.get(`/streak/days?days=${days}`)),
 }
 
-// Recordatorio diario (src/data/push.js)
+// Recordatorio diario (src/data/account/push.js)
 export const pushApi = {
     key: safe('push.key', () => api.get('/push/key')),
     subscribe: safe('push.subscribe', (sub) => api.post('/push/subscribe', sub)),

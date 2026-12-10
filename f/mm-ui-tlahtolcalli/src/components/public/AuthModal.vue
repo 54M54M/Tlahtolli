@@ -32,7 +32,7 @@ import { computed, watch, nextTick, ref, onBeforeUnmount, defineAsyncComponent }
 import { useRoute, useRouter } from 'vue-router'
 
 // Se descarga solo cuando se abre el modal (la portada carga más ligera)
-const LoginView = defineAsyncComponent(() => import('../../views/LoginView.vue'))
+const LoginView = defineAsyncComponent(() => import('../../views/auth/LoginView.vue'))
 
 const route = useRoute()
 const router = useRouter()

@@ -126,8 +126,8 @@
 
 <script setup>
 import { computed, ref } from 'vue';
-import Card from '../../components/Card.vue';
-import Badge from '../../components/Badge.vue';
+import Card from '../../components/ui/Card.vue';
+import Badge from '../../components/ui/Badge.vue';
 
 // import { getDictionaryRepository } from '../../data/repositories/RepositoryFactory.js';
 // const dictionaryRepo = getDictionaryRepository();

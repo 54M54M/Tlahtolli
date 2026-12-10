@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
     tokenize, normalize, translationsOf, splitNote, withNote, tileText, vocabList,
     isQuestion, matchQuestions, checkWordBank, shuffle, mainTranslation,
-} from '@/data/lessonPlan.js'
+} from '@/data/learning/lessonPlan.js'
 import { seeded } from '../helpers.js'
 
 describe('tokenize / normalize', () => {

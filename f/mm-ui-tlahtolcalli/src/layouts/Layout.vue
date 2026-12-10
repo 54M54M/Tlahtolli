@@ -57,11 +57,11 @@
 </template>
 
 <script>
-import DesktopAside from '../components/DesktopAside.vue'
-import DesktopProgressAside from '../components/ProgressAside.vue'
-import MobileNav from '../components/MobileNav.vue'
-import VerifyEmailModal from '../components/VerifyEmailModal.vue'
-import NotificationsPrompt from '../components/NotificationsPrompt.vue'
+import DesktopAside from '../components/layout/DesktopAside.vue'
+import DesktopProgressAside from '../components/progress/ProgressAside.vue'
+import MobileNav from '../components/layout/MobileNav.vue'
+import VerifyEmailModal from '../components/account/VerifyEmailModal.vue'
+import NotificationsPrompt from '../components/layout/NotificationsPrompt.vue'
 import { useAuthStore } from '../stores/auth'
 import { viewEpoch } from '../offline/status.js'
 import { computed, ref, onMounted, onUnmounted } from 'vue'

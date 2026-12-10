@@ -42,7 +42,7 @@
 import { ref, watch, onMounted } from 'vue';
 import { useAuthStore } from '../../stores/auth';
 import { SyllabaryRepository } from '../../data/repositories/SyllabaryRepository.js';
-import WritingSystem from '../../components/WritingSystem.vue';
+import WritingSystem from '../../components/language/WritingSystem.vue';
 
 const authStore = useAuthStore();
 const syllabaryRepo = new SyllabaryRepository();

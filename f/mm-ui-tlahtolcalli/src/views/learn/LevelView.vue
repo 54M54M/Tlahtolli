@@ -130,12 +130,12 @@
 </template>
 
 <script>
-import Header from '../../components/vHeader.vue';
-import Badge from '../../components/Badge.vue';
-import NextStage from '../../components/NextStage.vue';
+import Header from '../../components/layout/vHeader.vue';
+import Badge from '../../components/ui/Badge.vue';
+import NextStage from '../../components/lesson/NextStage.vue';
 import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
-import { getLevels, getUnits } from '../../data/learning.js';
+import { getLevels, getUnits } from '../../data/learning/learning.js';
 import { scrollToCurrent } from '../../utils/scrollToCurrent.js';
 
 export default {
