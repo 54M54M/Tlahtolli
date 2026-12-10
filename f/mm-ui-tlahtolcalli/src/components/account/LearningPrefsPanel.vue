@@ -6,13 +6,14 @@
             <Card class="bg-gray-800 rounded-lg p-4 space-y-4">
                 <Toggle id="pref-sound" label="Efectos de sonido" hint="Al acertar, al fallar y al tocar una opción." v-model="soundOn" />
                 <Toggle v-if="canVibrate" id="pref-vibration" label="Vibración" hint="Una vibración corta con cada respuesta." v-model="vibrationOn" />
-                <!-- Probar vibración: dice si Chrome aceptó la orden (si la aceptó y no vibra, la bloquea el teléfono) -->
-                <div v-if="canVibrate" class="flex items-center justify-between gap-4">
-                    <p class="text-xs text-gray-400 min-w-0" role="status">{{ vibrationResult || '¿No sientes la vibración? Pruébala aquí.' }}</p>
+                <!-- Probar vibración: si Chrome la acepta y no se siente, el teléfono tiene apagada la Respuesta táctil -->
+                <div v-if="canVibrate" class="space-y-2">
+                    <p class="text-xs text-gray-400">¿No sientes la vibración? Activa <span class="text-gray-300">Respuesta táctil</span> en los ajustes de sonido de tu teléfono.</p>
                     <button type="button" @click="probarVibracion"
-                        class="shrink-0 border border-turquesa/60 text-turquesa hover:bg-turquesa/10 rounded px-3 py-1.5 text-sm font-semibold">
+                        class="border border-turquesa/60 text-turquesa hover:bg-turquesa/10 rounded px-3 py-1.5 text-sm font-semibold">
                         Probar vibración
                     </button>
+                    <p v-if="vibrationResult" class="text-xs text-gray-400" role="status">{{ vibrationResult }}</p>
                 </div>
                 <Toggle id="pref-anim" label="Animaciones" hint="Apágalas si te marean o si tu teléfono va lento." v-model="animationsOn" />
                 <Toggle id="pref-motivation" label="Mensajes de motivación" hint="«¡Que buen ojo!», «¡Imparable!» y otros ánimos." v-model="motivationOn" />
@@ -40,16 +41,15 @@ import { ref, watch } from 'vue'
 import Card from '../ui/Card.vue'
 import Toggle from '../ui/Toggle.vue'
 import { duoButtons, animationsOn, motivationOn, streakScreenOn } from '../../data/account/uiPrefs.js'
-import { soundOn, vibrationOn, canVibrate, feedback, testVibration, deviceInfo } from '../../data/app/feedback.js'
+import { soundOn, vibrationOn, canVibrate, feedback, testVibration } from '../../data/app/feedback.js'
 
 const vibrationResult = ref('')
 function probarVibracion() {
-    const r = testVibration()
     vibrationResult.value = {
-        ok: 'Chrome aceptó la vibración. Si no la sentiste, la está bloqueando el teléfono (revisa modo silencio y respuesta háptica).',
-        rejected: 'Chrome rechazó la vibración. Toca otra vez; si sigue, Chrome la tiene bloqueada en este teléfono.',
+        ok: '',
+        rejected: 'El navegador no dejó vibrar. Toca otra vez.',
         unsupported: 'Este navegador no permite vibrar.',
-    }[r] + ` (${deviceInfo()})`
+    }[testVibration(300)]
 }
 
 // Al encender sonido o vibración se escucha / se siente una muestra

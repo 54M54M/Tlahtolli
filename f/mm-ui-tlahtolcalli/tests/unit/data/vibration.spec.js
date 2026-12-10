@@ -6,7 +6,7 @@ describe('testVibration', () => {
         vi.resetModules()
         let { testVibration } = await import('@/data/app/feedback.js')
         expect(testVibration()).toBe('ok')
-        expect(navigator.vibrate).toHaveBeenCalledWith([300])
+        expect(navigator.vibrate).toHaveBeenCalledWith(300)
 
         navigator.vibrate = vi.fn(() => false)
         expect(testVibration()).toBe('rejected')

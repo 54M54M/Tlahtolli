@@ -153,30 +153,20 @@ export function feedback(kind) {
 }
 
 /**
- * «Probar vibración» (Preferencias): vibra 300 ms al momento del toque y dice si el navegador aceptó la orden.
- *   'ok'          Chrome la aceptó: si no se sintió, la bloquea el teléfono (modo silencio, háptica apagada…).
- *   'rejected'    Chrome la rechazó (pestaña en segundo plano, sin toque previo o vibración bloqueada).
+ * «Probar vibración» (Preferencias): vibra «ms» milisegundos en el mismo toque y dice si el navegador aceptó la orden.
+ *   'ok'          Chrome la aceptó: si no se sintió, la bloquea el teléfono.
+ *   'rejected'    Chrome la rechazó (pestaña en segundo plano o sin toque previo).
  *   'unsupported' este navegador no puede vibrar (iPhone, PC).
+ * En Android (MIUI), si «Respuesta táctil» está apagada en el teléfono, las vibraciones cortas se ignoran aunque Chrome las acepte.
  * Ignora el interruptor de Vibración a propósito: es una prueba.
  */
-export function testVibration() {
+export function testVibration(ms = 300) {
     if (!canVibrate) return 'unsupported'
     try {
-        return navigator.vibrate([300]) ? 'ok' : 'rejected'
+        return navigator.vibrate(ms) ? 'ok' : 'rejected'
     } catch {
         return 'rejected'
     }
-}
-
-/** Datos del dispositivo para diagnosticar la vibración: navegador, sistema y si la app está instalada. */
-export function deviceInfo() {
-    if (!isBrowser) return ''
-    const ua = navigator.userAgent || ''
-    const chrome = ua.match(/Chrome\/(\d+)/)?.[1]
-    const android = ua.match(/Android (\d+(?:\.\d+)?)/)?.[1]
-    const installed = window.matchMedia?.('(display-mode: standalone)').matches
-    return [chrome && `Chrome ${chrome}`, android && `Android ${android}`, installed ? 'app instalada' : 'navegador']
-        .filter(Boolean).join(' · ')
 }
 
 /** Llamar una vez al iniciar la app (main.js): guarda las preferencias y suena al tocar opciones y fichas. */
