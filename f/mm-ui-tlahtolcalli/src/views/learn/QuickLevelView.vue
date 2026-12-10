@@ -127,7 +127,7 @@
                         <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
                             md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
                             :class="{ 'md:hidden': showFeedbackModal }">
-                            <button @click="verifyAnswer" :disabled="(currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
+                            <button @click="verifyAnswer" :disabled="isVerifying || (currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
                                 (currentExercise.type === 'fill-blank' && !textAnswer) ||
                                 (currentExercise.type === 'word-bank' && !wordBankSel.length)"
                                 class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
@@ -183,6 +183,9 @@ import { useEnergyStore } from '../../stores/energy';
 import { getLevels, getUnits, getQuickExercises, getVocabulary } from '../../data/learning/learning.js';
 import { completeQuickLevel } from '../../api/lessonApi.js';
 
+/** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
+const RESULT_LOCK_MS = 450;
+
 export default {
     name: "QuickLevel",
     components: {
@@ -201,6 +204,8 @@ export default {
     },
     data() {
         return {
+            resultShownAt: 0,       // cuándo apareció el resultado (contra doble toque)
+            isVerifying: false,
             dataLoading: true,
             currentQuestion: 1,
             selectedAnswer: null,
@@ -344,11 +349,20 @@ export default {
         },
 
         async verifyAnswer() {
+            if (this.isVerifying) return;   // doble toque mientras se califica
             if (this.showResult) {
                 this.continueFromModal();
                 return;
             }
+            this.isVerifying = true;
+            try {
+                await this.gradeAnswer();
+            } finally {
+                this.isVerifying = false;
+            }
+        },
 
+        async gradeAnswer() {
             this.showResult = true;
 
             if (this.currentExercise.type === 'multiple-choice') {
@@ -387,6 +401,9 @@ export default {
         },
 
         continueFromModal() {
+            // Doble toque: el segundo toque (en Verificar o en «Entendido», que aparece en el mismo lugar)
+            // no debe saltarse el resultado recién mostrado
+            if (this.lessonInProgress && Date.now() - this.resultShownAt < RESULT_LOCK_MS) return;
             if (!this.lessonInProgress) { this.closeFeedbackModal(); return; }
             this.closeFeedbackModal();
             this.completedExercises++;
@@ -524,7 +541,10 @@ export default {
             }
         },
 
-        showFeedback(title, message) { this.feedbackTitle = title; this.feedbackMessage = message; this.showFeedbackModal = true; },
+        showFeedback(title, message) {
+            this.feedbackTitle = title; this.feedbackMessage = message; this.showFeedbackModal = true;
+            this.resultShownAt = Date.now();
+        },
         closeFeedbackModal() { this.showFeedbackModal = false; },
         closeWarningModal() { this.showWarningModal = false; },
         showExitConfirmModal() { this.showExitConfirmModalFlag = true; },

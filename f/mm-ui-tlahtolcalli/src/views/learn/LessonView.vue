@@ -206,6 +206,9 @@ import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import { loadLessonData, completeLesson } from '../../api/lessonApi.js';
 
+/** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
+const RESULT_LOCK_MS = 450;
+
 export default {
     name: "Lesson",
     components: {
@@ -224,6 +227,7 @@ export default {
     },
     data() {
         return {
+            resultShownAt: 0,       // cuándo apareció el resultado (contra doble toque)
             // Carga
             dataLoading: true,
 
@@ -524,6 +528,9 @@ export default {
             if (this.lessonInProgress && !this.showFeedbackModal) this.continueFromModal();
         },
         continueFromModal() {
+            // Doble toque: el segundo toque (en Verificar o en «Entendido», que aparece en el mismo lugar)
+            // no debe saltarse el resultado recién mostrado
+            if (this.lessonInProgress && Date.now() - this.resultShownAt < RESULT_LOCK_MS) return;
             if (!this.lessonInProgress) { this.closeFeedbackModal(); return; }
             this.closeFeedbackModal();
             this.currentQuestion++;
@@ -653,6 +660,7 @@ export default {
             this.feedbackTitle = title;
             this.feedbackMessage = message;
             this.showFeedbackModal = true;
+            this.resultShownAt = Date.now();
         },
         closeFeedbackModal() { this.showFeedbackModal = false; },
         closeWarningModal() { this.showWarningModal = false; },

@@ -334,7 +334,7 @@ select u.id, 'fill-blank', 'Completa la frase:',
        '["ndaalu", "Sicarú beda ndaalu"]',
        null,
        'xochitl',
-       'ndaalu = tu presencia (ndaa = parte',
+       'ndaalu = tu presencia (ndaa = parte; -lu = tu)',
        20, 'medium',
        'Bienvenido(a)'
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
@@ -346,7 +346,7 @@ select u.id, 'fill-blank', 'Completa la frase:',
        '["ndaatu", "Sicarú beda ndaatu"]',
        null,
        'aquetzalli',
-       'ndaatu = su presencia (ndaa = parte',
+       'ndaatu = su presencia (ndaa = parte; -tu = ustedes)',
        20, 'medium',
        'Bienvenidos (a ustedes)'
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
@@ -612,7 +612,7 @@ select u.id, 'fill-blank', 'Completa la frase:',
        'citlali',
        'Ma'' bidxágabe: ma'' (ya) + bidxága (cansado) + -be (él, ella)',
        20, 'medium',
-       'Él'
+       'Él / ella está cansado(a)'
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
 where la.code = 'zai' and l.level_num = 1 and u.unit_num = 5;
 
