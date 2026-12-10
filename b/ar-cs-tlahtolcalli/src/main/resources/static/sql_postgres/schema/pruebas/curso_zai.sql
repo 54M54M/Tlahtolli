@@ -784,7 +784,7 @@ select id, 'Xhiiñe', 'mi hijo / mi hija', 'xhii-ñe', null, 'xhiiñi = hijo, hi
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Lidxe', 'mi casa', 'li-dxe', null, 'yoo = casa; lidxi = la casa de...; con mi: lidxe' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binni lidxe', 'mi familia', 'bin-ni li-dxe', null, 'binni = persona, gente; lidxe = mi casa' from ct_languages where code = 'zai';
+select id, 'Binni lidxe', 'mi familia', 'bi-nni li-dxe', null, 'binni = persona, gente; lidxe = mi casa' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ca lisaa''', 'mi familia (mis parientes)', 'ca li-saa''', null, 'ca = plural; lisaa = pariente, miembro de la familia; con mi: lisaa''' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -796,7 +796,7 @@ select id, 'Ndi'' nga bixhoze''', 'este es mi papá', 'ndi'' nga bi-xho-ze''', n
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ndi'' nga lidxe', 'esta es mi casa', 'ndi'' nga li-dxe', null, 'ndi'' = esta; nga = es; lidxe = mi casa' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Ndi'' nga binni lidxe', 'esta es mi familia', 'ndi'' nga bin-ni li-dxe', null, 'ndi'' = esta; nga = es; binni lidxe = mi familia' from ct_languages where code = 'zai';
+select id, 'Ndi'' nga binni lidxe', 'esta es mi familia', 'ndi'' nga bi-nni li-dxe', null, 'ndi'' = esta; nga = es; binni lidxe = mi familia' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ndi'' nga xhiiñe', 'este es mi hijo', 'ndi'' nga xhii-ñe', null, 'ndi'' = este; nga = es; xhiiñe = mi hijo' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -808,7 +808,7 @@ select id, 'Tulá bixhozelu?', '¿cómo se llama tu papá?', 'tu-lá bi-xho-ze-l
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Naroba', 'grande', 'na-ro-ba', null, 'naroba = grande' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Huiini''', 'pequeño(a) (de cariño)', 'huii-ni''', null, 'huiini'' = pequeño; empequeñece con cariño: biché huiini'' = hermanito' from ct_languages where code = 'zai';
+select id, 'Huiini''', 'pequeño(a) (con cariño)', 'huii-ni''', null, 'huiini'' = pequeño; empequeñece con cariño: biché huiini'' = hermanito' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Nahuiini''', 'pequeño(a), chaparro(a)', 'na-huii-ni''', null, 'nahuiini'' = pequeño, chaparro (describe a alguien o algo)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -820,9 +820,9 @@ select id, 'Nacha''hui''', 'bueno(a) (persona)', 'na-cha''-hui''', null, 'nacha'
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Nadipa''', 'fuerte', 'na-di-pa''', null, 'nadipa'' = fuerte' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Nandxo''', 'poderoso(a), fuerte', 'nan-dxo''', null, 'nandxo'' = poderoso; en algunos pueblos, como Unión Hidalgo, también fuerte' from ct_languages where code = 'zai';
+select id, 'Nandxo''', 'poderoso(a), fuerte', 'na-ndxo''', null, 'nandxo'' = poderoso; en algunos pueblos, como Unión Hidalgo, también fuerte' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binnidxiiña''', 'trabajador(a)', 'bin-ni-dxii-ña''', null, 'binni = persona, gente; dxiiña'' = trabajo, oficio' from ct_languages where code = 'zai';
+select id, 'Binnidxiiña''', 'trabajador(a)', 'bi-nni-dxii-ña''', null, 'binni = persona, gente; dxiiña'' = trabajo, oficio' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Jñaa'' nga nacha''hui''', 'mi mamá es buena', 'jñaa'' nga na-cha''-hui''', null, 'jñaa'' = mi mamá; nga = es; nacha''hui'' = buena persona' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -836,9 +836,9 @@ select id, 'Xhiiñe nga nasoo', 'mi hijo es alto', 'xhii-ñe nga na-soo', null, 
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Jñaa'' nga sicarú', 'mi mamá es bonita', 'jñaa'' nga si-ca-rú', null, 'jñaa'' = mi mamá; nga = es; sicarú = bonita' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binni lidxe nga naroba', 'mi familia es grande', 'bin-ni li-dxe nga na-ro-ba', null, 'binni lidxe = mi familia; nga = es; naroba = grande' from ct_languages where code = 'zai';
+select id, 'Binni lidxe nga naroba', 'mi familia es grande', 'bi-nni li-dxe nga na-ro-ba', null, 'binni lidxe = mi familia; nga = es; naroba = grande' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Bixhoze'' nga ti binni runi dxiiña''', 'mi papá es trabajador', 'bi-xho-ze'' nga ti bin-ni ru-ni dxii-ña''', null, 'bixhoze'' = mi papá; nga = es; ti binni = una persona; runi = hace; dxiiña'' = trabajo' from ct_languages where code = 'zai';
+select id, 'Bixhoze'' nga ti binni runi dxiiña''', 'mi papá es trabajador', 'bi-xho-ze'' nga ti bi-nni ru-ni dxii-ña''', null, 'bixhoze'' = mi papá; nga = es; ti binni = una persona; runi = hace; dxiiña'' = trabajo' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Jñaa'' huiini''', 'mi mamita', 'jñaa'' huii-ni''', null, 'jñaa'' = mi mamá; huiini'' = pequeña (de cariño)' from ct_languages where code = 'zai';
 
@@ -846,7 +846,7 @@ select id, 'Jñaa'' huiini''', 'mi mamita', 'jñaa'' huii-ni''', null, 'jñaa'' 
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Biché', 'mi hermano / mi amigo (entre hombres)', 'bi-ché', null, 'bichi = hermano, amigo (entre hombres); con mi: biché' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Benda''', 'mi hermana / mi amiga (entre mujeres)', 'ben-da''', null, 'benda'' = hermana, amiga (entre mujeres)' from ct_languages where code = 'zai';
+select id, 'Benda''', 'mi hermana / mi amiga (entre mujeres)', 'be-nda''', null, 'benda'' = hermana, amiga (entre mujeres)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Bizana''', 'mi hermano(a) (del sexo opuesto)', 'bi-za-na''', null, 'bizana = hermano o hermana del sexo opuesto; con mi: bizana''' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -854,13 +854,13 @@ select id, 'Biché naroba', 'mi hermano mayor (lo dice un hombre)', 'bi-ché na-
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Biché huiini''', 'mi hermano menor (lo dice un hombre)', 'bi-ché huii-ni''', null, 'biché = mi hermano (entre hombres); huiini'' = pequeño' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xhuncu', 'el más joven de la familia', 'xhun-cu', null, 'xhuncu = el miembro más joven de la familia; también es de cariño (xhunco, xhunca)' from ct_languages where code = 'zai';
+select id, 'Xhuncu', 'el más joven de la familia', 'xhu-ncu', null, 'xhuncu = el miembro más joven de la familia; también es de cariño (xhunco, xhunca)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Xhamigua''', 'mi amigo', 'xha-mi-gua''', null, 'xhamigo = amigo (del español); con mi, la o final cambia a ua'': xhamigua''' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Xhamiga''', 'mi amiga', 'xha-mi-ga''', null, 'xhamiga = amiga (del español); con mi: xhamiga''' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Badunguiiu', 'muchacho, joven', 'ba-dun-guiiu', null, 'badunguiiu = muchacho, joven' from ct_languages where code = 'zai';
+select id, 'Badunguiiu', 'muchacho, joven', 'ba-du-nguiiu', null, 'ba''du = niño, niña; nguiiu = hombre' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Badudxapa', 'muchacha, joven', 'ba-du-dxa-pa', null, 'badudxapa = muchacha, joven' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -868,7 +868,7 @@ select id, 'Ndi'' nga xhamigua''', 'este es mi amigo', 'ndi'' nga xha-mi-gua''',
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ndi'' nga biché', 'este es mi hermano (lo dice un hombre)', 'ndi'' nga bi-ché', null, 'ndi'' = este; nga = es; biché = mi hermano (entre hombres)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Laabe nga benda''', 'ella es mi hermana o mi amiga (lo dice una mujer)', 'laa-be nga ben-da''', null, 'laabe = él, ella; nga = es; benda'' = mi hermana, mi amiga (entre mujeres)' from ct_languages where code = 'zai';
+select id, 'Laabe nga benda''', 'ella es mi hermana o mi amiga (lo dice una mujer)', 'laa-be nga be-nda''', null, 'laabe = él, ella; nga = es; benda'' = mi hermana, mi amiga (entre mujeres)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Laabe nga bizana''', 'ella es mi hermana (lo dice un hombre)', 'laa-be nga bi-za-na''', null, 'laabe = él, ella; nga = es; bizana'' = mi hermana (del sexo opuesto)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -876,7 +876,7 @@ select id, 'Laabe nga xhamigua'', lá''be Juan', 'él es mi amigo, se llama Juan
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Biché naroba nga nasoo', 'mi hermano mayor es alto', 'bi-ché na-ro-ba nga na-soo', null, 'biché naroba = mi hermano mayor; nga = es; nasoo = alto' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Badunguiiu nga ti binnidxiiña''', 'el muchacho es trabajador', 'ba-dun-guiiu nga ti bin-ni-dxii-ña''', null, 'badunguiiu = muchacho; nga = es; ti = un, una; binnidxiiña'' = persona trabajadora' from ct_languages where code = 'zai';
+select id, 'Badunguiiu nga ti binnidxiiña''', 'el muchacho es trabajador', 'ba-du-nguiiu nga ti bi-nni-dxii-ña''', null, 'badunguiiu = muchacho; nga = es; ti = un, una; binnidxiiña'' = persona trabajadora' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Badudxapa nga sicarú', 'la muchacha es bonita', 'ba-du-dxa-pa nga si-ca-rú', null, 'badudxapa = muchacha; nga = es; sicarú = bonita' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -902,15 +902,15 @@ select id, 'Ta', 'señor', 'ta', null, 'ta = señor; forma común y educada para
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Na', 'señora', 'na', null, 'na = señora; forma común y educada para una señora de cualquier edad' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binnigola', 'persona mayor, anciano(a)', 'bin-ni-go-la', null, 'binni = persona; gola = grande, antiguo. La vejez se une con la sabiduría' from ct_languages where code = 'zai';
+select id, 'Binnigola', 'persona mayor, anciano(a)', 'bi-nni-go-la', null, 'binni = persona; gola = grande, antiguo. La vejez se une con la sabiduría' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binni nuuxpiaani''', 'persona sabia', 'bin-ni nuux-piaa-ni''', null, 'binni = persona; nuu = hay, tiene; xpiaani'' = entendimiento, sabiduría (de biaani = luz)' from ct_languages where code = 'zai';
+select id, 'Binni nuuxpiaani''', 'persona sabia', 'bi-nni nuux-piaa-ni''', null, 'binni = persona; nuu = hay, tiene; xpiaani'' = entendimiento, sabiduría (de biaani = luz)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binni nanna', 'persona que sabe, sabio(a)', 'bin-ni nan-na', null, 'binni = persona, gente; nanna = sabe' from ct_languages where code = 'zai';
+select id, 'Binni nanna', 'persona que sabe, sabio(a)', 'bi-nni na-nna', null, 'binni = persona, gente; nanna = sabe' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Jñaabida'' nuuxpiaani''', 'mi abuela es sabia', 'jñaa-bi-da'' nuux-piaa-ni''', null, 'jñaabida'' = mi abuela; nuuxpiaani'' = es sabia (nuu = hay; xpiaani'' = su luz)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Bixhozebida'' nuu ngola', 'mi abuelo es grande (de edad)', 'bi-xho-ze-bi-da'' nuu ngo-la', null, 'bixhozebida'' = mi abuelo; nuu = está; ngola = grande, antiguo' from ct_languages where code = 'zai';
+select id, 'Bixhozebida'' nuu ngola', 'mi abuelo es grande (en edad)', 'bi-xho-ze-bi-da'' nuu ngo-la', null, 'bixhozebida'' = mi abuelo; nuu = está; ngola = grande, antiguo' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Xtale nadxiee jñaabida''', 'quiero mucho a mi abuela', 'xta-le na-dxiee jñaa-bi-da''', null, 'xtale = mucho; nadxiee = quiero (de nadxi: querer, amar); jñaabida'' = mi abuela' from ct_languages where code = 'zai';
 
@@ -924,13 +924,13 @@ select id, 'Tobi', 'uno', 'to-bi', null, 'tobi = uno' from ct_languages where co
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Chupa', 'dos', 'chu-pa', null, 'chupa = dos' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Chonna', 'tres', 'chon-na', null, 'chonna = tres' from ct_languages where code = 'zai';
+select id, 'Chonna', 'tres', 'cho-nna', null, 'chonna = tres' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ca xhiiñe', 'mis hijos', 'ca xhii-ñe', null, 'ca = plural; xhiiñe = mi hijo' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Napalu ca bichilu ne ca bizanalu la?', '¿tienes hermanos? (a un hombre)', 'na-pa-lu ca bi-chi-lu ne ca bi-za-na-lu la', null, 'napalu = tienes; ca = plural; bichilu = tus hermanos; ne = y; bizanalu = tus hermanas; la = marca de pregunta' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Napalu ca bendálu ne ca bizanalu la?', '¿tienes hermanos? (a una mujer)', 'na-pa-lu ca ben-dá-lu ne ca bi-za-na-lu la', null, 'napalu = tienes; ca = plural; bendálu = tus hermanas; ne = y; bizanalu = tus hermanos; la = marca de pregunta' from ct_languages where code = 'zai';
+select id, 'Napalu ca bendálu ne ca bizanalu la?', '¿tienes hermanos? (a una mujer)', 'na-pa-lu ca be-ndá-lu ne ca bi-za-na-lu la', null, 'napalu = tienes; ca = plural; bendálu = tus hermanas; ne = y; bizanalu = tus hermanos; la = marca de pregunta' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ya'', napa'' chupa biché', 'sí, tengo dos hermanos (lo dice un hombre)', 'ya'' na-pa'' chu-pa bi-ché', null, 'ya'' = sí; napa'' = tengo; chupa = dos; biché = mi hermano (entre hombres)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -944,7 +944,7 @@ select id, 'Jñaa'' lá''be María', 'mi mamá se llama María', 'jñaa'' lá''-
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Napa'' ti xhamigo, lá''be Juan', 'tengo un amigo, se llama Juan', 'na-pa'' ti xha-mi-go lá''-be juan', null, 'napa'' = tengo; ti = un; xhamigo = amigo; lá''be = su nombre' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Nabeza'' ne binni lidxe', 'vivo con mi familia', 'na-be-za'' ne bin-ni li-dxe', null, 'nabeza'' = vivo (de residencia); ne = con; binni lidxe = mi familia' from ct_languages where code = 'zai';
+select id, 'Nabeza'' ne binni lidxe', 'vivo con mi familia', 'na-be-za'' ne bi-nni li-dxe', null, 'nabeza'' = vivo (de residencia); ne = con; binni lidxe = mi familia' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Nabeza'' ne ca lisaa''', 'vivo con mi familia (mis parientes)', 'na-be-za'' ne ca li-saa''', null, 'nabeza'' = vivo (de residencia); ne = con; ca lisaa'' = mi familia' from ct_languages where code = 'zai';
 
@@ -1343,7 +1343,7 @@ select u.id, 'fill-blank', 'Completa la frase:',
        'neza',
        'ngola = grande, antiguo',
        20, 'medium',
-       'Mi abuelo es grande (de edad)'
+       'Mi abuelo es grande (en edad)'
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
 where la.code = 'zai' and l.level_num = 2 and u.unit_num = 5;
 
