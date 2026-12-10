@@ -356,7 +356,7 @@ function buildExercise(v, all, ctx) {
         type: 'word-bank',
         generated: true,
         badge: null,
-        question: `Arma la frase en ${ctx.languageName}`,
+        question: `Arma la frase`,
         answer: mainTranslation(v.translation, ctx.rnd),
         note: splitNote(v.translation).note,       // p. ej. "forma común": dice cuál de las formas se pide
         tiles: shuffle([...answer, ...distractorTiles(answer, others, LIMITS.distractors, ctx.rnd)], ctx.rnd),
