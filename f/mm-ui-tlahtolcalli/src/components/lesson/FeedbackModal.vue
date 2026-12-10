@@ -28,6 +28,7 @@
 </template>
 
 <script>
+import { feedback } from '../../data/app/feedback.js';
 import ReportModal from './ReportModal.vue';
 
 export default {
@@ -60,7 +61,11 @@ export default {
         }
     },
     watch: {
-        show(v) { if (!v) this.reporting = false; }
+        // Sonido y vibración al mostrar el resultado (src/data/app/feedback.js)
+        show(v) {
+            if (!v) { this.reporting = false; return; }
+            feedback(this.isCorrect ? 'success' : 'fail');
+        }
     },
     computed: {
         titleClass() {

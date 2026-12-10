@@ -26,6 +26,40 @@
                 <span class="tl-choice is-correct px-3 py-2 text-sm">Correcta</span>
             </div>
 
+            <!-- Sonidos y vibración (src/data/app/feedback.js, se guardan en este dispositivo) -->
+            <div class="pt-4 border-t border-gray-700 space-y-4">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <label for="pref-sound" class="block cursor-pointer">Sonidos</label>
+                        <p class="text-xs text-gray-400">Al acertar, al fallar y al tocar una opción.</p>
+                    </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                    <input id="pref-sound" type="checkbox" v-model="soundOn" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-700 peer-focus-visible:ring-2 peer-focus-visible:ring-turquesa rounded-full peer
+                    peer-checked:after:translate-x-full peer-checked:after:border-white
+                    after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+                    after:bg-white after:border-gray-300 after:border after:rounded-full
+                    after:h-5 after:w-5 after:transition-all peer-checked:bg-turquesa-deep">
+                    </div>
+                </label>
+                </div>
+                <div v-if="canVibrate" class="flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <label for="pref-vibration" class="block cursor-pointer">Vibración</label>
+                        <p class="text-xs text-gray-400">Una vibración corta con cada respuesta.</p>
+                    </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                    <input id="pref-vibration" type="checkbox" v-model="vibrationOn" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-700 peer-focus-visible:ring-2 peer-focus-visible:ring-turquesa rounded-full peer
+                    peer-checked:after:translate-x-full peer-checked:after:border-white
+                    after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+                    after:bg-white after:border-gray-300 after:border after:rounded-full
+                    after:h-5 after:w-5 after:transition-all peer-checked:bg-turquesa-deep">
+                    </div>
+                </label>
+                </div>
+            </div>
+
             <!-- Privacidad: perfil público (cualquiera con sesión lo ve y lo sigue) o privado (seguir pide permiso) -->
             <div v-if="profilePublic !== null" class="pt-4 border-t border-gray-700 space-y-2">
                 <div class="flex items-center justify-between gap-4">
@@ -161,9 +195,13 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import Card from '../ui/Card.vue';
 import { duoButtons } from '../../data/account/uiPrefs.js';
+import { soundOn, vibrationOn, canVibrate, feedback } from '../../data/app/feedback.js';
+
+// Al encender sonido o vibración se escucha / se siente una muestra
+watch([soundOn, vibrationOn], ([s, v], [ps, pv]) => { if ((s && !ps) || (v && !pv)) feedback('success'); });
 import { profilesApi } from '../../api/apiClient.js';
 import { reminder, support, serverEnabled, enable, disable, sendTest, syncReminder } from '../../data/account/push.js';
 

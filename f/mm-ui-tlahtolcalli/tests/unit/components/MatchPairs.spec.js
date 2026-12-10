@@ -35,6 +35,7 @@ describe('MatchPairs', () => {
         vi.advanceTimersByTime(400)
 
         expect(w.emitted('done')).toEqual([[1]])
+        expect(w.emitted('miss')).toHaveLength(1)   // cada error avisa al instante (baja la energía)
         expect(find(w, 'Padiuxi').attributes('disabled')).toBeDefined()
     })
 })

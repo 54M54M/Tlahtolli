@@ -55,7 +55,8 @@
       <!-- Botón de acción -->
       <div class="flex flex-col gap-3">
         <!-- Botón para nivel bloqueado o desbloqueado -->
-        <button v-if="nextLevel" @click="handleLevelAction"
+        <!-- Sonido: «pok» de tarjetas si es práctica rápida; arpegio corto si continúa (src/data/app/feedback.js) -->
+        <button v-if="nextLevel" @click="handleLevelAction" :data-tl-sound="nextLevel.locked ? 'card' : 'advance'"
                 class="text-ink-on-color font-bold py-3 px-6 rounded-lg transition-all duration-300 hover:opacity-90"
                 :style="{ backgroundColor: $levelColor(nextLevel.levelNum) }">
           {{ nextLevel.locked ? 'PRACTICAR RÁPIDO' : 'CONTINUAR' }}

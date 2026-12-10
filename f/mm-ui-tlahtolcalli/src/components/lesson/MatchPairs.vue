@@ -1,6 +1,6 @@
 <template>
     <!-- "Selecciona los pares" (src/data/learning/lessonPlan.js → matchExercise): náhuatl | español.
-         Cada pareja se revisa al tocarla; al completar todas emite "done" con los errores. -->
+         Cada pareja se revisa al tocarla; cada error emite "miss" y al completar todas emite "done" con los errores. -->
     <!-- Una sola cuadrícula (fila por fila) para que las dos columnas queden alineadas aunque un texto ocupe 2 líneas -->
     <div class="grid grid-cols-2 gap-3 md:gap-4 w-full" translate="no">
         <template v-for="(_, k) in left" :key="k">
@@ -15,6 +15,7 @@
 </template>
 
 <script>
+import { feedback } from '../../data/app/feedback.js';
 const LEFT = 0;
 const RIGHT = 1;
 
@@ -25,7 +26,7 @@ export default {
         left: { type: Array, required: true },   // orden de la columna en la lengua
         right: { type: Array, required: true },  // orden de la columna en español
     },
-    emits: ['done'],
+    emits: ['done', 'miss'],
     data() {
         return {
             sel: [null, null],      // índice de pareja elegido en cada columna
@@ -60,7 +61,8 @@ export default {
             this.flash = { ok, l, r };
             this.sel = [null, null];
             if (ok) this.matched.add(l);
-            else this.mistakes++;
+            else { this.mistakes++; this.$emit('miss'); }   // cada par equivocado cuesta energía (LessonView)
+            feedback(ok ? 'pair' : 'miss');   // distinto del clic de seleccionar (src/data/app/feedback.js)
 
             setTimeout(() => {
                 if (this.flash && this.flash.l === l && this.flash.r === r) this.flash = null;

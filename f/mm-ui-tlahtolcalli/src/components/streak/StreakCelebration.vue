@@ -57,6 +57,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import StreakFlame from './StreakFlame.vue'
 import StreakWeek from './StreakWeek.vue'
 import { streakTier, streakMessage, streakButtonText, loadStudyDays } from '../../data/learning/streak.js'
+import { feedback } from '../../data/app/feedback.js'
 
 const props = defineProps({
     /** lastStreak de src/data/learning/streak.js: { before, after, lit, offline } */
@@ -83,12 +84,10 @@ onMounted(() => {
     loadStudyDays()
     if (!lit.value) return
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (reduce) { on.value = true; counted.value = true; return }
-    timers.push(setTimeout(() => { on.value = true }, 450))
-    timers.push(setTimeout(() => {
-        counted.value = true
-        navigator.vibrate?.(30)
-    }, 1000))
+    if (reduce) { on.value = true; counted.value = true; feedback('fire'); return }
+    // Se enciende con sonido de fuego (y vibración, según las preferencias: src/data/app/feedback.js)
+    timers.push(setTimeout(() => { on.value = true; feedback('fire') }, 450))
+    timers.push(setTimeout(() => { counted.value = true }, 1000))
 })
 onBeforeUnmount(() => timers.forEach(clearTimeout))
 

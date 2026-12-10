@@ -10,6 +10,7 @@ import { palettePlugin } from './utils/palette.js'
 import { setupPWA } from './pwa.js'
 import { setupOfflineSync } from './offline/sync.js'
 import { setupUiPrefs, setupKeyboardInset } from './data/account/uiPrefs.js'
+import { setupFeedback } from './data/app/feedback.js'
 import { setupAnalytics } from './data/app/analytics.js'
 import { startNotice, stopNotice } from './data/social/socialNotice.js'
 
@@ -52,6 +53,7 @@ setupOfflineSync()
 
 // Preferencias de la interfaz (diseño de opciones y fichas)
 setupUiPrefs()
+setupFeedback()
 setupKeyboardInset()
 
 // Service worker: la app abre al instante, funciona instalada y avisa cuando hay versión nueva

@@ -53,7 +53,7 @@
 
         <!-- Botón de acción -->
         <div class="flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:static md:p-0 md:bg-transparent">
-            <button type="button" @click="next"
+            <button type="button" @click="next" data-tl-sound="claim"
                 class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full">
                 {{ buttonText }}
             </button>
@@ -64,6 +64,7 @@
 </template>
 
 <script>
+import { feedback } from '../../data/app/feedback.js';
 import Card from '../ui/Card.vue';
 import TochImage from '../ui/TochImage.vue';
 import StreakCelebration from '../streak/StreakCelebration.vue';
@@ -80,6 +81,9 @@ export default {
     },
     data() {
         return { step: 'results' };
+    },
+    mounted() {
+        feedback('complete');   // sonido de final exitoso (src/data/app/feedback.js)
     },
     props: {
         // Propiedades básicas

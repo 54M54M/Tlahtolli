@@ -13,7 +13,7 @@
 
             <div class="space-y-4">
                 <!-- Unidades desbloqueadas -->
-                <router-link v-for="unit in unlockedUnits" :key="unit.id" :to="'/app/leccion/' + unit.id" class="block"
+                <router-link v-for="unit in unlockedUnits" :key="unit.id" :to="'/app/leccion/' + unit.id" class="block" data-tl-sound="card"
                     :data-current="unit.id === currentUnitId || undefined">
                     <div class="rounded-xl p-4 space-y-4 text-ink-on-color transition-transform transform hover:scale-105"
                         :style="{ backgroundColor: $levelColor(currentLevel.levelNum) }">
@@ -95,7 +95,7 @@
                 </router-link>
 
                 <!-- Unidades bloqueadas -->
-                <div v-for="unit in lockedUnits" :key="unit.id" class="block">
+                <div v-for="unit in lockedUnits" :key="unit.id" class="block" data-tl-sound="locked">
                     <div class="rounded-xl p-4 space-y-4 text-ink-on-color opacity-60 cursor-pointer text-center"
                         :style="{ backgroundColor: $levelColor(currentLevel.levelNum) }">
 

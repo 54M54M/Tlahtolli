@@ -45,7 +45,7 @@
                         <!-- Tipo: Selecciona los pares (sin personaje ni Verificar: avanza solo al terminar) -->
                         <div v-if="currentExercise.type === 'match'" class="md:px-10 md:py-3 mt-6 md:mt-0">
                             <MatchPairs :key="`mp-${currentQuestion}`" :pairs="currentExercise.pairs"
-                                :left="currentExercise.left" :right="currentExercise.right" @done="onMatchDone" />
+                                :left="currentExercise.left" :right="currentExercise.right" @done="onMatchDone" @miss="onMatchMiss" />
                         </div>
 
                         <div v-else class="md:flex md:gap-2 md:px-10 md:py-3 md:scale-125">
@@ -451,7 +451,11 @@ export default {
             }
             if (this.isAnswerCorrect && !this.currentExercise.isRetry) this.firstTryCorrect++;
 
-            const energyResult = await this.energyStore.consumeForExercise(this.isAnswerCorrect);
+            // Pares con errores: la energía ya se descontó en cada par equivocado (onMatchMiss)
+            const chargedPerMiss = this.currentExercise.type === 'match' && this.matchMistakes > 0;
+            const energyResult = chargedPerMiss
+                ? { streak: 0 }
+                : await this.energyStore.consumeForExercise(this.isAnswerCorrect);
 
             if (this.isAnswerCorrect) this.correctAnswersCount++;
 
@@ -495,6 +499,19 @@ export default {
             this.isVerifying = false;
         },
 
+        /** Par equivocado en "Selecciona los pares": es un error, baja la energía como cualquier respuesta mal. */
+        async onMatchMiss() {
+            if (!this.lessonInProgress) return;
+            await this.energyStore.consumeForExercise(false);
+            if (this.energyStore.currentEnergy <= 0 && this.lessonInProgress) {
+                this.lessonInProgress = false;
+                if (this.energyCheckInterval) {
+                    clearInterval(this.energyCheckInterval);
+                    this.energyCheckInterval = null;
+                }
+                setTimeout(() => this.handleEnergyDepleted(), 100);
+            }
+        },
         /** Terminó "Selecciona los pares": se califica (errores → se repite al final) y muestra el mensaje; «Entendido» avanza. */
         async onMatchDone(mistakes) {
             this.matchMistakes = mistakes;

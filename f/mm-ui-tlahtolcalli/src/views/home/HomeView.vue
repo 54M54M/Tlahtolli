@@ -23,7 +23,7 @@
 
         <!-- Niveles desbloqueados -->
         <router-link v-for="level in unlockedLevels" :key="level.id" :to="'/app/nivel/' + level.id"
-                     class="w-full block" :data-current="level.id === currentLevelId || undefined">
+                     class="w-full block" data-tl-sound="card" :data-current="level.id === currentLevelId || undefined">
           <Card
               class="tl-raise rounded-xl text-ink-on-color overflow-hidden shadow-lg transition-transform transform hover:scale-105"
               :style="{ backgroundColor: $levelColor(level.levelNum) }">
@@ -51,7 +51,7 @@
         </router-link>
 
         <!-- Niveles bloqueados -->
-        <div v-for="level in lockedLevels" :key="level.id" class="w-full block">
+        <div v-for="level in lockedLevels" :key="level.id" class="w-full block" data-tl-sound="locked">
           <Card class="tl-raise rounded-xl text-ink-on-color overflow-hidden shadow-lg opacity-60 cursor-pointer"
                 :style="{ backgroundColor: $levelColor(level.levelNum) }">
             <div class="relative p-4">
