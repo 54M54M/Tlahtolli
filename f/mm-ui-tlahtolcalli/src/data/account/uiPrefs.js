@@ -1,11 +1,16 @@
 // src/data/account/uiPrefs.js
-// Preferencias de la interfaz guardadas en este dispositivo (Perfil → Ajustes → Preferencias de aprendizaje).
-//   duoButtons: opciones, fichas y botones de acción con relieve tipo Duolingo (true, por defecto) o planos.
-//   Se aplica con la clase "tl-duo" en <html> (estilos en src/style.css: .tl-choice y botones de acción).
+// Preferencias de la interfaz guardadas en este dispositivo (Perfil → Ajustes → Preferencias).
+//   duoButtons: opciones, fichas y botones de acción con relieve (clase "tl-duo" en <html>, src/style.css).
+//   animationsOn: animaciones y transiciones; apagadas, clase "tl-no-anim" en <html> (src/style.css).
+//   motivationOn: mensajes de ánimo en lecciones («¡Que buen ojo!», «¡Imparable!»); apagados, textos neutros.
+//   streakScreenOn: pantalla de la racha al terminar una lección.
 
 import { ref, watch } from 'vue'
 
 const KEY_DUO = 'tl-pref-duo-buttons'
+const KEY_ANIM = 'tl-pref-animations'
+const KEY_MOTIVATION = 'tl-pref-motivation'
+const KEY_STREAK_SCREEN = 'tl-pref-streak-screen'
 
 function read(key, fallback) {
     try {
@@ -16,19 +21,37 @@ function read(key, fallback) {
     }
 }
 
-export const duoButtons = ref(typeof window === 'undefined' ? true : read(KEY_DUO, true))
+const browser = typeof window !== 'undefined'
+export const duoButtons = ref(browser ? read(KEY_DUO, true) : true)
+export const animationsOn = ref(browser ? read(KEY_ANIM, true) : true)
+export const motivationOn = ref(browser ? read(KEY_MOTIVATION, true) : true)
+export const streakScreenOn = ref(browser ? read(KEY_STREAK_SCREEN, true) : true)
 
-function apply(on) {
-    if (typeof document !== 'undefined') document.documentElement.classList.toggle('tl-duo', !!on)
+function apply() {
+    if (typeof document === 'undefined') return
+    document.documentElement.classList.toggle('tl-duo', !!duoButtons.value)
+    document.documentElement.classList.toggle('tl-no-anim', !animationsOn.value)
+}
+
+function persist(key, r, withApply = false) {
+    watch(r, on => {
+        if (withApply) apply()
+        try { localStorage.setItem(key, on ? '1' : '0') } catch { /* sin almacenamiento */ }
+    })
+}
+
+/** Sin animaciones: la apagó la persona o el sistema pide reducir movimiento. */
+export function reduceMotion() {
+    return !animationsOn.value || !!(browser && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 }
 
 /** Llamar una vez al iniciar la app (main.js). */
 export function setupUiPrefs() {
-    apply(duoButtons.value)
-    watch(duoButtons, on => {
-        apply(on)
-        try { localStorage.setItem(KEY_DUO, on ? '1' : '0') } catch { /* sin almacenamiento */ }
-    })
+    apply()
+    persist(KEY_DUO, duoButtons, true)
+    persist(KEY_ANIM, animationsOn, true)
+    persist(KEY_MOTIVATION, motivationOn)
+    persist(KEY_STREAK_SCREEN, streakScreenOn)
 }
 
 /**

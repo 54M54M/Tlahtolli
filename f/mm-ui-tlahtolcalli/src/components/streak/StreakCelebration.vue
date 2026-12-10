@@ -58,6 +58,7 @@ import StreakFlame from './StreakFlame.vue'
 import StreakWeek from './StreakWeek.vue'
 import { streakTier, streakMessage, streakButtonText, loadStudyDays } from '../../data/learning/streak.js'
 import { feedback } from '../../data/app/feedback.js'
+import { reduceMotion } from '../../data/account/uiPrefs.js'
 
 const props = defineProps({
     /** lastStreak de src/data/learning/streak.js: { before, after, lit, offline } */
@@ -83,7 +84,7 @@ const timers = []
 onMounted(() => {
     loadStudyDays()
     if (!lit.value) return
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const reduce = reduceMotion()   // sistema o Preferencias → Animaciones apagadas
     if (reduce) { on.value = true; counted.value = true; feedback('fire'); return }
     // Se enciende con sonido de fuego (y vibración, según las preferencias: src/data/app/feedback.js)
     timers.push(setTimeout(() => { on.value = true; feedback('fire') }, 450))

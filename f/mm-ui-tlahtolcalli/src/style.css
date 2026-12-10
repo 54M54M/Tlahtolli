@@ -251,3 +251,15 @@ button:focus-visible {
 /* Barra inferior (Verificar / Entendido) arriba del teclado del teléfono. --tl-kb lo calcula
    setupKeyboardInset (src/data/uiPrefs.js); en Chrome Android ya lo resuelve interactive-widget del viewport. */
 .tl-kb.fixed { bottom: var(--tl-kb, 0px); }
+
+/* Preferencias → Animaciones apagadas (src/data/account/uiPrefs.js): sin animaciones ni transiciones */
+html.tl-no-anim *,
+html.tl-no-anim *::before,
+html.tl-no-anim *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+}

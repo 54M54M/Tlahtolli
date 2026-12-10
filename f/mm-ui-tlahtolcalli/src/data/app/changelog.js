@@ -15,6 +15,8 @@ export const CHANGELOG = [
             { type: 'mejora', text: 'Al tocar el aviso se abre Perfil → Amigos en Seguidores o Solicitudes. Si estás a media lección, no te saca de ella.' },
             { type: 'mejora', text: 'Aquetzalli y Yohualli aparecen en los ejercicios junto a los demás personajes.' },
             { type: 'mejora', text: 'Ajustes ahora tiene su propio botón (el engrane arriba de tu perfil), con «Buscar actualizaciones» para traer la versión más reciente al momento.' },
+            { type: 'mejora', text: 'Ajustes ordenado como lista: Preferencias, Perfil, Notificaciones, Cursos y Privacidad, más Soporte (Cómo se usa, Sugerencias, Créditos). Cerrar sesión queda al final y pide confirmación.' },
+            { type: 'nuevo', text: 'Sonidos y vibración en los ejercicios, y nuevas preferencias: apagar animaciones, mensajes de motivación o la pantalla de racha al terminar.' },
             { type: 'mejora', text: 'Sin conexión, el menú de abajo sigue a la mano en todas las pantallas que lo tienen; en Agregar amigos solo se avisa en las sugerencias.' },
         ],
     },

@@ -22,7 +22,7 @@
 
                 <!-- Ya reportado: ofrece bloquearlo en un clic (deja de verte y de seguirte) -->
                 <div v-if="sent && !blocked" class="mt-4 rounded-lg border border-gray-700 p-3">
-                    <p class="text-xs text-gray-400 mb-2">Si lo bloqueas, dejarán de seguirse y no podrá ver tu perfil. Puedes desbloquearlo en Preferencias de aprendizaje.</p>
+                    <p class="text-xs text-gray-400 mb-2">Si lo bloqueas, dejarán de seguirse y no podrá ver tu perfil. Puedes desbloquearlo en Perfil → Ajustes → Privacidad.</p>
                     <button type="button" :disabled="blocking"
                         class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg border border-error/60 text-error hover:bg-error/10 font-semibold disabled:opacity-50"
                         @click="block">

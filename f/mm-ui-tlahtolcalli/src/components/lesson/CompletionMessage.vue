@@ -65,6 +65,7 @@
 
 <script>
 import { feedback } from '../../data/app/feedback.js';
+import { motivationOn, streakScreenOn } from '../../data/account/uiPrefs.js';
 import Card from '../ui/Card.vue';
 import TochImage from '../ui/TochImage.vue';
 import StreakCelebration from '../streak/StreakCelebration.vue';
@@ -190,8 +191,8 @@ export default {
         metrics() {
             return [
                 { key: 'exp', label: 'EXP totales', value: `${this.totalExp} EXP`, bg: 'bg-cempasuchil', color: 'text-cempasuchil' },
-                { key: 'pct', label: this.performanceMessage, value: `${Math.round(this.performance * 100)}%`, bg: 'bg-turquesa', color: 'text-turquesa' },
-                { key: 'time', label: this.timeMessage, value: this.formattedTime, bg: 'bg-azul-maya', color: 'text-azul-maya' },
+                { key: 'pct', label: motivationOn.value ? this.performanceMessage : 'Precisión', value: `${Math.round(this.performance * 100)}%`, bg: 'bg-turquesa', color: 'text-turquesa' },
+                { key: 'time', label: motivationOn.value ? this.timeMessage : 'Tiempo', value: this.formattedTime, bg: 'bg-azul-maya', color: 'text-azul-maya' },
             ];
         },
 
@@ -211,7 +212,8 @@ export default {
          * Si ya estaba encendida no se vuelve a mostrar hasta que haga falta encenderla otra vez (otro día).
          */
         next() {
-            if (this.step === 'results' && this.streak?.lit) {
+            // La celebración de la racha se puede apagar en Preferencias (src/data/account/uiPrefs.js)
+            if (this.step === 'results' && this.streak?.lit && streakScreenOn.value) {
                 this.step = 'streak';
                 window.scrollTo?.({ top: 0 });
                 document.getElementById('app')?.scrollTo?.({ top: 0 });

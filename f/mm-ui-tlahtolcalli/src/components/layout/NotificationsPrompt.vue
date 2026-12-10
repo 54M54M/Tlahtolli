@@ -1,7 +1,7 @@
 <template>
     <!-- Invitación al recordatorio diario: una vez por cuenta y dispositivo, después de la bienvenida y antes
          del aviso de verificar correo (VerifyEmailModal espera a que esto se decida). Se cambia luego en
-         Perfil → Ajustes → Preferencias de aprendizaje. -->
+         Perfil → Ajustes → Notificaciones. -->
     <Teleport to="body">
         <transition name="np">
             <div v-if="pushPrompt.open" class="fixed inset-0 z-[110] flex items-end md:items-center justify-center bg-black/50 md:bg-black/70 md:p-4"
@@ -50,7 +50,7 @@
                             </template>
                         </div>
                         <p class="mt-3 text-xs text-gray-400 text-center">
-                            Puedes cambiarlo cuando quieras en Perfil → Ajustes → Preferencias de aprendizaje.
+                            Puedes cambiarlo cuando quieras en Perfil → Ajustes → Notificaciones.
                         </p>
                     </div>
                 </div>

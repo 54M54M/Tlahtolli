@@ -57,7 +57,7 @@
             <li>Si lo activas, mandarte un aviso al día para estudiar; el aviso no lleva datos tuyos.</li>
             <li>Mostrar tu perfil a otras personas con cuenta: tu <strong>usuario</strong>, avatar, año de registro, cursos,
                 nivel, XP, racha, número de logros y a quién sigues. <strong>Nunca</strong> tu nombre completo ni tu correo.
-                Si tu perfil es privado (Perfil → Ajustes → Preferencias de aprendizaje), solo lo ven tus seguidores
+                Si tu perfil es privado (Perfil → Ajustes → Privacidad), solo lo ven tus seguidores
                 aprobados; los demás solo ven tu usuario, avatar, año de registro y cuántos sigues y te siguen.
                 Otras personas pueden encontrarte <strong>solo por tu usuario</strong>, nunca por tu nombre ni tu correo,
                 y quien bloqueas deja de verte por completo. También puedes salir en «Personas que quizá conozcas» de

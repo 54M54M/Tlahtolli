@@ -164,6 +164,18 @@ const appRoutes = [
         meta: { requiresAuth: true },
     },
     {
+        path: '/app/perfil/notificaciones',
+        name: 'Notificaciones',
+        component: () => import('../views/account/NotificationsView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
+        path: '/app/perfil/privacidad',
+        name: 'PrivacidadCuenta',
+        component: () => import('../views/account/PrivacySettingsView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/app/perfil/preferencias',
         name: 'Preferencias',
         component: () => import('../views/account/PreferencesView.vue'),

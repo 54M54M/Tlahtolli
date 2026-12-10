@@ -186,6 +186,7 @@
 <script>
 import Card from '../../components/ui/Card.vue';
 import Header from '../../components/layout/vHeader.vue';
+import { motivationOn } from '../../data/account/uiPrefs.js';
 import FeedbackModal from '../../components/lesson/FeedbackModal.vue';
 import { exerciseReport } from '../../data/app/report.js';
 import WarningModal from '../../components/ui/WarningModal.vue';
@@ -479,7 +480,10 @@ export default {
             if (this.currentExercise.type === 'match') {
                 // Al terminar los pares: mensaje de ánimo (los pares ya se revisaron uno por uno)
                 const n = this.matchMistakes;
-                if (n === 0) {
+                if (!motivationOn.value) {
+                    // Mensajes de motivación apagados (Preferencias): solo el resultado
+                    this.showFeedback(n === 0 ? 'Correcto' : 'Pares completos', n === 0 ? '' : `Errores: ${n}`);
+                } else if (n === 0) {
                     const titles = ['¡Buen trabajo!', '¡Excelente!', '¡Muy bien!', '¡Lo hiciste perfecto!'];
                     this.showFeedback(titles[Math.floor(Math.random() * titles.length)], '¡Que buen ojo!');
                 } else {
@@ -567,7 +571,7 @@ export default {
                 if (result.offline) {
                     this.showFeedback('¡Lección completada!', 'Sin conexión: tu avance se guardará cuando vuelva el internet.');
                 } else if (result.wasAlreadyCompleted) {
-                    this.showFeedback('¡Lección repasada!', 'Fresco como una lechuga!');
+                    this.showFeedback('¡Lección repasada!', motivationOn.value ? '¡Fresco como una lechuga!' : '');
                 } else {
                     this.showFeedback('¡Lección completada!', 'Has desbloqueado nuevas unidades.');
                 }
