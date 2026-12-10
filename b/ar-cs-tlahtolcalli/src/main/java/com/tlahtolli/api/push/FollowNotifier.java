@@ -7,10 +7,11 @@ import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,58 +27,76 @@ import com.tlahtolli.api.repository.PushSubscriptionRepository;
 /**
  * Avisos push de seguidores: «hernan empezó a seguirte» (perfil público) o «hernan quiere seguirte» (privado).
  *
- * · Agrupa: el primer seguidor abre una espera de 2 min; quien llegue en ese rato se suma al mismo aviso
- *   («hernan y 2 más empezaron a seguirte»).
- * · Horario: nunca entre 22:00 y 7:00 (hora del teléfono, la de su suscripción). Lo que llegue de noche se guarda y
- *   sale a las 7:00 si el servidor sigue despierto; si se durmió, queda el puntito rojo de Amigos.
+ * · Al momento: el primer seguidor se avisa en cuanto pasa (en segundo plano, sin frenar la petición).
+ * · Agrupa: quien siga en los 10 min siguientes se junta en el mismo aviso, que se reemplaza en el teléfono
+ *   (mismo tag) como mucho cada 2 min: «hernan y 2 más empezaron a seguirte».
+ * · Horario: nunca entre 22:00 y 7:00 (hora del teléfono, la de su suscripción). Lo de la noche sale a las 7:00 si el
+ *   servidor sigue despierto; si no, queda el puntito rojo de Amigos.
  * · Sin repetir: la misma persona solo genera un aviso cada 24 h aunque deje de seguir y vuelva a seguir.
- * · Si deja de seguir (o cancela la solicitud) antes de que salga, se quita del aviso.
+ * · Si deja de seguir (o lo bloquean) antes de que salga, se quita del aviso.
  *
- * Todo vive en memoria. Las suscripciones se leen al encolar (la base ya está despierta por el seguimiento) y la
- * revisión periódica no consulta la base, para que Neon pueda apagarse.
+ * Todo vive en memoria. Las suscripciones se leen al seguir (la base ya está despierta) y la revisión periódica no
+ * consulta la base, para que Neon pueda apagarse.
  */
 @Component
 public class FollowNotifier {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(FollowNotifier.class);
-    static final Duration GROUP = Duration.ofMinutes(2);
+    /** Ventana en la que los nuevos seguidores se juntan en el mismo aviso. */
+    static final Duration WINDOW = Duration.ofMinutes(10);
+    /** Mínimo entre dos actualizaciones del mismo aviso. */
+    static final Duration GAP = Duration.ofMinutes(2);
     static final Duration REPEAT = Duration.ofHours(24);
     static final int TTL_SECONDS = 12 * 3600;
 
     public enum Kind { FOLLOW, REQUEST }
 
-    /** Aviso pendiente para una persona (uno por tipo). */
-    static final class Pending {
+    /** Aviso de una persona (uno por tipo) dentro de su ventana. */
+    static final class Group {
         final int recipient;
         final Kind kind;
+        final Instant opened;
         final Map<Integer, String> names = new LinkedHashMap<>();
+        final java.util.Set<Integer> sent = new java.util.HashSet<>();   // quiénes ya salieron en el aviso
         final List<PushSubscription> subs;
         Instant dueAt;
+        Instant lastSent;
+        boolean dirty = true;
 
-        Pending(int recipient, Kind kind, List<PushSubscription> subs, Instant dueAt) {
+        Group(int recipient, Kind kind, List<PushSubscription> subs, Instant now) {
             this.recipient = recipient;
             this.kind = kind;
             this.subs = subs;
-            this.dueAt = dueAt;
+            this.opened = now;
+            this.dueAt = now;
         }
     }
+
+    /** Lo que se manda (copia, fuera del candado). */
+    record Batch(int recipient, Kind kind, List<String> names, List<PushSubscription> subs) {}
 
     private final PushSubscriptionRepository subsRepo;
     private final WebPushService push;
     private final Clock clock;
+    private final Executor executor;
     private final ObjectMapper json = new ObjectMapper();
-    private final Map<String, Pending> pending = new HashMap<>();
+    private final Map<String, Group> groups = new HashMap<>();
     private final Map<String, Instant> recent = new HashMap<>();
 
     @Autowired
     public FollowNotifier(PushSubscriptionRepository subsRepo, WebPushService push) {
-        this(subsRepo, push, Clock.systemUTC());
+        this(subsRepo, push, Clock.systemUTC(), Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "follow-push");
+            t.setDaemon(true);
+            return t;
+        }));
     }
 
-    FollowNotifier(PushSubscriptionRepository subsRepo, WebPushService push, Clock clock) {
+    FollowNotifier(PushSubscriptionRepository subsRepo, WebPushService push, Clock clock, Executor executor) {
         this.subsRepo = subsRepo;
         this.push = push;
         this.clock = clock;
+        this.executor = executor;
     }
 
     /** Alguien siguió (o pidió seguir) a recipient. */
@@ -93,69 +112,80 @@ public class FollowNotifier {
         if (subs.isEmpty()) return;
         synchronized (this) {
             recent.put(pair, now);
-            Pending p = pending.computeIfAbsent(key(recipient, kind),
-                    k -> new Pending(recipient, kind, new ArrayList<>(subs), now.plus(GROUP)));
-            p.names.put(follower, followerName);
+            String key = key(recipient, kind);
+            Group g = groups.get(key);
+            if (g == null || g.opened.plus(WINDOW).isBefore(now)) {
+                g = new Group(recipient, kind, new ArrayList<>(subs), now);      // nuevo: sale al momento
+                groups.put(key, g);
+            } else {
+                g.dirty = true;                                                // se suma al aviso abierto
+                if (g.lastSent != null) g.dueAt = g.lastSent.plus(GAP);
+            }
+            g.names.put(follower, followerName);
         }
+        executor.execute(this::tick);
     }
 
-    /** Dejó de seguir o canceló la solicitud: si el aviso no ha salido, se quita de él. */
+    /** Dejó de seguir, canceló la solicitud o lo bloquearon: si el aviso no ha salido, se quita de él. */
     public synchronized void cancelled(int recipient, int follower) {
         for (Kind k : Kind.values()) {
-            Pending p = pending.get(key(recipient, k));
-            if (p == null) continue;
-            p.names.remove(follower);
-            if (p.names.isEmpty()) pending.remove(key(recipient, k));
+            Group g = groups.get(key(recipient, k));
+            if (g == null || g.names.remove(follower) == null) continue;
+            if (g.names.isEmpty()) groups.remove(key(recipient, k));
+            else if (g.sent.containsAll(g.names.keySet())) g.dirty = false;   // no queda nadie nuevo que avisar
         }
     }
 
-    /** Cada 30 s: manda los avisos cuya espera terminó. Sin pendientes no hace nada (ni consulta la base). */
+    /** Cada 30 s (y al momento de cada seguimiento): manda lo pendiente. Sin pendientes no hace nada ni consulta la base. */
     @Scheduled(fixedDelay = 30_000L, initialDelay = 30_000L)
     public void tick() {
-        List<Pending> ready = new ArrayList<>();
+        List<Batch> ready = new ArrayList<>();
         Instant now = clock.instant();
         synchronized (this) {
             recent.values().removeIf(t -> t.plus(REPEAT).isBefore(now));
-            for (Iterator<Pending> it = pending.values().iterator(); it.hasNext(); ) {
-                Pending p = it.next();
-                if (p.dueAt.isAfter(now)) continue;
-                Instant morning = quietUntil(p, now);
-                if (morning != null) { p.dueAt = morning; continue; }
-                it.remove();
-                ready.add(p);
+            groups.values().removeIf(g -> !g.dirty && g.opened.plus(WINDOW).isBefore(now));
+            for (Group g : groups.values()) {
+                if (!g.dirty || g.dueAt.isAfter(now)) continue;
+                Instant morning = quietUntil(g.subs.get(0).getTimeZone(), now);
+                if (morning != null) { g.dueAt = morning; continue; }
+                g.dirty = false;
+                g.lastSent = now;
+                g.sent.addAll(g.names.keySet());
+                ready.add(new Batch(g.recipient, g.kind, new ArrayList<>(g.names.values()), g.subs));
             }
         }
-        for (Pending p : ready) send(p);
+        for (Batch b : ready) send(b);
     }
 
-    private void send(Pending p) {
+    private void send(Batch b) {
         String body;
         try {
             body = json.writeValueAsString(Map.of(
                     "title", "Tlahtolcalli",
-                    "body", text(p.kind, new ArrayList<>(p.names.values())),
-                    "tag", topic(p.kind),
-                    "url", p.kind == Kind.FOLLOW ? "/app/perfil?amigos=seguidores" : "/app/perfil?amigos=solicitudes"));
+                    "body", text(b.kind(), b.names()),
+                    "tag", topic(b.kind()),
+                    "url", b.kind() == Kind.FOLLOW ? "/app/perfil?amigos=seguidores" : "/app/perfil?amigos=solicitudes"));
         } catch (JsonProcessingException e) {
             LOGGER.error("[seguidores] no se pudo armar el aviso: {}", e.getMessage());
             return;
         }
         int sent = 0;
-        for (PushSubscription s : p.subs) {
-            switch (push.send(s.getEndpoint(), s.getP256dh(), s.getAuthKey(), topic(p.kind), body, TTL_SECONDS)) {
+        for (PushSubscription s : b.subs()) {
+            switch (push.send(s.getEndpoint(), s.getP256dh(), s.getAuthKey(), topic(b.kind()), body, TTL_SECONDS)) {
                 case SENT -> sent++;
                 case GONE -> {
                     try { subsRepo.delete(s); } catch (Exception e) { LOGGER.warn("[seguidores] no se pudo borrar una suscripción vencida: {}", e.getMessage()); }
                 }
-                case FAILED -> { /* no se reintenta: queda el puntito rojo */ }
+                case FAILED -> LOGGER.warn("[seguidores] el servicio de push rechazó el aviso para userId={}", b.recipient());
             }
         }
-        if (sent > 0) LOGGER.info("[seguidores] aviso {} a userId={} ({} personas)", p.kind, p.recipient, p.names.size());
+        LOGGER.info("[seguidores] aviso {} a userId={} ({} personas, {} de {} dispositivos)",
+                b.kind(), b.recipient(), b.names().size(), sent, b.subs().size());
     }
 
     /** null si ya se puede mandar; si es de noche en el teléfono, las 7:00 siguientes. */
-    static Instant quietUntil(Pending p, Instant now) {
-        ZonedDateTime local = now.atZone(ReminderJob.zone(p.subs.get(0).getTimeZone()));
+    static Instant quietUntil(String timeZone, Instant now) {
+        ZonedDateTime local = now.atZone(ReminderJob.zone(timeZone));
         LocalTime t = local.toLocalTime();
         if (!t.isBefore(ReminderJob.FIRST) && t.isBefore(ReminderJob.LAST)) return null;
         ZonedDateTime seven = local.with(ReminderJob.FIRST);
@@ -179,6 +209,6 @@ public class FollowNotifier {
     }
 
     synchronized int pendingCount() {
-        return pending.size();
+        return (int) groups.values().stream().filter(g -> g.dirty).count();
     }
 }

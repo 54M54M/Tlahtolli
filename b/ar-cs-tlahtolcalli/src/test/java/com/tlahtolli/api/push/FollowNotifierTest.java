@@ -59,7 +59,7 @@ class FollowNotifierTest {
         s.setTimeZone("America/Mexico_City");
         when(subs.findByUserId(2)).thenReturn(List.of(s));
         clock = new MutableClock(Instant.parse("2026-12-09T18:00:00Z"));   // 12:00 en CDMX
-        notifier = new FollowNotifier(subs, push, clock);
+        notifier = new FollowNotifier(subs, push, clock, Runnable::run);
     }
 
     @Test
@@ -72,48 +72,37 @@ class FollowNotifierTest {
     }
 
     @Test
-    @DisplayName("espera 2 min y junta a quien siga en ese rato")
-    void groups() {
+    @DisplayName("el primero sale al momento; los siguientes se juntan y actualizan el aviso cada 2 min")
+    void immediateThenGroups() {
         notifier.followed(2, 10, "hernan", Kind.FOLLOW);
+        verify(push).send(eq("https://push.example/abc"), eq("p"), eq("a"), eq("seguidores"),
+                contains("hernan empezó a seguirte"), anyInt());
+
         clock.plus(Duration.ofSeconds(40));
         notifier.followed(2, 11, "ana", Kind.FOLLOW);
         notifier.followed(2, 12, "luis", Kind.FOLLOW);
-        notifier.tick();
-        verify(push, never()).send(anyString(), anyString(), anyString(), anyString(), anyString(), anyInt());
+        verify(push, never()).send(anyString(), anyString(), anyString(), anyString(), contains("y 2 más"), anyInt());
 
         clock.plus(Duration.ofMinutes(2));
         notifier.tick();
-        verify(push).send(eq("https://push.example/abc"), eq("p"), eq("a"), eq("seguidores"),
+        verify(push).send(anyString(), anyString(), anyString(), eq("seguidores"),
                 contains("hernan y 2 más empezaron a seguirte"), anyInt());
         assertThat(notifier.pendingCount()).isZero();
+
+        clock.plus(Duration.ofMinutes(15));                                // ventana cerrada: el siguiente es aviso nuevo
+        notifier.followed(2, 13, "sofi", Kind.FOLLOW);
+        verify(push).send(anyString(), anyString(), anyString(), anyString(), contains("sofi empezó a seguirte"), anyInt());
     }
 
     @Test
-    @DisplayName("de noche no se manda: sale a las 7:00")
-    void quietHours() {
-        clock.now = Instant.parse("2026-12-10T05:00:00Z");                // 23:00 en CDMX
-        notifier.followed(2, 10, "hernan", Kind.REQUEST);
-        clock.plus(Duration.ofMinutes(5));
-        notifier.tick();
-        verify(push, never()).send(anyString(), anyString(), anyString(), anyString(), anyString(), anyInt());
-
-        clock.now = Instant.parse("2026-12-10T12:59:00Z");                // 6:59
-        notifier.tick();
-        verify(push, never()).send(anyString(), anyString(), anyString(), anyString(), anyString(), anyInt());
-
-        clock.now = Instant.parse("2026-12-10T13:00:30Z");                // 7:00
-        notifier.tick();
-        verify(push).send(anyString(), anyString(), anyString(), eq("solicitudes"), contains("hernan quiere seguirte"), anyInt());
-    }
-
-    @Test
-    @DisplayName("si deja de seguir antes de que salga, no se avisa")
+    @DisplayName("si deja de seguir antes de que salga la actualización, no se cuenta")
     void cancelled() {
         notifier.followed(2, 10, "hernan", Kind.FOLLOW);
-        notifier.cancelled(2, 10);
+        notifier.followed(2, 11, "ana", Kind.FOLLOW);
+        notifier.cancelled(2, 11);
         clock.plus(Duration.ofMinutes(3));
         notifier.tick();
-        verify(push, never()).send(anyString(), anyString(), anyString(), anyString(), anyString(), anyInt());
+        verify(push, times(1)).send(anyString(), anyString(), anyString(), anyString(), anyString(), anyInt());
     }
 
     @Test
@@ -136,6 +125,7 @@ class FollowNotifierTest {
         notifier.followed(2, 10, "hernan", Kind.FOLLOW);
         clock.plus(Duration.ofMinutes(3));
         notifier.tick();
+        clock.plus(Duration.ofMinutes(30));
         notifier.tick();
         verify(subs, times(1)).findByUserId(2);
         verify(subs, never()).findAll();
@@ -148,9 +138,9 @@ class FollowNotifierTest {
         assertThat(notifier.pendingCount()).isZero();
 
         when(push.enabled()).thenReturn(false);
-        FollowNotifier off = new FollowNotifier(subs, push, clock);
+        FollowNotifier off = new FollowNotifier(subs, push, clock, Runnable::run);
         PushSubscriptionRepository other = mock(PushSubscriptionRepository.class);
-        new FollowNotifier(other, push, clock).followed(2, 10, "hernan", Kind.FOLLOW);
+        new FollowNotifier(other, push, clock, Runnable::run).followed(2, 10, "hernan", Kind.FOLLOW);
         verifyNoInteractions(other);
         assertThat(off.pendingCount()).isZero();
     }

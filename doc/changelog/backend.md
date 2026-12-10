@@ -6,7 +6,8 @@
 
 ### Added
 - Avisos push de seguidores (`push/FollowNotifier`): «X empezó a seguirte» (perfil público) o «X quiere seguirte»
-  (privado). Espera 2 min y junta a quien siga en ese rato («X y 2 más…»); nunca entre 22:00 y 7:00 en la zona del
+  (privado). El primero sale al momento; quien siga en los 10 min siguientes se junta en el mismo aviso, que se
+  actualiza como mucho cada 2 min («X y 2 más…»); nunca entre 22:00 y 7:00 en la zona del
   teléfono (sale a las 7:00 si el servidor sigue despierto); una sola vez cada 24 h por persona; si deja de seguir,
   lo bloquean o lo quitan antes de que salga, se quita del aviso. Todo en memoria: la revisión (cada 30 s) no
   consulta la base.
