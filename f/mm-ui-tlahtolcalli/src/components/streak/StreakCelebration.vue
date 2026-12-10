@@ -43,7 +43,7 @@
 
         <!-- Botón con frase al azar -->
         <div class="w-full flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:static md:p-0 md:mt-6 md:bg-transparent">
-            <button type="button" @click="$emit('continue')"
+            <button type="button" @click="$emit('continue')" data-tl-sound="tap"
                 class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full uppercase">
                 {{ buttonText }}
             </button>

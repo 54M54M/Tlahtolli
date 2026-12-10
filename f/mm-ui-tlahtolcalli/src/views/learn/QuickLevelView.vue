@@ -103,7 +103,7 @@
 
                                 <!-- Tipo: Completar espacio -->
                                 <div v-else-if="currentExercise.type === 'fill-blank'" class="md:-ml-7">
-                                    <textarea v-model="textAnswer" spellcheck="false" ^autocorrect="off" autocapitalize="off" autocomplete="off" translate="no"
+                                    <textarea v-model="textAnswer" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" translate="no"
                                         :placeholder="currentExercise.placeholder || 'Escribe tu respuesta...'"
                                         :readonly="showResult" :class="{
                                             'border-green-500 bg-green-900/20': showResult && isAnswerCorrect,
@@ -113,6 +113,12 @@
                                             'cursor-text': !showResult
                                         }"
                                         class="w-full h-40 md:h-32 outline-none p-3 rounded-lg bg-gray-700 border-2 transition-colors lowercase resize-none"></textarea>
+                                    <!-- «No puedo escribir ahora»: salta este y los de escribir por 15 min (src/data/learning/typingPause.js).
+                                         Va debajo del cuadro (no en la barra fija de Verificar) para que con el teclado abierto no se encime. -->
+                                    <button v-if="!showResult" type="button" @click="skipTyping"
+                                        class="tl-flat w-full mt-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
+                                        No puedo escribir ahora
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -121,11 +127,6 @@
                         <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
                             md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
                             :class="{ 'md:hidden': showFeedbackModal }">
-                            <!-- «No puedo escribir ahora»: salta este y los de escribir por 15 min (src/data/learning/typingPause.js) -->
-                            <button v-if="currentExercise.type === 'fill-blank' && !showResult" type="button" @click="skipTyping"
-                                class="tl-flat w-full mb-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
-                                No puedo escribir ahora
-                            </button>
                             <button @click="verifyAnswer" :disabled="(currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
                                 (currentExercise.type === 'fill-blank' && !textAnswer) ||
                                 (currentExercise.type === 'word-bank' && !wordBankSel.length)"

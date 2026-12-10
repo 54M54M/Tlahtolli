@@ -132,10 +132,11 @@ const SOUNDS = {
     },
 }
 
+// Vibraciones de al menos 40 ms: más cortas, muchos Android (Xiaomi, Samsung) no las hacen sentir.
+// Tocar opciones y tarjetas no vibra (sería demasiado); solo resultados y momentos importantes.
 const VIBRATIONS = {
-    success: [25], fail: [60, 50, 60], tap: [8],
-    card: [12], locked: [20, 30, 20], pair: [15], miss: [80, 40, 80], complete: [30, 40, 30, 40, 90],
-    claim: [15], fire: [20, 60, 40], advance: [20, 30, 40],
+    success: [50], fail: [100, 60, 100], pair: [40], miss: [120, 60, 120],
+    locked: [40, 40, 40], complete: [60, 80, 60, 80, 150], fire: [60, 80, 120], advance: [50],
 }
 
 /** Suena y vibra según las preferencias. kind: 'success' | 'fail' | 'tap'. */
