@@ -26,6 +26,8 @@ import com.tlahtolli.api.email.EmailSender;
  *   REPORT_EMAIL  destino de los reportes (por defecto contacto.tlahtolcalli@gmail.com)
  * Límite: RateLimits «report» (10 por hora por usuario por defecto; se cambia desde el monitor).
  * Asunto con [Revisar] para el filtro de Gmail (doc/gmail/filtros_gmail.xml).
+ * Reply-To con el correo de quien reporta: «Responder» en Gmail y el script de borradores
+ * (doc/gmail/borradores) le escriben directo al usuario.
  */
 @Service
 public class ReportService {
@@ -81,10 +83,11 @@ public class ReportService {
         save("exercise", userId, null, subject, reasons, comment, rows);
         String html = html("Reporte de un ejercicio", reasons, comment, rows);
         String text = text("Reporte de un ejercicio", reasons, comment, rows);
+        String replyTo = emailOf(userId);
 
         CompletableFuture.runAsync(() -> {
             try {
-                sender.send(to, "Tlahtolcalli", subject, html, text);
+                sender.send(to, "Tlahtolcalli", subject, html, text, replyTo);
             } catch (Exception e) {
                 log.warn("[reportes] no se pudo enviar el reporte de {}: {}", userId, e.getMessage());
             }
@@ -111,13 +114,25 @@ public class ReportService {
         save("profile", userId, reportedId, subject, reasons, comment, rows);
         String html = html("Reporte de un perfil", reasons, comment, rows);
         String text = text("Reporte de un perfil", reasons, comment, rows);
+        String replyTo = emailOf(userId);
         CompletableFuture.runAsync(() -> {
             try {
-                sender.send(to, "Tlahtolcalli", subject, html, text);
+                sender.send(to, "Tlahtolcalli", subject, html, text, replyTo);
             } catch (Exception e) {
                 log.warn("[reportes] no se pudo enviar el reporte de perfil de {}: {}", userId, e.getMessage());
             }
         });
+    }
+
+    /** Correo de quien reporta (para el Reply-To); si no se encuentra, el reporte se envía sin él. */
+    private String emailOf(Integer userId) {
+        try {
+            List<String> found = jdbc.queryForList("select email from ta_users where id = ?", String.class, userId);
+            return found.isEmpty() ? null : found.get(0);
+        } catch (Exception e) {
+            log.warn("[reportes] no se pudo leer el correo de userId={}: {}", userId, e.getMessage());
+            return null;
+        }
     }
 
     private void limit(Integer userId) {

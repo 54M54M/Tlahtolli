@@ -7,4 +7,13 @@ package com.tlahtolli.api.email;
  */
 public interface EmailSender {
     void send(String toEmail, String toName, String subject, String html, String text);
+
+    /**
+     * Igual que {@link #send(String, String, String, String, String)} pero con Reply-To: al responder
+     * en Gmail, la respuesta va a esa dirección (p. ej. el usuario que mandó un reporte).
+     * Las implementaciones que no lo soportan lo ignoran.
+     */
+    default void send(String toEmail, String toName, String subject, String html, String text, String replyTo) {
+        send(toEmail, toName, subject, html, text);
+    }
 }

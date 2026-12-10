@@ -5,6 +5,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -36,13 +37,20 @@ public class BrevoEmailSender implements EmailSender {
 
     @Override
     public void send(String toEmail, String toName, String subject, String html, String text) {
+        send(toEmail, toName, subject, html, text, null);
+    }
+
+    @Override
+    public void send(String toEmail, String toName, String subject, String html, String text, String replyTo) {
         try {
-            String body = mapper.writeValueAsString(Map.of(
+            Map<String, Object> payload = new HashMap<>(Map.of(
                     "sender", Map.of("email", fromEmail, "name", fromName),
                     "to", List.of(Map.of("email", toEmail, "name", toName == null ? toEmail : toName)),
                     "subject", subject,
                     "htmlContent", html,
                     "textContent", text));
+            if (replyTo != null && !replyTo.isBlank()) payload.put("replyTo", Map.of("email", replyTo));
+            String body = mapper.writeValueAsString(payload);
             HttpRequest req = HttpRequest.newBuilder(ENDPOINT).timeout(Duration.ofSeconds(10))
                     .header("api-key", apiKey)
                     .header("accept", "application/json")

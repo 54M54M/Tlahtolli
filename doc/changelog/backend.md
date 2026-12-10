@@ -20,6 +20,10 @@
   que ya existen, por idioma y en orden de carga.
 - Tests: `WebPushCryptoTest` (vector del apéndice A del RFC 8291 e ida y vuelta), `FollowNotifierTest` y avisos en
   `ProfileServiceTest`.
+- Reportes con Reply-To: el correo de quien reporta (`EmailSender.send(..., replyTo)`, `replyTo` en Brevo). «Responder»
+  en Gmail le escribe directo al usuario. Si no se encuentra el correo, el reporte sale sin él.
+- `doc/gmail/borradores`: Apps Script que deja en Borradores de Gmail la respuesta con plantilla (banner de Toch y datos
+  del reporte) para Revisar, Reportar y Proponer; no envía nada ni consulta la base. Banners en el front (`public/mail/`).
 
 ### Fixed
 - Reportes: muestran el usuario actual de quien reporta (antes, el del token: el que tenía al iniciar sesión, p. ej.

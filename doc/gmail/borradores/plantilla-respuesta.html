@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tlahtolcalli · Respuesta a tu reporte</title>
+<!--
+  PLANTILLA DE RESPUESTA · Tlahtolcalli
+  Banner (cambia solo el nombre del archivo en la URL):
+    banner-corregido.png   → ya se corrigió
+    banner-revisando.png   → recibido, en revisión
+    banner-propuesta.png   → respuesta a /Proponer
+    banner-aclaracion.png  → no era error / explicación
+  Las imágenes se sirven desde f/mm-ui-tlahtolcalli/public/mail/
+  Campos: {{USUARIO}} {{MENSAJE}} {{EJERCICIO}} {{FRASE}} {{RESPUESTA}} {{ESTADO}} {{VERSION}}
+  Si un bloque no aplica (p. ej. el de versión), bórralo completo.
+-->
+</head>
+<body style="margin:0;padding:0;background:#f2f4f3;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f4f3;">
+<tr><td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#162125;">
+
+    <!-- BANNER -->
+    <tr><td style="line-height:0;font-size:0;">
+      <img src="https://tlahtolcalli.netlify.app/mail/banner-revisando.png" width="600" alt="Tlahtolcalli · Toch" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+    </td></tr>
+
+    <!-- CUERPO -->
+    <tr><td style="padding:32px 36px 8px;">
+      <p style="margin:0 0 16px;font-size:18px;font-weight:700;">Hola, {{USUARIO}} 👋</p>
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">{{MENSAJE}}</p>
+    </td></tr>
+
+    <!-- TU REPORTE -->
+    <tr><td style="padding:8px 36px 8px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4faf8;border:1px solid #d3ece6;border-radius:12px;">
+        <tr><td style="padding:16px 20px 6px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#146b5b;">Tu reporte</td></tr>
+        <tr><td style="padding:0 20px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;line-height:1.5;">
+            <tr><td style="padding:4px 0;color:#6b7a7e;width:140px;">Ejercicio</td><td style="padding:4px 0;">{{EJERCICIO}}</td></tr>
+            <tr><td style="padding:4px 0;color:#6b7a7e;">Frase</td><td style="padding:4px 0;">{{FRASE}}</td></tr>
+            <tr><td style="padding:4px 0;color:#6b7a7e;">Tu respuesta</td><td style="padding:4px 0;">{{RESPUESTA}}</td></tr>
+            <tr><td style="padding:4px 0;color:#6b7a7e;">Estado</td><td style="padding:4px 0;font-weight:700;color:#146b5b;">{{ESTADO}}</td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <!-- VERSIÓN (borrar si no aplica) -->
+    <tr><td style="padding:12px 36px 0;">
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#3a4a4e;">🛠️ Disponible desde la versión <b>{{VERSION}}</b>. Si no lo ves, cierra y vuelve a abrir la app.</p>
+    </td></tr>
+
+    <!-- BOTÓN -->
+    <tr><td align="center" style="padding:28px 36px 8px;">
+      <a href="https://tlahtolcalli.netlify.app/app" style="display:inline-block;background:#146b5b;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 28px;border-radius:999px;">Seguir aprendiendo</a>
+    </td></tr>
+
+    <!-- FIRMA -->
+    <tr><td style="padding:24px 36px 28px;">
+      <p style="margin:0;font-size:15px;line-height:1.6;">Gracias por ayudarnos a mejorar Tlahtolcalli.<br><b>Samuel</b> · Tlahtolcalli</p>
+    </td></tr>
+
+    <!-- PIE -->
+    <tr><td style="background:#0e1517;padding:18px 36px;font-size:12px;line-height:1.6;color:#a3a3a3;">
+      <span style="color:#2bb59a;font-weight:700;">Tlahtolcalli</span> · Aprende lenguas originarias de México<br>
+      <a href="https://x.com/tlahtolcalli" style="color:#a3a3a3;">X @tlahtolcalli</a> &nbsp;·&nbsp;
+      <a href="https://tlahtolcalli.netlify.app/novedades" style="color:#a3a3a3;">Novedades</a> &nbsp;·&nbsp;
+      <a href="mailto:contacto.tlahtolcalli@gmail.com" style="color:#a3a3a3;">contacto.tlahtolcalli@gmail.com</a>
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
