@@ -157,6 +157,13 @@ const appRoutes = [
         meta: { requiresAuth: true },
     },
     {
+        // Ajustes (engrane en Perfil)
+        path: '/app/perfil/ajustes',
+        name: 'Ajustes',
+        component: () => import('../views/SettingsView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/app/perfil/preferencias',
         name: 'Preferencias',
         component: () => import('../views/PreferencesView.vue'),
