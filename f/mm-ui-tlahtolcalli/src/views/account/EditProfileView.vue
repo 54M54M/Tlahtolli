@@ -10,8 +10,11 @@
             <div v-else class="w-full md:max-w-md mx-auto space-y-4">
                 <!-- Avatar -->
                 <div class="flex flex-col items-center">
-                    <UserAvatar :name="profile.username || info.username" :size="96" />
+                    <UserAvatar :name="info.username || profile.username" :size="96" />
                     <p class="text-xs text-gray-400 mt-2">{{ $t('EditProfileView.tuAvatarSeGeneraA') }}</p>
+                    <button type="button" class="mt-2 px-4 py-1.5 rounded-lg border-2 border-turquesa text-turquesa text-sm font-bold hover:bg-turquesa/10"
+                        @click="framePicker = true">{{ $t('EditProfileView.cambiarMarco') }}</button>
+                    <FramePicker :open="framePicker" :username="info.username || profile.username" @close="framePicker = false" />
                 </div>
 
                 <!-- ── Perfil ─────────────────────────────────────────────── -->
@@ -162,7 +165,9 @@ import Header from '../../components/layout/vHeader.vue'
 import { Download } from 'lucide-vue-next'
 import { noSpaces, USERNAME_INPUT } from '../../data/account/username.js'
 import { t as tr } from '../../i18n/index.js'
+const framePicker = ref(false)
 import { dateLocale } from '../../i18n/index.js'
+import FramePicker from '../../components/account/FramePicker.vue'
 
 // Mensaje de éxito o error por sección
 const Msg = (props) => props.m?.text

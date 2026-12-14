@@ -46,6 +46,7 @@
                                 <Lock class="w-3 h-3" aria-hidden="true" />{{ $t('UserProfileView.privado') }}
                             </span>
                         </p>
+                        <PlanBadge :plan="frameOf(profile.username)?.plan" />
                         <CollaboratorBadge :items="profile.collaborator" />
                         <SocialCounts :courses="profile.courses" :following="profile.following" :followers="profile.followers"
                             @open="openList" />
@@ -98,7 +99,7 @@
         <ProfileReportModal v-if="profile" :open="reporting" :username="profile.username" @close="reporting = false" @blocked="blockedFromReport = true" />
         <WarningModal :show="confirmBlock" :title="$t('UserProfileView.bloquearA0', [profile?.username])"
             :message="$t('UserProfileView.dejaranDeSeguirseMutuamenteNo')"
-            confirm-button-text="Bloquear" close-button-text="Cancelar" @confirm="block" @close="confirmBlock = false" />
+            :confirm-button-text="$t('UserProfileView.bloquear')" :close-button-text="$t('UserProfileView.cancelar')" @confirm="block" @close="confirmBlock = false" />
     </div>
 </template>
 
@@ -117,6 +118,8 @@ import FriendsCard from '../../components/social/FriendsCard.vue'
 import ProfileReportModal from '../../components/social/ProfileReportModal.vue'
 import WarningModal from '../../components/ui/WarningModal.vue'
 import { profilesApi } from '../../api/apiClient.js'
+import PlanBadge from '../../components/ui/PlanBadge.vue'
+import { frameOf } from '../../data/account/frames.js'
 
 const route = useRoute()
 const router = useRouter()

@@ -14,6 +14,18 @@ export const publicRoutes = [
         },
     },
     {
+        // Portada en inglés (prerenderizada en inglés, con hreflang; ver scripts/prerender.mjs)
+        path: '/en',
+        name: 'LandingEn',
+        component: () => import('../views/public/LandingView.vue'),
+        meta: {
+            public: true,
+            lang: 'en',
+            title: 'Tlahtolcalli · Learn Indigenous languages of Mexico',
+            description: 'Tlahtolcalli is a free web app to learn Indigenous languages of Mexico, like Nahuatl and Tének, with short lessons, vocabulary and a pronunciation guide.',
+        },
+    },
+    {
         path: '/como-se-usa',
         name: 'Guia',
         component: () => import('../views/public/GuideView.vue'),

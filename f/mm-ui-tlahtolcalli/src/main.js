@@ -16,6 +16,7 @@ import { setupFeedback } from './data/app/feedback.js'
 import { setupAnalytics } from './data/app/analytics.js'
 import { startNotice, stopNotice } from './data/social/socialNotice.js'
 import { tellServiceWorker } from './i18n/accountLang.js'
+import { setupMonitoring } from './data/app/monitoring.js'
 
 // Despertar el backend antes de que el usuario haga login
 warmUpBackend()
@@ -51,6 +52,9 @@ watch(() => authStore.token, (t) => { if (t) startNotice(); else stopNotice() },
 // Se monta cuando el router resolvió la primera ruta: así el HTML prerenderizado
 // (portada, cómo se usa, novedades, privacidad, términos) se reemplaza sin parpadeo en blanco
 router.isReady().then(() => app.mount('#app'))
+
+// Errores del front en Sentry (solo con VITE_SENTRY_DSN; src/data/app/monitoring.js)
+setupMonitoring(app, router)
 
 // Sin conexión: detecta cuándo se va y vuelve el internet y envía lo que se hizo mientras (src/offline)
 setupOfflineSync()

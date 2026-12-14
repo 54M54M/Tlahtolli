@@ -21,6 +21,8 @@
     <div v-else class="w-full mb-16 md:mb-4 pt-1 md:pt-[1%]">
       <!-- App en inglés: los cursos todavía enseñan desde el español -->
       <p v-if="$i18n.locale !== 'es'" class="mb-3 rounded-lg bg-gray-800 px-3 py-2 text-xs text-gray-300">{{ $t('lang.cursosEnEspanol') }}</p>
+      <!-- Quién ayudó en este curso (créditos) -->
+      <CourseCredits :code="authStore.selectedLanguage || ''" />
       <div class="space-y-4">
 
         <!-- Niveles desbloqueados -->
@@ -104,10 +106,11 @@ import { checkCare } from '../../data/tianquiz/chimalliCare.js'
 import Header from '../../components/layout/vHeader.vue'
 import Badge from '../../components/ui/Badge.vue'
 import Card from '../../components/ui/Card.vue'
+import CourseCredits from '../../components/language/CourseCredits.vue'
 
 export default {
   name: 'Inicio',
-  components: { Badge, Card, Header },
+  components: { Badge, Card, Header, CourseCredits },
   setup() {
     const authStore = useAuthStore()
     const energyStore = useEnergyStore()

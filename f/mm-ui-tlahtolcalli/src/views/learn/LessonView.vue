@@ -183,6 +183,8 @@
         <WarningModal :show="showWarningModal" @close="closeWarningModal" @confirm="endSession" />
         <ExitConfirmModal :show="showExitConfirmModalFlag" @close="closeExitConfirmModal"
             @confirm="confirmExitLesson" />
+        <SkipTypingSheet :show="showSkipSheet" :minutes="typingPauseMin" @undo="showSkipSheet = false" @confirm="confirmSkipTyping" />
+
         <NoEnergyModal :show="showNoEnergyModal" :modal-type="noEnergyModalType"
             :current-energy="energyStore.currentEnergy" :max-energy="energyStore.maxEnergy" :required-energy="10"
             :recovery-time="energyStore.getRecoveryTime(requiredEnergyForLesson)"
@@ -200,6 +202,7 @@ import { exerciseReport } from '../../data/app/report.js';
 import WarningModal from '../../components/ui/WarningModal.vue';
 import ExitConfirmModal from '../../components/lesson/ExitConfirmModal.vue';
 import NoEnergyModal from '../../components/lesson/NoEnergyModal.vue';
+import SkipTypingSheet from '../../components/lesson/SkipTypingSheet.vue';
 import ProcessedText from '../../components/lesson/ProcessedText.vue';
 import PronunciationTooltip from '../../components/lesson/PronunciationTooltip.vue';
 import ExerciseImage from '../../components/lesson/ExerciseImage.vue';
@@ -219,6 +222,7 @@ import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import { loadLessonData, completeLesson } from '../../api/lessonApi.js';
 import { t as tr } from '../../i18n/index.js'
+import { mistakeLog, mistakeWord } from '../../data/learning/mistakes.js';
 
 /** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
 const RESULT_LOCK_MS = 450;
@@ -226,7 +230,7 @@ const RESULT_LOCK_MS = 450;
 export default {
     name: 'Lesson',
     components: {
-        Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
+        SkipTypingSheet, Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
         ProcessedText, PronunciationTooltip, ExerciseImage, CompletionMessage, NoEnergyModal, WordBank, MatchPairs, KeepGoing, TipStep
     },
     props: {
@@ -286,7 +290,8 @@ export default {
             // Secuencia (lessonPlan.js): cuántos pasos tenía el plan (sin repeticiones de errores),
             // aciertos al primer intento y XP de los ejercicios de la base
             plannedCount: 0,
-            typingNotice: '',
+            showSkipSheet: false,
+            typingPauseMin: TYPING_PAUSE_MIN,
             firstTryCorrect: 0,
             authoredPoints: 0,
 
@@ -418,10 +423,12 @@ export default {
 
         /** «No puedo escribir ahora»: no cuenta como error ni gasta energía; sale del desempeño de la lección. */
         skipTyping() {
+            this.showSkipSheet = true;
+        },
+        /** Confirmado en la hoja: pausa los de escribir 15 min y quita este sin calificarlo. */
+        confirmSkipTyping() {
+            this.showSkipSheet = false;
             pauseTyping();
-            this.typingNotice = tr('js.LessonView.listoSaltaremosLosEjerciciosDe', [TYPING_PAUSE_MIN]);
-            clearTimeout(this.typingNoticeTimer);
-            this.typingNoticeTimer = setTimeout(() => { this.typingNotice = ''; }, 5000);
             this.dropCurrentExercise();
             this.skipPausedTyping();
         },
@@ -477,6 +484,9 @@ export default {
             } else if (this.currentExercise.type === 'match') {
                 this.isAnswerCorrect = this.matchMistakes === 0;
             }
+
+            // Repaso de errores: qué palabra del vocabulario se falló o acertó (src/data/learning/mistakes.js)
+            this._mistakes?.note(mistakeWord(this.currentExercise, this.currentUnitVocabulary), this.isAnswerCorrect);
 
             // Lo que se falla se repite al final de la lección, una vez ("Error anterior")
             // Con lo que respondió (chosen), por si después sale «Un consejo» en la ronda de corrección
@@ -626,6 +636,7 @@ export default {
                 : 1.0;
 
             const earnedPoints = this.calculateEarnedPoints();
+            this._mistakes?.send();
 
             try {
                 const result = await completeLesson({
@@ -646,7 +657,7 @@ export default {
                 } else if (result.wasAlreadyCompleted) {
                     this.showFeedback(tr('js.LessonView.leccionRepasada'), motivationOn.value ? tr('js.LessonView.frescoComoUnaLechuga') : '');
                 } else {
-                    this.showFeedback(tr('js.LessonView.leccionCompletada'), 'Has desbloqueado nuevas unidades.');
+                    this.showFeedback(tr('js.LessonView.leccionCompletada'), tr('js.LessonView.hasDesbloqueadoNuevasUnidades'));
                 }
             } catch (err) {
                 console.error('[LessonView] completeCurrentUnit:', err);
@@ -761,6 +772,7 @@ export default {
         updateHeight() { this.screenHeight = window.innerHeight; },
     },
     mounted() {
+        this._mistakes = mistakeLog();
         this.updateHeight();
     }
 };

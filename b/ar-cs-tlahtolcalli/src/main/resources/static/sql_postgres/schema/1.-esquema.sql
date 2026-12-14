@@ -180,6 +180,7 @@ create table if not exists ta_users (
     notify_follows       boolean       not null default true, -- avisos: alguien te sigue o te pide seguirte
     remind_hour          smallint,                            -- hora del recordatorio (7 a 21); null = automático (9, 15 y 20 h)
     ui_lang              varchar(2)    not null default 'es', -- idioma de la app: es | en (correos y avisos)
+    frame                varchar(20),                         -- marco del perfil elegido (FrameService); null = sin marco
     constraint pk_users             primary key (id),
     constraint uq_users_username    unique (username),
     constraint uq_users_email       unique (email),
@@ -495,6 +496,57 @@ create table if not exists ta_high_fives (
     constraint fk_high_fives_from  foreign key (from_id)  references ta_users (id) on delete cascade
 );
 
+-- apoyo en ko-fi (webhook): support = aporte (30 días de energía más rápida, marco corazón para siempre);
+-- plus = membresía mensual (energía ilimitada, tomīn diario, marco tonatiuh mientras esté activa)
+create table if not exists ta_supporters (
+    user_id           integer      not null,
+    support_until     timestamptz,                            -- beneficios de support hasta
+    plus_until        timestamptz,                            -- beneficios de plus hasta
+    first_support_at  timestamptz  not null default now(),    -- desde cuándo apoya (marco corazón)
+    updated_at        timestamptz  not null default now(),
+    constraint pk_supporters      primary key (user_id),
+    constraint fk_supporters_user foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- avisos de ko-fi tal como llegaron (sin repetir); user_id null = el correo no es de ninguna cuenta (se asigna desde el monitor)
+create table if not exists ta_kofi_events (
+    message_id   varchar(80)    not null,
+    kind         varchar(30)    not null,                     -- Donation · Subscription · Shop Order · Commission
+    email        varchar(150),
+    from_name    varchar(120),
+    tier_name    varchar(80),
+    amount       numeric(10,2),
+    currency     varchar(10),
+    is_sub       boolean        not null default false,
+    user_id      integer,
+    applied      boolean        not null default false,       -- ya se dieron los beneficios
+    received_at  timestamptz    not null default now(),
+    constraint pk_kofi_events      primary key (message_id),
+    constraint fk_kofi_events_user foreign key (user_id) references ta_users (id) on delete set null
+);
+
+-- marcos que se compran en el tianquiz o se ganan en un evento (los de logros y planes se calculan al vuelo)
+create table if not exists ta_user_frames (
+    user_id      integer      not null,
+    frame        varchar(20)  not null,
+    acquired_at  timestamptz  not null default now(),
+    constraint pk_user_frames      primary key (user_id, frame),
+    constraint fk_user_frames_user foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- palabras que el usuario falla (repaso de errores): se suman al terminar cada lección
+create table if not exists ta_word_mistakes (
+    user_id      integer       not null,
+    language_id  integer       not null,
+    word         varchar(500)  not null,
+    misses       integer       not null default 0,
+    hits         integer       not null default 0,
+    last_miss    timestamptz,
+    constraint pk_word_mistakes      primary key (user_id, language_id, word),
+    constraint fk_word_mistakes_user foreign key (user_id)     references ta_users (id) on delete cascade,
+    constraint fk_word_mistakes_lang foreign key (language_id) references ct_languages (id) on delete cascade
+);
+
 -- ajustes que se cambian desde el monitor sin reiniciar el servicio (límites de uso, …)
 create table if not exists ct_settings (
     key         varchar(60)   not null,
@@ -578,6 +630,11 @@ alter table ta_users drop constraint if exists chk_users_ui_lang;
 alter table ta_users add constraint chk_users_ui_lang check (ui_lang in ('es', 'en'));
 alter table ta_push_subs add column if not exists lang varchar(2) not null default 'es';
 
+-- marcos de perfil, apoyo en ko-fi y repaso de errores (4.16): las tablas nuevas se crean arriba con create table
+alter table ta_users add column if not exists frame varchar(20);
+create index if not exists idx_kofi_events_user          on ta_kofi_events (user_id);
+create index if not exists idx_word_mistakes_rank        on ta_word_mistakes (user_id, language_id, last_miss desc);
+
 -- ─────────────────────────────────────────────
 --  ajustes para bases que ya existían (re-ejecutables)
 --  un cambio de estructura nuevo va aquí además de en su create table
@@ -592,5 +649,5 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 32 tablas
+-- verificación: deben salir 36 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

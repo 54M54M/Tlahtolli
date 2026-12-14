@@ -9,7 +9,14 @@
         </div>
         <div class="flex-1 min-w-0">
             <h2 class="text-xl font-bold truncate">{{ user.name }}</h2>
-            <p class="text-gray-400 text-sm truncate">@{{ user.username }}</p>
+            <p class="text-gray-400 text-sm truncate flex items-center gap-2">
+                <span class="truncate">@{{ user.username }}</span>
+                <PlanBadge :plan="frameOf(user.username)?.plan" />
+            </p>
+            <button type="button" class="mt-1 text-xs font-bold text-turquesa hover:underline" @click="picker = true">
+                {{ $t('UserProfile.cambiarMarco') }}
+            </button>
+            <FramePicker :open="picker" :username="user.username" @close="picker = false" />
 
             <!-- Racha: días seguidos con al menos una lección (en cualquier idioma).
                  Color del fuego según los días: gris, normal, rojo (50+), morado (200+), azul (500+) -->
@@ -44,7 +51,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import PlanBadge from '../ui/PlanBadge.vue';
+import FramePicker from './FramePicker.vue';
+import { frameOf } from '../../data/account/frames.js';
 import Badge from '../ui/Badge.vue';
 import UserAvatar from '../ui/UserAvatar.vue';
 import StreakFlame from '../streak/StreakFlame.vue';
@@ -56,6 +66,8 @@ const props = defineProps({
         required: true
     }
 });
+
+const picker = ref(false);
 
 const progress = computed(() => {
     const total = props.user.xpToNextLevel || 1;

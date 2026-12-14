@@ -1,5 +1,6 @@
 package com.tlahtolli.api.service;
 
+import com.tlahtolli.api.dto.response.EnergyResponse;
 import com.tlahtolli.api.entity.UserEnergy;
 import com.tlahtolli.api.repository.UserEnergyRepository;
 import org.slf4j.Logger;
@@ -23,23 +24,50 @@ public class EnergyService {
 	private static final SecureRandom RANDOM = new SecureRandom();
 
 	private final UserEnergyRepository energyRepo;
+	private final PlanService plans;
 
-	public EnergyService(UserEnergyRepository energyRepo) {
+	public EnergyService(UserEnergyRepository energyRepo, PlanService plans) {
 		this.energyRepo = energyRepo;
+		this.plans = plans;
+	}
+
+	/** Respuesta con las reglas del plan del usuario (minutos por punto, ilimitada). */
+	public EnergyResponse response(UserEnergy e) {
+		PlanService.Plan plan = plans.of(e.getUserId());
+		return EnergyResponse.from(e, plans.recoveryMinutes(plan), plan.plus());
 	}
 
 	/** Obtiene o crea la energía del usuario, aplicando recuperación pasiva. */
 	@Transactional
 	public UserEnergy getOrCreate(Integer userId) {
 		log.debug("Getting or creating energy for userId={}", userId);
-		return energyRepo.findByUserId(userId).map(this::applyPassiveRecovery).orElseGet(() -> createDefault(userId));
+		PlanService.Plan plan = plans.of(userId);
+		UserEnergy e = energyRepo.findByUserId(userId).map(x -> applyPassiveRecovery(x, plans.recoveryMinutes(plan)))
+				.orElseGet(() -> createDefault(userId));
+		return plan.plus() ? fill(e) : e;
+	}
+
+	/** Plus: energía ilimitada (siempre llena). */
+	private UserEnergy fill(UserEnergy e) {
+		if (e.getCurrentEnergy() < e.getMaxEnergy()) {
+			e.setCurrentEnergy(e.getMaxEnergy());
+			e.setLastUpdate(LocalDateTime.now());
+			return energyRepo.save(e);
+		}
+		return e;
 	}
 
 	@Transactional
 	public Map<String, Object> consume(Integer userId, boolean isCorrect) {
 		log.debug("Consuming energy for userId={}, isCorrect={}", userId, isCorrect);
 		UserEnergy e = getOrCreate(userId);
+		boolean unlimited = plans.of(userId).plus();
 		int change = applyAnswer(e, isCorrect);
+		if (unlimited) {
+			// Plus: la respuesta cuenta para la racha de aciertos, pero la energía no baja
+			change = Math.max(0, change);
+			e.setCurrentEnergy(e.getMaxEnergy());
+		}
 		energyRepo.save(e);
 		log.info("Energy consumed for userId={}: newEnergy={}, change={}, streak={}", userId, e.getCurrentEnergy(), change, e.getStreakCount());
 
@@ -56,6 +84,7 @@ public class EnergyService {
 		UserEnergy e = getOrCreate(userId);
 		int total = 0;
 		for (Boolean correct : answers) total += applyAnswer(e, Boolean.TRUE.equals(correct));
+		if (plans.of(userId).plus()) e.setCurrentEnergy(e.getMaxEnergy());
 		UserEnergy saved = energyRepo.save(e);
 		log.info("Energy synced for userId={}: {} respuestas sin conexión, change={}, newEnergy={}", userId,
 				answers.size(), total, saved.getCurrentEnergy());
@@ -118,15 +147,17 @@ public class EnergyService {
 
 	// ── privados ──────────────────────────────────────────────────────────────
 
-	private UserEnergy applyPassiveRecovery(UserEnergy e) {
+	private UserEnergy applyPassiveRecovery(UserEnergy e, int minutesPerPoint) {
 		if (e.getLastUpdate() == null || e.getCurrentEnergy() >= e.getMaxEnergy())
 			return e;
+		int cycle = Math.max(1, minutesPerPoint);
 		long minutesPassed = ChronoUnit.MINUTES.between(e.getLastUpdate(), LocalDateTime.now());
-		int recovered = (int) (minutesPassed / RECOVERY_MINUTES);
+		int recovered = (int) (minutesPassed / cycle);
 		if (recovered > 0) {
 			log.debug("Passive recovery for userId={}: +{} energy", e.getUserId(), recovered);
 			e.setCurrentEnergy((short) Math.min(e.getMaxEnergy(), e.getCurrentEnergy() + recovered));
-			e.setLastUpdate(LocalDateTime.now());
+			// Lo que sobra del ciclo no se pierde: el siguiente punto llega a su hora
+			e.setLastUpdate(e.getLastUpdate().plusMinutes((long) recovered * cycle));
 			energyRepo.save(e);
 		}
 		return e;

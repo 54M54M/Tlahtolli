@@ -96,7 +96,7 @@
                 <div class="p-4 bg-surface-0 rounded-lg border border-gray-700">
                     <p class="text-xs text-gray-400 font-semibold mb-2 uppercase tracking-wide">Cuenta de demostración</p>
                     <div class="flex items-center gap-3">
-                        <UserAvatar name="tetecuhtli" :size="40" />
+                        <UserAvatar name="tetecuhtli" :size="40" plain />
                         <div class="flex-1">
                             <p class="text-sm font-bold text-white">UserDemo</p>
                             <p class="text-xs text-gray-400">Usuario: <span class="text-gray-300">tetecuhtli</span></p>

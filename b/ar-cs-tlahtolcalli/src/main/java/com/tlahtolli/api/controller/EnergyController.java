@@ -27,7 +27,7 @@ public class EnergyController {
 
 	@GetMapping("/user/{userId}")
 	public ResponseEntity<EnergyResponse> getEnergy(@PathVariable Integer userId) {
-		return ResponseEntity.ok(EnergyResponse.from(energyService.getOrCreate(userId)));
+		return ResponseEntity.ok(energyService.response(energyService.getOrCreate(userId)));
 	}
 
 	@PostMapping("/user/{userId}/consume")
@@ -44,10 +44,10 @@ public class EnergyController {
 	public ResponseEntity<EnergyResponse> sync(@PathVariable Integer userId, @Valid @RequestBody SyncEnergyRequest body) {
 		CurrentUser.requireSelfOrAdmin(userId);
 		if (!syncOps.claim(body.clientId(), userId, SyncOpService.ENERGY)) {
-			return ResponseEntity.ok(EnergyResponse.from(energyService.getOrCreate(userId)));
+			return ResponseEntity.ok(energyService.response(energyService.getOrCreate(userId)));
 		}
 		try {
-			return ResponseEntity.ok(EnergyResponse.from(energyService.sync(userId, body.answers())));
+			return ResponseEntity.ok(energyService.response(energyService.sync(userId, body.answers())));
 		} catch (RuntimeException e) {
 			syncOps.release(body.clientId());
 			throw e;
@@ -57,6 +57,6 @@ public class EnergyController {
 	@PutMapping("/user/{userId}/set")
 	public ResponseEntity<EnergyResponse> setEnergy(@PathVariable Integer userId,
 			@Valid @RequestBody SetEnergyRequest body) {
-		return ResponseEntity.ok(EnergyResponse.from(energyService.setEnergy(userId, body.value())));
+		return ResponseEntity.ok(energyService.response(energyService.setEnergy(userId, body.value())));
 	}
 }

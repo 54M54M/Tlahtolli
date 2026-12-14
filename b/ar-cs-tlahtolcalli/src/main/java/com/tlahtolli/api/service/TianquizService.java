@@ -33,10 +33,12 @@ public class TianquizService {
     private final EnergyService energy;
     private final AppSettings settings;
     private final RateLimits limits;
+    private final PlanService plans;
 
     public TianquizService(JdbcTemplate jdbc, TominService tomin, ChimalliService chimalli, EnergyService energy,
-                           AppSettings settings, RateLimits limits) {
+                           AppSettings settings, RateLimits limits, PlanService plans) {
         this.limits = limits;
+        this.plans = plans;
         this.jdbc = jdbc;
         this.tomin = tomin;
         this.chimalli = chimalli;
@@ -52,6 +54,7 @@ public class TianquizService {
     public Map<String, Object> state(Integer userId) {
         LocalDate today = AppTime.today();
         chimalli.refill(userId, today);
+        int plusBonus = plans.dailyBonus(userId);
         TominService.Wallet w = tomin.wallet(userId);
         int repasosHoy = today.equals(w.repasoDay()) ? w.repasoCount() : 0;
 
@@ -65,6 +68,10 @@ public class TianquizService {
         m.put("goals", tomin.goalRewards());
         m.put("repasoLeft", Math.max(0, repasoDaily() - repasosHoy));
         m.put("repasoEnergy", repasoEnergy());
+        m.put("plan", plans.describe(userId));
+        m.put("plusBonus", plusBonus);
+        m.put("framePrice", tomin.value("tianquiz.marco_cacao"));
+        m.put("errorsReward", tomin.value("tomin.repaso_errores"));
         return m;
     }
 
@@ -95,7 +102,7 @@ public class TianquizService {
         }
         LOGGER.info("[tianquiz] userId={} compró {}", userId, item);
         Map<String, Object> m = state(userId);
-        if (e != null) m.put("energy", EnergyResponse.from(e));
+        if (e != null) m.put("energy", energy.response(e));
         return m;
     }
 
@@ -116,7 +123,7 @@ public class TianquizService {
         UserEnergy e = energy.add(userId, repasoEnergy());
         LOGGER.info("[tianquiz] userId={} terminó un repaso rápido: +{} de energía", userId, repasoEnergy());
         Map<String, Object> m = state(userId);
-        m.put("energy", EnergyResponse.from(e));
+        m.put("energy", energy.response(e));
         return m;
     }
 

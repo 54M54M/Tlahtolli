@@ -10,9 +10,9 @@ export class SpeechService {
 
         // Priorizar voces en español de México
         const preferredVoices = [
-            'Google español de México', // Desktop Windows
-            'Google español de México', // Chrome general
-            'Español mexicano', // Varios navegadores
+            'Google español de México', // Desktop Windows // i18n-ok
+            'Google español de México', // Chrome general // i18n-ok
+            'Español mexicano', // Varios navegadores // i18n-ok
             'es-MX', // Cualquier voz con este locale
             'es-US', // Fallback a español US
             'es-ES'  // Fallback a español España

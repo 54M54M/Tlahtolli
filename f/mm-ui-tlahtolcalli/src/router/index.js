@@ -133,6 +133,13 @@ const appRoutes = [
         meta: { hideNav: true, requiresAuth: true },
     },
     {
+        // Repaso de errores: las palabras que más falla (da tomīn una vez al día)
+        path: '/app/repaso-errores',
+        name: 'RepasoErrores',
+        component: () => import('../views/tianquiz/MistakesReviewView.vue'),
+        meta: { hideNav: true, requiresAuth: true },
+    },
+    {
         // Novedades: tabla de la semana, rachas con amigos y choques de mano
         path: '/app/novedades',
         name: 'NovedadesAmigos',
@@ -154,7 +161,7 @@ const appRoutes = [
     },
     {
         path: '/app/estadisticas',
-        name: 'Estadísticas',
+        name: 'Estadísticas', // i18n-ok
         component: () => import('../views/stats/StatsView.vue'),
         meta: { requiresAuth: true }
     },
@@ -236,7 +243,7 @@ const legacyRoutes = [
         path: '/:pathMatch(.*)*',
         name: 'NoEncontrada',
         component: () => import('../views/public/NotFoundView.vue'),
-        meta: { public: true, title: 'Página no encontrada · Tlahtolcalli' },
+        meta: { public: true, titleKey: 'routes.noEncontrada' },
     },
 ]
 
@@ -264,7 +271,7 @@ const ROUTE_TITLES = {
     Leccion: 'Leccion',
     NivelRapido: 'NivelRapido',
     Glosario: 'Glosario',
-    'Estadísticas': 'Estadsticas',
+    'Estadísticas': 'Estadsticas', // i18n-ok
     EditarPerfil: 'EditarPerfil',
     Preferencias: 'Preferencias',
     MisCursos: 'MisCursos',
@@ -294,6 +301,10 @@ router.afterEach((to, from, failure) => {
 })
 
 router.afterEach((to) => {
+    if (to.meta.titleKey) {
+        document.title = `${tr(to.meta.titleKey)} · ${APP_NAME}`
+        return
+    }
     if (to.meta.title) {
         document.title = to.query.auth === 'login' ? `${tr('routes.iniciarSesion')} · ${APP_NAME}`
             : to.query.auth === 'register' ? `${tr('routes.crearCuenta')} · ${APP_NAME}`

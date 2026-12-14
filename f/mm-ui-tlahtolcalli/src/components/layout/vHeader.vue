@@ -60,7 +60,7 @@
                         </svg>
           </div>
           <span class="text-xs font-semibold ml-1" :style="{ color: '#f2a516' }">
-                        {{ energyStore.currentEnergy }}
+                        {{ energyStore.energyLabel }}
                     </span>
         </div>
       </div>
@@ -115,7 +115,7 @@
                             </svg>
             </div>
             <span class="text-xs font-semibold ml-1" :style="{ color: '#f2a516' }">
-                            {{ energyStore.currentEnergy }}
+                            {{ energyStore.energyLabel }}
                         </span>
           </div>
 
@@ -181,7 +181,7 @@
                             </svg>
             </div>
             <span class="text-xs font-semibold ml-1" :style="{ color: '#f2a516' }">
-                            {{ energyStore.currentEnergy }}
+                            {{ energyStore.energyLabel }}
                         </span>
 
             <div v-if="energyStore.energyChanges.length > 0 && energyStore.currentEnergy < 15"

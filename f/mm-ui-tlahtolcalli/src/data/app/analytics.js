@@ -49,3 +49,10 @@ export function setupAnalytics(router) {
         window.goatcounter?.count?.({ path: pathOf(to), title: to.name ? String(to.name) : '' })
     })
 }
+
+/** Evento sin datos de la persona (p. ej. 'leccion-terminada'). Solo si la analítica está activa. */
+export async function countEvent(name) {
+    if (!enabled() || !name) return
+    if (!(await load())) return
+    window.goatcounter?.count?.({ path: `evento/${name}`, title: name, event: true })
+}

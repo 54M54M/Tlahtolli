@@ -102,7 +102,7 @@ export default {
         { label: 'Lecciones completadas', value: s?.lessonsDone || 0 },
         { label: 'Lecciones perfectas', value: s?.perfectLess || 0 },
         // La racha tiene su propia tarjeta (StreakCard); aquí, los días estudiados en este idioma
-        { label: 'Días estudiados', value: s?.daysStudied || 0 },
+        { label: 'Días estudiados', value: s?.daysStudied || 0 }, // i18n-ok
       ]
     })
 

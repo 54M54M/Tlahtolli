@@ -25,7 +25,7 @@
 
                 <ul v-if="l.credits.length" class="space-y-3">
                     <li v-for="c in l.credits" :key="c.name" class="flex gap-3 items-start">
-                        <UserAvatar :name="c.name" :size="40" class="shrink-0" />
+                        <UserAvatar :name="c.name" :size="40" class="shrink-0" plain />
                         <div class="min-w-0">
                             <p class="!m-0 font-semibold text-gray-100">
                                 <router-link v-if="c.username" :to="`/app/u/${c.username}`" class="hover:underline">{{ c.name }}</router-link>

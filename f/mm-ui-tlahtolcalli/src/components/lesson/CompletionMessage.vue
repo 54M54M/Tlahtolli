@@ -12,6 +12,12 @@
         <!-- Imagen de Toch -->
         <TochImage :performance="performance" :lessonTime="lessonTime" />
 
+        <!-- Mensaje según aciertos, tiempo y EXP (src/data/learning/lessonResult.js); se apaga con «Mensajes de ánimo» -->
+        <div v-if="motivation && result" class="mb-5 -mt-1" role="status">
+            <p class="text-2xl md:text-3xl font-extrabold font-display text-cempasuchil">{{ result.title }}</p>
+            <p class="mt-1 text-base md:text-lg text-gray-200 max-w-sm mx-auto">{{ result.text }}</p>
+        </div>
+
         <!-- Métricas de desempeño: misma altura en las 3 (título a 2 renglones fijos, valor centrado) -->
         <div class="grid grid-cols-3 gap-3 md:gap-4 mb-6">
             <div v-for="m in metrics" :key="m.key" :class="m.bg" class="rounded-xl p-1 flex flex-col">
@@ -19,7 +25,7 @@
                     {{ m.label }}
                 </div>
                 <div class="flex-1 bg-surface-0 rounded-lg py-4 md:py-5 flex items-center justify-center">
-                    <span :class="m.color" class="text-lg md:text-2xl font-bold">{{ m.value }}</span>
+                    <span :class="m.color" class="text-lg md:text-2xl font-bold tabular-nums">{{ m.value }}</span>
                 </div>
             </div>
         </div>
@@ -56,8 +62,8 @@
         <!-- Botón de acción -->
         <div class="flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:static md:p-0 md:bg-transparent">
             <button type="button" @click="next" data-tl-sound="claim"
-                class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full">
-                {{ buttonText }}
+                class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full uppercase">
+                {{ buttonText || $t('CompletionMessage.recibirExp') }}
             </button>
         </div>
         </template>
@@ -77,6 +83,8 @@ import { leaveTo } from '../../router/leave.js';
 import { lastStreak } from '../../data/learning/streak.js';
 import {pendingCount} from "../../offline/status.js";
 import { t as tr } from '../../i18n/index.js'
+import { countUp, resultMessage } from '../../data/learning/lessonResult.js';
+import { countEvent } from '../../data/app/analytics.js';
 
 export default {
     name: 'CompletionMessage',
@@ -87,10 +95,25 @@ export default {
         TominReward
     },
     data() {
-        return { step: 'results' };
+        return { step: 'results', shownExp: 0, shownPct: 0, result: null, stops: [] };
     },
     mounted() {
         feedback('complete');   // sonido de final exitoso (src/data/app/feedback.js)
+        countEvent('leccion-terminada');
+        // EXP y aciertos suben desde 0 (src/data/learning/lessonResult.js)
+        this.stops.push(countUp(this.totalExp, (n) => { this.shownExp = n; }));
+        this.stops.push(countUp(Math.round(this.performance * 100), (n) => { this.shownPct = n; }, { duration: 900, delay: 400 }));
+        this.result = resultMessage({ performance: this.performance, seconds: this.lessonTime, xp: this.totalExp });
+    },
+    beforeUnmount() {
+        this.stops.forEach((stop) => stop());
+    },
+    watch: {
+        // El EXP del servidor puede llegar después de montar: vuelve a contar hasta el valor final
+        totalExp(n, old) {
+            if (n === old) return;
+            this.stops.push(countUp(n, (v) => { this.shownExp = v; }, { delay: 0, duration: 700 }));
+        },
     },
     props: {
         // Propiedades básicas
@@ -104,7 +127,7 @@ export default {
         },
         buttonText: {
             type: String,
-            default: "RECIBIR EXP"
+            default: ''
         },
 
         // Se terminó sin conexión (quedó en la cola de envíos)
@@ -198,11 +221,14 @@ export default {
             return `${minutes}:${seconds.toString().padStart(2, '0')}`;
         },
 
+        motivation() {
+            return motivationOn.value;
+        },
         metrics() {
             return [
-                { key: 'exp', label: 'EXP totales', value: `${this.totalExp} EXP`, bg: 'bg-cempasuchil', color: 'text-cempasuchil' },
-                { key: 'pct', label: motivationOn.value ? this.performanceMessage : tr('js.CompletionMessage.precision'), value: `${Math.round(this.performance * 100)}%`, bg: 'bg-turquesa', color: 'text-turquesa' },
-                { key: 'time', label: motivationOn.value ? this.timeMessage : 'Tiempo', value: this.formattedTime, bg: 'bg-azul-maya', color: 'text-azul-maya' },
+                { key: 'exp', label: tr('js.CompletionMessage.expTotales'), value: `${this.shownExp} EXP`, bg: 'bg-cempasuchil', color: 'text-cempasuchil' },
+                { key: 'pct', label: motivationOn.value ? this.performanceMessage : tr('js.CompletionMessage.precision'), value: `${this.shownPct}%`, bg: 'bg-turquesa', color: 'text-turquesa' },
+                { key: 'time', label: motivationOn.value ? this.timeMessage : tr('js.CompletionMessage.tiempo'), value: this.formattedTime, bg: 'bg-azul-maya', color: 'text-azul-maya' },
             ];
         },
 

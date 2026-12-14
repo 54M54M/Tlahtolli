@@ -6,9 +6,6 @@
                 <a class="lnk" href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me">{{ $t('ChangelogView.tlahtolcalli') }}</a>.</p>
         </template>
 
-        <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
-        <SupportCard class="mt-8 max-w-md" />
-
         <p v-if="$i18n.locale !== 'es'" class="mt-6 rounded-lg bg-gray-800 px-3 py-2 text-sm text-gray-300">{{ $t('lang.notasEspanol') }}</p>
 
         <ol class="mt-10 relative border-l border-line ml-2">

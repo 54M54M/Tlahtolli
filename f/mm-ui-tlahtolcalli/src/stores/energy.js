@@ -5,8 +5,10 @@ import { offline } from '../offline/status.js'
 import { queueAnswer, hasPending, flushOutbox } from '../offline/outbox.js'
 import { t as tr } from '../i18n/index.js'
 
-// Mismas reglas que EnergyService en el back (para calcularla sin conexión)
-const RECOVERY_MS = 20 * 60 * 1000
+// Mismas reglas que EnergyService en el back (para calcularla sin conexión).
+// Con Support el servidor manda menos minutos por punto (recoveryMinutes); con Plus, unlimited.
+const RECOVERY_MIN = 20
+const recoveryMs = (e) => (Number(e?.recoveryMinutes) > 0 ? e.recoveryMinutes : RECOVERY_MIN) * 60 * 1000
 
 export const useEnergyStore = defineStore('energy', {
     state: () => ({
@@ -20,6 +22,10 @@ export const useEnergyStore = defineStore('energy', {
         currentEnergy: (state) => state.energy?.currentEnergy ?? 15,
         maxEnergy: (state) => state.energy?.maxEnergy ?? 15,
         streakCount: (state) => state.energy?.streakCount ?? 0,
+        /** Plus: energía ilimitada */
+        unlimited: (state) => state.energy?.unlimited === true,
+        /** Lo que se muestra en el encabezado: el número o ∞ */
+        energyLabel: (state) => (state.energy?.unlimited ? '∞' : (state.energy?.currentEnergy ?? 15)),
         energyPercentage: (state) => {
             if (!state.energy) return 100
             return (state.energy.currentEnergy / state.energy.maxEnergy) * 100
@@ -111,6 +117,10 @@ export const useEnergyStore = defineStore('energy', {
         _consumeOffline(userId, isCorrect) {
             this._recoverLocally()
             const e = this.energy
+            if (e.unlimited) {
+                queueAnswer(userId, isCorrect)
+                return { newEnergy: e.currentEnergy, energyChange: 0, streak: e.streakCount, maxEnergy: e.maxEnergy, offline: true }
+            }
             let change = -1
             if (isCorrect) {
                 change += Math.random() < 0.5 ? 1 : 2
@@ -131,23 +141,24 @@ export const useEnergyStore = defineStore('energy', {
             if (!e || !this.lastSync) { this.lastSync = Date.now(); return }
             const max = e.maxEnergy ?? 15
             if ((e.currentEnergy ?? max) >= max) { this.lastSync = Date.now(); return }
-            const recovered = Math.floor((Date.now() - this.lastSync) / RECOVERY_MS)
+            const cycle = recoveryMs(e)
+            const recovered = Math.floor((Date.now() - this.lastSync) / cycle)
             if (recovered > 0) {
                 e.currentEnergy = Math.min(max, e.currentEnergy + recovered)
-                this.lastSync += recovered * RECOVERY_MS
+                this.lastSync += recovered * cycle
             }
         },
 
         hasEnoughEnergy(required = 1) {
-            return this.currentEnergy >= required
+            return this.unlimited || this.currentEnergy >= required
         },
 
         getRecoveryTime(energyNeeded = 1) {
-            const minutes = energyNeeded * 20
-            if (minutes < 60) return `${minutes} minutos`
+            const minutes = energyNeeded * Math.round(recoveryMs(this.energy) / 60000)
+            if (minutes < 60) return tr('js.energy.minutos0', [minutes])
             const h = Math.floor(minutes / 60)
             const m = minutes % 60
-            return m > 0 ? `${h}h ${m}min` : `${h} horas`
+            return m > 0 ? tr('js.energy.horas0Min1', [h, m]) : tr('js.energy.horas0', [h])
         },
 
         // ── animaciones ────────────────────────────────────────────────────────

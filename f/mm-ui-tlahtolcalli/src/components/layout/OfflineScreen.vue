@@ -59,7 +59,7 @@ import { retryConnection } from '../../offline/sync.js'
 
 const LESSON_ROUTES = ['Leccion', 'NivelRapido', 'Bienvenida']
 // Secciones del menú: la pantalla de "Sin conexión" deja el menú visible
-const MENU_ROUTES = ['Inicio', 'Glosario', 'Estadísticas', 'Perfil']
+const MENU_ROUTES = ['Inicio', 'Glosario', 'Estadísticas', 'Perfil'] // i18n-ok
 
 const route = useRoute()
 const router = useRouter()

@@ -290,6 +290,20 @@ La lección se arma en el front (`src/data/lessonPlan.js`) con lo que ya hay en 
 
 ---
 
+## 14. Apoyo en Ko-fi, marcos y errores (4.16.0)
+
+- **Ko-fi → Support / Plus.** En Ko-fi: Settings → API → Webhooks. URL: `https://<tu-backend>.onrender.com/api/kofi/webhook`.
+  Copia el *Verification Token* a Render como `KOFI_VERIFICATION_TOKEN` y usa «Send Test» (debe responder 200).
+  - Aporte suelto (Donation) → **Support**: energía más rápida por `plan.support_dias` días; marco Corazón para siempre.
+  - Membresía (Subscription) → **Plus**: energía ilimitada, tomīn diarios y marco Tonatiuh por `plan.plus_dias` días
+    en cada pago. Si el nivel de membresía se llama «Support…», cuenta como Support.
+  - Se liga por el **correo**. Si alguien paga con otro correo, el aviso queda pendiente:
+    `GET /api/admin/kofi` lo lista y `POST /api/admin/kofi/{messageId}/asignar {"username"}` lo asigna.
+  - Los días y montos se cambian en el monitor (grupo «Apoyo (Ko-fi) y marcos»).
+- **Sentry.** Crea dos proyectos en sentry.io (plan gratis): uno *Vue* (`VITE_SENTRY_DSN` en Netlify prod) y uno
+  *Spring Boot* (`SENTRY_DSN` en Render). Sin DSN no se envía nada.
+- Ver también `checklist-deploy.md`.
+
 ## Orden resumido
 
 ```

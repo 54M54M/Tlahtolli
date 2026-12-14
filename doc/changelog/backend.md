@@ -2,6 +2,25 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.16.0] - 2026-12-14 - Marcos, repaso de errores y apoyo en Ko-fi
+
+### Added
+- Planes de apoyo (`PlanService`, `PlanController`): `GET /api/plan`; `POST /api/kofi/webhook` (público, valida
+  `KOFI_VERIFICATION_TOKEN`, sin repetir por `message_id`). Donation → support (`plan.support_dias`), Subscription → plus
+  (`plan.plus_dias`; «Support…» en el nombre del nivel = support). Se liga por correo; pendientes en
+  `GET /api/admin/kofi` y `POST /api/admin/kofi/{messageId}/asignar`.
+- Energía según el plan: support recupera cada `plan.support_energia_min` minutos; plus = ilimitada (no baja).
+  `EnergyResponse` agrega `recoveryMinutes` y `unlimited`. La recuperación pasiva ya no pierde los minutos sobrantes.
+- Plus: `plan.plus_tomin` tomīn al día (al abrir el Tianquiz o `GET /api/plan`, una vez por día).
+- Marcos del perfil (`FrameService`, `/api/marcos`): catálogo, elegir, comprar (cacao) y `GET /api/marcos/de?u=` para
+  los avatares de las listas. Logros, planes y evento de diciembre (`evento.cempasuchil_lecciones`).
+- Repaso de errores (`MistakeService`, `/api/repaso/errores`): fallos y aciertos por palabra y lección; repaso con las
+  más falladas; `tomin.repaso_errores` una vez al día.
+- Tablas `ta_supporters`, `ta_kofi_events`, `ta_user_frames`, `ta_word_mistakes`; columna `ta_users.frame` (36 tablas).
+- Ajustes nuevos en el monitor (grupo «Apoyo (Ko-fi) y marcos»).
+- Sentry (`sentry-spring-boot-starter-jakarta` + `sentry-logback`), apagado sin `SENTRY_DSN`; solo errores, sin PII.
+- Tests: `PlanServiceTest`, `FrameServiceTest`, plus/support en `EnergyServiceTest`.
+
 ## [4.15.0] - 2026-12-13 - La app en inglés
 
 ### Added

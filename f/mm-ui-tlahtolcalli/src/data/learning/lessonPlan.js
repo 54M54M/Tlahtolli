@@ -58,9 +58,9 @@ export function normalize(text) {
 
 // Pronombres que se escriben en pareja ("él / ella"): no son dos traducciones distintas sino la misma frase
 // en masculino y femenino, así que se vuelven dos versiones completas de la frase.
-const PRONOUN = '(?:él|ella|ellos|ellas|nosotros|nosotras|ustedes|usted|tú|yo)'
-const PRONOUN_PAIR = new RegExp(`(^|[\\s¿¡(])(${PRONOUN})\\s*/\\s*(${PRONOUN})(?=$|[\\s?!.,)])`, 'giu')
-const PAIR_IN_TEXT = new RegExp(`(^|[\\s¿¡])(${PRONOUN})/(${PRONOUN})(?=$|[\\s?!.,])`, 'iu')
+const PRONOUN = '(?:él|ella|ellos|ellas|nosotros|nosotras|ustedes|usted|tú|yo)' // i18n-ok
+const PRONOUN_PAIR = new RegExp(`(^|[\\s¿¡(])(${PRONOUN})\\s*/\\s*(${PRONOUN})(?=$|[\\s?!.,)])`, 'giu') // i18n-ok
+const PAIR_IN_TEXT = new RegExp(`(^|[\\s¿¡])(${PRONOUN})/(${PRONOUN})(?=$|[\\s?!.,])`, 'iu') // i18n-ok
 const FEMININE = /^(ella|ellas|nosotras)$/i
 const MASCULINE = /^(él|ellos|nosotros)$/i
 
@@ -259,7 +259,7 @@ export function matchQuestions(options, prompt, spanishOptions = false) {
     if (!isQuestion(prompt)) return options.map(stripQuestion)
     return options.map(o => {
         const base = stripQuestion(o)
-        return spanishOptions ? `¿${base}?` : `${base}?`
+        return spanishOptions ? `¿${base}?` : `${base}?` // i18n-ok
     })
 }
 
@@ -481,6 +481,25 @@ export function buildQuickReview({ seen = [], count = 4, rnd = Math.random } = {
         if (ex) out.push(ex)
     }
     const pairs = matchExercise(pool, rnd)
+    if (pairs) out.push(pairs)
+    return out.map((ex, i) => ({ ...ex, planIndex: i }))
+}
+
+/**
+ * Repaso de errores (Tianquiz): un ejercicio por cada palabra que más se falla (focus), en las dos direcciones,
+ * con opciones de todo lo visto (seen). Al final, pares con esas mismas palabras si alcanzan.
+ */
+export function buildMistakesReview({ focus = [], seen = [], count = 6, rnd = Math.random } = {}) {
+    const words = vocabList(focus)
+    const pool = vocabList([...words, ...vocabList(seen)])
+    const ctx = { authored: [], rnd, languageName: '', extra: [] }
+    const out = []
+    for (const v of words) {
+        if (out.length >= count) break
+        const ex = choiceExercise(v, pool, ctx, out.length % 2 ? 'to-native' : 'to-target', BADGE.MISTAKE)
+        if (ex) out.push(ex)
+    }
+    const pairs = words.length >= 3 ? matchExercise(words, rnd) : null
     if (pairs) out.push(pairs)
     return out.map((ex, i) => ({ ...ex, planIndex: i }))
 }

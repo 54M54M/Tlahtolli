@@ -45,6 +45,14 @@
             IP</strong> y no te identifica: solo registra la página visitada, la página de la que vienes, el tipo de
             navegador y el país aproximado. Dentro de la app se cuenta la sección (por ejemplo, «lección»), nunca qué
             lección ni quién la hizo.</p>
+        <h3>Errores de la app</h3>
+        <p>Cuando algo falla en la app o en el servidor, el error se envía a <strong>Sentry</strong> para poder
+            arreglarlo: qué falló, en qué sección, la versión de la app y el tipo de navegador. No se envía tu usuario,
+            tu correo, tu dirección IP ni lo que escribes en los ejercicios.</p>
+        <h3>Apoyo en Ko-fi</h3>
+        <p>Si apoyas el proyecto en <strong>Ko-fi</strong>, Ko-fi nos avisa del aporte con tu nombre, tu correo, el monto
+            y el tipo de apoyo. Usamos el correo solo para activar los beneficios en la cuenta que tenga ese mismo correo.
+            El pago lo procesa Ko-fi (o PayPal o Stripe); nosotros nunca vemos los datos de tu tarjeta.</p>
         <h3>Datos técnicos</h3>
         <p>Como cualquier sitio web, los servidores donde vive la app registran datos técnicos de las peticiones
             (por ejemplo, dirección IP, fecha y página solicitada) para operar y proteger el servicio. Además, contamos
@@ -135,5 +143,7 @@ const SERVICES = [
     ['Servicio de avisos de tu navegador', 'Entregar el recordatorio diario (si lo activas)', 'Un aviso sin contenido'],
     ['UptimeRobot', 'Revisar que el servidor esté en línea', 'Ningún dato tuyo'],
     ['GoatCounter', 'Contar visitas por página, sin cookies', 'Página, navegador y país aproximado; nada que te identifique'],
+    ['Sentry', 'Registrar errores de la app para arreglarlos', 'Qué falló, la sección y el navegador; nada que te identifique'],
+    ['Ko-fi', 'Recibir aportes y membresías (si apoyas)', 'Tu nombre, correo y el aporte'],
 ]
 </script>

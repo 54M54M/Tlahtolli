@@ -11,7 +11,9 @@ import { i18n } from './i18n/index.js'
 export { SITE_URL }
 export const PAGES = publicRoutes.map((r) => ({ path: r.path, ...r.meta }))
 
-export async function render(url) {
+/** lang: idioma de la página ('en' para /en; las demás en español) */
+export async function render(url, lang = 'es') {
+    i18n.global.locale.value = lang
     const app = createSSRApp({ render: () => h(RouterView) })
     const router = createRouter({ history: createMemoryHistory(), routes: publicRoutes })
     app.use(i18n).use(createPinia()).use(router)

@@ -94,6 +94,11 @@ async function request(path, options = {}) {
     return data
 }
 
+/** Hay sesión (token) para llamar rutas protegidas. */
+export function hasSession() {
+    return !!getToken()
+}
+
 /** El error fue por falta de conexión (no hubo respuesta del servidor). */
 export function isOfflineError(err) {
     return err?.offline === true
@@ -233,6 +238,30 @@ export const tianquizApi = {
     // Días que cuidó un chimalli sin verlos todavía: { days, streak, chimalli, chimalliMax, nextFree }
     care: safe('tianquiz.care', () => api.get('/tianquiz/cuidado', { optional: true })),
     careSeen: safe('tianquiz.careSeen', () => api.post('/tianquiz/cuidado/visto', {})),
+}
+
+// Planes de apoyo (Ko-fi): { plan: free|support|plus, until, supporter, recoveryMinutes, plusTomin }
+export const planApi = {
+    get: safe('plan.get', () => api.get('/plan', { optional: true })),
+}
+
+// Marcos del perfil (src/data/account/frames.js)
+export const framesApi = {
+    /** { selected, tomin, frames: [{ id, kind, owned, progress, goal, price, available }] } */
+    catalog: safe('frames.catalog', () => api.get('/marcos')),
+    select: safe('frames.select', (frame) => api.put('/marcos', { frame })),
+    buy: safe('frames.buy', (frame) => api.post('/marcos/comprar', { frame })),
+    /** { username (minúsculas): { frame, plan } } */
+    of: safe('frames.of', (usernames) => api.get(`/marcos/de?u=${encodeURIComponent(usernames.join(','))}`, { optional: true })),
+}
+
+// Repaso de errores (views/tianquiz/MistakesReviewView.vue)
+export const mistakesApi = {
+    /** [{ word, misses, hits }] */
+    list: safe('mistakes.list', () => api.get('/repaso/errores', { optional: true })),
+    record: safe('mistakes.record', (misses, hits) => api.post('/repaso/errores', { misses, hits })),
+    /** { earned, tomin, left } */
+    finish: safe('mistakes.finish', (misses, hits) => api.post('/repaso/errores/terminado', { misses, hits })),
 }
 
 // Novedades: tabla de la semana, rachas con amigos y choques de mano (views/social/NovedadesView.vue)

@@ -4,6 +4,7 @@ import { forgetDevice } from '../data/account/push.js'
 import { usersApi, authApi, languagesApi, progressApi, learningApi } from '../api/apiClient.js'
 import { t as tr } from '../i18n/index.js'
 import { syncAccountLang } from '../i18n/accountLang.js'
+import { forgetFrames } from '../data/account/frames.js'
 
 // "Verificar más tarde" del modal de correo: dura hasta cerrar sesión o volver a iniciarla
 function clearVerifyLater() {
@@ -136,6 +137,7 @@ export const useAuthStore = defineStore('auth', {
             this.isInitialized = false
             localStorage.removeItem('selectedLanguage')
             clearVerifyLater()
+            forgetFrames()
             // Las copias para usar sin conexión son de esta cuenta (lo pendiente por enviar se conserva: se envía al volver a entrar)
             clearCopies()
             // El recordatorio de este dispositivo era de esta cuenta

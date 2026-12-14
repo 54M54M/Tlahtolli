@@ -19,7 +19,18 @@ function setMeta(html, attr, key, value) {
     return re.test(html) ? html.replace(re, `$1${esc(value)}$2`) : html
 }
 
-function withHead(html, { title, description, url }) {
+// La portada existe en español (/) y en inglés (/en): cada una avisa de la otra (hreflang) para Google
+const ALTERNATES = `<link rel="alternate" hreflang="es" href="${SITE_URL}/" />`
+    + `<link rel="alternate" hreflang="en" href="${SITE_URL}/en" />`
+    + `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`
+
+function withHead(html, { title, description, url, lang = 'es', alternates = false }) {
+    html = html.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    if (alternates) html = html.replace('</head>', `${ALTERNATES}</head>`)
+    if (lang === 'en') {
+        html = html.replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/i, '$1en_US$2')
+        html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript>\n    <h1>Tlahtolcalli</h1>\n    <p>Learn Indigenous languages of Mexico with short, free lessons. Turn on JavaScript to use the app.</p>\n  </noscript>')
+    }
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     html = html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
     for (const [attr, key, value] of [
@@ -40,9 +51,11 @@ let spa = template
 fs.writeFileSync(path.join(DIST, 'spa.html'), spa)
 
 for (const page of PAGES) {
-    const appHtml = await render(page.path)
+    const lang = page.lang || 'es'
+    const appHtml = await render(page.path, lang)
     const url = SITE_URL + (page.path === '/' ? '/' : page.path)
-    let html = withHead(template, { title: page.title, description: page.description, url })
+    const alternates = page.path === '/' || page.path === '/en'
+    let html = withHead(template, { title: page.title, description: page.description, url, lang, alternates })
     html = html.replace('<div id="app"></div>', `<div id="app">${appHtml}</div>`)
     const file = page.path === '/' ? path.join(DIST, 'index.html') : path.join(DIST, page.path, 'index.html')
     fs.mkdirSync(path.dirname(file), { recursive: true })

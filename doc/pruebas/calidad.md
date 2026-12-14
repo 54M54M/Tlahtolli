@@ -63,3 +63,18 @@ make sonar
 ```
 
 Resultados en http://localhost:9000. SonarQube usa unos 2 GB de RAM: apágalo con `make sonar-down` cuando no lo uses (los resultados se conservan).
+
+## SonarQube Cloud (sin instalar nada)
+
+El análisis corre en **GitHub Actions** (`.github/workflows/sonar.yml`) y los resultados se ven en
+https://sonarcloud.io. Es gratis porque el repo es público (plan Free: líneas públicas ilimitadas).
+
+1. sonarcloud.io → entrar con GitHub → **Crea una organización gratuita** (no la prueba de 14 días). Clave: `54m54m`.
+2. **Analizar nuevo proyecto** → elegir el repo → configurar como **monorepo** con dos proyectos:
+   `54m54m_mm-ui-tlahtolcalli` y `54m54m_ar-cs-tlahtolcalli`.
+3. En cada proyecto: Administration → Analysis Method → **apagar Automatic Analysis**.
+4. My Account → Security → generar un token → en GitHub: Settings → Secrets and variables → Actions →
+   **New repository secret** `SONAR_TOKEN`.
+5. Push a `v4` (o Actions → SonarQube Cloud → Run workflow). Los dos análisis aparecen en sonarcloud.io.
+
+El SonarQube local con Docker (`make sonar-up`) queda como opción, ya no hace falta.

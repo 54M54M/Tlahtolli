@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import es from '@/i18n/locales/es.json'
 import { streakWeek, streakGoal, projectStreak, streakSnapshot, streakMessage, streakButtonText } from '../../../src/data/learning/streak.js'
 
 // Miércoles 2 dic 2026
@@ -51,7 +52,8 @@ describe('final de la lección', () => {
         const before = { streak: 6, today: false }
         expect(streakMessage({ lit: true, before, after: { streak: 7 } })).toContain('7 días')
         expect(streakMessage({ lit: true, before: { streak: 49 }, after: { streak: 50 } })).toContain('fuego rojo')
-        expect(streakMessage({ lit: false, before: { streak: 7 }, after: { streak: 7 } })).toContain('Ya cumpliste')
+        const done = [1, 2, 3, 4].map((i) => es.js.streak['cumplido' + i])
+        expect(done).toContain(streakMessage({ lit: false, before: { streak: 7 }, after: { streak: 7 } }))
         expect(streakButtonText({ lit: true, after: { streak: 2 } })).toMatch(/^¡.+!$/)
     })
 })

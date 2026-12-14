@@ -10,6 +10,27 @@ export const LANGS = ['es', 'en']
 const KEY = 'tl-ui-lang'
 const EXPLICIT = 'tl-ui-lang-set'
 
+/** /en (portada en inglés): la app abre en inglés si la persona no eligió otro idioma en este dispositivo. */
+function fromPath() {
+    try {
+        const p = typeof window !== 'undefined' ? window.location.pathname : ''
+        return p === '/en' || p.startsWith('/en/') ? 'en' : null
+    } catch { return null }
+}
+
+function explicitHere() {
+    try { return localStorage.getItem(EXPLICIT) === '1' } catch { return false }
+}
+
+function initial() {
+    const byPath = !explicitHere() && fromPath()
+    if (byPath) {
+        try { localStorage.setItem(KEY, byPath) } catch { /* modo privado */ }
+        return byPath
+    }
+    return stored() || 'es'
+}
+
 function stored() {
     try {
         const s = localStorage.getItem(KEY)
@@ -20,7 +41,7 @@ function stored() {
 export const i18n = createI18n({
     legacy: false,
     globalInjection: true,
-    locale: stored() || 'es',
+    locale: initial(),
     fallbackLocale: 'es',
     messages: { es, en },
     missingWarn: false,

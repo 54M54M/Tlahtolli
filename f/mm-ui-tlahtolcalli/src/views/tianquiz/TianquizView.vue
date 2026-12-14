@@ -10,12 +10,13 @@
                     <TominIcon :size="18" />{{ shop ? shop.tomin : '…' }} {{ TOMIN }}
                 </span>
                 <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-cempasuchil/20 text-cempasuchil font-semibold text-sm">
-                    <BoltIcon :size="16" />{{ energy.currentEnergy }} / {{ energy.maxEnergy }}
+                    <BoltIcon :size="16" /><template v-if="energy.unlimited">∞</template><template v-else>{{ energy.currentEnergy }} / {{ energy.maxEnergy }}</template>
                 </span>
             </div>
 
             <p v-if="loadError" class="text-center text-sm text-gray-400" role="status">{{ loadError }}</p>
             <p v-if="msg" class="text-center text-sm" :class="err ? 'text-error' : 'text-turquesa'" role="status">{{ msg }}</p>
+            <p v-if="shop?.plusBonus > 0" class="text-center text-sm text-[#f2c14e]" role="status">{{ $t('TianquizView.recibiste0TominPlus', [shop.plusBonus]) }}</p>
 
             <template v-if="shop">
                 <!-- Chimalli -->
@@ -73,7 +74,43 @@
                             <span class="text-turquesa text-xl leading-none" aria-hidden="true">›</span>
                         </router-link>
                     </div>
-                    <p v-if="energyFull" class="text-xs text-gray-400 mt-2 px-1">{{ $t('TianquizView.tuEnergiaEstaLlena') }}</p>
+                    <p v-if="energy.unlimited" class="text-xs text-[#f2c14e] mt-2 px-1">{{ $t('TianquizView.energiaIlimitadaPlus') }}</p>
+                    <p v-else-if="energyFull" class="text-xs text-gray-400 mt-2 px-1">{{ $t('TianquizView.tuEnergiaEstaLlena') }}</p>
+                </section>
+
+                <!-- Repaso de errores: las palabras que más falla (views/tianquiz/MistakesReviewView.vue) -->
+                <section>
+                    <router-link to="/app/repaso-errores" class="bg-gray-800 rounded-lg flex items-center gap-3 p-4"
+                        :class="{ 'pointer-events-none opacity-50': !mistakesCount }" data-tl-sound="card">
+                        <div class="w-11 h-11 rounded-xl bg-error/15 flex items-center justify-center font-extrabold text-error" aria-hidden="true">↻</div>
+                        <div class="flex-1">
+                            <p class="font-semibold">{{ $t('TianquizView.repasaTusErrores') }}</p>
+                            <p class="text-xs text-gray-400">{{ mistakesCount ? $t('TianquizView.palabrasQueMasFallas0', [mistakesCount, shop.errorsReward ?? 3]) : $t('TianquizView.sinErroresPorRepasar') }}</p>
+                        </div>
+                        <span class="text-turquesa text-xl leading-none" aria-hidden="true">›</span>
+                    </router-link>
+                </section>
+
+                <!-- Marcos del perfil -->
+                <section>
+                    <h3 class="text-sm text-gray-400 mb-2 px-1">{{ $t('TianquizView.paraTuPerfil') }}</h3>
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <div class="flex items-center gap-3">
+                            <UserAvatar :name="username" :size="60" frame="cacao" />
+                            <div class="flex-1 min-w-0">
+                                <p class="font-bold">{{ $t('TianquizView.marcoCacao') }}</p>
+                                <p class="text-xs text-gray-300">{{ $t('TianquizView.unMarcoParaTuAvatar') }}</p>
+                            </div>
+                            <span v-if="cacaoOwned" class="text-sm font-semibold text-turquesa">{{ $t('TianquizView.yaEsTuyo') }}</span>
+                            <button v-else type="button" :disabled="busy || shop.tomin < (shop.framePrice ?? 150)"
+                                class="border border-barro text-barro rounded-lg py-1.5 px-3 text-sm font-semibold flex items-center gap-1 disabled:opacity-50"
+                                @click="buyFrame">
+                                <TominIcon :size="16" />{{ shop.framePrice ?? 150 }}
+                            </button>
+                        </div>
+                        <button type="button" class="mt-3 text-sm font-bold text-turquesa hover:underline" @click="picker = true">{{ $t('TianquizView.verMarcos') }}</button>
+                    </div>
+                    <FramePicker :open="picker" :username="username" @close="picker = false; loadFrames()" />
                 </section>
 
                 <!-- Cómo se ganan -->
@@ -95,6 +132,8 @@
                         <p class="pt-2 text-xs text-gray-500">{{ $t('TianquizView.los0SoloSeGanan', [TOMIN]) }}</p>
                     </div>
                 </section>
+
+                <SupportPlans :plan="shop.plan" :username="username" :email="email" :support-minutes="10" />
             </template>
         </main>
     </div>
@@ -111,6 +150,10 @@ import { useAuthStore } from '../../stores/auth.js'
 import { tianquiz, loadTianquiz, buy, TOMIN } from '../../data/tianquiz/tianquiz.js'
 import { feedback } from '../../data/app/feedback.js'
 import { t as tr } from '../../i18n/index.js'
+import UserAvatar from '../../components/ui/UserAvatar.vue'
+import FramePicker from '../../components/account/FramePicker.vue'
+import SupportPlans from '../../components/tianquiz/SupportPlans.vue'
+import { framesApi, mistakesApi } from '../../api/apiClient.js'
 
 const energy = useEnergyStore()
 const shop = computed(() => tianquiz.value)
@@ -119,7 +162,39 @@ const msg = ref('')
 const err = ref(false)
 const loadError = ref('')
 
-const energyFull = computed(() => energy.currentEnergy >= energy.maxEnergy)
+const energyFull = computed(() => energy.unlimited || energy.currentEnergy >= energy.maxEnergy)
+const auth = useAuthStore()
+const username = computed(() => auth.user?.username || '')
+const email = computed(() => auth.user?.email || '')
+const picker = ref(false)
+const cacaoOwned = ref(false)
+const mistakesCount = ref(0)
+
+async function loadFrames() {
+    try {
+        const c = await framesApi.catalog()
+        cacaoOwned.value = !!c?.frames?.find((f) => f.id === 'cacao')?.owned
+        if (shop.value && typeof c?.tomin === 'number') shop.value.tomin = c.tomin
+    } catch { /* sin conexión: el botón de compra sigue */ }
+}
+
+async function buyFrame() {
+    busy.value = true
+    msg.value = ''
+    try {
+        const c = await framesApi.buy('cacao')
+        cacaoOwned.value = true
+        if (typeof c?.tomin === 'number') shop.value.tomin = c.tomin
+        feedback('claim')
+        err.value = false
+        msg.value = tr('js.FramePicker.yaEsTuyo')
+    } catch (e) {
+        err.value = true
+        msg.value = e?.offline ? tr('js.TianquizView.sinConexionIntentaDeNuevo') : (e?.message || tr('js.TianquizView.noSePudoComprar'))
+    } finally {
+        busy.value = false
+    }
+}
 const energyOptions = computed(() => [
     { item: 'energia1', amount: 1, icons: 1, price: shop.value.prices.energia1, hint: tr('js.TianquizView.paraUnParDeEjercicios') },
     { item: 'energia3', amount: 3, icons: 2, price: shop.value.prices.energia3, hint: tr('js.TianquizView.saleMasBarato') },
@@ -144,6 +219,9 @@ onMounted(async () => {
     if (userId) energy.initializeEnergy(userId)
     try {
         await loadTianquiz(true)
+        loadFrames()
+        mistakesApi.list().then((l) => { mistakesCount.value = Array.isArray(l) ? l.length : 0 }).catch(() => {})
+        if (location.hash === '#apoyo') setTimeout(() => document.getElementById('apoyo')?.scrollIntoView({ behavior: 'smooth' }), 50)
     } catch (e) {
         loadError.value = e?.offline ? tr('js.TianquizView.sinConexionAbreElTianquiz') : tr('js.TianquizView.noSePudoCargarEl')
     }

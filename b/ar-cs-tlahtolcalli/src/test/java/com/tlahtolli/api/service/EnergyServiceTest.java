@@ -27,11 +27,16 @@ class EnergyServiceTest {
     @Mock
     private UserEnergyRepository repo;
 
+    @Mock
+    private PlanService plans;
+
     private EnergyService service;
 
     @BeforeEach
     void setUp() {
-        service = new EnergyService(repo);
+        lenient().when(plans.of(any())).thenReturn(PlanService.Plan.NONE);
+        lenient().when(plans.recoveryMinutes(any())).thenReturn(EnergyService.RECOVERY_MINUTES);
+        service = new EnergyService(repo, plans);
         // lenient: no todas las pruebas guardan (p. ej. setEnergy falla antes)
         lenient().when(repo.save(any(UserEnergy.class))).thenAnswer(inv -> inv.getArgument(0));
     }
@@ -111,5 +116,25 @@ class EnergyServiceTest {
     void setEnergyAboveMax() {
         when(repo.findByUserId(1)).thenReturn(Optional.of(energy(5, 0, LocalDateTime.now())));
         assertThatThrownBy(() -> service.setEnergy(1, 20)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("plus: la energía no baja y siempre está llena")
+    void plusUnlimited() {
+        when(plans.of(1)).thenReturn(new PlanService.Plan(PlanService.PLUS, java.time.Instant.now().plusSeconds(3600), true));
+        when(repo.findByUserId(1)).thenReturn(Optional.of(energy(4, 0, LocalDateTime.now())));
+        Map<String, Object> out = service.consume(1, false);
+        assertThat(out).containsEntry("newEnergy", 15).containsEntry("energyChange", 0);
+    }
+
+    @Test
+    @DisplayName("support: la energía se recupera con sus propios minutos por punto")
+    void supportFasterRecovery() {
+        PlanService.Plan support = new PlanService.Plan(PlanService.SUPPORT, java.time.Instant.now().plusSeconds(3600), true);
+        when(plans.of(1)).thenReturn(support);
+        when(plans.recoveryMinutes(support)).thenReturn(10);
+        when(repo.findByUserId(1)).thenReturn(Optional.of(energy(5, 0, LocalDateTime.now().minusMinutes(25))));
+        assertThat(service.getOrCreate(1).getCurrentEnergy()).isEqualTo((short) 7);
+        assertThat(service.response(service.getOrCreate(1)).recoveryMinutes()).isEqualTo(10);
     }
 }

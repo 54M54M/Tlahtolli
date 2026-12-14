@@ -1,5 +1,5 @@
 // Apoyo voluntario (Ko-fi). Cuando haya enlace, solo se cambia esta línea; mientras esté vacío, la tarjeta no se muestra.
-// No da tomīn ni ventajas en la app.
+// Los planes Support y Plus (src/components/tianquiz/SupportPlans.vue) se activan con el webhook de Ko-fi.
 export const KOFI_URL = 'https://ko-fi.com/tlahtolcalli'
 
 /** ¿Se muestra la tarjeta «Apoya el proyecto»? */

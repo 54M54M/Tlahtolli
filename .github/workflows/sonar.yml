@@ -1,0 +1,71 @@
+# SonarQube Cloud (plan gratis: repos públicos sin límite de líneas).
+# Dos proyectos separados del monorepo: front (mm-ui-tlahtolcalli) y back (ar-cs-tlahtolcalli).
+# Corre en GitHub, no en tu PC: pruebas con cobertura y análisis en cada push a v4 / main y en los PR.
+# Necesita el secreto SONAR_TOKEN (GitHub → Settings → Secrets and variables → Actions).
+# En SonarCloud hay que APAGAR «Automatic Analysis» de los dos proyectos (si no, choca con este workflow).
+name: SonarQube Cloud
+
+on:
+  push:
+    branches: [v4, main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:   # botón «Run workflow» en la pestaña Actions
+
+env:
+  SONAR_ORG: 54m54m
+
+jobs:
+  front:
+    name: Front · mm-ui-tlahtolcalli
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: f/mm-ui-tlahtolcalli
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo: Sonar lo usa para saber qué código es nuevo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: f/mm-ui-tlahtolcalli/package-lock.json
+      - run: npm ci
+      - name: Pruebas con cobertura (coverage/lcov.info)
+        run: npm run test:coverage
+      - name: Análisis en SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          projectBaseDir: f/mm-ui-tlahtolcalli
+          args: >
+            -Dsonar.organization=${{ env.SONAR_ORG }}
+            -Dsonar.projectKey=54m54m_mm-ui-tlahtolcalli
+
+  back:
+    name: Back · ar-cs-tlahtolcalli
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: b/ar-cs-tlahtolcalli
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Pruebas, cobertura (JaCoCo) y análisis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        # contextLoads se salta solo porque aquí no hay DB_URL; las demás pruebas no usan base de datos
+        run: >
+          mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=${{ env.SONAR_ORG }}
+          -Dsonar.projectKey=54m54m_ar-cs-tlahtolcalli
+          -Dsonar.projectName=ar-cs-tlahtolcalli

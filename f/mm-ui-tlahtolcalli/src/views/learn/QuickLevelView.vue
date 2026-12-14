@@ -154,6 +154,8 @@
         <WarningModal :show="showWarningModal" @close="closeWarningModal" @confirm="endSession" />
         <ExitConfirmModal :show="showExitConfirmModalFlag" @close="closeExitConfirmModal"
             @confirm="confirmExitLesson" />
+        <SkipTypingSheet :show="showSkipSheet" :minutes="typingPauseMin" @undo="showSkipSheet = false" @confirm="confirmSkipTyping" />
+
         <NoEnergyModal :show="showNoEnergyModal" :modal-type="noEnergyModalType"
             :current-energy="energyStore.currentEnergy" :max-energy="energyStore.maxEnergy"
             :required-energy="requiredEnergyForLesson"
@@ -170,6 +172,7 @@ import { exerciseReport } from '../../data/app/report.js';
 import WarningModal from '../../components/ui/WarningModal.vue';
 import ExitConfirmModal from '../../components/lesson/ExitConfirmModal.vue';
 import NoEnergyModal from '../../components/lesson/NoEnergyModal.vue';
+import SkipTypingSheet from '../../components/lesson/SkipTypingSheet.vue';
 import ProcessedText from '../../components/lesson/ProcessedText.vue';
 import ExerciseImage from '../../components/lesson/ExerciseImage.vue';
 import CompletionMessage from '../../components/lesson/CompletionMessage.vue';
@@ -184,6 +187,7 @@ import { useEnergyStore } from '../../stores/energy';
 import { getLevels, getUnits, getQuickExercises, getVocabulary } from '../../data/learning/learning.js';
 import { completeQuickLevel } from '../../api/lessonApi.js';
 import { t as tr } from '../../i18n/index.js'
+import { mistakeLog, mistakeWord } from '../../data/learning/mistakes.js';
 
 /** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
 const RESULT_LOCK_MS = 450;
@@ -191,7 +195,7 @@ const RESULT_LOCK_MS = 450;
 export default {
     name: 'QuickLevel',
     components: {
-        Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
+        SkipTypingSheet, Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
         NoEnergyModal, ProcessedText, ExerciseImage, CompletionMessage, WordBank
     },
     props: {
@@ -226,7 +230,8 @@ export default {
             feedbackMessage: '',
             correctAnswersCount: 0,
             completedExercises: 0,
-            typingNotice: '',
+            showSkipSheet: false,
+            typingPauseMin: TYPING_PAUSE_MIN,
             unlockedNextLevelUnit: false,
             nextLevelOpen: false,     // el siguiente nivel quedó (o ya estaba) desbloqueado
             pendingSync: false,
@@ -384,6 +389,7 @@ export default {
                 this.isAnswerCorrect = checkWordBank(this.wordBankSel.map(i => tiles[i]), this.currentExercise.accepted);
             }
 
+            this._mistakes?.note(mistakeWord(this.currentExercise, this.currentLevelVocabulary), this.isAnswerCorrect);
             const energyResult = await this.energyStore.consumeForExercise(this.isAnswerCorrect);
             if (this.isAnswerCorrect) this.correctAnswersCount++;
 
@@ -430,10 +436,12 @@ export default {
 
         /** «No puedo escribir ahora»: no cuenta como error ni gasta energía; sale del total del nivel. */
         skipTyping() {
+            this.showSkipSheet = true;
+        },
+        /** Confirmado en la hoja: pausa los de escribir 15 min y quita este sin calificarlo. */
+        confirmSkipTyping() {
+            this.showSkipSheet = false;
             pauseTyping();
-            this.typingNotice = tr('js.QuickLevelView.listoSaltaremosLosEjerciciosDe', [TYPING_PAUSE_MIN]);
-            clearTimeout(this.typingNoticeTimer);
-            this.typingNoticeTimer = setTimeout(() => { this.typingNotice = ''; }, 5000);
             this.dropCurrentExercise();
             this.skipPausedTyping();
         },
@@ -452,6 +460,7 @@ export default {
         },
 
         async completeQuickLevel() {
+            this._mistakes?.send();
             this.lessonTime = this.lessonStartTime
                 ? Math.floor((Date.now() - this.lessonStartTime) / 1000)
                 : 0;
@@ -585,6 +594,7 @@ export default {
         updateHeight() { this.screenHeight = window.innerHeight; },
     },
     mounted() {
+        this._mistakes = mistakeLog();
         this.updateHeight();
     }
 };

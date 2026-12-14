@@ -119,6 +119,8 @@
                 <p class="bg-cempasuchil/10 border border-cempasuchil/40 text-gray-200 rounded-xl p-5 mb-10 max-w-3xl mx-auto text-center">
                     <strong class="text-cempasuchil">{{ $t('LandingView.sobreElContenido') }}</strong> {{ $t('LandingView.losCursosSeArmaronA') }} <a href="#colabora" @click.prevent="scrollTo('colabora')"
                     class="text-turquesa font-semibold hover:underline">{{ $t('LandingView.ayudanosACorregirlo') }}</a>.</p>
+                <!-- Portada en inglés: las lecciones todavía se enseñan desde el español -->
+                <p v-if="$i18n.locale === 'en'" class="text-sm text-gray-300 bg-surface-2 border border-line rounded-lg px-4 py-3 mb-6">{{ $t('LandingView.leccionesDesdeEspanol') }}</p>
                 <div class="grid md:grid-cols-2 gap-6 mb-10">
                     <article v-for="c in COURSES" :key="c.name" class="bg-surface-2 border border-line rounded-xl p-7">
                         <div class="flex items-center justify-between gap-3 mb-4">
@@ -225,12 +227,12 @@ const CHALLENGES = [
 ]
 
 const FEATURES = [
-    { tag: 'Progreso', color: 'text-cempasuchil', title: tr('js.LandingView.aprendizajeGamificado'), text: tr('js.LandingView.xpRachasEnergiaYLogros') },
-    { tag: 'Glosario', color: 'text-azul-maya', title: tr('js.LandingView.diccionarioYSilabario'), text: tr('js.LandingView.cadaPalabraConTraduccionSilabas') },
-    { tag: 'Escritura', color: 'text-barro', title: tr('js.LandingView.unaNormaPorVariante'), text: tr('js.LandingView.reglasDeEscrituraDocumentadasDigrafos') },
-    { tag: 'Niveles', color: 'text-grana', title: tr('js.LandingView.progresionPorUnidades'), text: tr('js.LandingView.lasUnidadesSeDesbloqueanAl') },
-    { tag: 'Pronunciación', color: 'text-turquesa', title: tr('js.LandingView.escuchaYLeeEnVoz'), text: tr('js.LandingView.guiaSilabaPorSilabaY') },
-    { tag: 'Acceso', color: 'text-cempasuchil', title: tr('js.LandingView.gratisEnCualquierPantalla'), text: tr('js.LandingView.funcionaEnElNavegadorDel') },
+    { tag: tr('js.LandingView.tagProgreso'), color: 'text-cempasuchil', title: tr('js.LandingView.aprendizajeGamificado'), text: tr('js.LandingView.xpRachasEnergiaYLogros') },
+    { tag: tr('js.LandingView.tagGlosario'), color: 'text-azul-maya', title: tr('js.LandingView.diccionarioYSilabario'), text: tr('js.LandingView.cadaPalabraConTraduccionSilabas') },
+    { tag: tr('js.LandingView.tagEscritura'), color: 'text-barro', title: tr('js.LandingView.unaNormaPorVariante'), text: tr('js.LandingView.reglasDeEscrituraDocumentadasDigrafos') },
+    { tag: tr('js.LandingView.tagNiveles'), color: 'text-grana', title: tr('js.LandingView.progresionPorUnidades'), text: tr('js.LandingView.lasUnidadesSeDesbloqueanAl') },
+    { tag: tr('js.LandingView.tagPronunciacion'), color: 'text-turquesa', title: tr('js.LandingView.escuchaYLeeEnVoz'), text: tr('js.LandingView.guiaSilabaPorSilabaY') },
+    { tag: tr('js.LandingView.tagAcceso'), color: 'text-cempasuchil', title: tr('js.LandingView.gratisEnCualquierPantalla'), text: tr('js.LandingView.funcionaEnElNavegadorDel') },
 ]
 
 const LEVELS = [
@@ -246,19 +248,19 @@ const COURSES = [
     {
         name: tr('js.LandingView.nahuatlCentral'), badge: 'bg-turquesa/15 text-turquesa',
         text: tr('js.LandingView.varianteNhnEscritaEnOrtografia'),
-        stats: [['Niveles', 6], ['Unidades', 36], ['Palabras', 195], ['Ejercicios', 216]],
+        stats: [[tr('js.LandingView.statNiveles'), 6], [tr('js.LandingView.statUnidades'), 36], [tr('js.LandingView.statPalabras'), 195], [tr('js.LandingView.statEjercicios'), 216]],
     },
     {
         name: tr('js.LandingView.tenek'), badge: 'bg-azul-maya/15 text-azul-maya',
         text: tr('js.LandingView.varianteHusDeSanLuis'),
-        stats: [['Niveles', 6], ['Unidades', 36], ['Palabras', 175], ['Ejercicios', 216]],
+        stats: [[tr('js.LandingView.statNiveles'), 6], [tr('js.LandingView.statUnidades'), 36], [tr('js.LandingView.statPalabras'), 175], [tr('js.LandingView.statEjercicios'), 216]],
     },
 ]
 
 const COLLAB = [
-    { tag: 'Revisar', color: 'text-turquesa', title: tr('js.LandingView.corrigeUnaPalabra'), subject: '[Revisar] Corrección de contenido', text: tr('js.LandingView.encontrasteUnaTraduccionEscrituraO') },
-    { tag: 'Proponer', color: 'text-cempasuchil', title: tr('js.LandingView.sumaTuLenguaOVariante'), subject: '[Proponer] Propuesta de idioma', text: tr('js.LandingView.siHablasUnaLenguaO') },
-    { tag: 'Reportar', color: 'text-grana', title: tr('js.LandingView.algoNoFunciona'), subject: '[Reportar] Reporte de error', text: tr('js.LandingView.cuentanosQuePasoEnQue') },
+    { tag: tr('js.LandingView.tagRevisar'), color: 'text-turquesa', title: tr('js.LandingView.corrigeUnaPalabra'), subject: '[Revisar] Corrección de contenido' /* i18n-ok: asunto para el buzón del proyecto */, text: tr('js.LandingView.encontrasteUnaTraduccionEscrituraO') },
+    { tag: tr('js.LandingView.tagProponer'), color: 'text-cempasuchil', title: tr('js.LandingView.sumaTuLenguaOVariante'), subject: '[Proponer] Propuesta de idioma', text: tr('js.LandingView.siHablasUnaLenguaO') },
+    { tag: tr('js.LandingView.tagReportar'), color: 'text-grana', title: tr('js.LandingView.algoNoFunciona'), subject: '[Reportar] Reporte de error', text: tr('js.LandingView.cuentanosQuePasoEnQue') },
 ]
 </script>
 

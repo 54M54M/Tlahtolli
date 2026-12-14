@@ -140,6 +140,9 @@ export function streakGoal(days) {
 /** Racha antes y después de la última lección terminada (lo lee CompletionMessage). */
 export const lastStreak = ref(null)
 
+/** Cuántas frases hay de cada tipo en los .json de idioma */
+export const STREAK_LINES = { lit: 7, done: 4 }
+
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
 /** Texto del botón al final de la lección, al azar. */
@@ -156,6 +159,7 @@ export function streakMessage({ lit, before, after }) {
     if (lit && newTier) return tr('js.streak.tuRachaSubioDeNivel', [streakTier(n).name.toLowerCase()])
     if (lit && STREAK_GOALS.includes(n)) return tr('js.streak.llegasteA0DiasSeguidos', [n])
     if (lit && n === 1) return tr('js.streak.encendisteTuRachaVuelveManana')
-    if (lit) return tr('js.streak.tuRachaSigueVivaVuelve')
-    return tr('js.streak.yaCumplisteHoySigueAsi')
+    // Frase al azar para que no salga siempre la misma (js.streak.vivo1..7 / cumplido1..4)
+    if (lit) return tr(`js.streak.vivo${1 + Math.floor(Math.random() * STREAK_LINES.lit)}`)
+    return tr(`js.streak.cumplido${1 + Math.floor(Math.random() * STREAK_LINES.done)}`)
 }

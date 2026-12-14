@@ -144,7 +144,7 @@ function verify() {
     showResult.value = true
     isCorrect.value = selected.value === current.value.correctAnswer
     if (isCorrect.value) correct.value++
-    fbTitle.value = isCorrect.value ? tr('js.QuickReviewView.buenTrabajo') : 'Casi'
+    fbTitle.value = isCorrect.value ? tr('js.QuickReviewView.buenTrabajo') : tr('js.QuickReviewView.casi')
     fbMessage.value = current.value.explanation || ''
     showFeedback.value = true
 }

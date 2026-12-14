@@ -3,7 +3,6 @@
 // segundos faltaban para el siguiente punto (nextPointSeconds) y aquí se descuenta lo que pasó desde entonces.
 
 export const RECOVERY_MIN = 20
-const RECOVERY_MS = RECOVERY_MIN * 60 * 1000
 
 /** "12:40" (min:seg) */
 function clock(ms) {
@@ -27,7 +26,9 @@ function span(ms) {
 export function energyTiming(energy, now = Date.now(), syncedAt = now) {
     const max = energy?.maxEnergy ?? 15
     const cur = energy?.currentEnergy ?? max
-    if (cur >= max) return { nextIn: '', fullIn: '', full: true }
+    if (energy?.unlimited || cur >= max) return { nextIn: '', fullIn: '', full: true }
+    // Support: menos minutos por punto (los manda el servidor)
+    const RECOVERY_MS = (Number(energy?.recoveryMinutes) > 0 ? energy.recoveryMinutes : RECOVERY_MIN) * 60 * 1000
     const first = Number(energy?.nextPointSeconds) > 0 ? energy.nextPointSeconds * 1000 : RECOVERY_MS
     const passed = Math.max(0, now - (syncedAt || now))
     // Si ya pasó el primero, los siguientes llegan cada 20 min

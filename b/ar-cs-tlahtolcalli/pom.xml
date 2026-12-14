@@ -28,6 +28,7 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+		<sentry.version>8.13.2</sentry.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -67,6 +68,17 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<!-- Errores del back en Sentry (plan gratis). Sin SENTRY_DSN no envía nada. -->
+		<dependency>
+			<groupId>io.sentry</groupId>
+			<artifactId>sentry-spring-boot-starter-jakarta</artifactId>
+			<version>${sentry.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.sentry</groupId>
+			<artifactId>sentry-logback</artifactId>
+			<version>${sentry.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -108,6 +120,25 @@
                     <goals><goal>report</goal></goals>
                 </execution>
             </executions>
+        </plugin>
+        <!-- Mockito como agente de Java (lo que pide Mockito desde Java 21+). Sin esto, con Java 25 en la PC falla al
+             simular algunas clases («Mockito cannot mock this class … Could not modify all classes»). -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <executions>
+                <execution>
+                    <goals><goal>properties</goal></goals>
+                </execution>
+            </executions>
+        </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+                <!-- @{argLine} conserva el agente de JaCoCo (cobertura para SonarQube) -->
+                <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar} -Xshare:off -Dnet.bytebuddy.experimental=true</argLine>
+            </configuration>
         </plugin>
         <plugin>
             <groupId>org.springframework.boot</groupId>

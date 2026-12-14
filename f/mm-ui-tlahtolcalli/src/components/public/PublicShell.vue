@@ -55,6 +55,9 @@
                         {{ $t('PublicShell.n0TlahtolcalliProyectoIndependiente', [year]) }}
                     </p>
                     <div class="flex items-center gap-5 text-gray-400">
+                        <!-- Portada en el otro idioma (/ y /en) -->
+                        <a :href="otherLang === 'en' ? '/en' : '/'" :hreflang="otherLang" :lang="otherLang" class="text-sm hover:text-gray-100"
+                            @click.prevent="switchLang">🌐 {{ otherLang === 'en' ? 'English' : 'Español' }}</a>
                         <a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" :aria-label="$t('PublicShell.tlahtolcalliEnX')"
                             class="hover:text-gray-100">
                             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
@@ -104,13 +107,13 @@
 </template>
 
 <script setup>
-import { h } from 'vue'
+import { computed, h } from 'vue'
 import { HeartHandshake, Languages, Rocket, Sparkles } from 'lucide-vue-next'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
 import UserAvatar from '../ui/UserAvatar.vue'
-import { t as tr } from '../../i18n/index.js'
+import { t as tr, setLang, lang as i18nLocale } from '../../i18n/index.js'
 
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
@@ -145,7 +148,7 @@ const FOOTER = [
         { label: tr('js.PublicShell.proximamenteMayaYZapoteco'), section: 'idiomas' },
     ] },
     { title: tr('js.PublicShell.colabora'), links: [
-        { label: tr('js.PublicShell.corrigeUnaPalabra'), href: mail('[Revisar] Corrección de contenido') },
+        { label: tr('js.PublicShell.corrigeUnaPalabra'), href: mail('[Revisar] Corrección de contenido') }, // i18n-ok: asunto para el buzón del proyecto
         { label: tr('js.PublicShell.sumaTuLenguaOVariante'), href: mail('[Proponer] Propuesta de idioma') },
         { label: tr('js.PublicShell.reportaUnError'), href: mail('[Reportar] Reporte de error') },
         { label: tr('js.PublicShell.contacto'), href: `mailto:${MAIL}` },
@@ -167,6 +170,14 @@ const route = useRoute()
 const router = useRouter()
 const year = new Date().getFullYear()
 
+// Cambio de idioma desde el pie: se guarda como elección de la persona y abre la portada en ese idioma
+const otherLang = computed(() => (i18nLocale() === 'en' ? 'es' : 'en'))
+function switchLang() {
+    const l = otherLang.value
+    setLang(l, { reload: false })
+    window.location.assign(l === 'en' ? '/en' : '/')
+}
+
 // En la portada se desplaza a la sección; desde otra página, va a la portada y luego a la sección
 function goSection(e, id) {
     e.preventDefault()
@@ -181,13 +192,13 @@ const AccountButtons = (props) => {
     if (authStore.user) {
         return h(RouterLink, { to: '/app', class: `${btn} flex items-center gap-2 ${compact ? 'py-1.5 pl-1.5 pr-3 text-sm' : 'py-2 pl-2 pr-4'}` },
             () => [h(UserAvatar, { name: authStore.user.username, size: compact ? 28 : 32 }),
-                compact ? 'Continuar' : 'Continuar aprendiendo'])
+                compact ? tr('js.PublicShell.continuar') : tr('js.PublicShell.continuarAprendiendo')])
     }
     return h('div', { class: `flex items-center ${compact ? 'gap-3' : 'gap-6'}` }, [
         h(RouterLink, { to: { query: { auth: 'login' } }, class: `text-gray-100 hover:text-turquesa font-semibold ${compact ? 'text-sm' : ''}` },
-            () => (compact ? 'Entrar' : tr('js.PublicShell.iniciarSesion'))),
+            () => (compact ? tr('js.PublicShell.entrar') : tr('js.PublicShell.iniciarSesion'))),
         h(RouterLink, { to: { query: { auth: 'register' } }, class: `${btn} ${compact ? 'py-2 px-3 text-sm' : 'py-2 px-4'}` },
-            () => (compact ? 'Empezar' : 'Empezar gratis')),
+            () => (compact ? tr('js.PublicShell.empezar') : tr('js.PublicShell.empezarGratis'))),
     ])
 }
 AccountButtons.props = { compact: Boolean }

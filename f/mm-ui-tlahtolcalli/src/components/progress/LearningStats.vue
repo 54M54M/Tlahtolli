@@ -31,7 +31,7 @@ const STREAK_LABELS = ['Dia(s) de racha'];
 const isStreak = (label) => STREAK_LABELS.includes(label);
 
 // Las etiquetas llegan en español (también sirven de clave para colores y emojis); se traducen al mostrarlas
-const STAT_KEYS = { 'Palabras aprendidas': 'palabras', 'Lecciones completadas': 'completadas', 'Lecciones perfectas': 'perfectas', 'Días estudiados': 'dias', 'Dia(s) de racha': 'racha', 'Mejor racha': 'mejor' };
+const STAT_KEYS = { 'Palabras aprendidas': 'palabras', 'Lecciones completadas': 'completadas', 'Lecciones perfectas': 'perfectas', 'Días estudiados': 'dias', 'Dia(s) de racha': 'racha', 'Mejor racha': 'mejor' }; // i18n-ok
 const statLabel = (label) => (STAT_KEYS[label] ? tr('stats.' + STAT_KEYS[label]) : label);
 
 defineProps({
@@ -51,7 +51,7 @@ const getStatValue = (value) => {
 const getStatColor = (label) => {
     const colorMap = {
         'Lecciones perfectas': 'text-cempasuchil',
-        'Días estudiados': 'text-orange-400',
+        'Días estudiados': 'text-orange-400', // i18n-ok
     };
     return colorMap[label] || 'text-white';
 };
@@ -60,7 +60,7 @@ const getNumberColor = (label, value) => {
     // El número de la racha toma el color de su fuego
     if (isStreak(label)) return streakTier(Number(value) || 0).text;
     const numericValue = Number(value); // Asegura que sea número
-    const streakLabels = ['Lecciones perfectas', 'Días estudiados', 'Dia(s) de racha', 'Mejor racha'];
+    const streakLabels = ['Lecciones perfectas', 'Días estudiados', 'Dia(s) de racha', 'Mejor racha']; // i18n-ok
 
     if (!streakLabels.includes(label)) {
         return getStatColor(label);
@@ -79,7 +79,7 @@ const getNumberColor = (label, value) => {
 
 const showStreakEmoji = (label, value) => {
     const numericValue = Number(value);
-    const streakLabels = ['Lecciones perfectas', 'Días estudiados', 'Dia(s) de racha', 'Mejor racha'];
+    const streakLabels = ['Lecciones perfectas', 'Días estudiados', 'Dia(s) de racha', 'Mejor racha']; // i18n-ok
     return streakLabels.includes(label) && numericValue >= 3;
 };
 
@@ -88,7 +88,7 @@ const getStreakEmoji = (label, value) => {
 
     const emojis = {
         'Lecciones perfectas': '🏆',
-        'Días estudiados': '📅',
+        'Días estudiados': '📅', // i18n-ok
     };
 
     return emojis[label] || '🔥';
