@@ -736,7 +736,7 @@
     "energiaIlimitadaPlus": "Con Plus tu energía es ilimitada.",
     "gratisTeQuedan0Hoy": "Gratis · te quedan {0} hoy",
     "los0SoloSeGanan": "Los {0} se ganan jugando; con Plus también llegan unos cada día.",
-    "marcoCacao": "Marco Cacao",
+    "marcosDelPerfil": "Marcos del perfil",
     "n0De1Chimalli": "{0} de {1} chimalli",
     "n0De1UnoGratis": "{0} de {1} · uno gratis cada lunes",
     "n0DeEnergia": "+{0} de energía",
@@ -750,12 +750,11 @@
     "repasaTusErrores": "Repasa tus errores",
     "repasoRapido": "Repaso rápido",
     "retosDeRacha": "Retos de racha",
+    "seGananConLogros": "Se ganan con logros, eventos y apoyos en Ko-fi.",
     "sinErroresPorRepasar": "Todavía no hay errores por repasar.",
     "tianquiz": "Tianquiz",
     "tuEnergiaEstaLlena": "Tu energía está llena.",
-    "unMarcoParaTuAvatar": "Un marco para tu avatar. Elígelo en Editar perfil.",
-    "verMarcos": "Ver todos los marcos",
-    "yaEsTuyo": "Ya es tuyo"
+    "verMarcos": "Ver todos los marcos"
   },
   "TipStep": {
     "ahoraVuelveAIntentarEl": "Ahora vuelve a intentar el ejercicio.",
@@ -891,12 +890,8 @@
     "vocalesLargas": "Vocales Largas"
   },
   "frames": {
-    "cacao": {
-      "como": "Cómpralo en el Tianquiz por {1} tomīn.",
-      "nombre": "Cacao"
-    },
     "cempasuchil": {
-      "como": "Termina {0} lecciones en diciembre. Solo ese mes: después ya no se puede conseguir hasta el próximo año.",
+      "como": "Termina {0} lecciones entre octubre y noviembre (Día de Muertos). Solo en esos meses: después ya no se puede conseguir hasta el próximo año.",
       "nombre": "Cempasúchil"
     },
     "chimalli": {
@@ -911,13 +906,13 @@
       "como": "Llega a una racha de {0} días.",
       "nombre": "Fuego"
     },
-    "greca": {
-      "como": "Llega a una racha de {0} días.",
-      "nombre": "Greca"
-    },
     "jade": {
       "como": "Termina tu primera lección.",
       "nombre": "Jade"
+    },
+    "navidad": {
+      "como": "Termina {0} lecciones en diciembre. Solo ese mes: después ya no se puede conseguir hasta el próximo año.",
+      "nombre": "Navidad"
     },
     "none": {
       "como": "Disponible siempre.",
@@ -1012,17 +1007,18 @@
     },
     "FramePicker": {
       "avance0De1": "{0} de {1}",
-      "como_evento": "Evento de diciembre",
       "como_logro": "Logro",
       "como_plus": "Membresía Plus",
       "como_support": "Apoyo en Ko-fi",
-      "diciembre": "Diciembre",
       "disponible": "Disponible",
       "elegido": "Elegido",
+      "fecha_cempasuchil": "Oct–nov",
+      "fecha_navidad": "Diciembre",
       "noSePudieronCargar": "No se pudieron cargar los marcos.",
       "noSePudoCambiar": "No se pudo cambiar el marco.",
       "noSePudoComprar": "No se pudo comprar el marco.",
       "precio0Tomin": "{0} tomīn",
+      "tipo_evento": "Evento",
       "tipo_logro": "Logro",
       "tipo_tianquiz": "Tianquiz",
       "yaEsTuyo": "¡Ya es tuyo! Elígelo con el botón de abajo."

@@ -11,7 +11,7 @@ export const CHANGELOG = [
         date: '2026-12-14',
         title: 'Marcos, repaso de errores y apoyo en Ko-fi',
         items: [
-            { type: 'nuevo', text: 'Marcos para tu perfil: se ven alrededor de tu avatar en tu perfil, la tabla de la semana y Novedades. Unos se ganan con logros y rachas, otro se compra en el Tianquiz y el de Cempasúchil solo se consigue en diciembre. Elígelo en Editar perfil › Cambiar marco.' },
+            { type: 'nuevo', text: 'Marcos para tu perfil: se ven alrededor de tu avatar en tu perfil, la tabla de la semana y Novedades. Unos se ganan con logros y rachas, otros con eventos: Cempasúchil en octubre y noviembre, Navidad en diciembre. Toca tu avatar en el perfil para elegirlo.' },
             { type: 'nuevo', text: 'Repaso de errores en el Tianquiz: unos ejercicios con las palabras que más fallas. Al terminarlo ganas tomīn una vez al día.' },
             { type: 'nuevo', text: 'Puedes apoyar el proyecto en Ko-fi. Support (un aporte): tu energía se recupera más rápido y recibes el marco Corazón. Plus (membresía mensual): energía ilimitada, tomīn diarios y el marco Tonatiuh. Las lecciones siguen siendo gratis e iguales para todos.' },
             { type: 'mejora', text: 'Al terminar una lección la EXP sube poco a poco y aparece un mensaje según tus aciertos, tu tiempo y tu EXP.' },

@@ -736,7 +736,7 @@
     "energiaIlimitadaPlus": "With Plus your energy is unlimited.",
     "gratisTeQuedan0Hoy": "Free · {0} left today",
     "los0SoloSeGanan": "{0} are earned by playing; with Plus you also get some every day.",
-    "marcoCacao": "Cacao frame",
+    "marcosDelPerfil": "Profile frames",
     "n0De1Chimalli": "{0} of {1} chimalli",
     "n0De1UnoGratis": "{0} of {1} · a free one every Monday",
     "n0DeEnergia": "+{0} energy",
@@ -750,12 +750,11 @@
     "repasaTusErrores": "Review your mistakes",
     "repasoRapido": "Quick review",
     "retosDeRacha": "Streak goals",
+    "seGananConLogros": "Earned with achievements, events and Ko-fi support.",
     "sinErroresPorRepasar": "No mistakes to review yet.",
     "tianquiz": "Tianquiz",
     "tuEnergiaEstaLlena": "Your energy is full.",
-    "unMarcoParaTuAvatar": "A frame for your avatar. Pick it in Edit profile.",
-    "verMarcos": "See all frames",
-    "yaEsTuyo": "Already yours"
+    "verMarcos": "See all frames"
   },
   "TipStep": {
     "ahoraVuelveAIntentarEl": "Now try the exercise again.",
@@ -891,12 +890,8 @@
     "vocalesLargas": "Long vowels"
   },
   "frames": {
-    "cacao": {
-      "como": "Buy it at the Tianquiz for {1} tomīn.",
-      "nombre": "Cacao"
-    },
     "cempasuchil": {
-      "como": "Finish {0} lessons in December. Only that month: after that it can't be earned until next year.",
+      "como": "Finish {0} lessons between October and November (Day of the Dead). Only in those months: after that it can't be earned until next year.",
       "nombre": "Marigold"
     },
     "chimalli": {
@@ -911,13 +906,13 @@
       "como": "Reach a {0}-day streak.",
       "nombre": "Fire"
     },
-    "greca": {
-      "como": "Reach a {0}-day streak.",
-      "nombre": "Fretwork"
-    },
     "jade": {
       "como": "Finish your first lesson.",
       "nombre": "Jade"
+    },
+    "navidad": {
+      "como": "Finish {0} lessons in December. Only that month: after that it can't be earned until next year.",
+      "nombre": "Christmas"
     },
     "none": {
       "como": "Always available.",
@@ -1012,17 +1007,18 @@
     },
     "FramePicker": {
       "avance0De1": "{0} of {1}",
-      "como_evento": "December event",
       "como_logro": "Achievement",
       "como_plus": "Plus membership",
       "como_support": "Ko-fi support",
-      "diciembre": "December",
       "disponible": "Available",
       "elegido": "Selected",
+      "fecha_cempasuchil": "Oct–Nov",
+      "fecha_navidad": "December",
       "noSePudieronCargar": "Couldn't load the frames.",
       "noSePudoCambiar": "Couldn't change the frame.",
       "noSePudoComprar": "Couldn't buy the frame.",
       "precio0Tomin": "{0} tomīn",
+      "tipo_evento": "Event",
       "tipo_logro": "Achievement",
       "tipo_tianquiz": "Tianquiz",
       "yaEsTuyo": "It's yours! Pick it with the button below."

@@ -85,8 +85,9 @@ public class MistakeService {
     }
 
     private Integer currentLang(Integer userId) {
-        return jdbc.query("select current_lang from ta_users where id = ?", (rs, i) -> (Integer) rs.getObject(1), userId)
-                .stream().findFirst().orElse(null);
+        // current_lang puede ser null (sin idioma elegido): findFirst() no acepta null
+        List<Integer> rows = jdbc.query("select current_lang from ta_users where id = ?", (rs, i) -> (Integer) rs.getObject(1), userId);
+        return rows.isEmpty() ? null : rows.get(0);
     }
 
     static Set<String> clean(List<String> words) {

@@ -7,7 +7,6 @@
                 @click.self="close">
                 <div role="dialog" aria-modal="true" aria-labelledby="energy-sheet-title"
                     class="sheet-panel w-full md:max-w-md bg-gradient-to-br from-surface-0 to-surface-2 rounded-t-2xl md:rounded-2xl px-5 pt-3 pb-6 border-2 border-surface-0 shadow-2xl text-white">
-                    <div class="mx-auto w-10 h-1 rounded-full bg-gray-600 mb-4 md:hidden"></div>
                     <div class="flex items-center justify-between mb-3">
                         <h2 id="energy-sheet-title" class="text-xl font-bold">{{ $t('EnergySheet.energia') }}</h2>
                         <button type="button" class="tl-flat text-gray-400 hover:text-white text-2xl leading-none bg-transparent" :aria-label="$t('EnergySheet.cerrar')" @click="close">×</button>

@@ -1,7 +1,10 @@
 <template>
     <div class="flex items-center gap-4 mb-6">
         <div class="relative shrink-0">
-            <UserAvatar :name="user.username" :size="80" />
+            <!-- Tocar el avatar abre el selector de marco -->
+            <button type="button" class="block rounded-full" :aria-label="$t('UserProfile.cambiarMarco')" @click="picker = true">
+                <UserAvatar :name="user.username" :size="80" />
+            </button>
             <Badge
                 class="absolute -bottom-1 -right-1 bg-turquesa-deep text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
                 {{ user.level }}
@@ -13,9 +16,6 @@
                 <span class="truncate">@{{ user.username }}</span>
                 <PlanBadge :plan="frameOf(user.username)?.plan" />
             </p>
-            <button type="button" class="mt-1 text-xs font-bold text-turquesa hover:underline" @click="picker = true">
-                {{ $t('UserProfile.cambiarMarco') }}
-            </button>
             <FramePicker :open="picker" :username="user.username" @close="picker = false" />
 
             <!-- Racha: días seguidos con al menos una lección (en cualquier idioma).

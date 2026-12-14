@@ -19,7 +19,7 @@ const SKIP_FILES = [
 ]
 
 // Palabras que no se traducen (marca, nombres propios, unidades)
-const ALLOWED = /^(Tlahtolcalli|Toch|Tochin|Ko-fi|Support|Plus|EXP|XP|tomīn|Tianquiz|chimalli|Chimalli|Tonatiuh|Cacao|Jade|GoatCounter|Sentry|ES|EN|OK|Avatar|·|…|—|-|%|\/|\+|×|✕|✓|›|‹|←|→|↻|∞|♥|☀|🌐|Español|English|tomīn\)?|Blobatar)$/
+const ALLOWED = /^(Tlahtolcalli|Toch|Tochin|Ko-fi|Support|Plus|EXP|XP|tomīn|Tianquiz|chimalli|Chimalli|Tonatiuh|Jade|GoatCounter|Sentry|ES|EN|OK|Avatar|·|…|—|-|%|\/|\+|×|✕|✓|›|‹|←|→|↻|∞|♥|☀|🌐|Español|English|tomīn\)?|Blobatar)$/
 
 function walk(dir) {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {

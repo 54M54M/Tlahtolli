@@ -41,12 +41,12 @@ public final class TominSettings {
             new Setting("tianquiz.repaso_diario", REPASO, "Repasos rápidos al día", 3, 0, 20),
             new Setting("tianquiz.repaso_energia", REPASO, "Energía por repaso rápido", 2, 1, 15),
             new Setting("tomin.repaso_errores", REPASO, "Repaso de errores (una vez al día)", 3, 0, 1000),
-            new Setting("tianquiz.marco_cacao", PRECIOS, "Marco Cacao", 150, 1, 100_000),
             new Setting("plan.support_dias", PLANES, "Support: días de beneficios por aporte", 30, 1, 365),
             new Setting("plan.support_energia_min", PLANES, "Support: minutos por punto de energía", 10, 1, 20),
             new Setting("plan.plus_dias", PLANES, "Plus: días por pago de membresía", 35, 1, 400),
             new Setting("plan.plus_tomin", PLANES, "Plus: tomīn diarios", 10, 0, 1000),
-            new Setting("evento.cempasuchil_lecciones", PLANES, "Marco Cempasúchil: lecciones en diciembre", 20, 1, 500));
+            new Setting("evento.cempasuchil_lecciones", PLANES, "Marco Cempasúchil: lecciones en octubre y noviembre", 20, 1, 500),
+            new Setting("evento.navidad_lecciones", PLANES, "Marco Navidad: lecciones en diciembre", 20, 1, 500));
 
     private TominSettings() {}
 

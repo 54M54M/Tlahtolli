@@ -4,7 +4,6 @@
         <div v-if="open" class="fixed inset-0 z-[60] bg-black/60 flex items-end md:items-center justify-center" @click.self="$emit('close')">
             <div class="bg-surface-1 text-white w-full md:max-w-md max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
                 role="dialog" aria-modal="true" :aria-label="$t('FramePicker.marcoDelPerfil')">
-                <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line md:hidden" aria-hidden="true"></div>
 
                 <div class="flex items-center gap-3 mb-4">
                     <UserAvatar :name="username" :size="76" :frame="previewId === 'none' ? null : previewId" />
@@ -50,7 +49,7 @@
                     <div v-if="preview && !preview.owned" class="mt-4 rounded-xl bg-surface-0 p-4" role="status">
                         <p class="font-bold">{{ $t(`frames.${preview.id}.nombre`) }}</p>
                         <p class="text-sm text-gray-300 mt-1">{{ $t(`frames.${preview.id}.como`, [preview.goal ?? '', preview.price ?? '']) }}</p>
-                        <div v-if="preview.goal" class="mt-3">
+                        <div v-if="preview.goal && preview.available !== false" class="mt-3">
                             <div class="flex justify-between text-xs text-gray-400 mb-1">
                                 <span>{{ $t('FramePicker.avance') }}</span><span>{{ $t('FramePicker.avance0De1', [preview.progress ?? 0, preview.goal]) }}</span>
                             </div>
@@ -137,7 +136,7 @@ async function load() {
 }
 
 function kindLabel(f) {
-    if (f.kind === 'evento') return tr('js.FramePicker.diciembre')
+    if (f.kind === 'evento') return tr('js.FramePicker.tipo_evento')
     if (f.kind === 'support') return 'Support'
     if (f.kind === 'plus') return 'Plus'
     return tr(`js.FramePicker.tipo_${f.kind}`)
@@ -146,6 +145,7 @@ function kindLabel(f) {
 function status(f) {
     if (f.id === selected.value) return tr('js.FramePicker.elegido')
     if (f.owned) return tr('js.FramePicker.disponible')
+    if (f.kind === 'evento' && !f.available) return tr(`js.FramePicker.fecha_${f.id}`)
     if (f.goal) return tr('js.FramePicker.avance0De1', [f.progress ?? 0, f.goal])
     if (f.kind === 'tianquiz') return tr('js.FramePicker.precio0Tomin', [f.price])
     return tr(`js.FramePicker.como_${f.kind}`)

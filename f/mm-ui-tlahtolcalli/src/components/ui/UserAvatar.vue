@@ -3,7 +3,7 @@
     <span v-if="art" class="relative inline-block shrink-0 select-none" :style="box">
         <img :src="src" :alt="alt" draggable="false" class="absolute rounded-full"
             :style="{ width: '64%', height: '64%', left: '18%', top: '18%' }" />
-        <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" v-html="art"></svg>
+        <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" aria-hidden="true" v-html="art"></svg>
     </span>
     <img v-else :src="src" :alt="alt" :width="size" :height="size" draggable="false"
         class="shrink-0 rounded-full select-none" :style="box" />
@@ -17,7 +17,7 @@
 import { computed } from 'vue'
 import { blobatarUri } from 'blobatar/uri'
 import { t as tr } from '../../i18n/index.js'
-import { frameArt } from '../../data/account/frameArt.js'
+import { frameArt, frameUid } from '../../data/account/frameArt.js'
 import { frameOf } from '../../data/account/frames.js'
 
 /** Semilla del avatar por defecto, mientras todavía no hay usuario (registro vacío). */
@@ -56,7 +56,8 @@ const frameId = computed(() => {
     return name.value ? frameOf(name.value)?.frame ?? null : null
 })
 
-const art = computed(() => frameArt(frameId.value))
+const uid = frameUid()      // id propios para los degradados del marco
+const art = computed(() => frameArt(frameId.value, uid))
 
 const box = computed(() => ({ width: `${props.size}px`, height: `${props.size}px` }))
 </script>

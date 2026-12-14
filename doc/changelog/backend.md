@@ -12,8 +12,9 @@
 - Energía según el plan: support recupera cada `plan.support_energia_min` minutos; plus = ilimitada (no baja).
   `EnergyResponse` agrega `recoveryMinutes` y `unlimited`. La recuperación pasiva ya no pierde los minutos sobrantes.
 - Plus: `plan.plus_tomin` tomīn al día (al abrir el Tianquiz o `GET /api/plan`, una vez por día).
-- Marcos del perfil (`FrameService`, `/api/marcos`): catálogo, elegir, comprar (cacao) y `GET /api/marcos/de?u=` para
-  los avatares de las listas. Logros, planes y evento de diciembre (`evento.cempasuchil_lecciones`).
+- Marcos del perfil (`FrameService`, `/api/marcos`): catálogo, elegir y `GET /api/marcos/de?u=` para los
+  avatares de las listas. Logros, planes y eventos: cempasúchil en oct–nov (`evento.cempasuchil_lecciones`) y navidad en
+  diciembre (`evento.navidad_lecciones`). La compra con tomīn queda lista (`PRICE_KEY`) pero sin marcos a la venta.
 - Repaso de errores (`MistakeService`, `/api/repaso/errores`): fallos y aciertos por palabra y lección; repaso con las
   más falladas; `tomin.repaso_errores` una vez al día.
 - Tablas `ta_supporters`, `ta_kofi_events`, `ta_user_frames`, `ta_word_mistakes`; columna `ta_users.frame` (36 tablas).

@@ -6,7 +6,6 @@
             <div v-if="show" class="fixed inset-0 z-[60] bg-black/60 flex items-end md:items-center justify-center" @click.self="$emit('undo')">
                 <div class="bg-surface-1 text-white w-full md:max-w-md rounded-t-2xl md:rounded-2xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
                     role="alertdialog" aria-modal="true" aria-labelledby="tl-skip-title">
-                    <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line md:hidden" aria-hidden="true"></div>
                     <h2 id="tl-skip-title" class="text-xl font-extrabold text-cempasuchil leading-snug">
                         {{ $t('SkipTypingSheet.titulo', [minutes]) }}
                     </h2>

@@ -70,7 +70,6 @@ public class TianquizService {
         m.put("repasoEnergy", repasoEnergy());
         m.put("plan", plans.describe(userId));
         m.put("plusBonus", plusBonus);
-        m.put("framePrice", tomin.value("tianquiz.marco_cacao"));
         m.put("errorsReward", tomin.value("tomin.repaso_errores"));
         return m;
     }

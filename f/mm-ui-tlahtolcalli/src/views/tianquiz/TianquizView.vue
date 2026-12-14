@@ -96,21 +96,15 @@
                     <h3 class="text-sm text-gray-400 mb-2 px-1">{{ $t('TianquizView.paraTuPerfil') }}</h3>
                     <div class="bg-gray-800 rounded-lg p-4">
                         <div class="flex items-center gap-3">
-                            <UserAvatar :name="username" :size="60" frame="cacao" />
+                            <UserAvatar :name="username" :size="60" />
                             <div class="flex-1 min-w-0">
-                                <p class="font-bold">{{ $t('TianquizView.marcoCacao') }}</p>
-                                <p class="text-xs text-gray-300">{{ $t('TianquizView.unMarcoParaTuAvatar') }}</p>
+                                <p class="font-bold">{{ $t('TianquizView.marcosDelPerfil') }}</p>
+                                <p class="text-xs text-gray-300">{{ $t('TianquizView.seGananConLogros') }}</p>
                             </div>
-                            <span v-if="cacaoOwned" class="text-sm font-semibold text-turquesa">{{ $t('TianquizView.yaEsTuyo') }}</span>
-                            <button v-else type="button" :disabled="busy || shop.tomin < (shop.framePrice ?? 150)"
-                                class="border border-barro text-barro rounded-lg py-1.5 px-3 text-sm font-semibold flex items-center gap-1 disabled:opacity-50"
-                                @click="buyFrame">
-                                <TominIcon :size="16" />{{ shop.framePrice ?? 150 }}
-                            </button>
                         </div>
                         <button type="button" class="mt-3 text-sm font-bold text-turquesa hover:underline" @click="picker = true">{{ $t('TianquizView.verMarcos') }}</button>
                     </div>
-                    <FramePicker :open="picker" :username="username" @close="picker = false; loadFrames()" />
+                    <FramePicker :open="picker" :username="username" @close="picker = false" />
                 </section>
 
                 <!-- Cómo se ganan -->
@@ -153,7 +147,7 @@ import { t as tr } from '../../i18n/index.js'
 import UserAvatar from '../../components/ui/UserAvatar.vue'
 import FramePicker from '../../components/account/FramePicker.vue'
 import SupportPlans from '../../components/tianquiz/SupportPlans.vue'
-import { framesApi, mistakesApi } from '../../api/apiClient.js'
+import { mistakesApi } from '../../api/apiClient.js'
 
 const energy = useEnergyStore()
 const shop = computed(() => tianquiz.value)
@@ -167,34 +161,8 @@ const auth = useAuthStore()
 const username = computed(() => auth.user?.username || '')
 const email = computed(() => auth.user?.email || '')
 const picker = ref(false)
-const cacaoOwned = ref(false)
 const mistakesCount = ref(0)
 
-async function loadFrames() {
-    try {
-        const c = await framesApi.catalog()
-        cacaoOwned.value = !!c?.frames?.find((f) => f.id === 'cacao')?.owned
-        if (shop.value && typeof c?.tomin === 'number') shop.value.tomin = c.tomin
-    } catch { /* sin conexión: el botón de compra sigue */ }
-}
-
-async function buyFrame() {
-    busy.value = true
-    msg.value = ''
-    try {
-        const c = await framesApi.buy('cacao')
-        cacaoOwned.value = true
-        if (typeof c?.tomin === 'number') shop.value.tomin = c.tomin
-        feedback('claim')
-        err.value = false
-        msg.value = tr('js.FramePicker.yaEsTuyo')
-    } catch (e) {
-        err.value = true
-        msg.value = e?.offline ? tr('js.TianquizView.sinConexionIntentaDeNuevo') : (e?.message || tr('js.TianquizView.noSePudoComprar'))
-    } finally {
-        busy.value = false
-    }
-}
 const energyOptions = computed(() => [
     { item: 'energia1', amount: 1, icons: 1, price: shop.value.prices.energia1, hint: tr('js.TianquizView.paraUnParDeEjercicios') },
     { item: 'energia3', amount: 3, icons: 2, price: shop.value.prices.energia3, hint: tr('js.TianquizView.saleMasBarato') },
@@ -219,7 +187,6 @@ onMounted(async () => {
     if (userId) energy.initializeEnergy(userId)
     try {
         await loadTianquiz(true)
-        loadFrames()
         mistakesApi.list().then((l) => { mistakesCount.value = Array.isArray(l) ? l.length : 0 }).catch(() => {})
         if (location.hash === '#apoyo') setTimeout(() => document.getElementById('apoyo')?.scrollIntoView({ behavior: 'smooth' }), 50)
     } catch (e) {
