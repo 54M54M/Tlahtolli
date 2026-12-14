@@ -116,9 +116,10 @@ class RateLimitsTest {
     }
 
     @Test
-    @DisplayName("el estado para el monitor trae los cuatro límites con sus valores por defecto")
+    @DisplayName("el estado para el monitor trae los seis límites con sus valores por defecto")
     void status() {
-        assertThat(limits.status()).extracting(m -> m.get("name")).containsExactly("search", "follow", "report", "export");
+        assertThat(limits.status()).extracting(m -> m.get("name"))
+                .containsExactly("search", "follow", "report", "export", "tianquiz", "social");
         assertThat(limits.status().get(0)).containsEntry("max", 30).containsEntry("windowMin", 1);
     }
 }

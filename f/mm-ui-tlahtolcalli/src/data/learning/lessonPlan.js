@@ -465,6 +465,25 @@ export function matchExercise(seen, rnd = Math.random) {
     }
 }
 
+/**
+ * Repaso rápido (Tianquiz → regala energía): solo palabras ya vistas, sin palabras nuevas.
+ * `count` de opción múltiple (alternando lengua → español y español → lengua) y "Selecciona los pares" si alcanza.
+ * @param {object[]|object} p.seen vocabulario de las lecciones terminadas
+ */
+export function buildQuickReview({ seen = [], count = 4, rnd = Math.random } = {}) {
+    const pool = vocabList(seen)
+    const ctx = { authored: [], rnd, languageName: '', extra: [] }
+    const out = []
+    for (const v of shuffle(pool, rnd)) {
+        if (out.length >= count) break
+        const ex = choiceExercise(v, pool, ctx, out.length % 2 ? 'to-target' : 'to-native', BADGE.REVIEW)
+        if (ex) out.push(ex)
+    }
+    const pairs = matchExercise(pool, rnd)
+    if (pairs) out.push(pairs)
+    return out.map((ex, i) => ({ ...ex, planIndex: i }))
+}
+
 /** Copia de un ejercicio fallado para repetirlo al final ("Error anterior"). */
 export function mistakeRetry(ex, rnd = Math.random) {
     const copy = { ...ex, badge: BADGE.MISTAKE, isRetry: true }

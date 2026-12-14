@@ -121,6 +121,7 @@
                     <span class="text-xs font-medium uppercase tracking-wide text-white sm:text-base">
                         {{ vowel.letter }}
                     </span>
+                    <span v-if="letterSound(vowel)" class="text-[10px] text-cyan-400 leading-tight mt-0.5 sm:text-sm">{{ letterSound(vowel) }}</span>
                 </div>
             </div>
         </div>
@@ -136,6 +137,7 @@
                     <span class="text-xs font-medium uppercase tracking-wide text-white sm:text-base">
                         {{ consonant.letter }}
                     </span>
+                    <span v-if="letterSound(consonant)" class="text-[10px] text-cyan-400 leading-tight mt-0.5 sm:text-sm">{{ letterSound(consonant) }}</span>
                 </div>
             </div>
         </div>
@@ -172,9 +174,24 @@
                     <span class="text-xs font-medium uppercase tracking-wide text-white sm:text-base">
                         {{ longVowel.letter }}
                     </span>
-                    <span class="text-[9px] text-slate-400 mt-0.5 sm:text-sm">
-                        {{ longVowel.pronunciation }}
+                    <span v-if="letterSound(longVowel)" class="text-[10px] text-cyan-400 leading-tight mt-0.5 sm:text-sm">{{ letterSound(longVowel) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Otros tipos de letra (vocales cortadas, quebradas…): secciones desde la base (alphabetGroups) -->
+        <div v-for="group in alphabetByType.groups || []" :key="group.type" class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ group.title }}</h3>
+            <p v-if="group.note" class="text-sm text-slate-400 mb-4 text-center">{{ group.note }}</p>
+
+            <div class="grid grid-cols-5 gap-2 sm:gap-4 mb-2">
+                <div v-for="letter in group.letters" :key="group.type + letter.letter"
+                    class="tl-raise aspect-square rounded-lg border border-slate-600 bg-slate-800/80 hover:bg-slate-700 flex flex-col items-center justify-center p-1 transition-all cursor-pointer sm:rounded-xl"
+                    @click="$emit('selectAlphabetLetter', letter)">
+                    <span class="text-xs font-medium uppercase tracking-wide text-white sm:text-base">
+                        {{ letter.letter }}
                     </span>
+                    <span v-if="letterSound(letter)" class="text-[10px] text-cyan-400 leading-tight mt-0.5 sm:text-sm">{{ letterSound(letter) }}</span>
                 </div>
             </div>
         </div>
@@ -186,6 +203,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { letterSound } from '../../data/glossary/letterSound.js';
 
 // Props
 const props = defineProps({
@@ -215,7 +233,7 @@ const props = defineProps({
     },
     alphabetByType: {
         type: Object,
-        default: () => ({ vowels: [], consonants: [], ejectives: [], longVowels: [] })
+        default: () => ({ vowels: [], consonants: [], ejectives: [], longVowels: [], groups: [] })
     },
     totalLetters: {
         type: Number,

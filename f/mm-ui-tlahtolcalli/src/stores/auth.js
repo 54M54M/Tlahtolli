@@ -136,6 +136,9 @@ export const useAuthStore = defineStore('auth', {
             clearCopies()
             // El recordatorio de este dispositivo era de esta cuenta
             forgetDevice()
+            // Tomīn y chimalli eran de esta cuenta
+            import('../data/tianquiz/tianquiz.js').then(m => m.resetTianquiz()).catch(() => {})
+            import('../data/tianquiz/chimalliCare.js').then(m => m.resetCare()).catch(() => {})
         },
 
         // ── Cambio de idioma (recibe código string: 'nhn'…) ──────────

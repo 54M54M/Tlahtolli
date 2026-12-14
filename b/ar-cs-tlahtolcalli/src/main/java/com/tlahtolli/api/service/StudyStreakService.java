@@ -16,12 +16,19 @@ import org.springframework.stereotype.Service;
  *
  * Se recalcula desde ta_study_days en cada lección (pocos cientos de filas por usuario), así una lección enviada
  * tarde (hecha sin conexión) cuenta en su día real y el conteo se corrige solo.
+ *
+ * Chimalli (ta_streak_freezes, ver ChimalliService): un día que no se estudió pero lo cuidó un protector mantiene la
+ * racha (no la rompe) pero no suma: con 3 días y un día cuidado, la racha sigue en 3. No cuenta en días estudiados ni
+ * en la mejor racha por idioma.
  */
 @Service
 public class StudyStreakService {
 
-    /** Racha: días seguidos y el último día de esa racha. */
-    public record Run(int length, LocalDate lastDay) {}
+    /**
+     * Racha: días estudiados (length), el último día que cuenta (lastDay: estudiado o cuidado) y el primero (firstDay).
+     * Un día cuidado por un chimalli mantiene la racha pero no la hace crecer.
+     */
+    public record Run(int length, LocalDate lastDay, LocalDate firstDay) {}
 
     private final JdbcTemplate jdbc;
 
@@ -63,14 +70,49 @@ public class StudyStreakService {
         return best;
     }
 
-    /** Racha que termina en el último día estudiado (en cualquier idioma). */
+    /** Días cuidados por un chimalli desde {@code from} inclusive, en orden. */
+    public List<LocalDate> freezesSince(Integer userId, LocalDate from) {
+        return jdbc.queryForList(
+                "select freeze_date from ta_streak_freezes where user_id = ? and freeze_date >= ? order by freeze_date",
+                Date.class, userId, Date.valueOf(from)).stream().map(Date::toLocalDate).toList();
+    }
+
+    /** Marca días como cuidados por un chimalli (si ya estaban, no hace nada). */
+    public void addFreezes(Integer userId, List<LocalDate> days) {
+        for (LocalDate d : days)
+            jdbc.update("insert into ta_streak_freezes (user_id, freeze_date) values (?, ?) on conflict do nothing",
+                    userId, Date.valueOf(d));
+    }
+
+    /**
+     * Racha que termina en el último día que cuenta (estudiado en cualquier idioma o cuidado por un chimalli).
+     * Solo los días estudiados suman; los cuidados solo unen la racha.
+     */
     public Run currentRun(Integer userId) {
-        List<LocalDate> days = jdbc.queryForList(
+        List<LocalDate> studied = jdbc.queryForList(
                 "select distinct study_date from ta_study_days where user_id = ? order by study_date desc limit 400",
                 Date.class, userId).stream().map(Date::toLocalDate).toList();
-        if (days.isEmpty()) return new Run(0, null);
-        int run = 1;
-        for (int i = 1; i < days.size() && days.get(i).equals(days.get(i - 1).minusDays(1)); i++) run++;
-        return new Run(run, days.get(0));
+        List<LocalDate> frozen = jdbc.queryForList(
+                "select freeze_date from ta_streak_freezes where user_id = ? order by freeze_date desc limit 400",
+                Date.class, userId).stream().map(Date::toLocalDate).toList();
+        return runOf(studied, frozen);
+    }
+
+    /** Racha al inicio de la lista: días seguidos (estudiados o cuidados); el largo cuenta solo los estudiados. */
+    static Run runOf(List<LocalDate> studied, java.util.Collection<LocalDate> frozen) {
+        java.util.TreeSet<LocalDate> all = new java.util.TreeSet<>(java.util.Comparator.reverseOrder());
+        all.addAll(studied);
+        all.addAll(frozen);
+        if (all.isEmpty()) return new Run(0, null, null);
+        java.util.Set<LocalDate> isStudied = new java.util.HashSet<>(studied);
+        int length = 0;
+        LocalDate prev = null, first = null;
+        for (LocalDate d : all) {
+            if (prev != null && !d.equals(prev.minusDays(1))) break;
+            if (isStudied.contains(d)) length++;
+            first = d;
+            prev = d;
+        }
+        return new Run(length, all.first(), first);
     }
 }

@@ -9,6 +9,12 @@
 begin;
 
 drop view  if exists v_unit_access;
+drop table if exists ta_high_fives        cascade;
+drop table if exists ta_friend_events     cascade;
+drop table if exists ta_friend_streaks    cascade;
+drop table if exists ta_tomin_moves       cascade;
+drop table if exists ta_user_wallet       cascade;
+drop table if exists ta_streak_freezes    cascade;
 drop table if exists ta_push_subs         cascade;
 drop table if exists ct_credits           cascade;
 drop table if exists ta_follows           cascade;

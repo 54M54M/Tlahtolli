@@ -7,6 +7,47 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.14.1',
+        date: '2026-12-13',
+        title: 'Pistas y sonidos de las letras',
+        items: [
+            { type: 'correccion', text: 'Las pistas de la burbuja en las lecciones ya muestran la frase correcta: si hay varias formas («forma común», «otra forma»), la de la que se pide.' },
+            { type: 'mejora', text: 'Glosario: cada letra muestra cómo suena (x = sh, hu = w, vocales largas = aa) y al tocarla (o una de sus sílabas, también en náhuatl) ves sus sílabas con su sonido (xa = sha) y un ejemplo.' },
+            { type: 'correccion', text: 'La ventana para invitar a una racha ya no queda detrás del menú.' },
+            { type: 'nuevo', text: 'Ya puedes apoyar el proyecto en Ko-fi desde Ajustes. No da tomīn ni ventajas en la app.' },
+        ],
+    },
+    {
+        version: '4.14.0',
+        date: '2026-12-12',
+        title: 'Novedades de tus amigos',
+        items: [
+            { type: 'nuevo', text: 'Novedades: una sección nueva en el menú (la carta con corazón) con lo de tus amigos, es decir, las personas que sigues y te siguen.' },
+            { type: 'nuevo', text: 'Tabla de la semana: tú y tus amigos ordenados por la EXP ganada desde el lunes. Se reinicia cada lunes.' },
+            { type: 'nuevo', text: 'Rachas con amigos: invita a un amigo y su racha crece cada día que estudien los dos. Ves quién falta hoy.' },
+            { type: 'nuevo', text: 'Choques de mano 🙌: cuando un amigo sube de nivel, cumple un reto de racha o gana un logro, aparece en Novedades para que le choques la mano. A quien se la chocas le llega un aviso.' },
+            { type: 'mejora', text: 'Las solicitudes para seguirte, los seguidores nuevos y las invitaciones a racha llegan a Novedades, con el puntito rojo en su ícono.' },
+            { type: 'nuevo', text: 'Si un chimalli cuidó tu racha, al abrir la app te lo decimos.' },
+            { type: 'nuevo', text: 'Logros nuevos: «Racha salvada», «Primera compra» en el Tianquiz y «Costal lleno» (500 tomīn ganados).' },
+            { type: 'mejora', text: 'En Ajustes, el enlace a esta página ahora se llama «Qué hay de nuevo».' },
+        ],
+    },
+    {
+        version: '4.13.0',
+        date: '2026-12-11',
+        title: 'Tomīn, chimalli y Tianquiz',
+        items: [
+            { type: 'nuevo', text: 'Tomīn: la moneda de la app. Se gana jugando (al terminar lecciones y niveles rápidos, sin errores y al cumplir retos de racha) y, al final de la lección, cae a tu costal. Nunca se compra con dinero.' },
+            { type: 'nuevo', text: 'Chimalli: protector de racha. Si un día no estudias, cuida tu racha solo. Guardas hasta 2 y cada lunes recibes uno gratis. En la semana de tu racha, el día que te cuidó sale con el escudo.' },
+            { type: 'nuevo', text: 'Tianquiz: gasta tus tomīn en chimalli o en energía. Se llega desde la energía de Inicio y desde el chimalli en tu racha.' },
+            { type: 'nuevo', text: 'Al tocar la energía en Inicio ves cuándo sube el siguiente punto y cómo recuperarla: un repaso rápido gratis (unos ejercicios de lo que ya viste) o con tomīn.' },
+            { type: 'mejora', text: 'Los retos de racha, subir de nivel y desbloquear logros ahora dan tomīn.' },
+            { type: 'mejora', text: 'En tu perfil, los logros desbloqueados ahora tienen el mismo diseño que los que llevas en proceso.' },
+            { type: 'nuevo', text: 'Notificaciones por tipo: elige si quieres el recordatorio diario, los avisos de seguidores, o ambos, y la hora del recordatorio.' },
+            { type: 'nuevo', text: 'Si fallas 2 ejercicios seguidos te damos ánimo; si sigues fallando, hacemos una ronda para corregir lo que se te complicó, sin gastar energía. Antes de cada uno sale «Un consejo»: tu respuesta junto a la correcta, con la diferencia marcada, y un mini ejercicio.' },
+        ],
+    },
+    {
         version: '4.12.0',
         date: '2026-12-09',
         title: 'Avisos de seguidores',

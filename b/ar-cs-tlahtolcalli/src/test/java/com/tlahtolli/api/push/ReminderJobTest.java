@@ -39,6 +39,29 @@ class ReminderJobTest {
         assertThat(ReminderJob.due(s, t)).isEqualTo(expected);
     }
 
+    @ParameterizedTest(name = "hora elegida {0}: ahora {1}, último aviso {2} → {3}")
+    @CsvSource({
+            "11, 10:50, ,                 false",   // antes de su hora
+            "11, 11:00, ,                 true",
+            "11, 15:00, 2026-12-01T11:00, false",   // con hora elegida, uno solo al día
+            "11, 09:00, ,                 false",   // las 9 ya no son suyas
+    })
+    void chosenHour(short hour, String now, String last, boolean expected) {
+        PushSubscription s = new PushSubscription();
+        s.setLastSentAt(last == null ? null : LocalDateTime.parse(last).atZone(MX).toInstant());
+        ZonedDateTime t = ZonedDateTime.of(LocalDate.of(2026, 12, 1), LocalTime.parse(now), MX);
+        assertThat(ReminderJob.due(s, t, ReminderJob.slots(hour))).isEqualTo(expected);
+    }
+
+    @org.junit.jupiter.api.Test
+    void slots() {
+        assertThat(ReminderJob.slots(null)).hasSize(3);
+        assertThat(ReminderJob.slots((short) 6)).hasSize(3);      // fuera de horario: automático
+        assertThat(ReminderJob.slots((short) 21)).containsExactly(LocalTime.of(21, 0));
+        assertThat(ReminderJob.ALL_HOURS).first().isEqualTo(LocalTime.of(7, 0));
+        assertThat(ReminderJob.ALL_HOURS).last().isEqualTo(LocalTime.of(21, 0));
+    }
+
     @ParameterizedTest
     @CsvSource({ "America/Bogota, America/Bogota", "no/existe, America/Mexico_City", "'', America/Mexico_City" })
     void zone(String id, String expected) {

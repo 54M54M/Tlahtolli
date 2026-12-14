@@ -6,6 +6,7 @@ import com.tlahtolli.api.dto.request.UpdateUserRequest;
 import com.tlahtolli.api.security.CurrentUser;
 import com.tlahtolli.api.dto.response.UserResponse;
 import com.tlahtolli.api.entity.User;
+import com.tlahtolli.api.service.ChimalliService;
 import com.tlahtolli.api.service.CourseAccess;
 import com.tlahtolli.api.service.EmailVerificationService;
 import com.tlahtolli.api.service.UserService;
@@ -24,11 +25,14 @@ public class UserController {
     private final UserService userService;
     private final EmailVerificationService verification;
     private final CourseAccess courses;
+    private final ChimalliService chimalli;
 
-    public UserController(UserService userService, EmailVerificationService verification, CourseAccess courses) {
+    public UserController(UserService userService, EmailVerificationService verification, CourseAccess courses,
+                          ChimalliService chimalli) {
         this.userService = userService;
         this.verification = verification;
         this.courses = courses;
+        this.chimalli = chimalli;
     }
 
     @GetMapping
@@ -41,9 +45,12 @@ public class UserController {
         return Map.of("count", (long) userService.getAll().size());
     }
 
+    /** El propio usuario al abrir la app: antes de responder, un chimalli cuida la racha si hace falta. */
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getById(@PathVariable Integer id) {
-        return userService.getById(id).map(UserResponse::from).map(ResponseEntity::ok)
+        var found = userService.getById(id);
+        found.filter(u -> u.getId().equals(CurrentUser.get().userId())).ifPresent(chimalli::guard);
+        return found.map(UserResponse::from).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 

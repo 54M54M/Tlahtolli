@@ -49,7 +49,7 @@
       <!-- Derecha -->
       <div class="justify-self-end">
         <div class="flex items-center px-3 py-1 rounded-full transition-all duration-300 hover:scale-105 relative bg-cempasuchil/25"
-             @click="$emit('energy-click')">
+             @click="openEnergy">
           <div class="h-6 rounded-full flex items-center justify-center text-white text-xs font-bold">
             <svg width="16px" height="16px" viewBox="0 0 32 32" enable-background="new 0 0 32 32"
                  version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
@@ -104,7 +104,7 @@
           <!-- Desktop: Muestra badge de energía -->
           <div v-if="!isMobile"
                class="flex items-center px-3 py-1 mt-2 rounded-full transition-all duration-300 hover:scale-105 relative bg-cempasuchil/25"
-               @click="$emit('energy-click')">
+               @click="openEnergy">
             <div class="h-6 rounded-full flex items-center justify-center text-white text-xs font-bold">
               <svg width="16px" height="16px" viewBox="0 0 32 32" enable-background="new 0 0 32 32"
                    version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
@@ -207,6 +207,9 @@
 
   </div>
 
+  <!-- Energía: cuánta hay y cómo recuperarla (solo fuera de las lecciones) -->
+  <EnergySheet v-if="variant !== 'lesson'" v-model:open="energyOpen" />
+
   <!-- ── Modal de selección de idioma (Teleport → mismo árbol Vue/Pinia) ──── -->
   <Teleport to="body">
     <div v-if="showLanguageModal" class="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70"
@@ -227,6 +230,7 @@ import ProgressBar from '../ui/ProgressBar.vue';
 import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import VariantSelection from '../../views/home/VariantSelection.vue';
+import EnergySheet from '../tianquiz/EnergySheet.vue';
 
 export default {
   name: 'Header',
@@ -234,6 +238,7 @@ export default {
     Badge,
     ProgressBar,
     VariantSelection,
+    EnergySheet,
   },
   setup() {
     const energyStore = useEnergyStore();
@@ -294,6 +299,7 @@ export default {
       showRecoveryAnimation: false,
       recoveryTimer: null,
       stuck: false,     // encabezado de Inicio pegado arriba (tarjeta)
+      energyOpen: false, // hoja de energía (EnergySheet)
     };
   },
 
@@ -317,6 +323,11 @@ export default {
   },
 
   methods: {
+    /** Rayo de energía en Inicio y en los niveles: abre la hoja de energía. */
+    openEnergy() {
+      this.energyOpen = true;
+      this.$emit('energy-click');
+    },
     goBack(e, navigate) {
       // Sin esto, perfil → buscar → perfil hacía push del anterior y la flecha quedaba en bucle
       if (this.historyBack && window.history.state?.back) {

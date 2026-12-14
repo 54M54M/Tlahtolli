@@ -10,6 +10,7 @@ import java.time.ZonedDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +28,9 @@ import com.tlahtolli.api.util.AppTime;
  * recibe hasta 3 avisos: 9:00, 15:00 y 20:00 (hora local de su dispositivo), nunca antes de las 7:00 ni después de
  * las 22:00. Si el servidor estaba dormido a la hora, el aviso sale al despertar, con al menos 2 h entre uno y otro.
  * En cuanto termina una lección ese día, ya no recibe más.
+ *
+ * Preferencias de la cuenta (Ajustes → Notificaciones): con el recordatorio apagado no recibe ninguno; con una hora
+ * elegida (remind_hour) recibe uno solo a esa hora en vez de los 3.
  */
 @Component
 public class ReminderJob {
@@ -54,13 +58,22 @@ public class ReminderJob {
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
         if (!push.enabled()) return;
-        Map<Integer, LocalDate> lastStudy = new HashMap<>();
+        // Primer filtro sin leer usuarios: dentro del horario y sin aviso en esta hora
+        List<PushSubscription> candidates = new ArrayList<>();
+        for (PushSubscription s : subs.findAll())
+            if (due(s, ZonedDateTime.now(zone(s.getTimeZone())), ALL_HOURS)) candidates.add(s);
+        if (candidates.isEmpty()) return;
+        // Sus dueños, en una sola consulta: preferencias de avisos y último día estudiado
+        Map<Integer, User> owners = new HashMap<>();
+        users.findAllById(candidates.stream().map(PushSubscription::getUserId).distinct().toList())
+                .forEach(u -> owners.put(u.getId(), u));
         int sent = 0;
-        for (PushSubscription s : subs.findAll()) {
+        for (PushSubscription s : candidates) {
             ZonedDateTime now = ZonedDateTime.now(zone(s.getTimeZone()));
-            if (!due(s, now)) continue;
-            LocalDate studied = lastStudy.computeIfAbsent(s.getUserId(),
-                    id -> users.findById(id).map(User::getLastStudyDate).orElse(null));
+            User u = owners.get(s.getUserId());
+            if (u == null || !u.isNotifyReminder()) continue;            // apagó el recordatorio
+            if (!due(s, now, slots(u.getRemindHour()))) continue;         // sus horas (las 3 automáticas o la elegida)
+            LocalDate studied = u.getLastStudyDate();
             LocalDate today = now.toLocalDate();
             if (studied != null && !studied.isBefore(today)) continue;   // ya estudió hoy
 
@@ -78,12 +91,27 @@ public class ReminderJob {
         if (sent > 0) log.info("Recordatorios enviados: {}", sent);
     }
 
-    /** ¿Le toca ahora? Ya pasó una de las horas del día, el aviso de esa hora no ha salido y van 2 h del anterior. */
+    /** Horas de aviso: la elegida (una sola) o las 3 automáticas. */
+    static List<LocalTime> slots(Short remindHour) {
+        if (remindHour == null || remindHour < FIRST.getHour() || remindHour >= LAST.getHour()) return SLOTS;
+        return List.of(LocalTime.of(remindHour, 0));
+    }
+
+    /** ¿Le toca ahora con las 3 horas automáticas? */
     static boolean due(PushSubscription s, ZonedDateTime now) {
+        return due(s, now, SLOTS);
+    }
+
+    /** Cualquier hora en punto del horario permitido (primer filtro, antes de saber qué hora eligió cada quien). */
+    static final List<LocalTime> ALL_HOURS = java.util.stream.IntStream
+            .range(FIRST.getHour(), LAST.getHour()).mapToObj(h -> LocalTime.of(h, 0)).toList();
+
+    /** ¿Le toca ahora? Ya pasó una de las horas del día, el aviso de esa hora no ha salido y van 2 h del anterior. */
+    static boolean due(PushSubscription s, ZonedDateTime now, List<LocalTime> slots) {
         LocalTime t = now.toLocalTime();
         if (t.isBefore(FIRST) || !t.isBefore(LAST)) return false;
         LocalTime slot = null;
-        for (LocalTime x : SLOTS) if (!t.isBefore(x)) slot = x;
+        for (LocalTime x : slots) if (!t.isBefore(x)) slot = x;
         if (slot == null) return false;                                   // antes del primer aviso
         Instant last = s.getLastSentAt();
         if (last == null) return true;

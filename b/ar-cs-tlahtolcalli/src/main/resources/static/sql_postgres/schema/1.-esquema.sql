@@ -176,11 +176,15 @@ create table if not exists ta_users (
     profile_public       boolean       not null default true, -- perfil público: cualquiera con sesión lo ve y lo sigue sin pedir permiso
     social_seen_at       timestamptz,                         -- última vez que vio sus seguidores y solicitudes (puntito rojo)
     suspended_at         timestamptz,                         -- cuenta suspendida desde el monitor: no inicia sesión ni aparece
+    notify_reminder      boolean       not null default true, -- avisos: recordatorio diario
+    notify_follows       boolean       not null default true, -- avisos: alguien te sigue o te pide seguirte
+    remind_hour          smallint,                            -- hora del recordatorio (7 a 21); null = automático (9, 15 y 20 h)
     constraint pk_users             primary key (id),
     constraint uq_users_username    unique (username),
     constraint uq_users_email       unique (email),
     constraint uq_users_google_sub  unique (google_sub),
     constraint chk_users_role       check (role in ('user', 'tester', 'admin')),
+    constraint chk_users_remind     check (remind_hour between 7 and 21),
     constraint fk_users_lang        foreign key (current_lang) references ct_languages (id)
 );
 
@@ -408,6 +412,86 @@ create table if not exists ta_reports (
     constraint chk_reports_status  check (status in ('pending', 'resolved'))
 );
 
+-- tomīn (moneda que solo se gana jugando) y chimalli (protector de racha): un renglón por usuario
+create table if not exists ta_user_wallet (
+    user_id        integer      not null,
+    tomin          integer      not null default 0,
+    chimalli       smallint     not null default 0,      -- protectores guardados (máximo 2)
+    chimalli_week  date,                                  -- lunes de la última recarga gratis
+    repaso_day     date,                                  -- día del último repaso rápido (energía gratis)
+    repaso_count   smallint     not null default 0,       -- repasos rápidos de ese día
+    updated_at     timestamptz  not null default now(),
+    constraint pk_user_wallet        primary key (user_id),
+    constraint chk_user_wallet_tomin check (tomin >= 0),
+    constraint chk_user_wallet_chim  check (chimalli between 0 and 2),
+    constraint fk_user_wallet_user   foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- movimientos de tomīn: positivo = ganado, negativo = gastado. ref evita pagar dos veces el mismo premio (reto de racha)
+create table if not exists ta_tomin_moves (
+    id          serial,
+    user_id     integer      not null,
+    amount      integer      not null,
+    reason      varchar(30)  not null,                    -- leccion, sin_errores, nivel_rapido, reto, chimalli, energia, ajuste
+    ref         varchar(60),
+    note        varchar(200),                             -- motivo de un ajuste manual desde el monitor
+    created_at  timestamptz  not null default now(),
+    constraint pk_tomin_moves      primary key (id),
+    constraint uq_tomin_moves_ref  unique (user_id, ref),
+    constraint fk_tomin_moves_user foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- días que cuidó un chimalli: cuentan en la racha aunque ese día no se haya estudiado
+create table if not exists ta_streak_freezes (
+    user_id      integer  not null,
+    freeze_date  date     not null,
+    seen         boolean  not null default false,          -- ya vio «tu chimalli cuidó tu racha» al abrir la app
+    constraint pk_streak_freezes      primary key (user_id, freeze_date),
+    constraint fk_streak_freezes_user foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- rachas con amigos (por invitación): crece cada día que estudian los dos, desde que se aceptó. se calcula al abrir
+-- novedades a partir de ta_study_days. user_a < user_b: una sola racha por pareja
+create table if not exists ta_friend_streaks (
+    id           serial,
+    user_a       integer      not null,
+    user_b       integer      not null,
+    inviter_id   integer      not null,
+    status       varchar(10)  not null default 'pending',
+    created_at   timestamptz  not null default now(),
+    accepted_on  date,
+    constraint pk_friend_streaks         primary key (id),
+    constraint uq_friend_streaks_pair    unique (user_a, user_b),
+    constraint chk_friend_streaks_order  check (user_a < user_b),
+    constraint chk_friend_streaks_status check (status in ('pending', 'active')),
+    constraint fk_friend_streaks_a       foreign key (user_a)     references ta_users (id) on delete cascade,
+    constraint fk_friend_streaks_b       foreign key (user_b)     references ta_users (id) on delete cascade,
+    constraint fk_friend_streaks_inv     foreign key (inviter_id) references ta_users (id) on delete cascade
+);
+
+-- novedades para los amigos: subió de nivel, cumplió un reto de racha, desbloqueó un logro. se borran a los 7 días
+create table if not exists ta_friend_events (
+    id          serial,
+    user_id     integer       not null,
+    kind        varchar(15)   not null,                    -- level · streak · achievement
+    value       integer,                                   -- nivel, días del reto o id del logro
+    label       varchar(200),                              -- nombre del logro
+    created_at  timestamptz   not null default now(),
+    constraint pk_friend_events      primary key (id),
+    constraint chk_friend_events_kind check (kind in ('level', 'streak', 'achievement')),
+    constraint fk_friend_events_user foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- choques de mano: uno por persona y novedad
+create table if not exists ta_high_fives (
+    event_id    integer      not null,
+    from_id     integer      not null,
+    created_at  timestamptz  not null default now(),
+    constraint pk_high_fives       primary key (event_id, from_id),
+    constraint fk_high_fives_event foreign key (event_id) references ta_friend_events (id) on delete cascade,
+    constraint fk_high_fives_from  foreign key (from_id)  references ta_users (id) on delete cascade
+);
+
 -- ajustes que se cambian desde el monitor sin reiniciar el servicio (límites de uso, …)
 create table if not exists ct_settings (
     key         varchar(60)   not null,
@@ -447,6 +531,11 @@ create index if not exists idx_blocks_blocked            on ta_blocks (blocked_i
 create index if not exists idx_users_username_lower      on ta_users (lower(username) varchar_pattern_ops);
 create index if not exists idx_reports_status            on ta_reports (status, created_at desc);
 create index if not exists idx_reports_reported          on ta_reports (reported_id);
+create index if not exists idx_tomin_moves_user          on ta_tomin_moves (user_id, created_at desc);
+create index if not exists idx_friend_streaks_b          on ta_friend_streaks (user_b);
+create index if not exists idx_friend_events_user        on ta_friend_events (user_id, created_at desc);
+create index if not exists idx_friend_events_created     on ta_friend_events (created_at);
+create index if not exists idx_high_fives_from           on ta_high_fives (from_id);
 
 -- créditos: varias redes por persona (bases donde ct_credits se creó con un solo enlace)
 alter table ct_credits add column if not exists links jsonb not null default '[]';
@@ -467,6 +556,19 @@ end $$;
 -- recordatorio: varios avisos al día (bases donde ta_push_subs ya existía)
 alter table ta_push_subs add column if not exists last_sent_at timestamptz;
 
+-- avisos por tipo y hora del recordatorio (bases donde ta_users ya existía)
+alter table ta_users add column if not exists notify_reminder boolean not null default true;
+alter table ta_users add column if not exists notify_follows  boolean not null default true;
+alter table ta_users add column if not exists remind_hour     smallint;
+alter table ta_users drop constraint if exists chk_users_remind;
+alter table ta_users add constraint chk_users_remind check (remind_hour between 7 and 21);
+
+-- novedades: motivo de ajustes de tomīn y aviso del chimalli (bases donde ya existían las tablas).
+-- los días que ya cuidó un chimalli antes de este cambio quedan como vistos (no salen de golpe al abrir la app)
+alter table ta_tomin_moves add column if not exists note varchar(200);
+alter table ta_streak_freezes add column if not exists seen boolean not null default true;
+alter table ta_streak_freezes alter column seen set default false;
+
 -- ─────────────────────────────────────────────
 --  ajustes para bases que ya existían (re-ejecutables)
 --  un cambio de estructura nuevo va aquí además de en su create table
@@ -481,5 +583,5 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 26 tablas
+-- verificación: deben salir 32 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

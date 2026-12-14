@@ -18,7 +18,8 @@ public class EnergyService {
 
 	private static final Logger log = LoggerFactory.getLogger(EnergyService.class);
 
-	private static final int RECOVERY_MINUTES = 20;
+	/** Minutos por cada punto de energía que se recupera solo. */
+	public static final int RECOVERY_MINUTES = 20;
 	private static final SecureRandom RANDOM = new SecureRandom();
 
 	private final UserEnergyRepository energyRepo;
@@ -80,6 +81,25 @@ public class EnergyService {
 		e.setDailyUsage((short) (e.getDailyUsage() + 1));
 		e.setLastUpdate(LocalDateTime.now());
 		return change;
+	}
+
+	/** ¿La energía ya está al máximo? (antes de cobrar tomīn por recargarla) */
+	@Transactional
+	public boolean isFull(Integer userId) {
+		UserEnergy e = getOrCreate(userId);
+		return e.getCurrentEnergy() >= e.getMaxEnergy();
+	}
+
+	/** Suma energía (Tianquiz y repaso rápido), sin pasar del máximo. */
+	@Transactional
+	public UserEnergy add(Integer userId, int amount) {
+		UserEnergy e = getOrCreate(userId);
+		if (e.getCurrentEnergy() >= e.getMaxEnergy()) throw new IllegalArgumentException("Tu energía ya está llena");
+		e.setCurrentEnergy((short) Math.min(e.getMaxEnergy(), e.getCurrentEnergy() + Math.max(0, amount)));
+		e.setLastUpdate(LocalDateTime.now());
+		UserEnergy saved = energyRepo.save(e);
+		log.info("Energy added for userId={}: +{} → {}", userId, amount, saved.getCurrentEnergy());
+		return saved;
 	}
 
 	/** Sobrescribe la energía directamente (admin / debug). */

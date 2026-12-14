@@ -29,11 +29,13 @@ public class ProgressService {
 	private final LevelRepository levelRepo;
 	private final StudyStreakService streaks;
 	private final UserLevelService levels;
+	private final ChimalliService chimalli;
+	private final TominService tomin;
 
 	public ProgressService(UserProgressRepository progressRepo, UserStatsRepository statsRepo,
 			LessonHistoryRepository historyRepo, UserRepository userRepo, UnitRepository unitRepo,
 			UnitVocabRepository unitVocabRepo, LevelRepository levelRepo, StudyStreakService streaks,
-			UserLevelService levels) {
+			UserLevelService levels, ChimalliService chimalli, TominService tomin) {
 		this.progressRepo = progressRepo;
 		this.statsRepo = statsRepo;
 		this.historyRepo = historyRepo;
@@ -43,13 +45,17 @@ public class ProgressService {
 		this.levelRepo = levelRepo;
 		this.streaks = streaks;
 		this.levels = levels;
+		this.chimalli = chimalli;
+		this.tomin = tomin;
 	}
 
 	/**
 	 * Marca el día como estudiado y recalcula: días estudiados y mejor racha del idioma (stats),
 	 * racha actual y último día del usuario. Cuenta también al repetir una lección.
 	 */
-	private void applyStudyDay(User user, UserStats stats, Integer languageId, LocalDate day) {
+	private StudyStreakService.Run applyStudyDay(User user, UserStats stats, Integer languageId, LocalDate day) {
+		// Días sin estudiar desde la última vez: si alcanzan los chimalli, la racha sigue (ChimalliService)
+		chimalli.protect(user, AppTime.today());
 		streaks.markDay(user.getId(), languageId, day);
 		stats.setDaysStudied(streaks.daysStudied(user.getId(), languageId));
 		short best = stats.getBestStreak() == null ? 0 : stats.getBestStreak();
@@ -57,6 +63,20 @@ public class ProgressService {
 		StudyStreakService.Run run = streaks.currentRun(user.getId());
 		user.setStreak((short) Math.min(Short.MAX_VALUE, run.length()));
 		user.setLastStudyDate(run.lastDay());
+		return run;
+	}
+
+	/**
+	 * Tomīn de la lección o nivel rápido. Los retos de racha solo se revisan si esta lección agregó un día a la racha
+	 * (el último día de la racha pasó a ser el de la lección).
+	 */
+	private com.tlahtolli.api.dto.response.TominResult reward(User user, StudyStreakService.Run run, LocalDate prevLast,
+			LocalDate day, boolean quick, boolean repeat, boolean perfect) {
+		LocalDate last = user.getLastStudyDate();
+		int streak = user.getStreak() == null ? 0 : user.getStreak();
+		boolean extended = run != null && last != null && last.equals(day) && (prevLast == null || prevLast.isBefore(day));
+		LocalDate start = run == null || streak <= 0 ? null : run.firstDay();
+		return tomin.rewardCompletion(user.getId(), quick, repeat, perfect, streak, start, extended);
 	}
 
 	/** Tope por partida: una lección abierta en otra pestaña no debe sumar horas. */
@@ -109,6 +129,7 @@ public class ProgressService {
 		Integer nextUnitId = unlockNextUnit(userId, unitId);
 
 		User user = userRepo.findById(userId).orElseThrow();
+		short levelBefore = user.getUserLevel() == null ? 1 : user.getUserLevel();
 		user.setXp(user.getXp() + earnedExp);
 		user.setTotalXp(user.getTotalXp() + earnedExp);
 		levels.apply(user);
@@ -128,9 +149,12 @@ public class ProgressService {
 		}
 		// Minutos de estudio (logro "Estudiante comprometido"): también cuentan los repasos
 		stats.setTotalMins(stats.getTotalMins() + studyMinutes(timeSeconds, LESSON_MAX_SECONDS));
-		applyStudyDay(user, stats, languageId, day);
+		LocalDate prevLast = user.getLastStudyDate();
+		StudyStreakService.Run run = applyStudyDay(user, stats, languageId, day);
 		statsRepo.save(stats);
 		userRepo.save(user);
+		boolean perfect = totalExerc > 0 && correctAns >= totalExerc;
+		var tominResult = reward(user, run, prevLast, day, false, wasAlreadyCompleted, perfect);
 
 		log.info("Lesson completed for userId={}, unitId={}: xpEarned={}", userId, unitId, earnedExp);
 
@@ -140,6 +164,8 @@ public class ProgressService {
 		result.put("perfectLesson", !wasAlreadyCompleted && performance >= 0.9);
 		result.put("nextUnitId", nextUnitId);
 		result.put("userXp", user.getXp());
+		result.put("tomin", tominResult);
+		result.put("levelBefore", (int) levelBefore);   // tomīn por subir de nivel (LessonCompletionFacade)
 		return result;
 	}
 
@@ -200,9 +226,13 @@ public class ProgressService {
 		}
 
 		User user = userRepo.findById(userId).orElseThrow();
+		short levelBefore = user.getUserLevel() == null ? 1 : user.getUserLevel();
 		user.setXp(user.getXp() + earnedExp);
 		user.setTotalXp(user.getTotalXp() + earnedExp);
 		levels.apply(user);
+		LocalDate prevLast = user.getLastStudyDate();
+		LocalDate studyDay = day != null ? day : AppTime.today();
+		StudyStreakService.Run run = null;
 
 		if (languageId != null) {
 			UserStats stats = getOrCreateStats(userId, languageId);
@@ -214,10 +244,12 @@ public class ProgressService {
 				if (performance >= 0.9) stats.setPerfectLess(stats.getPerfectLess() + 1);
 			}
 			stats.setTotalMins(stats.getTotalMins() + studyMinutes(timeSeconds, QUICK_MAX_SECONDS));
-			applyStudyDay(user, stats, languageId, day != null ? day : AppTime.today());
+			run = applyStudyDay(user, stats, languageId, studyDay);
 			statsRepo.save(stats);
 		}
 		userRepo.save(user);
+		boolean perfect = totalExerc > 0 && correctAns >= totalExerc;
+		var tominResult = reward(user, run, prevLast, studyDay, true, false, perfect);
 
 		log.info("Quick level completed for userId={}: xpEarned={}, nextLevelUnlocked={}", userId, earnedExp, nextLevelUnlocked);
 
@@ -228,6 +260,8 @@ public class ProgressService {
 		result.put("nextUnitId", null);
 		result.put("nextLevelUnlocked", nextLevelUnlocked);
 		result.put("userXp", user.getXp());
+		result.put("tomin", tominResult);
+		result.put("levelBefore", (int) levelBefore);   // tomīn por subir de nivel (LessonCompletionFacade)
 		return result;
 	}
 

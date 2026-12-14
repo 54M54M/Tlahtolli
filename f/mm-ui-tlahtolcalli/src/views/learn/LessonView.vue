@@ -12,7 +12,9 @@
         </div>
 
         <!-- Contenido -->
-        <div v-else class="flex-1 flex items-center justify-center md:mt-[9%] overflow-hidden">
+        <!-- «Un consejo» es más alto que un ejercicio: arriba, no centrado (centrado se corta y el scroll brinca) -->
+        <div v-else class="flex-1 flex justify-center md:mt-[9%] overflow-hidden"
+            :class="currentExercise.type === 'tip' ? 'items-start' : 'items-center'">
 
             <!-- contenedor flex columna -->
             <div class="flex flex-col w-full items-center">
@@ -40,10 +42,14 @@
                             <span aria-hidden="true">{{ badgeInfo.icon }}</span>{{ badgeInfo.label }}
                         </p>
                         </div>
-                        <h2 class="md:hidden block text-xl font-semibold mb-4">{{ currentExercise.question }}</h2>
+                        <h2 class="md:hidden block mb-4" :class="currentExercise.type === 'tip' ? 'text-3xl font-extrabold font-display' : 'text-xl font-semibold'">{{ currentExercise.question }}</h2>
+
+                        <!-- «Un consejo» de la ronda de corrección (keepGoing): tiene su propio Verificar -->
+                        <TipStep v-if="currentExercise.type === 'tip'" :key="`tip-${currentQuestion}`"
+                            :tip="currentExercise.tip" @done="onTipDone" />
 
                         <!-- Tipo: Selecciona los pares (sin personaje ni Verificar: avanza solo al terminar) -->
-                        <div v-if="currentExercise.type === 'match'" class="md:px-10 md:py-3 mt-6 md:mt-0">
+                        <div v-else-if="currentExercise.type === 'match'" class="md:px-10 md:py-3 mt-6 md:mt-0">
                             <MatchPairs :key="`mp-${currentQuestion}`" :pairs="currentExercise.pairs"
                                 :left="currentExercise.left" :right="currentExercise.right" @done="onMatchDone" @miss="onMatchMiss" />
                         </div>
@@ -71,7 +77,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentUnitVocabulary"
-                                                    :exercise-type="currentExercise.type" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -98,7 +104,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentUnitVocabulary"
-                                                    :exercise-type="currentExercise.type" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -147,7 +153,7 @@
                         </div>
 
                         <!-- Botón de verificación -->
-                        <div v-if="currentExercise.type !== 'match'" class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
+                        <div v-if="currentExercise.type !== 'match' && currentExercise.type !== 'tip'" class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
                             md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
                             :class="{ 'md:hidden': showFeedbackModal }">
                             <button @click="verifyAnswer" :disabled="isVerifying || (currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
@@ -168,10 +174,12 @@
       <!-- Mensaje de finalización -->
       <CompletionMessage v-if="!dataLoading && currentQuestion > currentExercises.length" title="¡Lección completada!"
              :back-route="`/app/nivel/${currentLevel.id}`"
-             :performance="currentExercises.length > 0 ? correctAnswersCount / currentExercises.length : 1"
+             :performance="gradedCount > 0 ? correctAnswersCount / gradedCount : 1"
              :lesson-time="lessonTime" :earned-exp="earnedExp" :pending-sync="pendingSync" class="md:mt-[-10%]"/>
 
         <!-- MODALES COMPONENTES -->
+        <!-- keepGoing: ánimo (2 errores seguidos) o ronda de corrección sin gastar energía (3 o más) -->
+        <KeepGoing :mode="keepGoing" @continue="onKeepGoing" />
         <WarningModal :show="showWarningModal" @close="closeWarningModal" @confirm="endSession" />
         <ExitConfirmModal :show="showExitConfirmModalFlag" @close="closeExitConfirmModal"
             @confirm="confirmExitLesson" />
@@ -200,6 +208,10 @@ import { leaveTo } from '../../router/leave.js';
 import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '../../data/learning/typingPause.js';
 import WordBank from '../../components/lesson/WordBank.vue';
 import MatchPairs from '../../components/lesson/MatchPairs.vue';
+import KeepGoing from '../../components/lesson/KeepGoing.vue';
+import TipStep from '../../components/lesson/TipStep.vue';
+import { answerText, insertTips } from '../../data/learning/tip.js';
+import { nextMissStreak, keepGoingStep, pendingRetries, startCorrectionRound } from '../../data/learning/keepGoing.js';
 import { buildLessonPlan, mistakeRetry, checkWordBank, BADGE, splitNote } from '../../data/learning/lessonPlan.js';
 
 import { useAuthStore } from '../../stores/auth';
@@ -213,7 +225,7 @@ export default {
     name: "Lesson",
     components: {
         Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
-        ProcessedText, PronunciationTooltip, ExerciseImage, CompletionMessage, NoEnergyModal, WordBank, MatchPairs
+        ProcessedText, PronunciationTooltip, ExerciseImage, CompletionMessage, NoEnergyModal, WordBank, MatchPairs, KeepGoing, TipStep
     },
     props: {
         unitId: {
@@ -275,6 +287,10 @@ export default {
             typingNotice: '',
             firstTryCorrect: 0,
             authoredPoints: 0,
+
+            // keepGoing (src/data/learning/keepGoing.js)
+            missStreak: 0,      // errores seguidos
+            keepGoing: null,    // 'cheer' · 'correct' · null
         };
     },
     computed: {
@@ -306,7 +322,12 @@ export default {
             }
             return [];
         },
+        /** Ejercicios calificados (sin los pasos «Un consejo»). */
+        gradedCount() {
+            return this.currentExercises.filter(e => e.type !== 'tip').length;
+        },
         badgeInfo() {
+            if (this.currentExercise.freeRound) return { label: 'Corrección · sin gastar energía', icon: '⟲', cls: 'text-azul-maya' };
             switch (this.currentExercise.badge) {
                 case BADGE.NEW: return { label: 'Palabra nueva', icon: '✦', cls: 'text-fuchsia-300' };
                 case BADGE.REVIEW: return { label: 'Repaso', icon: '↻', cls: 'text-turquesa' };
@@ -452,14 +473,21 @@ export default {
             }
 
             // Lo que se falla se repite al final de la lección, una vez ("Error anterior")
+            // Con lo que respondió (chosen), por si después sale «Un consejo» en la ronda de corrección
             if (!this.isAnswerCorrect && !this.currentExercise.isRetry) {
-                this.currentExercises.push(mistakeRetry(this.currentExercise));
+                const tiles = this.currentExercise.tiles || [];
+                const chosen = answerText(this.currentExercise, {
+                    selected: this.selectedAnswer, text: this.textAnswer, tiles: this.wordBankSel.map(i => tiles[i]),
+                });
+                this.currentExercises.push({ ...mistakeRetry(this.currentExercise), chosen });
             }
             if (this.isAnswerCorrect && !this.currentExercise.isRetry) this.firstTryCorrect++;
+            this.missStreak = nextMissStreak(this.missStreak, this.isAnswerCorrect);
 
-            // Pares con errores: la energía ya se descontó en cada par equivocado (onMatchMiss)
+            // Pares con errores: la energía ya se descontó en cada par equivocado (onMatchMiss).
+            // Ronda de corrección (keepGoing): no gasta energía.
             const chargedPerMiss = this.currentExercise.type === 'match' && this.matchMistakes > 0;
-            const energyResult = chargedPerMiss
+            const energyResult = chargedPerMiss || this.currentExercise.freeRound
                 ? { streak: 0 }
                 : await this.energyStore.consumeForExercise(this.isAnswerCorrect);
 
@@ -510,7 +538,7 @@ export default {
 
         /** Par equivocado en "Selecciona los pares": es un error, baja la energía como cualquier respuesta mal. */
         async onMatchMiss() {
-            if (!this.lessonInProgress) return;
+            if (!this.lessonInProgress || this.currentExercise.freeRound) return;
             await this.energyStore.consumeForExercise(false);
             if (this.energyStore.currentEnergy <= 0 && this.lessonInProgress) {
                 this.lessonInProgress = false;
@@ -533,6 +561,23 @@ export default {
             if (this.lessonInProgress && Date.now() - this.resultShownAt < RESULT_LOCK_MS) return;
             if (!this.lessonInProgress) { this.closeFeedbackModal(); return; }
             this.closeFeedbackModal();
+
+            // keepGoing: antes del siguiente ejercicio, ánimo o ronda de corrección
+            const idx = this.currentQuestion - 1;
+            const step = keepGoingStep(this.missStreak, {
+                pendingRetries: pendingRetries(this.currentExercises, idx),
+                correcting: !!this.currentExercise.freeRound,
+                cheer: motivationOn.value,
+                remaining: this.currentQuestion < this.currentExercises.length,
+            });
+            if (step) {
+                this.keepGoing = step;
+                return;
+            }
+            this.advance();
+        },
+        /** Siguiente ejercicio (o fin de la lección). */
+        advance() {
             this.currentQuestion++;
             this.selectedAnswer = null;
             this.textAnswer = '';
@@ -547,6 +592,21 @@ export default {
                 return;
             }
             this.skipPausedTyping();
+        },
+        /** Terminó «Un consejo»: no cuenta en aciertos ni gasta energía; sigue el ejercicio fallado. */
+        onTipDone() {
+            this.advance();
+        },
+        /** Cerró el aviso de keepGoing: en la ronda de corrección, los fallados pasan a ser los siguientes. */
+        onKeepGoing() {
+            if (this.keepGoing === 'correct') {
+                const idx = this.currentQuestion - 1;
+                // Los fallados pasan a ser los siguientes, cada uno con «Un consejo» antes si se puede armar
+                this.currentExercises = insertTips(startCorrectionRound(this.currentExercises, idx), idx, this.currentUnitVocabulary);
+                this.missStreak = 0;
+            }
+            this.keepGoing = null;
+            this.advance();
         },
 
         async completeCurrentUnit() {

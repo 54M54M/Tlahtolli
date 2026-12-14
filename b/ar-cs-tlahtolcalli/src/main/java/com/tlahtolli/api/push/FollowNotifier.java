@@ -31,7 +31,7 @@ import com.tlahtolli.api.repository.PushSubscriptionRepository;
  * · Agrupa: quien siga en los 10 min siguientes se junta en el mismo aviso, que se reemplaza en el teléfono
  *   (mismo tag) como mucho cada 2 min: «hernan y 2 más empezaron a seguirte».
  * · Horario: nunca entre 22:00 y 7:00 (hora del teléfono, la de su suscripción). Lo de la noche sale a las 7:00 si el
- *   servidor sigue despierto; si no, queda el puntito rojo de Amigos.
+ *   servidor sigue despierto; si no, queda el puntito rojo de Novedades.
  * · Sin repetir: la misma persona solo genera un aviso cada 24 h aunque deje de seguir y vuelva a seguir.
  * · Si deja de seguir (o lo bloquean) antes de que salga, se quita del aviso.
  *
@@ -164,7 +164,7 @@ public class FollowNotifier {
                     "title", "Tlahtolcalli",
                     "body", text(b.kind(), b.names()),
                     "tag", topic(b.kind()),
-                    "url", b.kind() == Kind.FOLLOW ? "/app/perfil?amigos=seguidores" : "/app/perfil?amigos=solicitudes"));
+                    "url", "/app/novedades"));
         } catch (JsonProcessingException e) {
             LOGGER.error("[seguidores] no se pudo armar el aviso: {}", e.getMessage());
             return;

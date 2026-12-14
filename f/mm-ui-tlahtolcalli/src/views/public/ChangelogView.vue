@@ -30,6 +30,7 @@
 
 <script setup>
 import DocPage from '../../components/public/DocPage.vue'
+import SupportCard from '../../components/app/SupportCard.vue'
 import { CHANGELOG, formatChangelogDate } from '../../data/app/changelog'
 
 const MAIL = 'contacto.tlahtolcalli@gmail.com'

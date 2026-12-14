@@ -22,6 +22,17 @@
                 <StreakWeek :s="s" />
             </div>
 
+            <!-- Chimalli: protectores guardados; lleva al Tianquiz -->
+            <router-link v-if="shop" to="/app/tianquiz" data-tl-sound="card"
+                class="tl-raise rounded-xl border border-azul-maya/30 bg-azul-maya/10 p-3 flex items-center gap-3">
+                <ChimalliIcon :size="36" />
+                <div class="flex-1 text-sm min-w-0">
+                    <p class="font-semibold text-azul-maya">Chimalli · {{ shop.chimalli }} de {{ shop.chimalliMax }}</p>
+                    <p class="text-xs text-gray-300">{{ chimalliHint }}</p>
+                </div>
+                <span class="text-azul-maya text-xl leading-none" aria-hidden="true">›</span>
+            </router-link>
+
             <!-- Reto: la siguiente meta -->
             <div>
                 <h4 class="text-sm font-bold mb-2">Reto de racha</h4>
@@ -37,7 +48,11 @@
                             :style="{ width: `${Math.max(goal.pct, s.streak ? 4 : 0)}%`, background: barColor }"></div>
                     </div>
                     <div class="mt-1 flex justify-between text-[10px] text-gray-500">
-                        <span>0</span><span>{{ goal.next }}</span>
+                        <span>0</span>
+                        <span v-if="goalReward" class="flex items-center gap-1 text-barro font-semibold">
+                            <TominIcon :size="12" />+{{ goalReward }} al cumplirlo
+                        </span>
+                        <span v-else>{{ goal.next }}</span>
                     </div>
                 </div>
             </div>
@@ -50,7 +65,10 @@ import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { onAccountRefresh } from '../../data/account/freshness.js'
 import StreakFlame from './StreakFlame.vue'
 import StreakWeek from './StreakWeek.vue'
-import { streakSnapshot, streakTier, streakGoal, streakStart, loadStudyDays } from '../../data/learning/streak.js'
+import ChimalliIcon from '../tianquiz/ChimalliIcon.vue'
+import TominIcon from '../tianquiz/TominIcon.vue'
+import { streakSnapshot, streakTier, streakGoal, streakStart, loadStudyDays, frozenDays, parseDay, WEEK_NAMES } from '../../data/learning/streak.js'
+import { tianquiz, loadTianquiz } from '../../data/tianquiz/tianquiz.js'
 
 const props = defineProps({
     /** Usuario del store (streak, studiedToday, lastStudyDate) */
@@ -61,8 +79,22 @@ const props = defineProps({
 
 const s = computed(() => streakSnapshot(props.user))
 
-// Días estudiados de la semana (fuego gris en los que ya no son de la racha actual)
-onMounted(() => loadStudyDays())
+// Días estudiados de la semana (fuego gris en los que ya no son de la racha actual) y chimalli guardados
+onMounted(() => {
+    loadStudyDays()
+    loadTianquiz().catch(() => { /* sin conexión: sin tarjeta del chimalli */ })
+})
+const shop = computed(() => tianquiz.value)
+/** Premio en tomīn del siguiente reto */
+const goalReward = computed(() => shop.value?.goals?.[goal.value.next] ?? 0)
+const chimalliHint = computed(() => {
+    // El último día de esta semana que cuidó un chimalli
+    const last = [...(frozenDays.value || [])].sort().pop()
+    const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7)
+    const cared = last && parseDay(last) > weekAgo ? `El ${WEEK_NAMES[parseDay(last).getDay()]} te cuidó la racha. ` : ''
+    if (shop.value.chimalli >= shop.value.chimalliMax) return cared || 'Cuidan tu racha un día que no estudies.'
+    return `${cared}El lunes recibes otro gratis.`
+})
 const offRefresh = onAccountRefresh(() => loadStudyDays(true))
 onBeforeUnmount(offRefresh)
 const lit = computed(() => s.value.streak > 0 && s.value.today)
@@ -78,7 +110,7 @@ const hint = computed(() => {
 })
 
 const startedText = computed(() => {
-    const d = streakStart(s.value)
+    const d = streakStart(s.value, frozenDays.value)
     return d ? d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
 })
 

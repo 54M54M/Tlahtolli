@@ -101,6 +101,14 @@ class ProfileServiceTest {
         }
 
         @Test
+        @DisplayName("con los avisos de seguidores apagados sigue, pero no avisa")
+        void followsOff() {
+            user(2, "nftl").setNotifyFollows(false);
+            assertThat(service.follow(ME, "nftl")).isEqualTo("accepted");
+            verify(notifier, never()).followed(anyInt(), anyInt(), anyString(), org.mockito.ArgumentMatchers.any());
+        }
+
+        @Test
         @DisplayName("si no se insertó nada (ya existía) no avisa")
         void noInsertNoNotice() {
             user(2, "nftl");
@@ -322,6 +330,14 @@ class ProfileServiceTest {
         assertThat(service.notice(ME)).containsEntry("requests", 2).containsEntry("newFollowers", 1).containsEntry("total", 3);
         service.seen(ME);
         assertThat(jdbc.calls("update ta_users set social_seen_at = now()")).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("puntito rojo: también invitaciones a racha y choques de mano")
+    void noticeNovedades() {
+        jdbc.on("count(1) filter (where f.status = 'pending')", Map.of("requests", 0L, "followers", 1L));
+        jdbc.on("from ta_friend_streaks s", Map.of("invites", 1L, "fives", 2L));
+        assertThat(service.notice(ME)).containsEntry("invites", 1).containsEntry("highFives", 2).containsEntry("total", 4);
     }
 
     private static Map<String, Object> row(int id, String name, boolean followsMe) {

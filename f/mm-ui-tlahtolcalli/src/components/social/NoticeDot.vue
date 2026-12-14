@@ -1,5 +1,5 @@
 <template>
-    <!-- Puntito rojo de Amigos (src/data/social/socialNotice.js) -->
+    <!-- Puntito rojo de Novedades (src/data/social/socialNotice.js) -->
     <span v-if="show" class="absolute w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-0 pointer-events-none" :class="position"
         role="status" :aria-label="label"></span>
 </template>
@@ -17,6 +17,8 @@ const label = computed(() => {
     const parts = []
     if (n.requests) parts.push(`${n.requests} ${n.requests === 1 ? 'solicitud' : 'solicitudes'}`)
     if (n.newFollowers) parts.push(`${n.newFollowers} ${n.newFollowers === 1 ? 'seguidor nuevo' : 'seguidores nuevos'}`)
-    return parts.join(' y ') || 'Novedades en Amigos'
+    if (n.invites) parts.push(`${n.invites} ${n.invites === 1 ? 'invitación a racha' : 'invitaciones a racha'}`)
+    if (n.highFives) parts.push(`${n.highFives} ${n.highFives === 1 ? 'choque de mano' : 'choques de mano'}`)
+    return parts.join(', ') || 'Hay novedades'
 })
 </script>

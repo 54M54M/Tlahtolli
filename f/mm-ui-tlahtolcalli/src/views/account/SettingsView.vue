@@ -36,6 +36,12 @@
                 </div>
             </section>
 
+            <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
+            <section v-if="hasSupport()">
+                <h2 class="text-sm text-gray-400 mb-2 px-1">Apoya el proyecto</h2>
+                <SupportCard />
+            </section>
+
             <!-- Soporte -->
             <section>
                 <h2 class="text-sm text-gray-400 mb-2 px-1">Soporte</h2>
@@ -53,7 +59,7 @@
             </section>
 
             <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-turquesa" aria-label="Información">
-                <router-link to="/novedades" class="hover:underline">Novedades</router-link>
+                <router-link to="/novedades" class="hover:underline">Qué hay de nuevo</router-link>
                 <router-link to="/terminos" class="hover:underline">Términos</router-link>
                 <router-link to="/privacidad" class="hover:underline">Privacidad</router-link>
             </nav>
@@ -83,6 +89,8 @@ import { VERSION_LABEL as appVersion } from '../../version.js'
 import { checkForUpdates } from '../../pwa.js'
 import Header from '../../components/layout/vHeader.vue'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.vue'
+import SupportCard from '../../components/app/SupportCard.vue'
+import { hasSupport } from '../../data/app/support.js'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -93,7 +101,7 @@ const accountRows = computed(() => [
     { to: '/app/perfil/preferencias', icon: SlidersHorizontal, title: 'Preferencias', sub: 'Sonido, vibración, animaciones y relieve' },
     { to: '/app/perfil/editar', icon: User, title: 'Perfil', sub: 'Nombre, usuario, correo y contraseña' },
     { to: '/app/perfil/notificaciones', icon: Bell, title: 'Notificaciones', sub: 'Recordatorio diario y seguidores' },
-    { to: '/app/perfil/cursos', icon: BookOpen, title: 'Cursos', sub: currentLanguageName.value },
+    //{ to: '/app/perfil/cursos', icon: BookOpen, title: 'Cursos', sub: currentLanguageName.value },
     { to: '/app/perfil/privacidad', icon: Lock, title: 'Privacidad', sub: 'Perfil público, bloqueados y tus datos' },
 ])
 

@@ -8,6 +8,9 @@
             @select-syllable="selectSyllable" @select-letter="selectLetter" @select-empty="selectEmpty"
             @select-long-vowel="selectLongVowel" @select-alphabet-letter="selectAlphabetLetter" class="mb-4" />
 
+        <!-- Detalle de la letra: sonido, pista y sílabas (xa = sha) -->
+        <LetterSheet :letter="selectedAlphabetLetterData" :focus="selectedFocus" @close="selectedAlphabetLetterData = null" />
+
         <!-- ========== PANEL DE INFORMACIÓN DEL SISTEMA DE ESCRITURA ========== -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6 mb-14 md:mb-[-30px]">
             <div class="text-slate-300">
@@ -43,6 +46,7 @@ import { ref, watch, onMounted } from 'vue';
 import { useAuthStore } from '../../stores/auth';
 import { SyllabaryRepository } from '../../data/repositories/SyllabaryRepository.js';
 import WritingSystem from '../../components/language/WritingSystem.vue';
+import LetterSheet from '../../components/language/LetterSheet.vue';
 
 const authStore = useAuthStore();
 const syllabaryRepo = new SyllabaryRepository();
@@ -57,7 +61,7 @@ const vowelsData = ref({});
 const longVowels = ref(null);
 const basicConsonants = ref([]);
 const specialCombinations = ref([]);
-const alphabetByType = ref({ vowels: [], consonants: [], ejectives: [], longVowels: [] });
+const alphabetByType = ref({ vowels: [], consonants: [], ejectives: [], longVowels: [], groups: [] });
 const writingSystemInfo = ref({ name: 'Sistema de Escritura', description: '', notes: [] });
 
 // Carga async de todos los datos
@@ -121,46 +125,38 @@ onMounted(loadData);
 watch(() => authStore.selectedLangId, loadData);
 
 // ========== FUNCIONES DE SELECCIÓN ==========
-const selectVowel = (vowel) => {
-    if (writingSystem.value !== 'syllabary') return;
-    selectedSyllableInfo.value = {
-        letter: null,
-        pronunciation: null,
-        syllables: {
-            [vowel]: `${vowelsData.value[vowel] || vowel}`
-        }
-    };
-    selectedAlphabetLetterData.value = null;
+// Alfabeto y silabario abren la misma ventana (LetterSheet) con la entrada completa de la letra
+const selectedFocus = ref('');
+
+function open(entry, focus = '') {
+    if (!entry) return;
+    selectedAlphabetLetterData.value = entry;
+    selectedFocus.value = focus;
+    selectedSyllableInfo.value = null;
+}
+
+async function entryOf(predicate) {
+    const all = await syllabaryRepo.getSyllabary(authStore.selectedLangId);
+    return all.find(predicate) || null;
+}
+
+const selectVowel = async (vowel) => {
+    open(await entryOf(e => e.type === 'vowel' && e.letter === vowel));
 };
 
 const selectSyllable = (entry, vowel) => {
-    if (writingSystem.value !== 'syllabary') return;
-    selectedSyllableInfo.value = entry;
-    selectedAlphabetLetterData.value = null;
+    const raw = entry?.syllables?.[vowel];
+    open(entry, raw ? String(raw).split(' ')[0] : '');
 };
 
-const selectLetter = (entry) => {
-    if (writingSystem.value !== 'syllabary') return;
-    selectedSyllableInfo.value = entry;
-    selectedAlphabetLetterData.value = null;
-};
+const selectLetter = (entry) => open(entry);
 
 const selectEmpty = () => { };
 
-const selectLongVowel = (vowel) => {
-    if (writingSystem.value !== 'syllabary' || !longVowels.value || !longVowels.value[vowel]) return;
-    selectedSyllableInfo.value = {
-        letter: null,
-        pronunciation: `Vocal larga: ${vowelsData.value[vowel] || vowel}${vowelsData.value[vowel] || vowel}`,
-        syllables: { [vowel]: longVowels.value[vowel] },
-        isLongVowel: true
-    };
-    selectedAlphabetLetterData.value = null;
+const selectLongVowel = async (vowel) => {
+    const letter = longVowels.value?.[vowel];
+    open(await entryOf(e => e.type === 'longVowel' && e.letter === letter));
 };
 
-const selectAlphabetLetter = (letter) => {
-    if (writingSystem.value !== 'alphabet') return;
-    selectedAlphabetLetterData.value = letter;
-    selectedSyllableInfo.value = null;
-};
+const selectAlphabetLetter = (letter) => open(letter);
 </script>

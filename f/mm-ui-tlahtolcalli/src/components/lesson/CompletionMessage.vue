@@ -1,7 +1,9 @@
 <template>
     <Card class="text-center md:px-10">
         <!-- Paso 2: racha (fuego que se enciende + días), con frase al azar en el botón -->
-        <StreakCelebration v-if="step === 'streak'" :result="streak" @continue="leave" />
+        <StreakCelebration v-if="step === 'streak'" :result="streak" @continue="afterStreak" />
+        <!-- Paso 3: tomīn que cayeron al costal (solo si se ganaron; sin conexión se pagan al sincronizar) -->
+        <TominReward v-else-if="step === 'tomin'" :result="tomin" @continue="leave" />
 
         <template v-else>
         <!-- Título principal -->
@@ -69,6 +71,8 @@ import { motivationOn, streakScreenOn } from '../../data/account/uiPrefs.js';
 import Card from '../ui/Card.vue';
 import TochImage from '../ui/TochImage.vue';
 import StreakCelebration from '../streak/StreakCelebration.vue';
+import TominReward from '../tianquiz/TominReward.vue';
+import { lastTomin } from '../../data/tianquiz/tianquiz.js';
 import { leaveTo } from '../../router/leave.js';
 import { lastStreak } from '../../data/learning/streak.js';
 import {pendingCount} from "../../offline/status.js";
@@ -78,7 +82,8 @@ export default {
     components: {
         Card,
         TochImage,
-        StreakCelebration
+        StreakCelebration,
+        TominReward
     },
     data() {
         return { step: 'results' };
@@ -159,6 +164,10 @@ export default {
         streak() {
             return lastStreak.value;
         },
+        /** Tomīn ganados en esta lección ({ earned, balance, items }); null si no hubo */
+        tomin() {
+            return lastTomin.value?.earned > 0 ? lastTomin.value : null;
+        },
         // Calcular EXP basado en desempeño y tiempo
         totalExp() {
             // Si se proporcionó earnedExp, usarlo directamente
@@ -210,16 +219,28 @@ export default {
         /**
          * Tras EXP, aciertos y tiempo: la racha, solo si esta lección la encendió hoy (lit).
          * Si ya estaba encendida no se vuelve a mostrar hasta que haga falta encenderla otra vez (otro día).
+         * Luego los tomīn ganados (TominReward).
          */
         next() {
             // La celebración de la racha se puede apagar en Preferencias (src/data/account/uiPrefs.js)
             if (this.step === 'results' && this.streak?.lit && streakScreenOn.value) {
-                this.step = 'streak';
-                window.scrollTo?.({ top: 0 });
-                document.getElementById('app')?.scrollTo?.({ top: 0 });
+                this.show('streak');
+                return;
+            }
+            this.afterStreak();
+        },
+        /** Después de la racha: el costal con los tomīn ganados, si hubo. */
+        afterStreak() {
+            if (this.tomin && this.step !== 'tomin') {
+                this.show('tomin');
                 return;
             }
             this.leave();
+        },
+        show(step) {
+            this.step = step;
+            window.scrollTo?.({ top: 0 });
+            document.getElementById('app')?.scrollTo?.({ top: 0 });
         },
         /** Salir sin dejar la lección en el historial (src/router/leave.js). */
         leave() {

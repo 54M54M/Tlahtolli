@@ -38,6 +38,16 @@
                     <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Mapa</span>
                 </router-link> -->
 
+                <router-link to="/app/novedades" class="flex flex-col items-center group" active-class="text-blue-400"
+                    exact-active-class="text-blue-500">
+                    <div
+                        class="relative w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
+                        <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
+                        <NovedadesIcon />
+                    </div>
+                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Novedades</span>
+                </router-link>
+
                 <router-link to="/app/estadisticas" class="flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
@@ -54,8 +64,7 @@
                 <router-link to="/app/perfil" class="flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
-                        class="relative w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
-                        <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
+                        class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -87,17 +96,18 @@ import { useAuthStore } from '../../stores/auth'
 import { useRoute, useRouter } from 'vue-router'
 import { computed } from 'vue'
 import NoticeDot from '../social/NoticeDot.vue'
+import NovedadesIcon from '../social/NovedadesIcon.vue'
 import { hasNotice } from '../../data/social/socialNotice.js'
 
 export default {
     name: 'MobileNav',
-    components: { NoticeDot },
+    components: { NoticeDot, NovedadesIcon },
     setup() {
         const authStore = useAuthStore()
         const router = useRouter()
         const route = useRoute()
-        // En Perfil el puntito se pasa a la pestaña Amigos
-        const navDot = computed(() => hasNotice.value && !route.path.startsWith('/app/perfil'))
+        // Puntito rojo en Novedades (solicitudes, seguidores, invitaciones a racha, choques); dentro de la vista ya no
+        const navDot = computed(() => hasNotice.value && !route.path.startsWith('/app/novedades'))
 
         const logout = () => {
             authStore.logout()

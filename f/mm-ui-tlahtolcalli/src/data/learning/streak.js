@@ -48,15 +48,28 @@ export function projectStreak(before, today = new Date()) {
     return { streak: before.streak > 0 ? before.streak + 1 : 1, today: true, lastStudyDate: isoDay(today) }
 }
 
-/** Primer día de la racha actual (Date) o null. */
-export function streakStart(s) {
+/**
+ * Primer día de la racha actual (Date) o null. lastStudyDate es el último día que cuenta (estudiado o cuidado por un
+ * chimalli); los días cuidados no suman a la racha, así que se saltan al contar hacia atrás.
+ * @param frozen Set de días ISO cuidados por un chimalli (opcional)
+ */
+export function streakStart(s, frozen = null) {
     if (!s.streak || !s.lastStudyDate) return null
-    return addDays(parseDay(s.lastStudyDate), -(s.streak - 1))
+    let d = parseDay(s.lastStudyDate)
+    let left = s.streak
+    for (let guard = 0; guard < 2000; guard++) {
+        if (!frozen?.has?.(isoDay(d))) left--
+        if (left <= 0) return d
+        d = addDays(d, -1)
+    }
+    return d
 }
 
 // Días estudiados (ISO) de las últimas dos semanas, de cualquier idioma: los días que no son de la racha
 // actual se ven con el fuego apagado. null = aún no se cargan (o sin conexión): solo se ve la racha actual.
 export const studyDays = ref(null)
+// Días que cuidó un chimalli (cuentan en la racha aunque no se estudió): se ven con el escudo
+export const frozenDays = ref(new Set())
 let studyDaysAt = 0
 
 export async function loadStudyDays(force = false) {
@@ -65,6 +78,7 @@ export async function loadStudyDays(force = false) {
         const { streakApi } = await import('../../api/apiClient.js')
         const r = await streakApi.days(14)
         studyDays.value = new Set(Array.isArray(r?.days) ? r.days : [])
+        frozenDays.value = new Set(Array.isArray(r?.frozen) ? r.frozen : [])
         studyDaysAt = Date.now()
     } catch {
         /* sin conexión: se queda lo que había */
@@ -81,25 +95,34 @@ export function markStudiedToday(now = new Date()) {
 
 /**
  * Los 7 días de la semana actual (domingo a sábado):
- *   done (racha actual, con número) · off (estudió, pero esa racha ya se apagó: fuego gris)
+ *   done (racha actual, con número) · frozen (de la racha actual, lo cuidó un chimalli: escudo, sin número porque no suma)
+ *   off (estudió, pero esa racha ya se apagó: fuego gris)
  *   pending (hoy, falta estudiar) · missed (pasó sin estudiar) · future
  * @param studied Set de días ISO estudiados (opcional)
+ * @param frozen  Set de días ISO cuidados por un chimalli (opcional)
  */
-export function streakWeek(s, now = new Date(), studied = null) {
+export function streakWeek(s, now = new Date(), studied = null, frozen = null) {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
     const sunday = addDays(today, -today.getDay())
-    const start = streakStart(s)
+    const start = streakStart(s, frozen)
     const end = s.lastStudyDate ? parseDay(s.lastStudyDate) : null
+    // Número del día en la racha: solo cuentan los estudiados (los cuidados por un chimalli no suman)
+    const frozenBefore = (d) => {
+        let n = 0
+        for (let x = start; x && x <= d; x = addDays(x, 1)) if (frozen?.has?.(isoDay(x))) n++
+        return n
+    }
     return WEEK_LABELS.map((label, i) => {
         const d = addDays(sunday, i)
         const inRun = start && end && d >= start && d <= end
+        const isFrozen = inRun && !!frozen?.has?.(isoDay(d))
         let state = 'future'
-        if (inRun) state = 'done'
+        if (inRun) state = isFrozen ? 'frozen' : 'done'
         else if (d.getTime() === today.getTime()) state = 'pending'
         else if (d < today) state = studied?.has?.(isoDay(d)) ? 'off' : 'missed'
         return {
             label, name: WEEK_NAMES[i], iso: isoDay(d), state,
-            n: inRun ? Math.round((d - start) / 86400000) + 1 : null,
+            n: inRun && !isFrozen ? Math.round((d - start) / 86400000) + 1 - frozenBefore(d) : null,
             isToday: d.getTime() === today.getTime(),
         }
     })

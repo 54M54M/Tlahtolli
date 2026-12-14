@@ -216,6 +216,30 @@ export const pushApi = {
     unsubscribe: safe('push.unsubscribe', (endpoint) => api.post('/push/unsubscribe', { endpoint })),
     status: safe('push.status', (endpoint) => api.post('/push/status', { endpoint })),
     test: safe('push.test', (endpoint) => api.post('/push/test', { endpoint })),
+    // Qué avisos recibe la cuenta: { reminder, follows, remindHour }
+    prefs: safe('push.prefs', () => api.get('/push/prefs')),
+    savePrefs: safe('push.savePrefs', (prefs) => api.put('/push/prefs', prefs)),
+}
+
+// Tianquiz: tomīn, chimalli y energía (src/data/tianquiz/tianquiz.js)
+export const tianquizApi = {
+    get: safe('tianquiz.get', () => api.get('/tianquiz')),
+    buy: safe('tianquiz.buy', (item) => api.post('/tianquiz/comprar', { item })),
+    repaso: safe('tianquiz.repaso', () => api.post('/tianquiz/repaso', {})),
+    // Días que cuidó un chimalli sin verlos todavía: { days, streak, chimalli, chimalliMax, nextFree }
+    care: safe('tianquiz.care', () => api.get('/tianquiz/cuidado', { optional: true })),
+    careSeen: safe('tianquiz.careSeen', () => api.post('/tianquiz/cuidado/visto', {})),
+}
+
+// Novedades: tabla de la semana, rachas con amigos y choques de mano (views/social/NovedadesView.vue)
+export const novedadesApi = {
+    /** { requests, invites, streaks, week, feed, friends } */
+    get: safe('novedades.get', () => api.get('/novedades')),
+    invitables: safe('novedades.invitables', () => api.get('/novedades/invitables', { optional: true })),
+    invite: safe('novedades.invite', (username) => api.post('/novedades/rachas', { username })),
+    accept: safe('novedades.accept', (id) => api.post(`/novedades/rachas/${id}/aceptar`, {})),
+    remove: safe('novedades.remove', (id) => api.delete(`/novedades/rachas/${id}`)),
+    highFive: safe('novedades.highFive', (id) => api.post(`/novedades/eventos/${id}/chocar`, {})),
 }
 
 export const reportsApi = {

@@ -40,7 +40,7 @@ class DataExportServiceTest {
         jdbc.on("from ta_follows f join ta_users u on u.id = f.followed_id", "[{\"usuario\":\"nftl\",\"estado\":\"accepted\"}]");
         Map<String, Object> out = service.export(1);
         assertThat(out).containsKeys("generado", "cuenta", "estadisticas", "progreso", "historial_lecciones", "logros",
-                "dias_estudiados", "energia", "recordatorios", "sigues", "te_siguen", "bloqueados", "reportes_enviados", "creditos");
+                "dias_estudiados", "energia", "tomin", "movimientos_tomin", "dias_cuidados_chimalli", "recordatorios", "sigues", "te_siguen", "bloqueados", "reportes_enviados", "creditos");
         assertThat(((JsonNode) out.get("cuenta")).get("usuario").asText()).isEqualTo("me");
         assertThat(((JsonNode) out.get("sigues")).get(0).get("usuario").asText()).isEqualTo("nftl");
     }

@@ -95,6 +95,20 @@ public class User {
     @Builder.Default
     private Boolean mustPickUsername = false;
 
+    /** Avisos: recordatorio diario (ReminderJob). */
+    @Column(name = "NOTIFY_REMINDER", nullable = false)
+    @Builder.Default
+    private Boolean notifyReminder = true;
+
+    /** Avisos: alguien te sigue o te pide seguirte (FollowNotifier). */
+    @Column(name = "NOTIFY_FOLLOWS", nullable = false)
+    @Builder.Default
+    private Boolean notifyFollows = true;
+
+    /** Hora del recordatorio (7 a 21, hora local del dispositivo); null = automático (9, 15 y 20 h). */
+    @Column(name = "REMIND_HOUR")
+    private Short remindHour;
+
 	public Integer getId() {
 		return id;
 	}
@@ -210,6 +224,12 @@ public class User {
 	public void setMustPickUsername(Boolean v) { this.mustPickUsername = v; }
 	public boolean isMustPickUsername() { return Boolean.TRUE.equals(mustPickUsername); }
 	public boolean hasPassword() { return passwordHash != null && !passwordHash.isBlank(); }
+	public boolean isNotifyReminder() { return !Boolean.FALSE.equals(notifyReminder); }
+	public void setNotifyReminder(Boolean v) { this.notifyReminder = v; }
+	public boolean isNotifyFollows() { return !Boolean.FALSE.equals(notifyFollows); }
+	public void setNotifyFollows(Boolean v) { this.notifyFollows = v; }
+	public Short getRemindHour() { return remindHour; }
+	public void setRemindHour(Short v) { this.remindHour = v; }
 	public LocalDate getLastStudyDate() { return lastStudyDate; }
 	public void setLastStudyDate(LocalDate v) { this.lastStudyDate = v; }
 	public int getTokenVersion() { return tokenVersion == null ? 0 : tokenVersion; }
@@ -221,7 +241,10 @@ public class User {
 	public void setTokenVersion(Integer v) { this.tokenVersion = v; }
 	public java.time.Instant getSuspendedAt() { return suspendedAt; }
 
-	/** Racha vigente: la guardada si estudió hoy o ayer; si no, 0. */
+	/**
+	 * Racha vigente: la guardada si el último día de la racha es hoy o ayer; si no, 0.
+	 * lastStudyDate es el último día que cuenta en la racha: estudiado o cuidado por un chimalli (ChimalliService).
+	 */
 	public short currentStreak(LocalDate today) {
 		if (streak == null || lastStudyDate == null) return 0;
 		return lastStudyDate.isBefore(today.minusDays(1)) ? 0 : streak;

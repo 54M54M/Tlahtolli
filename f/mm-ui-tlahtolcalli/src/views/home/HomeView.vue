@@ -98,6 +98,7 @@ import { onMounted, computed, ref, watch } from 'vue'
 import { scrollToCurrent } from '../../utils/scrollToCurrent.js'
 import { useRouter } from 'vue-router'
 import { getLevels } from '../../data/learning/learning.js'
+import { checkCare } from '../../data/tianquiz/chimalliCare.js'
 import Header from '../../components/layout/vHeader.vue'
 import Badge from '../../components/ui/Badge.vue'
 import Card from '../../components/ui/Card.vue'
@@ -178,6 +179,9 @@ export default {
         router.push('/app/idioma')
         return
       }
+
+      // Si un chimalli cuidó la racha y todavía no lo ha visto: «Tu chimalli cuidó tu racha» (una vez)
+      checkCare().then((show) => { if (show && route.value.path === '/app') router.push('/app/chimalli') })
 
       const userId = authStore.user?.id || 1
       await energyStore.initializeEnergy(userId)

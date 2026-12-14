@@ -176,6 +176,8 @@
                 </div>
                 <p class="text-center text-gray-400">Escríbenos a
                     <a :href="`mailto:${MAIL}`" class="text-turquesa font-semibold hover:underline break-all">{{ MAIL }}</a></p>
+                <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
+                <SupportCard class="max-w-md mx-auto mt-10" />
             </div>
         </section>
 
@@ -204,6 +206,7 @@ import { onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import PublicShell from '../../components/public/PublicShell.vue'
+import SupportCard from '../../components/app/SupportCard.vue'
 
 const authStore = useAuthStore()
 const route = useRoute()

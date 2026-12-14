@@ -47,10 +47,18 @@
                     <span>Mapa</span>
                 </router-link> -->
 
-                <router-link to="/app/perfil" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
+                <router-link to="/app/novedades" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
                     active-class="text-blue-400" exact-active-class="text-blue-500">
                     <div class="relative w-8 h-8 flex items-center justify-center">
                         <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
+                        <NovedadesIcon />
+                    </div>
+                    <span>Novedades</span>
+                </router-link>
+
+                <router-link to="/app/perfil" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
+                    active-class="text-blue-400" exact-active-class="text-blue-500">
+                    <div class="w-8 h-8 flex items-center justify-center">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -85,17 +93,18 @@ import { useRoute, useRouter } from 'vue-router'
 import { computed } from 'vue'
 import { VERSION_LABEL } from '../../version.js'
 import NoticeDot from '../social/NoticeDot.vue'
+import NovedadesIcon from '../social/NovedadesIcon.vue'
 import { hasNotice } from '../../data/social/socialNotice.js'
 
 export default {
     name: 'DesktopAside',
-    components: { UserAvatar, NoticeDot },
+    components: { UserAvatar, NoticeDot, NovedadesIcon },
     setup() {
         const authStore = useAuthStore()
         const router = useRouter()
         const route = useRoute()
         // En Perfil el puntito se pasa a la pestaña Amigos
-        const navDot = computed(() => hasNotice.value && !route.path.startsWith('/app/perfil'))
+        const navDot = computed(() => hasNotice.value && !route.path.startsWith('/app/novedades'))
 
         const logout = () => {
             authStore.logout()

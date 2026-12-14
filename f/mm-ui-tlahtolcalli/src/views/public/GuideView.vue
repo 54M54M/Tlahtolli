@@ -109,7 +109,7 @@ const GUIDE = [
     { img: 'nhn-leccion-correcta', alt: 'Ejercicio respondido correctamente', title: 'Haz la lección',
       text: 'Elige la traducción, arma la frase con las fichas, une los pares o escribe la palabra que falta y toca <b>Verificar</b>. Toca una palabra subrayada para ver su pronunciación y de qué partes se forma. Si fallas, pierdes 1 punto de energía y el ejercicio vuelve al final.' },
     { img: 'nhn-glosario', alt: 'Glosario con el alfabeto', title: 'Gana EXP y repasa',
-      text: 'Al terminar ganas EXP y se abre la siguiente unidad. En <b>Glosario</b> está el alfabeto del idioma; en <b>Estadísticas</b> y <b>Perfil</b>, tu avance y tus logros.' },
+      text: 'Al terminar ganas EXP y tomīn, y se abre la siguiente unidad. Con tus tomīn compras chimalli (cuidan tu racha) o energía en el <b>Tianquiz</b>. En <b>Glosario</b> está el alfabeto del idioma; en <b>Estadísticas</b> y <b>Perfil</b>, tu avance y tus logros.' },
     { img: 'hus-inicio', alt: 'Inicio con el botón de idioma', title: 'Cambia de idioma',
       text: 'En el inicio, toca el círculo con el ícono del idioma, arriba a la izquierda, y elige otro. Tu avance de cada idioma se guarda.' },
     { img: 'editar', alt: 'Pantalla Editar perfil', title: 'Edita tu perfil',

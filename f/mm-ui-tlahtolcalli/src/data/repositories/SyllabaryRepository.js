@@ -1,6 +1,33 @@
 // src/data/repositories/SyllabaryRepository.js
 import { writingApi } from '../../api/apiClient.js'
 
+/** Tipos con sección propia en WritingSystem.vue; los demás salen como grupos (alphabetGroups). */
+const BASE_TYPES = ['vowel', 'consonant', 'ejective', 'longVowel', 'digraph']
+
+/** Título y nota de los tipos de letra conocidos; cada letra puede traer los suyos (groupTitle, groupNote). */
+export const GROUP_TITLES = {
+    cutVowel: ['Vocales cortadas', 'Se escriben con apóstrofo después de la vocal'],
+    brokenVowel: ['Vocales quebradas', 'Se escriben con dos vocales iguales'],
+}
+
+/**
+ * Otros tipos de letra del alfabeto (vocales cortadas, quebradas…), en el orden en que aparecen:
+ * [{ type, title, note, letters }]. Así un idioma nuevo agrega secciones desde la base, sin tocar el front.
+ */
+export function alphabetGroups(characters = []) {
+    const groups = []
+    for (const c of characters) {
+        if (!c?.type || BASE_TYPES.includes(c.type)) continue
+        let g = groups.find(x => x.type === c.type)
+        if (!g) {
+            const [title, note] = GROUP_TITLES[c.type] || [c.type, '']
+            groups.push(g = { type: c.type, title: c.groupTitle || title, note: c.groupNote || note, letters: [] })
+        }
+        g.letters.push(c)
+    }
+    return groups
+}
+
 export class SyllabaryRepository {
 
     _cache = {}
@@ -89,6 +116,7 @@ export class SyllabaryRepository {
             consonants: syllabary.filter(e => e.type === 'consonant'),
             ejectives: syllabary.filter(e => e.type === 'ejective'),
             longVowels: syllabary.filter(e => e.type === 'longVowel'),
+            groups: alphabetGroups(syllabary),
         };
     }
 

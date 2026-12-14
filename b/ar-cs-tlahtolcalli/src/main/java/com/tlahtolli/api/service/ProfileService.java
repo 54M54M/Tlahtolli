@@ -124,7 +124,8 @@ public class ProfileService {
                 insert into ta_follows (follower_id, followed_id, status) values (?, ?, ?)
                 on conflict (follower_id, followed_id) do nothing
                 """, viewerId, u.getId(), status);
-        if (added > 0) {
+        // Aviso «X empezó a seguirte», salvo que lo haya apagado en Ajustes → Notificaciones
+        if (added > 0 && u.isNotifyFollows()) {
             String name = users.findById(viewerId).map(User::getUsername).orElse(null);
             notifier.followed(u.getId(), viewerId, name,
                     "accepted".equals(status) ? FollowNotifier.Kind.FOLLOW : FollowNotifier.Kind.REQUEST);
@@ -304,7 +305,7 @@ public class ProfileService {
 
     // ── Avisos (puntito rojo) ────────────────────────────────────────────────
 
-    /** Solicitudes y seguidores nuevos desde la última vez que abrió Amigos. */
+    /** Puntito rojo de Novedades: solicitudes, seguidores nuevos y choques de mano desde la última vez que la abrió; invitaciones a racha pendientes. */
     public Map<String, Object> notice(Integer meId) {
         Map<String, Object> m = jdbc.queryForMap("""
                 select count(1) filter (where f.status = 'pending')  as requests,
@@ -316,7 +317,23 @@ public class ProfileService {
                 """, meId);
         int requests = ((Number) m.get("requests")).intValue();
         int followers = ((Number) m.get("followers")).intValue();
-        return Map.of("requests", requests, "newFollowers", followers, "total", requests + followers);
+        int invites = 0, fives = 0;
+        try {
+            Map<String, Object> n = jdbc.queryForMap("""
+                    select (select count(1) from ta_friend_streaks s
+                             where (s.user_a = ? or s.user_b = ?) and s.status = 'pending' and s.inviter_id <> ?) as invites,
+                           (select count(1) from ta_high_fives h
+                              join ta_friend_events e on e.id = h.event_id
+                              join ta_users me on me.id = e.user_id
+                             where e.user_id = ? and (me.social_seen_at is null or h.created_at > me.social_seen_at)) as fives
+                    """, meId, meId, meId, meId);
+            invites = n == null || n.get("invites") == null ? 0 : ((Number) n.get("invites")).intValue();
+            fives = n == null || n.get("fives") == null ? 0 : ((Number) n.get("fives")).intValue();
+        } catch (Exception e) {
+            // Sin las tablas de Novedades (falta correr 1.-esquema.sql): solo seguidores
+        }
+        return Map.of("requests", requests, "newFollowers", followers, "invites", invites, "highFives", fives,
+                "total", requests + followers + invites + fives);
     }
 
     public void seen(Integer meId) {

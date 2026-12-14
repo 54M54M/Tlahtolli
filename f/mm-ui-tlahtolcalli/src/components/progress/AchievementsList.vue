@@ -1,42 +1,40 @@
 <template>
-    <div class="space-y-3">
-        <h3 class="font-bold">Logros desbloqueados</h3>
-        <div v-if="loading" class="text-center py-4">
-            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-white mx-auto"></div>
+    <!-- Logros desbloqueados: mismas tarjetas que «Mis logros» (fondo, relieve y tamaños), en filas compactas -->
+    <div>
+        <h3 class="font-bold mb-2 md:mb-3 flex items-center gap-2">
+            <span>🎖️</span>
+            Logros desbloqueados
+        </h3>
+        <div v-if="loading" class="text-center py-6">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto"></div>
         </div>
 
-        <template v-else-if="achievements.length > 0">
-            <Card v-for="item in achievements" :key="getAch(item).id"
-                class="bg-gray-800 border-gray-700 transition-transform hover:scale-[1.02]">
-                <div class="p-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl"
-                            :style="{ backgroundColor: getRarityColorSafe(item, 0.125), color: getRarityColorSafe(item) }">
-                            {{ getAch(item).icon }}
-                        </div>
-                        <div class="flex-1">
-                            <h4 class="font-medium">{{ getAch(item).title }}</h4>
-                            <p class="text-xs text-gray-400">{{ getAch(item).description }}</p>
-                            <div class="flex items-center gap-2 mt-1">
-                                <span class="text-xs text-green-400">+{{ getAch(item).xpReward }} XP</span>
-                                <span class="text-xs text-gray-500" v-if="getDate(item)">
-                                    {{ formatDate(getDate(item)) }}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="text-xs text-gray-500" v-if="getAch(item).rarity !== 'common'">
-                            <span class="px-2 py-1 rounded-full text-white"
-                                :style="{ backgroundColor: getRarityColorSafe(item) }">
-                                {{ getRarityText(getAch(item).rarity) }}
-                            </span>
-                        </div>
-                    </div>
+        <div v-else-if="achievements.length > 0" class="space-y-2 md:space-y-3">
+            <div v-for="item in achievements" :key="getAch(item).id"
+                class="tl-raise rounded-lg bg-gray-700/30 p-3 flex items-center gap-3">
+                <div class="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center text-xl"
+                    :style="{ backgroundColor: getRarityColorSafe(item, 0.125), color: getRarityColorSafe(item) }">
+                    {{ getAch(item).icon }}
                 </div>
-            </Card>
-        </template>
-        <div v-else class="text-gray-400 text-sm text-center py-4">
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold truncate">{{ getAch(item).title }}</p>
+                    <p class="text-xs text-gray-400">{{ getAch(item).description }}</p>
+                    <p class="text-[11px] mt-0.5">
+                        <span class="text-green-400">+{{ getAch(item).xpReward }} XP</span>
+                        <span v-if="getDate(item)" class="text-gray-500"> · {{ formatDate(getDate(item)) }}</span>
+                    </p>
+                </div>
+                <span v-if="getAch(item).rarity && getAch(item).rarity !== 'common'"
+                    class="shrink-0 px-2 py-0.5 rounded-full text-[10px] text-white"
+                    :style="{ backgroundColor: getRarityColorSafe(item) }">
+                    {{ getRarityText(getAch(item).rarity) }}
+                </span>
+            </div>
+        </div>
+
+        <div v-else class="text-center py-8 text-gray-500">
             <div class="text-4xl mb-2">🏆</div>
-            <p>No has desbloqueado logros todavía.</p>
+            <p class="text-sm">No has desbloqueado logros todavía.</p>
             <p class="text-xs mt-1">¡Completa lecciones para desbloquear logros!</p>
         </div>
     </div>
@@ -44,7 +42,6 @@
 
 <script setup>
 import { rarityColor } from '../../utils/palette.js';
-import Card from '../ui/Card.vue';
 
 const props = defineProps({
     achievements: {

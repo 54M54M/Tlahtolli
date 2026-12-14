@@ -14,7 +14,7 @@ begin;
 insert into ta_users (username, full_name, email, password_hash, email_verified, email_verified_at)
 values ('tetecuhtli', 'UserDemo', 'demo@tlahtolli.mx',
         '$2a$10$LS0y45bwfjhU/YXkI6Txou8q6G2KQbljINC0u.W4CGU9jRjod9ksa', true, now())
-on conflict (username) do nothing;
+on conflict do nothing;   -- ya existe (por usuario o por correo)
 
 insert into ta_user_energy (user_id, max_energy, current_enrg, streak_count, last_update, daily_usage)
 select id, 15, 15, 0, now(), 0 from ta_users where username = 'tetecuhtli'
@@ -29,7 +29,10 @@ select x.title, x.description, x.icon, x.xp_reward, x.requirement, x.category, x
         ('Vocabulario Básico',      'Aprendiste 50 palabras nuevas',           '📚', 150, 'aprender 50 palabras',      'vocabulary',  'common'),
         ('Racha de 30 días',        'Estudiaste durante 30 días consecutivos', '⚡', 300, 'mantener racha de 30 días', 'dedication',  'epic'),
         ('Perfeccionista',          'Completaste 10 lecciones perfectas',      '⭐', 200, '10 lecciones perfectas',    'performance', 'rare'),
-        ('Estudiante Comprometido', 'Estudiaste 1000 minutos',                 '⏰', 150, '1000 minutos de estudio',   'dedication',  'common')
+        ('Estudiante Comprometido', 'Estudiaste 1000 minutos',                 '⏰', 150, '1000 minutos de estudio',   'dedication',  'common'),
+        ('Racha salvada',           'Un chimalli cuidó tu racha',              '🛡️',  50, 'un chimalli cuida tu racha',      'dedication', 'common'),
+        ('Primera compra',          'Compraste algo en el Tianquiz',           '🛍️',  50, 'primera compra en el tianquiz',   'general',    'common'),
+        ('Costal lleno',            'Juntaste 500 tomīn ganados',              '💰', 100, 'juntar 500 tomīn',                 'general',    'rare')
        ) as x(title, description, icon, xp_reward, requirement, category, rarity)
  where not exists (select 1 from ct_achievements a where a.title = x.title);
 

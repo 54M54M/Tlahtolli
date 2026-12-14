@@ -26,12 +26,17 @@ public class AchievementService {
 	private final UserRepository userRepo;
 	private final LanguageRepository languageRepo;
 	private final UserLevelService levels;
+	private final org.springframework.jdbc.core.JdbcTemplate jdbc;
 	private final ObjectMapper mapper = new ObjectMapper();
+
+	/** «Costal lleno»: tomīn ganados en total (aunque se hayan gastado). */
+	static final int FULL_BAG = 500;
 
 	public AchievementService(AchievementRepository achievementRepo, UserAchievementRepository userAchievementRepo,
 	                          UserStatsRepository statsRepo, UserRepository userRepo, LanguageRepository languageRepo,
-	                          UserLevelService levels) {
+	                          UserLevelService levels, org.springframework.jdbc.core.JdbcTemplate jdbc) {
 		this.levels = levels;
+		this.jdbc = jdbc;
 		this.achievementRepo = achievementRepo;
 		this.userAchievementRepo = userAchievementRepo;
 		this.statsRepo = statsRepo;
@@ -131,7 +136,36 @@ public class AchievementService {
 		if (a.getRequirement() == null || stats == null || user == null)
 			return false;
 		String req = a.getRequirement().toLowerCase(Locale.ROOT);
-		return isLessonReq(req, stats) || isStreakReq(req, user) || isStatReq(req, stats);
+		return isLessonReq(req, stats) || isStreakReq(req, user) || isStatReq(req, stats) || isTominReq(req, user.getId());
+	}
+
+	/**
+	 * Logros del Tianquiz y del chimalli (se revisan al terminar una lección, como los demás):
+	 *   «chimalli cuida tu racha»  un chimalli cuidó al menos un día
+	 *   «primera compra»           compró algo en el Tianquiz
+	 *   «500 tomīn»                juntó 500 tomīn ganados en total
+	 */
+	private boolean isTominReq(String req, Integer userId) {
+		try {
+			if (req.contains("chimalli"))
+				return count("select count(1) from ta_streak_freezes where user_id = ?", userId) > 0;
+			if (req.contains("primera compra"))
+				return count("select count(1) from ta_tomin_moves where user_id = ? and amount < 0 and reason <> 'ajuste'", userId) > 0;
+			if (req.contains(FULL_BAG + " tomīn") || req.contains(FULL_BAG + " tomin"))
+				return earnedTomin(userId) >= FULL_BAG;
+		} catch (Exception e) {
+			log.warn("No se pudo revisar el logro «{}» de userId={}: {}", req, userId, e.getMessage());
+		}
+		return false;
+	}
+
+	private long earnedTomin(Integer userId) {
+		return count("select coalesce(sum(amount), 0) from ta_tomin_moves where user_id = ? and amount > 0 and reason <> 'ajuste'", userId);
+	}
+
+	private long count(String sql, Object... args) {
+		Long n = jdbc.queryForObject(sql, Long.class, args);
+		return n == null ? 0 : n;
 	}
 
 	private boolean isLessonReq(String req, UserStats stats) {
@@ -174,6 +208,13 @@ public class AchievementService {
 			return Math.min(100.0, user.getStreak() / 7.0 * 100.0);
 		if (req.contains("30 días") && user != null)
 			return Math.min(100.0, user.getStreak() / 30.0 * 100.0);
+		if ((req.contains(FULL_BAG + " tomīn") || req.contains(FULL_BAG + " tomin")) && user != null) {
+			try {
+				return Math.min(100.0, earnedTomin(user.getId()) * 100.0 / FULL_BAG);
+			} catch (Exception e) {
+				return 0.0;
+			}
+		}
 		return 0.0;
 	}
 

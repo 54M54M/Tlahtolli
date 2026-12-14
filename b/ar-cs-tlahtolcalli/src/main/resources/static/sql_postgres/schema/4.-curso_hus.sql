@@ -3659,7 +3659,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "consonant",
         "letter": "dh",
-        "pronunciation": "dh (sonido interdental)",
+        "pronunciation": "th",
+        "hint": "Como la th del inglés en «think»",
         "syllables": {
             "a": "dha",
             "e": "dhe",
@@ -3841,7 +3842,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "consonant",
         "letter": "''",
-        "pronunciation": "saltillo (corte de voz)",
+        "pronunciation": "pausa",
+        "hint": "Un corte breve de voz en la garganta",
         "syllables": {
             "a": null,
             "e": null,
@@ -3854,7 +3856,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "b''",
-        "pronunciation": "b glotalizada",
+        "pronunciation": "b + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "b''a",
             "e": "b''e",
@@ -3866,7 +3869,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "ch''",
-        "pronunciation": "ch glotalizada",
+        "pronunciation": "ch + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "ch''a",
             "e": "ch''e",
@@ -3879,7 +3883,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "k''",
-        "pronunciation": "k glotalizada",
+        "pronunciation": "k + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "k''a",
             "e": "k''e",
@@ -3892,7 +3897,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "k''w",
-        "pronunciation": "kw glotalizada",
+        "pronunciation": "kw + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "k''wa",
             "e": "k''we",
@@ -3905,7 +3911,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "t''",
-        "pronunciation": "t glotalizada",
+        "pronunciation": "t + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "t''a",
             "e": "t''e",
@@ -3918,7 +3925,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "ts''",
-        "pronunciation": "ts glotalizada",
+        "pronunciation": "ts + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "ts''a",
             "e": "ts''e",
@@ -3931,7 +3939,8 @@ select id, 'alphabet', 'alfabeto tének',
     {
         "type": "ejective",
         "letter": "y''",
-        "pronunciation": "y glotalizada",
+        "pronunciation": "y + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "y''a",
             "e": "y''e",
@@ -3945,6 +3954,7 @@ select id, 'alphabet', 'alfabeto tének',
         "type": "longVowel",
         "letter": "á",
         "pronunciation": "aa",
+        "hint": "La a se alarga: aa",
         "syllables": {
             "a": "á (aa)"
         },
@@ -3954,6 +3964,7 @@ select id, 'alphabet', 'alfabeto tének',
         "type": "longVowel",
         "letter": "é",
         "pronunciation": "ee",
+        "hint": "La e se alarga: ee",
         "syllables": {
             "e": "é (ee)"
         },
@@ -3963,6 +3974,7 @@ select id, 'alphabet', 'alfabeto tének',
         "type": "longVowel",
         "letter": "í",
         "pronunciation": "ii",
+        "hint": "La i se alarga: ii",
         "syllables": {
             "i": "í (ii)"
         },
@@ -3972,6 +3984,7 @@ select id, 'alphabet', 'alfabeto tének',
         "type": "longVowel",
         "letter": "ó",
         "pronunciation": "oo",
+        "hint": "La o se alarga: oo",
         "syllables": {
             "o": "ó (oo)"
         },
@@ -3981,6 +3994,7 @@ select id, 'alphabet', 'alfabeto tének',
         "type": "longVowel",
         "letter": "ú",
         "pronunciation": "uu",
+        "hint": "La u se alarga: uu",
         "syllables": {
             "u": "ú (uu)"
         },

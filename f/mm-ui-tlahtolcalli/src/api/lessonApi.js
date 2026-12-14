@@ -7,6 +7,7 @@ import { getExercises, getVocabulary, getLevels, getUnits, findUnitWithLevel, in
 import { invalidateStats } from '../data/learning/stats.js'
 import { streakSnapshot, projectStreak, lastStreak, markStudiedToday } from '../data/learning/streak.js'
 import { invalidateAchievements } from '../data/learning/achievements.js'
+import { lastTomin, setBalance } from '../data/tianquiz/tianquiz.js'
 
 /**
  * Carga los datos de una lección dado el unitId.
@@ -108,6 +109,7 @@ async function sendCompletion(data, levelId) {
     // Racha antes de terminar: el final de la lección anima el fuego si hoy se encendió
     const before = streakSnapshot(auth.user)
     lastStreak.value = null
+    lastTomin.value = null
 
     const saveForLater = () => {
         queueLesson(payload.userId, payload)
@@ -134,6 +136,12 @@ async function sendCompletion(data, levelId) {
         // Sin conexión o servidor caído (Render despertando): se guarda y se reintenta después
         if (isOfflineError(err) || err?.status >= 500) return saveForLater()
         throw err
+    }
+
+    // Tomīn ganados (pantalla del costal); sin conexión se pagan al sincronizar
+    if (result?.tomin) {
+        lastTomin.value = result.tomin
+        setBalance(result.tomin.balance)
     }
 
     await auth.refreshUser()

@@ -29,7 +29,7 @@
 
         <Tab :tabs="[
                     { value: 'achievements', label: 'Logros' },
-                    { value: 'friends', label: social?.pendingRequests ? `Amigos (${social.pendingRequests})` : 'Amigos', dot: hasNotice }
+                    { value: 'friends', label: social?.pendingRequests ? `Amigos (${social.pendingRequests})` : 'Amigos' }
                 ]" v-model="currentTab" />
 
         <!-- logros con progreso (1%-99%) -->
@@ -114,7 +114,7 @@ import SocialCounts from '../../components/social/SocialCounts.vue';
 import CollaboratorBadge from '../../components/social/CollaboratorBadge.vue';
 import FriendsCard from '../../components/social/FriendsCard.vue';
 import { profilesApi } from '../../api/apiClient.js';
-import { hasNotice, markNoticeSeen, refreshNotice } from '../../data/social/socialNotice.js';
+import { markNoticeSeen, refreshNotice } from '../../data/social/socialNotice.js';
 
 import { getAchievementsWithStatus } from '../../data/learning/achievements.js';
 

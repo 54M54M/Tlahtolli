@@ -118,6 +118,34 @@ const appRoutes = [
         meta: { hideNav: true, requiresAuth: true },
     },
     {
+        // Tianquiz: tomīn, chimalli y energía
+        path: '/app/tianquiz',
+        name: 'Tianquiz',
+        component: () => import('../views/tianquiz/TianquizView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
+        // Repaso rápido: regala energía (no gasta)
+        path: '/app/repaso',
+        name: 'RepasoRapido',
+        component: () => import('../views/tianquiz/QuickReviewView.vue'),
+        meta: { hideNav: true, requiresAuth: true },
+    },
+    {
+        // Novedades: tabla de la semana, rachas con amigos y choques de mano
+        path: '/app/novedades',
+        name: 'NovedadesAmigos',
+        component: () => import('../views/social/NovedadesView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
+        // «Tu chimalli cuidó tu racha»: vista completa al abrir la app (una vez)
+        path: '/app/chimalli',
+        name: 'ChimalliCuido',
+        component: () => import('../views/tianquiz/ChimalliCareView.vue'),
+        meta: { hideNav: true, requiresAuth: true },
+    },
+    {
         path: '/app/glosario',
         name: 'Glosario',
         component: () => import('../views/glossary/GlossaryView.vue'),

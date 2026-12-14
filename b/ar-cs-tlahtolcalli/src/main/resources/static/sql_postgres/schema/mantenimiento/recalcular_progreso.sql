@@ -47,15 +47,20 @@ update ta_user_stats s
  where b.user_id = s.user_id
    and b.language_id = s.language_id;
 
--- racha actual: la que termina en el último día estudiado (en cualquier idioma)
+-- racha actual: la que termina en el último día que cuenta (estudiado en cualquier idioma o cuidado por un chimalli).
+-- los días cuidados unen la racha pero no suman: len cuenta solo los estudiados
 with days as (
-    select distinct user_id, study_date from ta_study_days
+    select user_id, study_date, bool_or(studied) as studied
+      from (select user_id, study_date, true as studied from ta_study_days
+            union all
+            select user_id, freeze_date, false from ta_streak_freezes) t
+     group by user_id, study_date
 ), runs as (
-    select user_id, study_date,
+    select user_id, study_date, studied,
            study_date - (row_number() over (partition by user_id order by study_date))::int as grp
       from days
 ), grouped as (
-    select user_id, grp, count(1) as len, max(study_date) as last_day
+    select user_id, grp, count(1) filter (where studied) as len, max(study_date) as last_day
       from runs
      group by user_id, grp
 ), latest as (

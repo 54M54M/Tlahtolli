@@ -50,7 +50,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
-                                                    :exercise-type="currentExercise.type" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -75,7 +75,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
-                                                    :exercise-type="currentExercise.type" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>

@@ -48,6 +48,7 @@
 
 <script>
 import PronunciationTooltip from './PronunciationTooltip.vue';
+import { segmentPrompt } from '../../data/learning/promptHints.js';
 
 export default {
     name: 'ProcessedText',
@@ -78,6 +79,11 @@ export default {
         exerciseType: {
             type: String,
             default: 'multiple-choice' // Valor por defecto
+        },
+        // Aclaración de la burbuja («forma común», «otra forma»): elige cuál de las formas es la pista
+        note: {
+            type: String,
+            default: ''
         }
     },
     data() {
@@ -102,158 +108,23 @@ export default {
                 this.processText(this.text);
             },
             deep: true
+        },
+        note() {
+            this.processText(this.text);
         }
     },
     methods: {
         processText(text) {
-            if (!text) {
-                this.processedSegments = [];
-                return;
-            }
-
-            // console.log('🔍 Procesando texto:', text);
-            // console.log('📚 Vocabulario disponible:', this.vocabulary);
-
-            const segments = [];
-            // Dividir por espacios y mantener la puntuación
-            const words = text.split(/(\s+|[.,!?;:])/);
-
-            for (let i = 0; i < words.length; i++) {
-                const word = words[i];
-
-                // Si es espacio o puntuación, agregar como texto normal
-                if (word.trim() === '' || /^[.,!?;:]$/.test(word)) {
-                    segments.push({
-                        text: word,
-                        isWord: false,
-                        hasPronunciation: false,
-                        spaceAfter: false
-                    });
-                    continue;
-                }
-
-                // Buscar en el vocabulario de la unidad
-                const vocabularyItem = this.findInVocabulary(word);
-
-                // console.log(`🔎 Buscando: "${word}" → Encontrado:`, vocabularyItem);
-
-                segments.push({
-                    text: word,
-                    isWord: true,
-                    hasPronunciation: !!vocabularyItem,
-                    pronunciation: vocabularyItem?.pronunciation || '',
-                    translation: vocabularyItem?.translation || '',
-                    example: vocabularyItem?.example || '',
-                    breakdown: vocabularyItem?.breakdown || '',
-                    spaceAfter: i < words.length - 1 && words[i + 1]?.trim() === ''
-                });
-            }
-
-            // console.log('📝 Segmentos procesados:', segments);
-            this.processedSegments = segments;
-        },
-        findInVocabulary(word) {
-            // Convertir vocabulario a array si es un objeto
-            const vocabularyArray = Array.isArray(this.vocabulary)
-                ? this.vocabulary
-                : Object.keys(this.vocabulary || {}).map(key => ({
-                    word: key,
-                    ...this.vocabulary[key]
-                }));
-
-            if (!vocabularyArray || vocabularyArray.length === 0) {
-                // console.log('❌ No hay vocabulario disponible');
-                return null;
-            }
-
-            // Limpiar la palabra (quitar puntuación y convertir a minúsculas)
-            const cleanWord = word.replace(/[.,!?;:"]/g, '').toLowerCase().trim();
-            // console.log(`🔄 Buscando: "${word}" → Limpia: "${cleanWord}"`);
-
-            // 1. Buscar coincidencia exacta en la palabra náhuatl
-            const exactMatch = vocabularyArray.find(item =>
-                item.word.toLowerCase() === cleanWord
-            );
-
-            if (exactMatch) {
-                // console.log('✅ Coincidencia exacta en náhuatl:', exactMatch);
-                return exactMatch;
-            }
-
-            // 2. Buscar en la traducción (español) - MEJORADO CON COMPARACIÓN CASE-INSENSITIVE
-            const translationMatch = vocabularyArray.find(item => {
-                if (!item.translation) return false;
-
-                // Limpiar y normalizar la traducción
-                const cleanTranslation = item.translation
-                    .toLowerCase()
-                    .replace(/[.,!?;:/]/g, '') // Remover puntuación y caracteres especiales
-                    .trim();
-
-                // Normalizar la palabra de entrada
-                const normalizedWord = cleanWord.toLowerCase();
-
-                // Buscar coincidencia exacta en traducción normalizada
-                if (cleanTranslation === normalizedWord) {
-                    return true;
-                }
-
-                // Buscar si la palabra está contenida en la traducción (mejorado)
-                if (cleanTranslation.includes(normalizedWord)) {
-                    return true;
-                }
-
-                // Buscar si la traducción está contenida en la palabra
-                if (normalizedWord.includes(cleanTranslation)) {
-                    return true;
-                }
-
-                // Para casos como "Buenos días" vs "Buen día" - dividir en palabras
-                const translationWords = cleanTranslation.split(/\s+/);
-                const inputWords = normalizedWord.split(/\s+/);
-
-                // Buscar coincidencias de palabras individuales
-                for (const inputWord of inputWords) {
-                    for (const translationWord of translationWords) {
-                        // Coincidencia exacta de palabra individual
-                        if (inputWord === translationWord && inputWord.length > 2) {
-                            return true;
-                        }
-
-                        // Coincidencia parcial para palabras similares
-                        if (inputWord.includes(translationWord) && translationWord.length > 2) {
-                            return true;
-                        }
-
-                        if (translationWord.includes(inputWord) && inputWord.length > 2) {
-                            return true;
-                        }
-                    }
-                }
-
-                return false;
-            });
-
-            if (translationMatch) {
-                // console.log('✅ Coincidencia en traducción:', translationMatch);
-                return translationMatch;
-            }
-
-            // 3. Buscar coincidencia parcial en palabra náhuatl (solo si la palabra es suficientemente larga)
-            if (cleanWord.length > 2) {
-                const partialMatch = vocabularyArray.find(item =>
-                    item.word.toLowerCase().includes(cleanWord) ||
-                    cleanWord.includes(item.word.toLowerCase())
-                );
-
-                if (partialMatch) {
-                    // console.log('⚠️ Coincidencia parcial:', partialMatch);
-                    return partialMatch;
-                }
-            }
-
-            // console.log('❌ No se encontró coincidencia para:', cleanWord);
-            return null;
+            // Frase completa (eligiendo la forma de la nota) o palabra por palabra, solo coincidencias exactas
+            this.processedSegments = segmentPrompt(text, this.vocabulary, this.note).map((seg) => ({
+                text: seg.text,
+                isWord: seg.isWord,
+                hasPronunciation: !!seg.item,
+                pronunciation: seg.item?.pronunciation || '',
+                translation: seg.item?.translation || '',
+                example: seg.item?.example || '',
+                breakdown: seg.item?.breakdown || '',
+            }));
         }
     }
 }

@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * Límites de uso por usuario (en memoria): búsquedas, seguimientos, reportes y descargas de datos.
+ * Límites de uso por usuario (en memoria): búsquedas, seguimientos, reportes, descargas de datos, Tianquiz y Novedades.
  * Máximo y ventana de cada uno, y cada cuánto se reinician todos los contadores, se cambian desde el monitor
  * (ct_settings) sin reiniciar el servicio:
  *   limit.<nombre>.max         peticiones permitidas en la ventana
@@ -37,7 +37,9 @@ public class RateLimits {
             new Bucket("search", "Búsquedas de usuarios", 30, 1, "Demasiadas búsquedas; espera un momento"),
             new Bucket("follow", "Seguir a alguien", 60, 60, "Demasiados seguimientos; intenta más tarde"),
             new Bucket("report", "Reportes (ejercicios y perfiles)", 10, 60, "Demasiados reportes, inténtalo más tarde"),
-            new Bucket("export", "Descargar mis datos", 5, 60, "Ya descargaste tus datos varias veces; intenta más tarde"));
+            new Bucket("export", "Descargar mis datos", 5, 60, "Ya descargaste tus datos varias veces; intenta más tarde"),
+            new Bucket("tianquiz", "Tianquiz (compras y repaso rápido)", 20, 60, "Demasiadas compras seguidas; intenta en un rato"),
+            new Bucket("social", "Novedades (invitar a racha y chocar la mano)", 60, 60, "Vas muy rápido; intenta en un rato"));
 
     private final AppSettings settings;
     private final Map<String, Deque<Long>> hits = new ConcurrentHashMap<>();

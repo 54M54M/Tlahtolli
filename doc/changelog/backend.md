@@ -2,6 +2,82 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.14.1] - 2026-12-13 - Sonidos del alfabeto
+
+### Changed
+- Glosario: `pronunciation` de cada letra es su sonido (x → sh, hu → w, a' → a + pausa; vocales largas → aa en todos los idiomas) y `hint` una pista
+  opcional. Diidxazá (zai) en `pruebas/curso_zai.sql` y maya (yua, vocales largas) en `pruebas/curso_yua.sql`.
+- `pruebas/alfabetos_sonidos.sql` (una vez, re-ejecutable): actualiza ambos en una base existente; sustituye a
+  `curso_zai_alfabeto.sql`.
+- `2.-datos_generales.sql`: el usuario demo se omite si ya existe el usuario o el correo.
+
+## [4.14.0] - 2026-12-12 - Novedades: amigos, rachas juntos y choques de mano
+
+### Added
+- Novedades (`controller/NovedadesController`, `service/FriendsService`), siempre con el usuario del token:
+  `GET /api/novedades` (solicitudes, invitaciones, rachas, tabla de la semana, novedades), `GET /novedades/invitables`,
+  `POST /novedades/rachas`, `POST /novedades/rachas/{id}/aceptar`, `DELETE /novedades/rachas/{id}`,
+  `POST /novedades/eventos/{id}/chocar`. Amigos = se siguen entre sí (aceptados los dos).
+  - Tabla de la semana: EXP desde el lunes (`ta_lesson_history`), calculada al abrir; se reinicia sola.
+  - Rachas con amigos (`ta_friend_streaks`, por invitación): crece cada día que estudian los dos desde que se aceptó,
+    calculada al abrir con `ta_study_days` (un día cuidado por chimalli no cuenta).
+  - Novedades (`ta_friend_events`): subir de nivel, cumplir un reto de racha o desbloquear un logro; las guarda
+    `LessonCompletionFacade` al terminar la lección. Choques de mano (`ta_high_fives`), uno por persona y novedad.
+    Lo de más de 7 días se borra al abrir Novedades. Sin tareas programadas.
+  - Avisos push (`push/SocialNotifier`): invitación, racha aceptada y «te chocó la mano 🙌»; respetan `notify_follows`.
+- `GET /api/profiles/me/notice` cuenta también invitaciones a racha pendientes y choques de mano nuevos.
+- «Tu chimalli cuidó tu racha»: `GET /api/tianquiz/cuidado` (días cuidados sin ver) y `POST /api/tianquiz/cuidado/visto`
+  (`ta_streak_freezes.seen`; los días cuidados antes de este cambio quedan como vistos).
+- Logros «Racha salvada», «Primera compra» (Tianquiz) y «Costal lleno» (500 tomīn ganados, sin contar ajustes) en
+  `2.-datos_generales.sql`; se revisan al terminar una lección (`AchievementService`).
+- Límites por usuario configurables en el monitor (pestaña Límites): `tianquiz` (compras y repaso) y `social`
+  (invitar y chocar).
+- Monitor › Tomīn › Cartera de una cuenta: buscar por usuario o correo, saldo y últimos 30 movimientos, y dar o quitar
+  tomīn con motivo (`GET /api/admin/tomin/cuentas`, `/cuentas/{id}`, `POST /cuentas/{id}/ajuste`; `ta_tomin_moves.note`).
+- Esquema: 32 tablas. `reiniciar_bd.sql` borra las nuevas. Descargar mis datos incluye rachas con amigos y novedades.
+- Tests: `FriendsServiceTest`, `SocialNotifierTest`, ajustes en `AdminTominControllerTest` y `ProfileServiceTest`.
+
+## [4.13.0] - 2026-12-11 - Tomīn, chimalli, Tianquiz y avisos por tipo
+
+### Added
+- Tomīn (`service/TominService`): moneda que solo se gana jugando. Al terminar una lección (+5, repaso +2), nivel
+  rápido (+5), sin errores (+3) y retos de racha (3→10 … 1000→300; luego cada 1000 días). Se paga en la misma
+  transacción que la lección; `POST /user-progress/complete` devuelve `tomin { earned, balance, items }`.
+  Los retos se pagan una vez por racha (`ref` única por usuario: `reto-<días>-<inicio de la racha>`).
+- Chimalli (`service/ChimalliService`): protector de racha, máximo 2, uno gratis cada lunes. Sin tareas programadas:
+  la recarga se aplica al leer la cartera o al usarse; el uso, al abrir la app (`GET /users/{id}` del propio usuario)
+  o al terminar una lección: si entre el último día de la racha y hoy hay días sin estudiar y alcanzan, cada uno cuida
+  un día (`ta_streak_freezes`) y la racha sigue, sin sumar: con 3 días y un día cuidado, sigue en 3 (tampoco cuentan en
+  días estudiados ni en la mejor racha por idioma). `last_study_date` pasa a ser el último día que cuenta en la racha
+  (estudiado o cuidado). `mantenimiento/recalcular_progreso.sql` también los toma en cuenta.
+- Tomīn por subir de nivel (+10 por nivel ganado, una vez por nivel: `ref nivel-N`) y por logros desbloqueados
+  (10 % de su EXP, una vez por logro e idioma). Los paga `LessonCompletionFacade` después de la lección y sus logros, y
+  se suman al desglose del costal (`TominService.rewardProgress`). Ajustes `tomin.nivel` y `tomin.logro_porcentaje`.
+- Tianquiz (`controller/TianquizController`, `service/TianquizService`): `GET /api/tianquiz` (saldo, chimalli,
+  precios, premios), `POST /api/tianquiz/comprar` (`chimalli` 30 · `energia1` 10 · `energia3` 25) y
+  `POST /api/tianquiz/repaso` (repaso rápido: +2 de energía, hasta 3 al día).
+- Premios y precios en `ct_settings` (sin desplegar), con claves, valores por defecto y rangos en `TominSettings`:
+  `tomin.leccion`, `tomin.repaso_leccion`, `tomin.sin_errores`, `tomin.nivel_rapido`, `tomin.reto.<días>`,
+  `tianquiz.chimalli`, `tianquiz.energia1`, `tianquiz.energia3`, `tianquiz.repaso_diario`, `tianquiz.repaso_energia`.
+- Monitor: pestaña Tomīn (`GET/PUT /api/admin/tomin`, `AdminTominController`) para editar premios y precios, con
+  resumen de tomīn en circulación, chimalli guardados y lo ganado y gastado en 30 días.
+- `EnergyService.add` / `isFull`; `EnergyResponse.nextPointSeconds` (segundos para el siguiente punto, calculados en
+  el servidor porque `last_update` está en UTC en Render).
+- Avisos por tipo y hora: `ta_users.notify_reminder`, `notify_follows`, `remind_hour` (7–21; null = automático).
+  `GET/PUT /api/push/prefs`. `ReminderJob`: sin recordatorio no manda; con hora elegida, uno solo a esa hora; los
+  dueños de las suscripciones se leen en una sola consulta por vuelta. `ProfileService.follow` no avisa si apagó los
+  avisos de seguidores.
+- `GET /api/streak/days` devuelve también `frozen` (días que cuidó un chimalli).
+- Esquema: `ta_user_wallet`, `ta_tomin_moves`, `ta_streak_freezes` (29 tablas) y columnas nuevas en `ta_users`;
+  `reiniciar_bd.sql` las borra. Descargar mis datos incluye tomīn, sus movimientos, días cuidados y avisos.
+- Tests: `TominServiceTest`, `ChimalliServiceTest`, `StudyStreakRunTest`, `EnergyResponseTest`,
+  `AdminTominControllerTest`, hora elegida en `ReminderJobTest` y avisos de seguidores apagados en `ProfileServiceTest`.
+
+### Changed
+- Monitor separado: `templates/index.html` solo con el HTML (≈950 líneas, antes ≈3000); estilos en
+  `static/monitor/assets/monitor.css` y JavaScript por secciones en `static/monitor/assets/js/` (base, metricas,
+  resumen, usuarios, comunidad, limites, tomin, contenido y app, que va al final).
+
 ## [4.12.0] - 2026-12-09 - Avisos de seguidores y personajes
 
 ### Added

@@ -1490,49 +1490,104 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
         "example": "Chupa"
     },
     {
-        "type": "longVowel",
+        "type": "cutVowel",
+        "letter": "a''",
+        "pronunciation": "a + pausa",
+        "syllables": {
+            "a": "a''"
+        },
+        "example": "Ya''",
+        "hint": "La a se corta de golpe, con una pausa breve en la garganta"
+    },
+    {
+        "type": "cutVowel",
+        "letter": "e''",
+        "pronunciation": "e + pausa",
+        "syllables": {
+            "e": "e''"
+        },
+        "example": "Xquixepe''",
+        "hint": "La e se corta de golpe, con una pausa breve en la garganta"
+    },
+    {
+        "type": "cutVowel",
+        "letter": "i''",
+        "pronunciation": "i + pausa",
+        "syllables": {
+            "i": "i''"
+        },
+        "example": "Ndi''",
+        "hint": "La i se corta de golpe, con una pausa breve en la garganta"
+    },
+    {
+        "type": "cutVowel",
+        "letter": "o''",
+        "pronunciation": "o + pausa",
+        "syllables": {
+            "o": "o''"
+        },
+        "example": "Co''",
+        "hint": "La o se corta de golpe, con una pausa breve en la garganta"
+    },
+    {
+        "type": "cutVowel",
+        "letter": "u''",
+        "pronunciation": "u + pausa",
+        "syllables": {
+            "u": "u''"
+        },
+        "example": "Cadu''yanu",
+        "hint": "La u se corta de golpe, con una pausa breve en la garganta"
+    },
+    {
+        "type": "brokenVowel",
         "letter": "aa",
-        "pronunciation": "a larga o cortada",
+        "pronunciation": "aa",
         "syllables": {
-            "a": "aa (a larga o cortada)"
+            "a": "aa"
         },
-        "example": "Naa"
+        "example": "Naa",
+        "hint": "La a se alarga: aa"
     },
     {
-        "type": "longVowel",
+        "type": "brokenVowel",
         "letter": "ee",
-        "pronunciation": "e larga o cortada",
+        "pronunciation": "ee",
         "syllables": {
-            "e": "ee (e larga o cortada)"
+            "e": "ee"
         },
-        "example": "Beeu"
+        "example": "Beeu",
+        "hint": "La e se alarga: ee"
     },
     {
-        "type": "longVowel",
+        "type": "brokenVowel",
         "letter": "ii",
-        "pronunciation": "i larga o cortada",
+        "pronunciation": "ii",
         "syllables": {
-            "i": "ii (i larga o cortada)"
+            "i": "ii"
         },
-        "example": "Diidxa''"
+        "example": "Diidxa''",
+        "hint": "La i se alarga: ii"
     },
     {
-        "type": "longVowel",
+        "type": "brokenVowel",
         "letter": "oo",
-        "pronunciation": "o larga o cortada",
+        "pronunciation": "oo",
         "syllables": {
-            "o": "oo (o larga o cortada)"
+            "o": "oo"
         },
-        "example": "Yoo"
+        "example": "Yoo",
+        "hint": "La o se alarga: oo"
     },
     {
-        "type": "longVowel",
+        "type": "brokenVowel",
         "letter": "uu",
-        "pronunciation": "u larga o cortada",
+        "pronunciation": "uu",
         "syllables": {
-            "u": "uu (u larga o cortada)"
+            "u": "uu"
         },
-        "example": "Nuu"
+        "example": "Nuu",
+        "hint": "La u se alarga: uu"
     },
     {
         "type": "consonant",
@@ -1546,6 +1601,20 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
             "u": "bu"
         },
         "example": "Beeu"
+    },
+    {
+        "type": "consonant",
+        "letter": "c",
+        "pronunciation": "k",
+        "syllables": {
+            "a": "ca",
+            "e": null,
+            "i": null,
+            "o": "co",
+            "u": "cu"
+        },
+        "example": "Cadu''yanu",
+        "hint": "Suena como k; va con a, o, u: ca = ka"
     },
     {
         "type": "consonant",
@@ -1584,7 +1653,8 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
             "o": "dxo",
             "u": "dxu"
         },
-        "example": "Gubidxa"
+        "example": "Gubidxa",
+        "hint": "Parecido a la j del inglés («jeans»): dxa = dya"
     },
     {
         "type": "consonant",
@@ -1597,7 +1667,35 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
             "o": "go",
             "u": "gu"
         },
-        "example": "Gueta"
+        "example": "Gueta",
+        "hint": "Siempre suave, como en «gato»"
+    },
+    {
+        "type": "consonant",
+        "letter": "hu",
+        "pronunciation": "w",
+        "syllables": {
+            "a": "hua",
+            "e": "hue",
+            "i": "hui",
+            "o": null,
+            "u": null
+        },
+        "example": "Huiini''",
+        "hint": "Como la w del inglés: hua = wa"
+    },
+    {
+        "type": "consonant",
+        "letter": "j",
+        "pronunciation": "j",
+        "syllables": {
+            "a": "ja",
+            "e": "je",
+            "i": "ji",
+            "o": "jo",
+            "u": "ju"
+        },
+        "example": "Jñaa''"
     },
     {
         "type": "consonant",
@@ -1666,6 +1764,61 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
     },
     {
         "type": "consonant",
+        "letter": "qu",
+        "pronunciation": "k",
+        "syllables": {
+            "a": null,
+            "e": "que",
+            "i": "qui",
+            "o": null,
+            "u": null
+        },
+        "example": "Xquixepe''",
+        "hint": "Suena como k; va con e, i: que = ke"
+    },
+    {
+        "type": "consonant",
+        "letter": "r",
+        "pronunciation": "r",
+        "syllables": {
+            "a": "ra",
+            "e": "re",
+            "i": "ri",
+            "o": "ro",
+            "u": "ru"
+        },
+        "example": "Sicarú",
+        "hint": "Siempre suave, como en «pero»"
+    },
+    {
+        "type": "consonant",
+        "letter": "rr",
+        "pronunciation": "rr",
+        "syllables": {
+            "a": "rra",
+            "e": "rre",
+            "i": "rri",
+            "o": "rro",
+            "u": "rru"
+        },
+        "example": null,
+        "hint": "Fuerte, como en «perro»"
+    },
+    {
+        "type": "consonant",
+        "letter": "s",
+        "pronunciation": "s",
+        "syllables": {
+            "a": "sa",
+            "e": "se",
+            "i": "si",
+            "o": "so",
+            "u": "su"
+        },
+        "example": "Gasti"
+    },
+    {
+        "type": "consonant",
         "letter": "t",
         "pronunciation": "t",
         "syllables": {
@@ -1688,12 +1841,13 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
             "o": "xo",
             "u": "xu"
         },
-        "example": "Xiiñi''"
+        "example": "Xiiñi''",
+        "hint": "Como la sh del inglés: xa = sha"
     },
     {
         "type": "consonant",
         "letter": "xh",
-        "pronunciation": "sh suave",
+        "pronunciation": "zh",
         "syllables": {
             "a": "xha",
             "e": "xhe",
@@ -1701,7 +1855,8 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
             "o": "xho",
             "u": "xhu"
         },
-        "example": "Bixhoze"
+        "example": "Bixhoze",
+        "hint": "Una sh suave, como la j del francés: xha = zha"
     },
     {
         "type": "consonant",
@@ -1727,10 +1882,11 @@ select id, 'alphabet', 'alfabeto popular zapoteco',
             "o": "zo",
             "u": "zu"
         },
-        "example": "Binnizá"
+        "example": "Binnizá",
+        "hint": "Suena como s: za = sa"
     }
 ]',
-       '["Vocal doble = vocal larga o cortada: diidxa'', yoo, beeu", "La comilla sola es el corte glotal: guie'', xuba''", "xh suena como sh suave (bixhoze); x como sh fuerte (xiiñi'')", "dx suena parecido a la j del inglés (diidxa'', gubidxa)", "El acento marca el tono alto donde hace falta distinguir palabras (xquíxe)"]'
+       '["Vocales cortadas: se escriben con apóstrofo después de la vocal (ya'', co'', ndi'')", "Vocales quebradas: se escriben con dos vocales iguales (naa, beeu, diidxa'')", "c va con a, o, u (cadu''yanu); qu con e, i (xquixepe''); hu suena como w (huiini'')", "La r sencilla siempre es suave (sicarú); la rr es fuerte", "xh suena como sh suave (bixhoze); x como sh fuerte (xiiñi'')", "dx suena parecido a la j del inglés (diidxa'', gubidxa)", "El acento marca el tono alto donde hace falta distinguir palabras (xquíxe)", "f, k y otras letras del español solo aparecen en préstamos"]'
 from ct_languages where code = 'zai'
   and not exists (select 1 from ct_writing_systems w where w.language_id = ct_languages.id);
 

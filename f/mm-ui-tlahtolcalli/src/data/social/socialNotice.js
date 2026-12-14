@@ -1,13 +1,13 @@
-// Puntito rojo de Amigos: solicitudes para seguirte y seguidores nuevos desde la última vez que abriste Amigos.
-//  · En la barra de navegación sale junto a «Perfil».
-//  · Al entrar a Perfil se pasa a la pestaña «Amigos» (en la barra ya no se muestra).
-//  · Al abrir Amigos se marca como visto (POST /profiles/me/notice/seen) y desaparece.
+// Puntito rojo de Novedades: solicitudes para seguirte, seguidores nuevos, invitaciones a racha y choques de mano
+// desde la última vez que abriste Novedades (o la pestaña Amigos del perfil).
+//  · En la barra de navegación sale junto a «Novedades» (dentro de la vista ya no se muestra).
+//  · Al abrir Novedades se marca como visto (POST /profiles/me/notice/seen) y desaparece.
 import { computed, ref } from 'vue'
 import { profilesApi } from '../../api/apiClient.js'
 
 const EVERY_MS = 5 * 60 * 1000
 
-export const notice = ref({ requests: 0, newFollowers: 0, total: 0 })
+export const notice = ref({ requests: 0, newFollowers: 0, invites: 0, highFives: 0, total: 0 })
 export const hasNotice = computed(() => (notice.value?.total || 0) > 0)
 
 let timer = null
@@ -27,7 +27,7 @@ export async function refreshNotice() {
 /** Al abrir la pestaña Amigos. */
 export async function markNoticeSeen() {
     if (!hasNotice.value) return
-    notice.value = { requests: 0, newFollowers: 0, total: 0 }
+    notice.value = { requests: 0, newFollowers: 0, invites: 0, highFives: 0, total: 0 }
     try { await profilesApi.noticeSeen() } catch { /* se reintenta la próxima vez */ }
 }
 
@@ -42,5 +42,5 @@ export function startNotice() {
 export function stopNotice() {
     clearInterval(timer)
     timer = null
-    notice.value = { requests: 0, newFollowers: 0, total: 0 }
+    notice.value = { requests: 0, newFollowers: 0, invites: 0, highFives: 0, total: 0 }
 }

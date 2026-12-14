@@ -5,10 +5,14 @@
         <li v-for="d in days" :key="d.iso" class="flex flex-col items-center gap-1"
             :aria-label="`${d.name}: ${ariaState(d)}`">
             <span class="text-[11px] font-bold"
-                :class="d.state === 'done' ? tier.text : d.isToday ? 'text-gray-200' : 'text-gray-500'">{{ d.label }}</span>
+                :class="d.state === 'done' ? tier.text : d.state === 'frozen' ? 'text-azul-maya' : d.isToday ? 'text-gray-200' : 'text-gray-500'">{{ d.label }}</span>
             <span class="relative w-full aspect-[4/5] rounded-xl flex items-center justify-center"
                 :class="cellClass(d)">
-                <template v-if="d.state === 'done' || d.state === 'pending' || d.state === 'off'">
+                <!-- Lo cuidó un chimalli: escudo sin número (mantiene la racha, pero no suma) -->
+                <span v-if="d.state === 'frozen'" class="relative flex">
+                    <ChimalliIcon size="1.75em" />
+                </span>
+                <template v-else-if="d.state === 'done' || d.state === 'pending' || d.state === 'off'">
                     <span :class="{ 'streak-week-ignite': ignite && d.isToday && d.state === 'done' }" class="relative flex">
                         <StreakFlame :days="d.state === 'done' ? s.streak : 0" :muted="d.state !== 'done'" size="1.75em" />
                         <span v-if="d.n" class="absolute inset-x-0 bottom-[2px] text-center text-[10px] font-extrabold text-white drop-shadow">
@@ -24,7 +28,8 @@
 <script setup>
 import { computed } from 'vue'
 import StreakFlame from './StreakFlame.vue'
-import { streakWeek, streakTier, studyDays } from '../../data/learning/streak.js'
+import ChimalliIcon from '../tianquiz/ChimalliIcon.vue'
+import { streakWeek, streakTier, studyDays, frozenDays } from '../../data/learning/streak.js'
 
 const props = defineProps({
     /** { streak, today, lastStudyDate } (streakSnapshot) */
@@ -33,11 +38,12 @@ const props = defineProps({
     ignite: { type: Boolean, default: false },
 })
 
-const days = computed(() => streakWeek(props.s, new Date(), studyDays.value))
+const days = computed(() => streakWeek(props.s, new Date(), studyDays.value, frozenDays.value))
 const tier = computed(() => streakTier(props.s.streak))
 
 function cellClass(d) {
     if (d.state === 'done') return 'bg-gray-700/70 border border-white/10'
+    if (d.state === 'frozen') return 'bg-azul-maya/15 border border-azul-maya/50'
     if (d.state === 'pending') return 'bg-gray-800 border border-dashed border-gray-500'
     if (d.state === 'off') return 'bg-gray-700/40 border border-white/10'
     if (d.state === 'missed') return 'bg-gray-800/60 border border-white/5'
@@ -46,6 +52,7 @@ function cellClass(d) {
 
 function ariaState(d) {
     if (d.state === 'done') return `día ${d.n} de racha`
+    if (d.state === 'frozen') return 'lo cuidó un chimalli'
     if (d.state === 'pending') return 'hoy, falta estudiar'
     if (d.state === 'off') return 'estudiaste, racha apagada'
     if (d.state === 'missed') return 'sin estudiar'

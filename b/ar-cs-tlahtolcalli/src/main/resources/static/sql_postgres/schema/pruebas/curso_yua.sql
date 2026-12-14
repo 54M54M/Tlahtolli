@@ -3729,45 +3729,50 @@ select id, 'alphabet', 'alfabeto maya',
     {
         "type": "longVowel",
         "letter": "aa",
-        "pronunciation": "a larga",
+        "pronunciation": "aa",
+        "hint": "La a se alarga: aa",
         "syllables": {
-            "a": "aa (a larga)"
+            "a": "aa"
         },
         "example": "Paal"
     },
     {
         "type": "longVowel",
         "letter": "ee",
-        "pronunciation": "e larga",
+        "pronunciation": "ee",
+        "hint": "La e se alarga: ee",
         "syllables": {
-            "e": "ee (e larga)"
+            "e": "ee"
         },
         "example": "Teen"
     },
     {
         "type": "longVowel",
         "letter": "ii",
-        "pronunciation": "i larga",
+        "pronunciation": "ii",
+        "hint": "La i se alarga: ii",
         "syllables": {
-            "i": "ii (i larga)"
+            "i": "ii"
         },
         "example": "K''iin"
     },
     {
         "type": "longVowel",
         "letter": "oo",
-        "pronunciation": "o larga",
+        "pronunciation": "oo",
+        "hint": "La o se alarga: oo",
         "syllables": {
-            "o": "oo (o larga)"
+            "o": "oo"
         },
         "example": "Dios bo''otik"
     },
     {
         "type": "longVowel",
         "letter": "uu",
-        "pronunciation": "u larga",
+        "pronunciation": "uu",
+        "hint": "La u se alarga: uu",
         "syllables": {
-            "u": "uu (u larga)"
+            "u": "uu"
         },
         "example": "Suku''un"
     },
@@ -3956,7 +3961,8 @@ select id, 'alphabet', 'alfabeto maya',
     {
         "type": "ejective",
         "letter": "ch''",
-        "pronunciation": "ch''",
+        "pronunciation": "ch + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "ch''a",
             "e": "ch''e",
@@ -3969,7 +3975,8 @@ select id, 'alphabet', 'alfabeto maya',
     {
         "type": "ejective",
         "letter": "k''",
-        "pronunciation": "k''",
+        "pronunciation": "k + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "k''a",
             "e": "k''e",
@@ -3982,7 +3989,8 @@ select id, 'alphabet', 'alfabeto maya',
     {
         "type": "ejective",
         "letter": "p''",
-        "pronunciation": "p''",
+        "pronunciation": "p + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "p''a",
             "e": "p''e",
@@ -3995,7 +4003,8 @@ select id, 'alphabet', 'alfabeto maya',
     {
         "type": "ejective",
         "letter": "t''",
-        "pronunciation": "t''",
+        "pronunciation": "t + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "t''a",
             "e": "t''e",
@@ -4008,7 +4017,8 @@ select id, 'alphabet', 'alfabeto maya',
     {
         "type": "ejective",
         "letter": "ts''",
-        "pronunciation": "ts''",
+        "pronunciation": "ts + golpe",
+        "hint": "Se dice con un golpe de aire en la garganta",
         "syllables": {
             "a": "ts''a",
             "e": "ts''e",

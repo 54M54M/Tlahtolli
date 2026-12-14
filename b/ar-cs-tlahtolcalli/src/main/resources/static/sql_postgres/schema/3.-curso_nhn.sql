@@ -3663,7 +3663,8 @@ select id, 'syllabary', 'alfabeto moderno',
     {
         "type": "consonant",
         "letter": "j",
-        "pronunciation": "saltillo (corte de voz), al final de sílaba",
+        "pronunciation": "h",
+        "hint": "Al final de sílaba es un corte de voz o una h suave: tlajtoli",
         "syllables": {},
         "example": "Tlasojkāmati"
     },
@@ -3767,7 +3768,8 @@ select id, 'syllabary', 'alfabeto moderno',
     {
         "type": "digraph",
         "letter": "tl",
-        "pronunciation": "tl (un solo sonido)",
+        "pronunciation": "tl",
+        "hint": "Un solo sonido, como en «tlapalería»",
         "syllables": {
             "a": "tla",
             "e": "tle",
@@ -3830,6 +3832,7 @@ select id, 'syllabary', 'alfabeto moderno',
         "type": "longVowel",
         "letter": "ā",
         "pronunciation": "aa",
+        "hint": "La a se alarga: aa",
         "syllables": {
             "a": "ā (aa)"
         },
@@ -3839,6 +3842,7 @@ select id, 'syllabary', 'alfabeto moderno',
         "type": "longVowel",
         "letter": "ē",
         "pronunciation": "ee",
+        "hint": "La e se alarga: ee",
         "syllables": {
             "e": "ē (ee)"
         },
@@ -3848,6 +3852,7 @@ select id, 'syllabary', 'alfabeto moderno',
         "type": "longVowel",
         "letter": "ī",
         "pronunciation": "ii",
+        "hint": "La i se alarga: ii",
         "syllables": {
             "i": "ī (ii)"
         },
@@ -3857,6 +3862,7 @@ select id, 'syllabary', 'alfabeto moderno',
         "type": "longVowel",
         "letter": "ō",
         "pronunciation": "oo",
+        "hint": "La o se alarga: oo",
         "syllables": {
             "o": "ō (oo)"
         },
