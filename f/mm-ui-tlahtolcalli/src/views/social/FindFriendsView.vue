@@ -1,30 +1,30 @@
 <template>
     <div class="bg-surface-0 text-white md:pt-4">
-        <Header variant="simple" title="Agregar amigos" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
+        <Header variant="simple" :title="$t('FindFriendsView.agregarAmigos')" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
         <main class="pt-0 md:py-2 pb-20 md:pb-8 w-full md:max-w-xl mx-auto space-y-4">
             <section class="bg-gray-800 rounded-lg p-3 md:p-4">
-                <label for="ff-q" class="sr-only">Nombre de usuario</label>
+                <label for="ff-q" class="sr-only">{{ $t('FindFriendsView.nombreDeUsuario') }}</label>
                 <div class="relative">
                     <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
                     <input id="ff-q" ref="input" v-model="q" type="search" inputmode="search" autocomplete="off" autocapitalize="none"
-                        spellcheck="false" maxlength="30" placeholder="Usuario"
+                        spellcheck="false" maxlength="30" :placeholder="$t('FindFriendsView.usuario')"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg pl-9 pr-3 py-3 focus:outline-none focus:border-turquesa" />
                 </div>
-                <p class="text-xs text-gray-400 mt-2">Busca por nombre de usuario (mínimo 3 letras).</p>
+                <p class="text-xs text-gray-400 mt-2">{{ $t('FindFriendsView.buscaPorNombreDeUsuario') }}</p>
             </section>
 
             <!-- Sin búsqueda: personas que quizá conozcas -->
             <section v-if="state === 'idle'" class="bg-gray-800 rounded-lg p-3 md:p-4" aria-labelledby="ff-sug">
-                <h3 id="ff-sug" class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Personas que quizá conozcas</h3>
+                <h3 id="ff-sug" class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">{{ $t('FindFriendsView.personasQueQuizaConozcas') }}</h3>
                 <div v-if="offline && !sug.items.length" class="py-6 text-center space-y-1" role="status">
                     <img :src="offImage" alt="" class="mx-auto h-24 object-contain">
-                    <p class="text-sm font-semibold text-white">Sin conexión</p>
-                    <p class="text-xs text-gray-400">Las sugerencias aparecerán cuando vuelva el internet.</p>
+                    <p class="text-sm font-semibold text-white">{{ $t('FindFriendsView.sinConexion') }}</p>
+                    <p class="text-xs text-gray-400">{{ $t('FindFriendsView.lasSugerenciasApareceranCuandoVuelva') }}</p>
                 </div>
-                <p v-else-if="sug.state === 'loading' && !sug.items.length" class="py-6 text-center text-sm text-gray-400" role="status">Cargando…</p>
+                <p v-else-if="sug.state === 'loading' && !sug.items.length" class="py-6 text-center text-sm text-gray-400" role="status">{{ $t('FindFriendsView.cargando') }}</p>
                 <p v-else-if="!sug.items.length" class="py-6 text-center text-sm text-gray-400">
-                    Aún no hay sugerencias. Escribe el usuario de la persona que quieres seguir, o comparte el tuyo.
+                    {{ $t('FindFriendsView.aunNoHaySugerenciasEscribe') }}
                 </p>
                 <template v-else>
                     <ul class="divide-y divide-gray-700/70">
@@ -32,15 +32,15 @@
                     </ul>
                     <button v-if="sug.hasMore" type="button" :disabled="sug.state === 'loading'"
                         class="w-full mt-2 text-xs font-bold text-turquesa py-2 hover:underline disabled:opacity-50" @click="moreSuggestions">
-                        {{ sug.state === 'loading' ? 'Cargando…' : 'Ver más' }}
+                        {{ sug.state === 'loading' ? $t('FindFriendsView.cargando') : $t('FindFriendsView.verMas') }}
                     </button>
                 </template>
             </section>
 
             <section v-else class="bg-gray-800 rounded-lg p-3 md:p-4" aria-live="polite">
-                <p v-if="state === 'loading'" class="py-6 text-center text-sm text-gray-400" role="status">Buscando…</p>
+                <p v-if="state === 'loading'" class="py-6 text-center text-sm text-gray-400" role="status">{{ $t('FindFriendsView.buscando') }}</p>
                 <p v-else-if="state === 'error'" class="py-6 text-center text-sm text-gray-400">{{ errorMsg }}</p>
-                <p v-else-if="!rows.length" class="py-6 text-center text-sm text-gray-300">Nadie con un usuario que empiece con «{{ term }}».</p>
+                <p v-else-if="!rows.length" class="py-6 text-center text-sm text-gray-300">{{ $t('FindFriendsView.nadieConUnUsuarioQue', [term]) }}</p>
                 <ul v-else class="divide-y divide-gray-700/70">
                     <PersonRow v-for="r in rows" :key="r.username" :person="r" />
                 </ul>
@@ -59,6 +59,7 @@ import PersonRow from '../../components/social/PersonRow.vue'
 import { profilesApi } from '../../api/apiClient.js'
 import { offline } from '../../offline/status.js'
 import { toch, TOCH_SIN_CONEXION } from '../../data/app/toch.js'
+import { t as tr } from '../../i18n/index.js'
 
 const offImage = toch(TOCH_SIN_CONEXION)
 
@@ -105,7 +106,7 @@ async function run(value) {
         state.value = 'ok'
     } catch (e) {
         if (mine !== seq) return
-        errorMsg.value = e?.status === 429 ? 'Demasiadas búsquedas; espera un momento.' : 'No se pudo buscar. Revisa tu conexión.'
+        errorMsg.value = e?.status === 429 ? tr('js.FindFriendsView.demasiadasBusquedasEsperaUnMomento') : tr('js.FindFriendsView.noSePudoBuscarRevisa')
         state.value = 'error'
     }
 }

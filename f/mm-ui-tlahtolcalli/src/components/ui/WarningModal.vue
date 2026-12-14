@@ -27,6 +27,7 @@
 </template>
 
 <script>
+import { t as tr } from '../../i18n/index.js'
 export default {
     name: 'WarningModal',
     props: {
@@ -36,11 +37,11 @@ export default {
         },
         title: {
             type: String,
-            default: '¡Espera, no te vayas!'
+            default: tr('js.WarningModal.esperaNoTeVayas')
         },
         message: {
             type: String,
-            default: 'Perderás tu progreso si te rindes ahora'
+            default: tr('js.WarningModal.perderasTuProgresoSiTe')
         },
         closeButtonText: {
             type: String,
@@ -48,7 +49,7 @@ export default {
         },
         confirmButtonText: {
             type: String,
-            default: 'Terminar sesión'
+            default: tr('js.WarningModal.terminarSesion')
         }
     },
     methods: {

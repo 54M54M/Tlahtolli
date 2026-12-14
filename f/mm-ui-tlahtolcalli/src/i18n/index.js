@@ -1,0 +1,63 @@
+// Idioma de la interfaz (vue-i18n). Textos en src/i18n/locales/{es,en}.json.
+//  · Se guarda en este dispositivo (localStorage) y en la cuenta (ta_users.ui_lang), para usarlo en otros dispositivos.
+//  · Al cambiarlo se recarga la app: así también se traducen los textos que se arman al cargar los módulos.
+//  · Las lecciones siguen saliendo del curso (en español mientras un curso no tenga traducción al inglés).
+import { createI18n } from 'vue-i18n'
+import es from './locales/es.json'
+import en from './locales/en.json'
+
+export const LANGS = ['es', 'en']
+const KEY = 'tl-ui-lang'
+const EXPLICIT = 'tl-ui-lang-set'
+
+function stored() {
+    try {
+        const s = localStorage.getItem(KEY)
+        return LANGS.includes(s) ? s : null
+    } catch { return null }
+}
+
+export const i18n = createI18n({
+    legacy: false,
+    globalInjection: true,
+    locale: stored() || 'es',
+    fallbackLocale: 'es',
+    messages: { es, en },
+    missingWarn: false,
+    fallbackWarn: false,
+})
+
+if (typeof document !== 'undefined') document.documentElement.lang = i18n.global.locale.value
+
+/** t() para usar fuera de los componentes (data/, stores/, router). */
+export const t = (...args) => i18n.global.t(...args)
+
+/** Formato de fechas y números según el idioma: es-MX | en-US. */
+export const dateLocale = () => (i18n.global.locale.value === 'en' ? 'en-US' : 'es-MX')
+
+/** Idioma actual: 'es' | 'en'. */
+export const lang = () => i18n.global.locale.value
+
+/** ¿La persona eligió el idioma en este dispositivo? (si no, manda el de su cuenta al iniciar sesión) */
+export function langChosenHere() {
+    try { return localStorage.getItem(EXPLICIT) === '1' } catch { return false }
+}
+
+/**
+ * Cambia el idioma. Con reload (por defecto) recarga la app para que todo salga en el nuevo idioma.
+ * explicit: lo eligió la persona (selector) y no viene de su cuenta.
+ */
+export function setLang(l, { reload = true, explicit = true } = {}) {
+    if (!LANGS.includes(l)) return
+    const changed = l !== lang()
+    try {
+        localStorage.setItem(KEY, l)
+        if (explicit) localStorage.setItem(EXPLICIT, '1')
+    } catch { /* modo privado: solo esta sesión */ }
+    i18n.global.locale.value = l
+    if (typeof document !== 'undefined') document.documentElement.lang = l
+    if (changed && reload && typeof window !== 'undefined') window.location.reload()
+}
+
+/** Nombre del idioma en el idioma actual de la app: es → «Español» / «Spanish». */
+export const langName = (l) => t(`lang.${l}`)

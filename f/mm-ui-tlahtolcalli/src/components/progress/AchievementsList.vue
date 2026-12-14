@@ -3,7 +3,7 @@
     <div>
         <h3 class="font-bold mb-2 md:mb-3 flex items-center gap-2">
             <span>🎖️</span>
-            Logros desbloqueados
+            {{ $t('AchievementsList.logrosDesbloqueados') }}
         </h3>
         <div v-if="loading" class="text-center py-6">
             <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto"></div>
@@ -20,7 +20,7 @@
                     <p class="text-sm font-semibold truncate">{{ getAch(item).title }}</p>
                     <p class="text-xs text-gray-400">{{ getAch(item).description }}</p>
                     <p class="text-[11px] mt-0.5">
-                        <span class="text-green-400">+{{ getAch(item).xpReward }} XP</span>
+                        <span class="text-green-400">{{ $t('AchievementsList.n0Xp', [getAch(item).xpReward]) }}</span>
                         <span v-if="getDate(item)" class="text-gray-500"> · {{ formatDate(getDate(item)) }}</span>
                     </p>
                 </div>
@@ -34,14 +34,16 @@
 
         <div v-else class="text-center py-8 text-gray-500">
             <div class="text-4xl mb-2">🏆</div>
-            <p class="text-sm">No has desbloqueado logros todavía.</p>
-            <p class="text-xs mt-1">¡Completa lecciones para desbloquear logros!</p>
+            <p class="text-sm">{{ $t('AchievementsList.noHasDesbloqueadoLogrosTodavia') }}</p>
+            <p class="text-xs mt-1">{{ $t('AchievementsList.completaLeccionesParaDesbloquearLogros') }}</p>
         </div>
     </div>
 </template>
 
 <script setup>
 import { rarityColor } from '../../utils/palette.js';
+import { t as tr } from '../../i18n/index.js'
+import { dateLocale } from '../../i18n/index.js'
 
 const props = defineProps({
     achievements: {
@@ -70,10 +72,10 @@ const formatDate = (dateString) => {
     try {
         // Parsear como fecha local para evitar desfase por zona horaria UTC
         const [year, month, day] = String(dateString).split('-').map(Number);
-        return new Date(year, month - 1, day).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+        return new Date(year, month - 1, day).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
     } catch { return ''; }
 };
 
 const getRarityText = (rarity) =>
-    ({ common: 'Común', rare: 'Raro', epic: 'Épico', legendary: 'Legendario' }[rarity] || rarity);
+    ({ common: tr('js.AchievementsList.comun'), rare: tr('js.AchievementsList.raro'), epic: tr('js.AchievementsList.epico'), legendary: tr('js.AchievementsList.legendario') }[rarity] || rarity);
 </script>

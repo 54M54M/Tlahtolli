@@ -90,7 +90,7 @@ public class PasswordResetService {
 
         String link = appUrl + "/restablecer?token=" + token;
         try {
-            var mail = EmailTemplates.passwordReset(firstName(user), user.getUsername(), link);
+            var mail = EmailTemplates.passwordReset(firstName(user), user.getUsername(), link, user.isEnglish());
             sender.send(user.getEmail(), user.getFullName(), mail.subject(), mail.html(), mail.text());
             log.info("[contraseña] enlace enviado userId={}", user.getId());
         } catch (Exception e) {
@@ -133,7 +133,7 @@ public class PasswordResetService {
         log.info("[contraseña] restablecida userId={}; sesiones cerradas (versión {})", user.getId(), saved.getTokenVersion());
 
         try {
-            var mail = EmailTemplates.passwordChangedNotice(firstName(user));
+            var mail = EmailTemplates.passwordChangedNotice(firstName(user), user.isEnglish());
             sender.send(user.getEmail(), user.getFullName(), mail.subject(), mail.html(), mail.text());
         } catch (Exception e) {
             log.warn("[contraseña] no se pudo enviar el aviso a userId={}: {}", user.getId(), e.getMessage());

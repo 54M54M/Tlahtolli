@@ -26,7 +26,9 @@ public record UserResponse(
         String pendingEmail,
         boolean mustPickUsername,
         boolean hasPassword,
-        boolean googleLinked
+        boolean googleLinked,
+        /** Idioma de la interfaz (es | en). */
+        String uiLang
 ) {
     public static UserResponse from(User u) {
         int perLevel = UserLevelService.currentXpPerLevel();
@@ -39,7 +41,8 @@ public record UserResponse(
                 u.currentStreak(AppTime.today()), u.getLastStudyDate(),
                 AppTime.today().equals(u.getLastStudyDate()), u.getJoinDate(), u.getCurrentLang(), u.getRole(),
                 u.isEmailVerified(), u.getPendingEmail(),
-                u.isMustPickUsername(), u.hasPassword(), u.getGoogleSub() != null
+                u.isMustPickUsername(), u.hasPassword(), u.getGoogleSub() != null,
+                u.getUiLang()
         );
     }
 }

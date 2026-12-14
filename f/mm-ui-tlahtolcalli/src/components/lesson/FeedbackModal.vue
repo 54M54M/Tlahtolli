@@ -5,7 +5,7 @@
                 <h3 class="text-lg font-semibold md:text-xl" :class="titleClass">{{ title }}</h3>
                 <button v-if="reportContext" type="button" @click="reporting = true"
                     class="tl-flat -mt-1 -mr-1 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700"
-                    title="Reportar un problema" aria-label="Reportar un problema">
+                    :title="$t('FeedbackModal.reportarUnProblema')" :aria-label="$t('FeedbackModal.reportarUnProblema')">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4 22V4" />
@@ -18,7 +18,7 @@
                 <button @click="handleContinue"
                     :class="[isCorrect ? 'bg-turquesa-deep hover:bg-turquesa-deeper' : 'bg-error-deep hover:bg-error-deep/90']"
                     class="w-full md:w-auto md:float-right py-5 md:py-3 px-8 rounded-lg text-lg font-medium">
-                    Entendido
+                    {{ $t('FeedbackModal.entendido') }}
                 </button>
             </div>
         </div>

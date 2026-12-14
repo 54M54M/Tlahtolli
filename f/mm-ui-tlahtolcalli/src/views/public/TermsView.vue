@@ -1,5 +1,7 @@
 <template>
     <DocPage title="Términos del servicio" updated="18 de noviembre de 2026">
+        <!-- Documento legal: solo en español -->
+        <p v-if="$i18n.locale !== 'es'" class="not-prose mb-6 rounded-lg bg-gray-800 px-3 py-2 text-sm text-gray-300">{{ $t('lang.soloEspanol') }}</p>
         <template #intro>
             <p><strong>En corto:</strong> Tlahtolcalli es gratis y está en desarrollo. Úsalo para aprender,
                 trata con respeto las lenguas y a sus comunidades, y cuida tu cuenta. Al crear una cuenta o usar la app

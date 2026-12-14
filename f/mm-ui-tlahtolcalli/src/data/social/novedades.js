@@ -1,3 +1,4 @@
+import { t as tr } from '../../i18n/index.js'
 // Textos de la vista Novedades (views/social/NovedadesView.vue). Funciones puras: se prueban en tests/unit.
 
 const MEDALS = ['🥇', '🥈', '🥉']
@@ -27,32 +28,32 @@ export function endsIn(iso, now = Date.now()) {
     const min = Math.max(0, Math.floor((t - now) / 60000))
     const d = Math.floor(min / 1440)
     const h = Math.floor((min % 1440) / 60)
-    if (d > 0) return `Termina en ${d} d ${h} h`
-    if (h > 0) return `Termina en ${h} h`
-    return `Termina en ${Math.max(1, min)} min`
+    if (d > 0) return tr('js.novedades.terminaEn0D1', [d, h])
+    if (h > 0) return tr('js.novedades.terminaEn0H', [h])
+    return tr('js.novedades.terminaEn0Min', [Math.max(1, min)])
 }
 
 /** Qué hizo (sin el usuario): «subió al nivel 6», «cumplió una racha de 30 días 🔥», «desbloqueó «X»». */
 export function what(e) {
-    if (e.kind === 'level') return `subió al nivel ${e.value}`
-    if (e.kind === 'streak') return `cumplió una racha de ${e.value} días 🔥`
-    if (e.kind === 'achievement') return `desbloqueó «${stripIcon(e.label)}»${icon(e.label)}`
+    if (e.kind === 'level') return tr('js.novedades.subioAlNivel0', [e.value])
+    if (e.kind === 'streak') return tr('js.novedades.cumplioUnaRachaDe0', [e.value])
+    if (e.kind === 'achievement') return tr('js.novedades.desbloqueo01', [stripIcon(e.label), icon(e.label)])
     return ''
 }
 
 /** Texto completo de un renglón de «De tus amigos» (sin el @usuario, que va en negritas). */
 export function feedText(item) {
-    if (item.type === 'highfive') return item.kind ? `te chocó la mano 🙌 por ${mine(item)}` : 'te chocó la mano 🙌'
-    if (item.type === 'follow') return 'empezó a seguirte'
+    if (item.type === 'highfive') return item.kind ? tr('js.novedades.teChocoLaManoPor', [mine(item)]) : tr('js.novedades.teChocoLaMano')
+    if (item.type === 'follow') return tr('js.novedades.empezoASeguirte')
     return what(item)
 }
 
 /** Lo que yo hice, en segunda persona (para «te chocó la mano por …»). */
 function mine(e) {
-    if (e.kind === 'level') return `subir al nivel ${e.value}`
-    if (e.kind === 'streak') return `tu racha de ${e.value} días`
+    if (e.kind === 'level') return tr('js.novedades.subirAlNivel0', [e.value])
+    if (e.kind === 'streak') return tr('js.novedades.tuRachaDe0Dias', [e.value])
     if (e.kind === 'achievement') return `«${stripIcon(e.label)}»`
-    return 'tu avance'
+    return tr('js.novedades.tuAvance')
 }
 
 // La etiqueta de un logro llega como «📚 Vocabulario Básico»: el ícono va al final
@@ -67,11 +68,11 @@ function icon(label) { const i = splitIcon(label).icon; return i ? ` ${i}` : '' 
 
 /** Estado de hoy de una racha con amigo: { text, done }. */
 export function streakToday(s) {
-    if (s.status === 'pending') return { text: 'Esperando a que acepte', done: false }
-    if (s.meToday && s.friendToday) return { text: 'Hoy ya estudiaron los dos', done: true }
-    if (s.meToday) return { text: 'Hoy: ✓ tú · falta tu amigo', done: false }
-    if (s.friendToday) return { text: 'Hoy: ✓ tu amigo · faltas tú', done: false }
-    return { text: 'Hoy: faltan los dos', done: false }
+    if (s.status === 'pending') return { text: tr('js.novedades.esperandoAQueAcepte'), done: false }
+    if (s.meToday && s.friendToday) return { text: tr('js.novedades.hoyYaEstudiaronLosDos'), done: true }
+    if (s.meToday) return { text: tr('js.novedades.hoyTuFaltaTuAmigo'), done: false }
+    if (s.friendToday) return { text: tr('js.novedades.hoyTuAmigoFaltasTu'), done: false }
+    return { text: tr('js.novedades.hoyFaltanLosDos'), done: false }
 }
 
 /** ¿Hay algo en la vista? (si no, se muestra «Aún no hay novedades»). */

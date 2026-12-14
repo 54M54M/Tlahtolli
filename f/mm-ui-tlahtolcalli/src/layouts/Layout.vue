@@ -10,7 +10,7 @@
             class="fixed inset-0 flex items-center justify-center bg-surface-0 z-50">
             <div class="text-center">
                 <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-                <p>Cargando tu idioma...</p>
+                <p>{{ $t('Layout.cargandoTuIdioma') }}</p>
             </div>
         </div>
 

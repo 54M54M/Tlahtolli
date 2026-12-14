@@ -1,3 +1,4 @@
+import { t as tr } from '../../i18n/index.js'
 // Reportar un problema: datos del ejercicio que acompañan al reporte (ReportModal.vue).
 
 const text = v => (v == null ? '' : String(v))
@@ -38,11 +39,11 @@ export function exerciseReport(ex = {}, { selected = null, text: typed = '', ban
 export function reportReasons(isCorrect) {
     return [
         isCorrect
-            ? { id: 'no-debio-aceptarse', label: 'Mi respuesta no debió ser aceptada' }
-            : { id: 'debio-aceptarse', label: 'Mi respuesta debió ser aceptada' },
-        { id: 'traduccion', label: 'La traducción o la respuesta correcta tiene un error' },
-        { id: 'pista', label: 'La pronunciación o el desglose de una palabra está mal' },
-        { id: 'imagen', label: 'Una imagen no se ve bien o no aparece' },
-        { id: 'otro', label: 'Algo más salió mal' },
+            ? { id: 'no-debio-aceptarse', label: tr('js.report.miRespuestaNoDebioSer') }
+            : { id: 'debio-aceptarse', label: tr('js.report.miRespuestaDebioSerAceptada') },
+        { id: 'traduccion', label: tr('js.report.laTraduccionOLaRespuesta') },
+        { id: 'pista', label: tr('js.report.laPronunciacionOElDesglose') },
+        { id: 'imagen', label: tr('js.report.unaImagenNoSeVe') },
+        { id: 'otro', label: tr('js.report.algoMasSalioMal') },
     ]
 }

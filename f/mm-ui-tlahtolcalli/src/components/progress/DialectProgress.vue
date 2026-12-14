@@ -1,6 +1,6 @@
 <template>
   <Card class="bg-gray-800 rounded-lg p-4 shadow-md">
-    <h3 class="font-bold mb-3">Progreso del idioma</h3>
+    <h3 class="font-bold mb-3">{{ $t('DialectProgress.progresoDelIdioma') }}</h3>
     <div class="mb-3">
       <div class="flex justify-between text-sm mb-1">
         <span :style="`color: ${selectedLanguageData.color}`">{{ selectedLanguageData.name }}</span>
@@ -18,6 +18,7 @@ import { computed } from 'vue';
 import { useAuthStore } from '../../stores/auth';
 import Card from '../ui/Card.vue';
 import ProgressBar from '../ui/ProgressBar.vue';
+import { t as tr } from '../../i18n/index.js'
 
 const authStore = useAuthStore();
 
@@ -35,7 +36,7 @@ const selectedLanguageData = computed(() => {
   if (!selectedLanguage) {
     return {
       id: 'none',
-      name: 'Selecciona un idioma',
+      name: tr('js.DialectProgress.seleccionaUnIdioma'),
       color: languageColor(null),
       progress: 0
     };

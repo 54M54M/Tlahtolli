@@ -1,14 +1,14 @@
 <template>
     <div class="bg-surface-0">
-        <Header variant="simple" :title="'Estadisticas'" class="md:hidden pt-6 md:pt-5" />
+        <Header variant="simple" :title="$t('StatsView.estadisticas')" class="md:hidden pt-6 md:pt-5" />
         <!-- ProgressAside adaptado para móvil -->
         <ProgressAside :class="statsClasses" />
 
         <!-- easter egg -->
         <div v-if="screenWidth >= 768" class="text-4xl pt-40 italic text-center py-2">
             <h1>
-                ¿Cómo llegaste aquí? 👀 <br>
-                ¿Qué haces en esta sección secreta?
+                {{ $t('StatsView.comoLlegasteAqui') }} <br>
+                {{ $t('StatsView.queHacesEnEstaSeccion') }}
             </h1>
         </div>
 

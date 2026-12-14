@@ -29,6 +29,8 @@ class SocialNotifierTest {
         assertThat(SocialNotifier.text(SocialNotifier.Kind.INVITE, "ana")).isEqualTo("ana te invitó a una racha juntos");
         assertThat(SocialNotifier.text(SocialNotifier.Kind.HIGH_FIVE, "ana")).isEqualTo("ana te chocó la mano 🙌");
         assertThat(SocialNotifier.text(SocialNotifier.Kind.ACCEPTED, "ana")).contains("aceptó");
+        // En inglés si el dispositivo tiene la app en inglés
+        assertThat(SocialNotifier.text(SocialNotifier.Kind.HIGH_FIVE, "ana", "en")).isEqualTo("ana gave you a high five 🙌");
     }
 
     @Test

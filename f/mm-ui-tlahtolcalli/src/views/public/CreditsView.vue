@@ -1,15 +1,13 @@
 <template>
-    <DocPage title="Créditos">
+    <DocPage :title="$t('CreditsView.creditos')">
         <template #intro>
-            <p>Tlahtolcalli existe gracias a personas que comparten su lengua. Aquí están quienes dieron o revisaron el
-                material de cada curso, con su permiso y como eligieron aparecer.</p>
-            <p>Los cursos que todavía no tienen hablantes se armaron a partir de investigación y pueden tener errores.
-                ¿Hablas alguna de estas lenguas? <a class="lnk" :href="mail('[Proponer] Quiero colaborar')">Escríbenos</a>.</p>
+            <p>{{ $t('CreditsView.tlahtolcalliExisteGraciasAPersonas') }}</p>
+            <p>{{ $t('CreditsView.losCursosQueTodaviaNo') }} <a class="lnk" :href="mail('[Proponer] Quiero colaborar')">{{ $t('CreditsView.escribenos') }}</a>.</p>
         </template>
 
-        <p v-if="state === 'loading'" class="mt-10 text-gray-400" role="status">Cargando créditos…</p>
+        <p v-if="state === 'loading'" class="mt-10 text-gray-400" role="status">{{ $t('CreditsView.cargandoCreditos') }}</p>
         <p v-else-if="state === 'error'" class="mt-10 text-gray-400" role="status">
-            No pudimos cargar los créditos. <button type="button" class="lnk underline" @click="load">Intenta de nuevo</button>.
+            {{ $t('CreditsView.noPudimosCargarLosCreditos') }} <button type="button" class="lnk underline" @click="load">{{ $t('CreditsView.intentaDeNuevo') }}</button>.
         </p>
 
         <ul v-else class="mt-10 space-y-5">
@@ -21,7 +19,7 @@
                         <p v-if="l.nativeName" class="!m-0 text-sm text-gray-400">{{ l.nativeName }}</p>
                     </div>
                     <span v-if="l.draft" class="ml-auto shrink-0 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cempasuchil/15 text-cempasuchil">
-                        En pruebas
+                        {{ $t('CreditsView.enPruebas') }}
                     </span>
                 </div>
 
@@ -37,19 +35,19 @@
                             <p class="!m-0 text-sm">{{ c.role }}</p>
                             <p v-if="safeLinks(c).length" class="!m-0 mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                                 <a v-for="ln in safeLinks(c)" :key="ln.url" :href="ln.url" target="_blank" rel="noopener"
-                                    class="lnk" :aria-label="`${ln.label} de ${c.name} (se abre en otra pestaña)`">{{ ln.label }} ↗</a>
+                                    class="lnk" :aria-label="$t('CreditsView.n0De1SeAbre', [ln.label, c.name])">{{ ln.label }} ↗</a>
                             </p>
                         </div>
                     </li>
                 </ul>
                 <p v-else class="!m-0 text-sm text-gray-400">
-                    Armado a partir de investigación, todavía sin revisión de hablantes.
+                    {{ $t('CreditsView.armadoAPartirDeInvestigacion') }}
                 </p>
 
                 <!-- Invitación a colaborar en cada curso (tenga o no créditos) -->
                 <p class="!mt-3 !mb-0 text-sm">
-                    <a class="lnk font-semibold" :href="mail(`[Proponer] Colaborar en ${l.name}`)">
-                        ¿Hablas {{ l.name.toLowerCase() }}? ¡Ayúdanos a extender y corregir el curso!
+                    <a class="lnk font-semibold" :href="mail($t('CreditsView.proponerColaborarEn0', [l.name]))">
+                        {{ $t('CreditsView.hablas0AyudanosAExtender', [l.name.toLowerCase()]) }}
                     </a>
                 </p>
             </li>

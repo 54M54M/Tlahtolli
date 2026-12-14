@@ -74,10 +74,10 @@ public class SocialNotifier {
             if (last != null && last.plus(REPEAT).isAfter(now)) return;
             recent.put(key, now);
         }
-        executor.execute(() -> send(recipient, text(kind, fromName), now));
+        executor.execute(() -> send(recipient, lang -> text(kind, fromName, lang), now));
     }
 
-    private void send(int recipient, String text, Instant now) {
+    private void send(int recipient, java.util.function.Function<String, String> text, Instant now) {
         try {
             List<PushSubscription> subs = subsRepo.findByUserId(recipient);
             if (subs.isEmpty()) return;
@@ -85,9 +85,10 @@ public class SocialNotifier {
                 LOGGER.info("[novedades] aviso a userId={} no sale de noche; queda el puntito", recipient);
                 return;
             }
-            String body = json.writeValueAsString(Map.of("title", "Tlahtolcalli", "body", text, "tag", "novedades", "url", URL));
             int sent = 0;
             for (PushSubscription s : subs) {
+                // Cada dispositivo en el idioma de la app de su cuenta
+                String body = json.writeValueAsString(Map.of("title", "Tlahtolcalli", "body", text.apply(s.getLang()), "tag", "novedades", "url", URL));
                 switch (push.send(s.getEndpoint(), s.getP256dh(), s.getAuthKey(), "novedades", body, TTL_SECONDS)) {
                     case SENT -> sent++;
                     case GONE -> {
@@ -106,6 +107,16 @@ public class SocialNotifier {
 
     /** «hernan te invitó a una racha juntos» · «hernan aceptó tu racha» · «hernan te chocó la mano 🙌» */
     static String text(Kind kind, String name) {
+        return text(kind, name, com.tlahtolli.api.util.UiLang.ES);
+    }
+
+    /** Igual, en el idioma del dispositivo (es | en). */
+    static String text(Kind kind, String name, String lang) {
+        if (com.tlahtolli.api.util.UiLang.isEn(lang)) return switch (kind) {
+            case INVITE -> name + " invited you to a streak together";
+            case ACCEPTED -> name + " accepted your streak together 🔥";
+            case HIGH_FIVE -> name + " gave you a high five 🙌";
+        };
         return switch (kind) {
             case INVITE -> name + " te invitó a una racha juntos";
             case ACCEPTED -> name + " aceptó tu racha juntos 🔥";

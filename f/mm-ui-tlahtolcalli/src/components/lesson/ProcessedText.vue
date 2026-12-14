@@ -84,6 +84,11 @@ export default {
         note: {
             type: String,
             default: ''
+        },
+        // Respuesta del ejercicio en el idioma: la pista muestra esa forma y no otra con el mismo significado
+        answer: {
+            type: String,
+            default: ''
         }
     },
     data() {
@@ -111,12 +116,15 @@ export default {
         },
         note() {
             this.processText(this.text);
+        },
+        answer() {
+            this.processText(this.text);
         }
     },
     methods: {
         processText(text) {
             // Frase completa (eligiendo la forma de la nota) o palabra por palabra, solo coincidencias exactas
-            this.processedSegments = segmentPrompt(text, this.vocabulary, this.note).map((seg) => ({
+            this.processedSegments = segmentPrompt(text, this.vocabulary, this.note, this.answer).map((seg) => ({
                 text: seg.text,
                 isWord: seg.isWord,
                 hasPronunciation: !!seg.item,

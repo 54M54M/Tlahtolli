@@ -30,7 +30,7 @@
                 :class="counted ? [tier.text, lit ? 'streak-count-in' : ''] : 'text-gray-400'">{{ shown }}</p>
         </div>
         <p class="text-lg font-bold" :class="counted ? tier.text : 'text-gray-400'">
-            {{ shown === 1 ? 'día de racha' : 'días de racha' }}
+            {{ shown === 1 ? $t('StreakCelebration.diaDeRacha') : $t('StreakCelebration.diasDeRacha') }}
         </p>
         <p class="mt-2 text-gray-300 text-sm max-w-xs min-h-[2.5em]">{{ counted ? message : '' }}</p>
 
@@ -38,7 +38,7 @@
             <StreakWeek :s="counted ? after : before" :ignite="lit && counted" />
         </div>
         <p v-if="offline" class="mt-3 text-xs text-amber-200">
-            Sin conexión: tu racha se guarda cuando vuelva el internet.
+            {{ $t('StreakCelebration.sinConexionTuRachaSe') }}
         </p>
 
         <!-- Botón con frase al azar -->

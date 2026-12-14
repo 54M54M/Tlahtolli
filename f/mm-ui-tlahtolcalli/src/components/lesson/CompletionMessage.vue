@@ -26,12 +26,12 @@
 
         <!-- Mensaje de estadísticas (solo para QuickLevel) -->
         <p v-if="showStats" class="mb-4 text-gray-300">
-            Has completado {{ correctAnswersCount }} de {{ totalExercises }} ejercicios correctamente.
+            {{ $t('CompletionMessage.hasCompletado0De1', [correctAnswersCount, totalExercises]) }}
         </p>
 
         <!-- Terminada sin conexión: se envía al reconectar -->
         <div v-if="pendingSync" role="status" class="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/40 text-sm text-amber-200">
-          Parece que estas offline. Tranquilo, tu avance está guardado, nosotros nos encargamos del resto.
+          {{ $t('CompletionMessage.pareceQueEstasOfflineTranquilo') }}
         </div>
 
         <!-- Sección de desbloqueo -->
@@ -42,14 +42,14 @@
                 <p class="text-sm">¡Felicidades! Has desbloqueado la Unidad 1 del Nivel {{ nextLevelId }}</p-->
                 <div class="mt-2 flex items-center justify-center gap-2">
                     <span class="w-2 h-2 bg-green-400 rounded-full"></span>
-                    <span class="text-sm">Nivel {{ nextLevelNum || '' }}, unidad 1 disponible</span>
+                    <span class="text-sm">{{ $t('CompletionMessage.nivel0Unidad1Disponible', [nextLevelNum || '']) }}</span>
                 </div>
             </div>
 
             <!-- Mensaje de nivel insuficiente -->
             <div v-else-if="performance < 0.8" class="p-2 bg-yellow-900/20 rounded-lg">
-                <h3 class="font-semibold text-yellow-400 mb-2">Sigue practicando</h3>
-                <p class="text-sm">Necesitas al menos 80% de aciertos para desbloquear el siguiente nivel.</p>
+                <h3 class="font-semibold text-yellow-400 mb-2">{{ $t('CompletionMessage.siguePracticando') }}</h3>
+                <p class="text-sm">{{ $t('CompletionMessage.necesitasAlMenos80De') }}</p>
             </div>
         </div>
 
@@ -76,9 +76,10 @@ import { lastTomin } from '../../data/tianquiz/tianquiz.js';
 import { leaveTo } from '../../router/leave.js';
 import { lastStreak } from '../../data/learning/streak.js';
 import {pendingCount} from "../../offline/status.js";
+import { t as tr } from '../../i18n/index.js'
 
 export default {
-    name: "CompletionMessage",
+    name: 'CompletionMessage',
     components: {
         Card,
         TochImage,
@@ -185,9 +186,9 @@ export default {
 
         // Mensaje basado en porcentaje de aciertos
         performanceMessage() {
-            if (this.performance >= 0.95) return "¡Increíble!";
-            if (this.performance >= 0.70) return "¡Buen trabajo!";
-            return "¡Bien!";
+            if (this.performance >= 0.95) return tr('js.CompletionMessage.increible');
+            if (this.performance >= 0.70) return tr('js.CompletionMessage.buenTrabajo');
+            return tr('js.CompletionMessage.bien');
         },
 
         // Formatear tiempo (mm:ss)
@@ -200,7 +201,7 @@ export default {
         metrics() {
             return [
                 { key: 'exp', label: 'EXP totales', value: `${this.totalExp} EXP`, bg: 'bg-cempasuchil', color: 'text-cempasuchil' },
-                { key: 'pct', label: motivationOn.value ? this.performanceMessage : 'Precisión', value: `${Math.round(this.performance * 100)}%`, bg: 'bg-turquesa', color: 'text-turquesa' },
+                { key: 'pct', label: motivationOn.value ? this.performanceMessage : tr('js.CompletionMessage.precision'), value: `${Math.round(this.performance * 100)}%`, bg: 'bg-turquesa', color: 'text-turquesa' },
                 { key: 'time', label: motivationOn.value ? this.timeMessage : 'Tiempo', value: this.formattedTime, bg: 'bg-azul-maya', color: 'text-azul-maya' },
             ];
         },
@@ -209,9 +210,9 @@ export default {
         timeMessage() {
             const minutes = Math.floor(this.lessonTime / 60);
 
-            if (minutes < 3) return "¡Qué veloz!";
-            if (minutes < 6) return "¡Imparable!";
-            return "¡Buen ritmo!";
+            if (minutes < 3) return tr('js.CompletionMessage.queVeloz');
+            if (minutes < 6) return tr('js.CompletionMessage.imparable');
+            return tr('js.CompletionMessage.buenRitmo');
         }
     },
     methods: {

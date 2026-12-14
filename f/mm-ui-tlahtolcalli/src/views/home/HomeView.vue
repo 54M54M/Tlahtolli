@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col items-center text-white min-h-screen mt-[-46px] md:mt-[-20px] md:pt-1">
 
-    <Header variant="homeview" title="¿Qué vamos a aprender hoy?" class="mt-[-3%] md:mt-3"
+    <Header variant="homeview" :title="$t('HomeView.queVamosAAprenderHoy')" class="mt-[-3%] md:mt-3"
             @show-all="goToLanguageSelection" @energy-click="() => { }" @language-changed="handleLanguageUpdate" />
 
     <!-- Loading skeleton -->
@@ -11,14 +11,16 @@
 
     <!-- Error -->
     <div v-else-if="error" class="w-full mt-8 text-center text-error">
-      <p>No se pudo conectar con el servidor.</p>
+      <p>{{ $t('HomeView.noSePudoConectarCon') }}</p>
       <button @click="loadLevels" class="mt-3 px-4 py-2 bg-gray-700 rounded-lg text-sm">
-        Reintentar
+        {{ $t('HomeView.reintentar') }}
       </button>
     </div>
 
     <!-- Niveles -->
     <div v-else class="w-full mb-16 md:mb-4 pt-1 md:pt-[1%]">
+      <!-- App en inglés: los cursos todavía enseñan desde el español -->
+      <p v-if="$i18n.locale !== 'es'" class="mb-3 rounded-lg bg-gray-800 px-3 py-2 text-xs text-gray-300">{{ $t('lang.cursosEnEspanol') }}</p>
       <div class="space-y-4">
 
         <!-- Niveles desbloqueados -->
@@ -43,7 +45,7 @@
                        :style="{ width: `${(level.completedUnits / level.totalUnits) * 100}%` }"></div>
                 </div>
                 <p class="text-xs text-center mt-2">
-                  {{ level.completedUnits }}/{{ level.totalUnits }} unidades
+                  {{ $t('HomeView.n01Unidades', [level.completedUnits, level.totalUnits]) }}
                 </p>
               </div>
             </div>
@@ -79,7 +81,7 @@
                        :style="{ width: `${(level.completedUnits / level.totalUnits) * 100}%` }"></div>
                 </div>
                 <p class="text-xs text-center mt-2 text-ink-on-color/70">
-                  {{ level.completedUnits }}/{{ level.totalUnits }} unidades
+                  {{ $t('HomeView.n01Unidades', [level.completedUnits, level.totalUnits]) }}
                 </p>
               </div>
             </div>

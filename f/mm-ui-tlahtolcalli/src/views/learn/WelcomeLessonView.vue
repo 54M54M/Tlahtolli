@@ -23,16 +23,15 @@
         <!-- Presentación -->
         <div v-else-if="stage === 'intro'" class="flex-1 flex items-center justify-center px-4 py-6">
             <div class="max-w-md w-full text-center space-y-4">
-                <img :src="tochIntro" alt="Toch te da la bienvenida" class="mx-auto h-[26dvh] max-h-56 object-contain">
-                <p class="text-xs tracking-widest uppercase text-turquesa font-bold">Lección de bienvenida</p>
-                <h1 class="text-3xl font-bold font-display">Tus primeras palabras en {{ langName }}</h1>
+                <img :src="tochIntro" :alt="$t('WelcomeLessonView.tochTeDaLaBienvenida')" class="mx-auto h-[26dvh] max-h-56 object-contain">
+                <p class="text-xs tracking-widest uppercase text-turquesa font-bold">{{ $t('WelcomeLessonView.leccionDeBienvenida') }}</p>
+                <h1 class="text-3xl font-bold font-display">{{ $t('WelcomeLessonView.tusPrimerasPalabrasEn0', [langName]) }}</h1>
                 <p class="text-gray-400">
-                    {{ exercises.length }} preguntas rápidas para que conozcas cómo funcionan las lecciones.
-                    Esta no gasta energía y no cuenta para tu avance.
+                    {{ $t('WelcomeLessonView.n0PreguntasRapidasParaQue', [exercises.length]) }}
                 </p>
                 <button @click="stage = 'quiz'"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-4 rounded-lg text-lg font-semibold">
-                    Empezar
+                    {{ $t('WelcomeLessonView.empezar') }}
                 </button>
             </div>
         </div>
@@ -44,7 +43,7 @@
 
                 <div class="flex items-start gap-3 mb-8">
                     <ExerciseImage :characterName="current.character" :imageState="!checked || correct"
-                        :showAnswer="!!current.answer" :altText="`Personaje ${current.character}`" />
+                        :showAnswer="!!current.answer" :altText="$t('WelcomeLessonView.personaje0', [current.character])" />
                     <div v-if="current.answer" class="relative mt-6 md:mt-10 flex-1 min-w-0">
                         <!-- Pico (igual que en LessonView) -->
                         <div class="absolute top-1/2 -translate-y-1/2 -left-3 w-0 h-0
@@ -54,7 +53,7 @@
                         <div class="relative z-20 bg-surface-0 border border-line py-3 px-4 rounded-lg shadow-lg inline-block max-w-full break-words">
                             <p class="text-lg md:text-xl font-medium">
                                 <ProcessedText :text="bubble.text" :language="authStore.selectedLanguage"
-                                    :vocabulary="vocabulary" :exercise-type="current.type" />
+                                    :vocabulary="vocabulary" :exercise-type="current.type" :note="bubble.note" :answer="answerOf(current)" />
                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                             </p>
                         </div>
@@ -75,33 +74,33 @@
                 <div class="max-w-3xl mx-auto flex justify-end">
                     <button @click="check" :disabled="selected === null"
                         class="w-full md:w-56 bg-turquesa-deep hover:bg-turquesa-deeper disabled:bg-line disabled:text-stone-500 text-white py-4 md:py-3 rounded-lg text-lg font-medium">
-                        Verificar
+                        {{ $t('WelcomeLessonView.verificar') }}
                     </button>
                 </div>
             </div>
 
-            <FeedbackModal :show="checked" :title="correct ? '¡Muy bien!' : 'Casi'"
-                :message="current.explanation || (correct ? 'Respuesta correcta.' : `La respuesta era: ${current.options[current.correctAnswer]}`)"
+            <FeedbackModal :show="checked" :title="correct ? $t('WelcomeLessonView.muyBien') : $t('WelcomeLessonView.casi')"
+                :message="current.explanation || (correct ? $t('WelcomeLessonView.respuestaCorrecta') : $t('WelcomeLessonView.laRespuestaEra0', [current.options[current.correctAnswer]]))"
                 :is-correct="correct" :report-context="reportContext" @continue="next" />
         </div>
 
         <!-- Final -->
         <div v-else class="flex-1 flex items-center justify-center px-4 py-6">
             <div class="max-w-md w-full text-center space-y-4">
-                <img :src="tochEnd" alt="Toch celebra" class="mx-auto h-[26dvh] max-h-56 object-contain">
-                <h1 class="text-3xl font-bold font-display">¡Ya diste tus primeros pasos!</h1>
+                <img :src="tochEnd" :alt="$t('WelcomeLessonView.tochCelebra')" class="mx-auto h-[26dvh] max-h-56 object-contain">
+                <h1 class="text-3xl font-bold font-display">{{ $t('WelcomeLessonView.yaDisteTusPrimerosPasos') }}</h1>
                 <p v-if="exercises.length" class="text-gray-300 text-lg">
-                    Acertaste <strong class="text-turquesa">{{ score }} de {{ exercises.length }}</strong>.
+                    {{ $t('WelcomeLessonView.acertaste') }} <strong class="text-turquesa">{{ $t('WelcomeLessonView.n0De1', [score, exercises.length]) }}</strong>.
                 </p>
                 <p class="text-gray-400">
-                    Ahora sigue con la primera lección del curso. Ahí ganas experiencia y desbloqueas las siguientes unidades.
+                    {{ $t('WelcomeLessonView.ahoraSigueConLaPrimera') }}
                 </p>
                 <button @click="startCourse"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-4 rounded-lg text-lg font-semibold">
-                    Empezar el curso
+                    {{ $t('WelcomeLessonView.empezarElCurso') }}
                 </button>
                 <button @click="finish('/app')" class="w-full text-gray-400 hover:text-white py-2 font-semibold">
-                    Ir al inicio
+                    {{ $t('WelcomeLessonView.irAlInicio') }}
                 </button>
             </div>
         </div>
@@ -118,7 +117,9 @@ import ProcessedText from '../../components/lesson/ProcessedText.vue'
 import FeedbackModal from '../../components/lesson/FeedbackModal.vue'
 import { exerciseReport } from '../../data/app/report.js'
 import { splitNote } from '../../data/learning/lessonPlan.js'
+import { answerOf } from '../../data/learning/promptHints.js'
 import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/app/toch.js'
+import { t as tr } from '../../i18n/index.js'
 
 // Cada pregunta con un personaje al azar
 const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl', 'aquetzalli', 'yohualli']
@@ -139,7 +140,7 @@ const checked = ref(false)
 const correct = ref(false)
 const score = ref(0)
 
-const langName = computed(() => authStore.selectedLangObj?.langName || 'tu nuevo idioma')
+const langName = computed(() => authStore.selectedLangObj?.langName || tr('js.WelcomeLessonView.tuNuevoIdioma'))
 const current = computed(() => exercises.value[index.value] || {})
 const done = computed(() => stage.value === 'end' ? exercises.value.length : index.value + (checked.value ? 1 : 0))
 // Globo: la aclaración entre paréntesis va en letra chica debajo (splitNote)

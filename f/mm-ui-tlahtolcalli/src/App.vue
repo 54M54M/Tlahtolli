@@ -6,7 +6,7 @@
   <!-- Solo en el front de desarrollo: recuerda en qué sitio estás -->
   <div v-if="isDevSite" class="fixed bottom-2 left-2 z-[200] pointer-events-none select-none
               text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded bg-amber-500 text-black shadow">
-    Desarrollo
+    {{ $t('App.desarrollo') }}
   </div>
 </template>
 

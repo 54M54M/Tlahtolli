@@ -9,6 +9,7 @@
 // que no se guarda ninguna imagen ni se llama a ningún servidor.
 import { computed } from 'vue'
 import { blobatarUri } from 'blobatar/uri'
+import { t as tr } from '../../i18n/index.js'
 
 /** Semilla del avatar por defecto, mientras todavía no hay usuario (registro vacío). */
 const DEFAULT_SEED = 'tlahtolcalli'
@@ -34,5 +35,5 @@ const backdrop = computed(() =>
 
 const src = computed(() => blobatarUri(seed.value, { background: backdrop.value }))
 
-const alt = computed(() => (name.value ? `Avatar de ${name.value}` : 'Avatar'))
+const alt = computed(() => (name.value ? tr('js.UserAvatar.avatarDe0', [name.value]) : 'Avatar'))
 </script>

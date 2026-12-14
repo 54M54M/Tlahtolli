@@ -1,6 +1,6 @@
 <!-- <template>
     <div class="min-h-screen bg-surface-0 text-white">
-        <Header variant="simple" title="Mapa Dialectal" />
+        <Header variant="simple" :title="$t('MapView.mapaDialectal')" />
 
         <main class="container mx-auto px-4 py-6 md:py-10">
             <div class="max-w-md mx-auto"> -->

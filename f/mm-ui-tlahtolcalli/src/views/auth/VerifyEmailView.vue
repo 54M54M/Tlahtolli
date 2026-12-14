@@ -1,39 +1,39 @@
 <template>
     <div class="min-h-screen flex items-center justify-center px-4 bg-surface-0 text-white">
         <div class="w-full max-w-sm bg-surface-1 rounded-xl p-6 text-center space-y-4">
-            <p class="text-xs tracking-widest uppercase text-turquesa font-bold">Tlahtolcalli</p>
+            <p class="text-xs tracking-widest uppercase text-turquesa font-bold">{{ $t('VerifyEmailView.tlahtolcalli') }}</p>
 
             <template v-if="state === 'idle'">
-                <h1 class="text-xl font-bold">Confirma tu correo</h1>
-                <p class="text-sm text-gray-400">Presiona el botón para terminar.</p>
+                <h1 class="text-xl font-bold">{{ $t('VerifyEmailView.confirmaTuCorreo') }}</h1>
+                <p class="text-sm text-gray-400">{{ $t('VerifyEmailView.presionaElBotonParaTerminar') }}</p>
                 <button @click="confirm" :disabled="!token"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 rounded-lg transition-colors">
-                    Confirmar mi correo
+                    {{ $t('VerifyEmailView.confirmarMiCorreo') }}
                 </button>
-                <p v-if="!token" class="text-sm text-error">El enlace está incompleto. Ábrelo de nuevo desde el correo.</p>
+                <p v-if="!token" class="text-sm text-error">{{ $t('VerifyEmailView.elEnlaceEstaIncompletoAbrelo') }}</p>
             </template>
 
             <template v-else-if="state === 'loading'">
                 <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-white mx-auto"></div>
-                <p class="text-sm text-gray-400">Confirmando…</p>
+                <p class="text-sm text-gray-400">{{ $t('VerifyEmailView.confirmando') }}</p>
             </template>
 
             <template v-else-if="state === 'ok'">
-                <h1 class="text-xl font-bold">¡Correo confirmado!</h1>
+                <h1 class="text-xl font-bold">{{ $t('VerifyEmailView.correoConfirmado') }}</h1>
                 <p class="text-sm text-gray-400 break-all">{{ email }}</p>
                 <router-link :to="authStore.user ? '/app' : '/login'"
                     class="block w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white font-bold py-3 rounded-lg transition-colors">
-                    {{ authStore.user ? 'Ir a la app' : 'Iniciar sesión' }}
+                    {{ authStore.user ? $t('VerifyEmailView.irALaApp') : $t('VerifyEmailView.iniciarSesion') }}
                 </router-link>
             </template>
 
             <template v-else>
-                <h1 class="text-xl font-bold">No se pudo confirmar</h1>
+                <h1 class="text-xl font-bold">{{ $t('VerifyEmailView.noSePudoConfirmar') }}</h1>
                 <p class="text-sm text-error">{{ error }}</p>
-                <p class="text-xs text-gray-400">Puedes pedir un enlace nuevo desde “Editar perfil”.</p>
+                <p class="text-xs text-gray-400">{{ $t('VerifyEmailView.puedesPedirUnEnlaceNuevo') }}</p>
                 <router-link :to="authStore.user ? '/app/perfil/editar' : '/login'"
                     class="block w-full border border-gray-600 hover:border-turquesa text-white font-bold py-3 rounded-lg transition-colors">
-                    {{ authStore.user ? 'Ir a editar perfil' : 'Iniciar sesión' }}
+                    {{ authStore.user ? $t('VerifyEmailView.irAEditarPerfil') : $t('VerifyEmailView.iniciarSesion') }}
                 </router-link>
             </template>
         </div>

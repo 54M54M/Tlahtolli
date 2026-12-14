@@ -24,12 +24,12 @@
                         </span>
                         <span v-if="tip.chosen.meaning" class="text-gray-400"> = {{ tip.chosen.meaning }}</span>
                     </p>
-                    <p class="text-[11px] md:text-xs text-error/80 mt-0.5">La que elegiste</p>
+                    <p class="text-[11px] md:text-xs text-error/80 mt-0.5">{{ $t('TipStep.laQueElegiste') }}</p>
                 </div>
             </div>
         </div>
 
-        <p class="mt-4 mb-1 text-gray-400 text-xs uppercase tracking-wider font-semibold">Completa</p>
+        <p class="mt-4 mb-1 text-gray-400 text-xs uppercase tracking-wider font-semibold">{{ $t('TipStep.completa') }}</p>
         <p class="text-lg md:text-xl font-semibold mb-3 break-words">
             <span v-if="tip.prompt" class="border-b-2 border-dotted border-white/40">{{ tip.prompt }}</span>
             <span v-if="tip.prompt"> → </span>
@@ -48,12 +48,12 @@
         <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto md:static md:p-0 md:mt-5" :class="{ hidden: answered }">
             <button type="button" :disabled="selected === null" @click="check"
                 class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                Verificar
+                {{ $t('TipStep.verificar') }}
             </button>
         </div>
 
-        <FeedbackModal :show="answered" :title="ok ? '¡Eso es!' : 'Era la otra'"
-            :message="ok ? 'Ahora vuelve a intentar el ejercicio.' : `La correcta es «${tip.correct.text}». Ahora vuelve a intentar el ejercicio.`"
+        <FeedbackModal :show="answered" :title="ok ? $t('TipStep.esoEs') : $t('TipStep.eraLaOtra')"
+            :message="ok ? $t('TipStep.ahoraVuelveAIntentarEl') : $t('TipStep.laCorrectaEs0Ahora', [tip.correct.text])"
             :is-correct="ok" @continue="$emit('done', ok)" />
     </div>
 </template>

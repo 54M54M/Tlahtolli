@@ -386,7 +386,7 @@ select id, 'U k''aaba''', 'su nombre (de él o ella)', 'u k''aa-ba''', null, 'u 
 
 -- nivel 1 · unidad 4: agradecer y responder
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Dios bo''otik', 'gracias', 'dios bo''-o-tik', null, 'Dios = Dios; bo''otik = lo pague' from ct_languages where code = 'yua';
+select id, 'Dios bo''otik', 'gracias (forma común)', 'dios bo''-o-tik', null, 'Dios = Dios; bo''otik = lo pague' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Jach Dios bo''otik', 'muchas gracias', 'jach dios bo''-o-tik', null, 'jach = muy; Dios = Dios; bo''otik = lo pague' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -496,7 +496,7 @@ select id, 'Sak nikte''', 'flor blanca', 'sak nik-te''', null, 'sak = blanco; ni
 
 -- nivel 2 · unidad 6: contar del uno al cinco
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Jun', 'uno', 'jun', null, 'jun = uno' from ct_languages where code = 'yua';
+select id, 'Jun', 'uno (al contar)', 'jun', null, 'jun = uno' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ka''a', 'dos', 'ka''-a', null, 'ka''a = dos' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -562,7 +562,7 @@ select id, 'Ja''', 'agua', 'ja''', null, 'ja'' = agua' from ct_languages where c
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ts''ono''ot', 'cenote', 'ts''o-no''-ot', null, 'ts''ono''ot = cenote' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Bej', 'camino', 'bej', null, 'bej = camino' from ct_languages where code = 'yua';
+select id, 'Bej', 'camino (sendero)', 'bej', null, 'bej = camino' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Nojoch bej', 'carretera (lit. camino grande)', 'no-joch bej', null, 'nojoch = grande; bej = camino' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -726,7 +726,7 @@ select id, 'Taal', 'venir', 'taal', null, 'taal = venir' from ct_languages where
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Kin ajal', 'me despierto', 'kin a-jal', null, 'k- = de costumbre; in = yo; ajal = despertar' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Kin xíimbal', 'camino', 'kin xíim-bal', null, 'k- = de costumbre; in = yo; xíimbal = caminar' from ct_languages where code = 'yua';
+select id, 'Kin xíimbal', 'camino (yo camino)', 'kin xíim-bal', null, 'k- = de costumbre; in = yo; xíimbal = caminar' from ct_languages where code = 'yua';
 
 -- nivel 5 · unidad 5: trabajos de la casa
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -836,7 +836,7 @@ select id, 'Tu''ux ka taal?', '¿de dónde vienes?', 'tu''-ux ka taal', null, 't
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Kin kanik maaya', 'aprendo maya', 'kin ka-nik maa-ya', null, 'k- = de costumbre; in = yo; kanik = aprender; maaya = maya' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Yuum bo''otik', 'gracias (lit. que el señor lo pague)', 'yuum bo''-o-tik', null, 'yuum = señor; bo''otik = lo pague' from ct_languages where code = 'yua';
+select id, 'Yuum bo''otik', 'gracias (forma tradicional) (lit. que el señor lo pague)', 'yuum bo''-o-tik', null, 'yuum = señor; bo''otik = lo pague' from ct_languages where code = 'yua';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ki''imak in wóol in wilikech', 'me da gusto verte', 'ki''-i-mak in wóol in wi-li-kech', null, 'ki''imak = alegre; in wóol = mi corazón; in = yo; w- = enlace; il = ver; -ik = (transitivo); -ech = a ti' from ct_languages where code = 'yua';
 
@@ -1380,7 +1380,7 @@ where la.code = 'yua' and l.level_num = 1 and u.unit_num = 3;
 -- nivel 1 · unidad 4: agradecer y responder
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Gracias',
+       'Gracias (forma común)',
        '["Dios bo''otik"]',
        '["Teech", "Leti''", "In k''aaba''e''", "Dios bo''otik"]',
        'xochitl',
@@ -1932,7 +1932,7 @@ where la.code = 'yua' and l.level_num = 2 and u.unit_num = 5;
 -- nivel 2 · unidad 6: contar del uno al cinco
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Uno',
+       'Uno (al contar)',
        '["Jun"]',
        '["Taata", "Táan in bin", "Jun", "A taata"]',
        'tonatiuh',
@@ -2241,7 +2241,7 @@ where la.code = 'yua' and l.level_num = 3 and u.unit_num = 4;
 
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Camino',
+       'Camino (sendero)',
        '["Bej"]',
        '["Nojoch", "Bej", "Óox", "Wak túul máak"]',
        'neza',
@@ -3098,7 +3098,7 @@ select u.id, 'fill-blank', 'Completa la frase:',
        'yohualli',
        'xíimbal = caminar',
        20, 'medium',
-       'Camino'
+       'Yo camino'
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
 where la.code = 'yua' and l.level_num = 5 and u.unit_num = 4;
 
@@ -3621,7 +3621,7 @@ where la.code = 'yua' and l.level_num = 6 and u.unit_num = 6;
 
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Gracias',
+       'Gracias (forma tradicional)',
        '["Yuum bo''otik"]',
        '["Pool", "Luuch", "Yuum bo''otik", "Kaax"]',
        'tonatiuh',

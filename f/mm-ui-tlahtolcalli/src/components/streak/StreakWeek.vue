@@ -1,7 +1,7 @@
 <template>
     <!-- Semana de la racha (domingo a sábado). Con fuego y número los días de la racha actual;
          fuego gris los días estudiados de una racha que ya se apagó y hoy si aún no se estudia. -->
-    <ol class="grid grid-cols-7 gap-1.5" aria-label="Racha de esta semana">
+    <ol class="grid grid-cols-7 gap-1.5" :aria-label="$t('StreakWeek.rachaDeEstaSemana')">
         <li v-for="d in days" :key="d.iso" class="flex flex-col items-center gap-1"
             :aria-label="`${d.name}: ${ariaState(d)}`">
             <span class="text-[11px] font-bold"
@@ -30,6 +30,7 @@ import { computed } from 'vue'
 import StreakFlame from './StreakFlame.vue'
 import ChimalliIcon from '../tianquiz/ChimalliIcon.vue'
 import { streakWeek, streakTier, studyDays, frozenDays } from '../../data/learning/streak.js'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
     /** { streak, today, lastStudyDate } (streakSnapshot) */
@@ -51,12 +52,12 @@ function cellClass(d) {
 }
 
 function ariaState(d) {
-    if (d.state === 'done') return `día ${d.n} de racha`
-    if (d.state === 'frozen') return 'lo cuidó un chimalli'
-    if (d.state === 'pending') return 'hoy, falta estudiar'
+    if (d.state === 'done') return tr('js.StreakWeek.dia0DeRacha', [d.n])
+    if (d.state === 'frozen') return tr('js.StreakWeek.loCuidoUnChimalli')
+    if (d.state === 'pending') return tr('js.StreakWeek.hoyFaltaEstudiar')
     if (d.state === 'off') return 'estudiaste, racha apagada'
-    if (d.state === 'missed') return 'sin estudiar'
-    return 'próximo'
+    if (d.state === 'missed') return tr('js.StreakWeek.sinEstudiar')
+    return tr('js.StreakWeek.proximo')
 }
 </script>
 

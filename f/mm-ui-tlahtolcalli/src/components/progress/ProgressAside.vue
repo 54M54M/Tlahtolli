@@ -24,7 +24,7 @@
           <div class="flex items-center gap-2">
             <div class="w-3 h-3 rounded-full" :style="{ backgroundColor: selectedLanguageData.color }">
             </div>
-            <span class="text-sm font-semibold">Idioma activo</span>
+            <span class="text-sm font-semibold">{{ $t('ProgressAside.idiomaActivo') }}</span>
           </div>
         </div>
         <div class="flex items-center gap-3 p-2 rounded"
@@ -65,6 +65,7 @@ import { getStatsByLanguage } from '../../data/learning/stats.js'
 import LearningStats from './LearningStats.vue'
 import DialectProgress from './DialectProgress.vue'
 import StreakCard from '../streak/StreakCard.vue'
+import { t as tr } from '../../i18n/index.js'
 
 export default {
   name: 'ProgressAside',
@@ -78,7 +79,7 @@ export default {
 
     const selectedLanguageData = computed(() => {
       if (!authStore.selectedLanguage) {
-        return { color: languageColor(null), colorSoft: languageColor(null, 0.125), name: 'Selecciona un idioma', nativeName: '', flag: '🌐' }
+        return { color: languageColor(null), colorSoft: languageColor(null, 0.125), name: tr('js.ProgressAside.seleccionaUnIdioma'), nativeName: '', flag: '🌐' }
       }
 
       // Idioma desde la BD (guardado en el store al elegirlo)

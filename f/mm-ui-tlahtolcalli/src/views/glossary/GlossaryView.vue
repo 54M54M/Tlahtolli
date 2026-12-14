@@ -37,6 +37,7 @@ import Tab from '../../components/ui/Tab.vue';
 import { Volume2 } from 'lucide-vue-next';
 
 import WritingContent from './SyllabaryContent.vue';
+import { t as tr } from '../../i18n/index.js'
 
 const authStore = useAuthStore();
 
@@ -83,7 +84,7 @@ const WRITING_TYPE_LABELS = {
 };
 const writingSystemInfo = computed(() => {
   const type = authStore.currentLanguage?.writingSystem ?? null;   // ct_languages.writing_system
-  return { name: WRITING_TYPE_LABELS[type] || 'Sistema de escritura', type };
+  return { name: WRITING_TYPE_LABELS[type] || tr('js.GlossaryView.sistemaDeEscritura'), type };
 });
 
 const currentTabTitle = computed(() => {
@@ -113,7 +114,7 @@ const speak = (text, language) => {
 
     speechSynthesis.speak(utterance);
   } else {
-    alert('Tu navegador no soporta la funcionalidad de texto a voz');
+    alert(tr('js.GlossaryView.tuNavegadorNoSoportaLa'));
   }
 };
 

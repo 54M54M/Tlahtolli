@@ -1,11 +1,15 @@
 <template>
-    <DocPage title="Novedades">
+    <DocPage :title="$t('ChangelogView.novedades')">
         <template #intro>
-            <p>Lo que cambia en Tlahtolcalli, versión por versión. ¿Encontraste un error o tienes una idea?
-                Escríbenos a <a class="lnk" :href="`mailto:${MAIL}?subject=%5BProponer%5D%20Sugerencia`">{{ MAIL }}</a>.</p>
-            <p>También publicamos los avances en X:
-                <a class="lnk" href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me">@tlahtolcalli</a>.</p>
+            <p>{{ $t('ChangelogView.loQueCambiaEnTlahtolcalli') }} <a class="lnk" :href="`mailto:${MAIL}?subject=%5BProponer%5D%20Sugerencia`">{{ MAIL }}</a>.</p>
+            <p>{{ $t('ChangelogView.tambienPublicamosLosAvancesEn') }}
+                <a class="lnk" href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me">{{ $t('ChangelogView.tlahtolcalli') }}</a>.</p>
         </template>
+
+        <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
+        <SupportCard class="mt-8 max-w-md" />
+
+        <p v-if="$i18n.locale !== 'es'" class="mt-6 rounded-lg bg-gray-800 px-3 py-2 text-sm text-gray-300">{{ $t('lang.notasEspanol') }}</p>
 
         <ol class="mt-10 relative border-l border-line ml-2">
             <li v-for="(r, i) in CHANGELOG" :key="r.date + r.title" class="pl-6 pb-10 last:pb-0 relative">
@@ -32,11 +36,12 @@
 import DocPage from '../../components/public/DocPage.vue'
 import SupportCard from '../../components/app/SupportCard.vue'
 import { CHANGELOG, formatChangelogDate } from '../../data/app/changelog'
+import { t as tr } from '../../i18n/index.js'
 
 const MAIL = 'contacto.tlahtolcalli@gmail.com'
 const TYPES = {
-    nuevo: { label: 'Nuevo', cls: 'bg-turquesa/15 text-turquesa' },
-    mejora: { label: 'Mejora', cls: 'bg-azul-maya/15 text-azul-maya' },
-    correccion: { label: 'Corrección', cls: 'bg-cempasuchil/15 text-cempasuchil' },
+    nuevo: { label: tr('js.ChangelogView.nuevo'), cls: 'bg-turquesa/15 text-turquesa' },
+    mejora: { label: tr('js.ChangelogView.mejora'), cls: 'bg-azul-maya/15 text-azul-maya' },
+    correccion: { label: tr('js.ChangelogView.correccion'), cls: 'bg-cempasuchil/15 text-cempasuchil' },
 }
 </script>

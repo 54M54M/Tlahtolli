@@ -9,8 +9,8 @@
                     class="sheet-panel w-full md:max-w-md bg-gradient-to-br from-surface-0 to-surface-2 rounded-t-2xl md:rounded-2xl px-5 pt-3 pb-6 border-2 border-surface-0 shadow-2xl text-white">
                     <div class="mx-auto w-10 h-1 rounded-full bg-gray-600 mb-4 md:hidden"></div>
                     <div class="flex items-center justify-between mb-3">
-                        <h2 id="energy-sheet-title" class="text-xl font-bold">Energía</h2>
-                        <button type="button" class="tl-flat text-gray-400 hover:text-white text-2xl leading-none bg-transparent" aria-label="Cerrar" @click="close">×</button>
+                        <h2 id="energy-sheet-title" class="text-xl font-bold">{{ $t('EnergySheet.energia') }}</h2>
+                        <button type="button" class="tl-flat text-gray-400 hover:text-white text-2xl leading-none bg-transparent" :aria-label="$t('EnergySheet.cerrar')" @click="close">×</button>
                     </div>
 
                     <div class="rounded-xl border border-white/10 bg-gray-900/40 p-4 mb-4">
@@ -23,8 +23,8 @@
                                     {{ current }} <span class="text-base text-gray-400 font-semibold">/ {{ max }}</span>
                                 </p>
                                 <p class="text-xs text-gray-300 mt-1">
-                                    <template v-if="full">¡Tienes toda tu energía!</template>
-                                    <template v-else>Siguiente punto en <b class="text-white">{{ nextIn }}</b> · llena en {{ fullIn }}</template>
+                                    <template v-if="full">{{ $t('EnergySheet.tienesTodaTuEnergia') }}</template>
+                                    <template v-else>{{ $t('EnergySheet.siguientePuntoEn') }} <b class="text-white">{{ nextIn }}</b> {{ $t('EnergySheet.llenaEn0', [fullIn]) }}</template>
                                 </p>
                             </div>
                         </div>
@@ -33,13 +33,13 @@
                         </div>
                     </div>
 
-                    <h3 class="text-sm text-gray-400 mb-2 px-1">Recuperar energía</h3>
+                    <h3 class="text-sm text-gray-400 mb-2 px-1">{{ $t('EnergySheet.recuperarEnergia') }}</h3>
                     <div class="space-y-3">
                         <button type="button" :disabled="full || !repasoLeft" data-tl-sound="card" @click="goReview"
                             class="w-full flex items-center gap-3 text-left bg-turquesa-deep hover:bg-turquesa-deeper text-white py-3 px-4 rounded-lg disabled:opacity-50">
                             <span class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-extrabold text-sm">+{{ shop?.repasoEnergy ?? 2 }}</span>
                             <span class="flex-1">
-                                <span class="block font-semibold">Repaso rápido</span>
+                                <span class="block font-semibold">{{ $t('EnergySheet.repasoRapido') }}</span>
                                 <span class="block text-xs text-turquesa-200">{{ repasoHint }}</span>
                             </span>
                             <span aria-hidden="true">›</span>
@@ -54,8 +54,8 @@
                         </div>
                         <p v-if="msg" class="text-xs text-center" :class="err ? 'text-error' : 'text-turquesa'" role="status">{{ msg }}</p>
                         <div class="flex items-center justify-between text-xs px-1">
-                            <span class="text-gray-400">En tu costal: <span class="text-barro font-semibold">{{ shop ? shop.tomin : '…' }} {{ TOMIN }}</span></span>
-                            <router-link to="/app/tianquiz" class="text-turquesa font-semibold" @click="close">Ir al Tianquiz ›</router-link>
+                            <span class="text-gray-400">{{ $t('EnergySheet.enTuCostal') }} <span class="text-barro font-semibold">{{ shop ? shop.tomin : '…' }} {{ TOMIN }}</span></span>
+                            <router-link to="/app/tianquiz" class="text-turquesa font-semibold" @click="close">{{ $t('EnergySheet.irAlTianquiz') }}</router-link>
                         </div>
                     </div>
                 </div>
@@ -74,6 +74,7 @@ import { useAuthStore } from '../../stores/auth.js'
 import { tianquiz, loadTianquiz, buy, TOMIN } from '../../data/tianquiz/tianquiz.js'
 import { energyTiming } from '../../data/tianquiz/energyTiming.js'
 import { feedback } from '../../data/app/feedback.js'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({ open: { type: Boolean, default: false } })
 const emit = defineEmits(['update:open'])
@@ -95,9 +96,9 @@ const nextIn = computed(() => timing.value.nextIn)
 const fullIn = computed(() => timing.value.fullIn)
 const repasoLeft = computed(() => shop.value?.repasoLeft ?? 0)
 const repasoHint = computed(() => {
-    if (full.value) return 'Tu energía está llena'
-    if (shop.value && !repasoLeft.value) return 'Ya hiciste los de hoy. Vuelve mañana'
-    return 'Unos ejercicios de lo que ya viste · gratis'
+    if (full.value) return tr('js.EnergySheet.tuEnergiaEstaLlena')
+    if (shop.value && !repasoLeft.value) return tr('js.EnergySheet.yaHicisteLosDeHoy')
+    return tr('js.EnergySheet.unosEjerciciosDeLoQue')
 })
 const buyOptions = computed(() => [
     { item: 'energia1', amount: 1, price: shop.value?.prices?.energia1 },
@@ -113,7 +114,7 @@ watch(() => props.open, (o) => {
         // Energía al día (con los segundos para el siguiente punto) y el saldo de tomīn
         const userId = useAuthStore().user?.id
         if (userId) energy.initializeEnergy(userId)
-        loadTianquiz(true).catch(() => { msg.value = 'Sin conexión: no se pudo cargar el Tianquiz.'; err.value = true })
+        loadTianquiz(true).catch(() => { msg.value = tr('js.EnergySheet.sinConexionNoSePudo'); err.value = true })
     } else if (tick) {
         clearInterval(tick); tick = null
     }
@@ -134,10 +135,10 @@ async function purchase(item) {
         await buy(item)
         feedback('claim')
         err.value = false
-        msg.value = '¡Listo! Tu energía subió.'
+        msg.value = tr('js.EnergySheet.listoTuEnergiaSubio')
     } catch (e) {
         err.value = true
-        msg.value = e?.offline ? 'Sin conexión. Intenta de nuevo con internet.' : (e?.message || 'No se pudo comprar.')
+        msg.value = e?.offline ? tr('js.EnergySheet.sinConexionIntentaDeNuevo') : (e?.message || tr('js.EnergySheet.noSePudoComprar'))
     } finally {
         busy.value = false
     }

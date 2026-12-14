@@ -22,7 +22,7 @@
                                 d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                         </svg>
                     </div>
-                    <span>Inicio</span>
+                    <span>{{ $t('DesktopAside.inicio') }}</span>
                 </router-link>
 
                 <router-link to="/app/glosario" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
@@ -33,7 +33,7 @@
                                 d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                         </svg>
                     </div>
-                    <span>Glosario</span> <!-- actulalizar demas rutas que contengan la palabra diccionario -->
+                    <span>{{ $t('DesktopAside.glosario') }}</span> <!-- actulalizar demas rutas que contengan la palabra diccionario -->
                 </router-link>
 
                 <!-- <router-link to="/app/mapa" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
@@ -53,7 +53,7 @@
                         <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
                         <NovedadesIcon />
                     </div>
-                    <span>Novedades</span>
+                    <span>{{ $t('DesktopAside.novedades') }}</span>
                 </router-link>
 
                 <router-link to="/app/perfil" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
@@ -64,7 +64,7 @@
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                     </div>
-                    <span>Perfil</span>
+                    <span>{{ $t('DesktopAside.perfil') }}</span>
                 </router-link>
             </div>
 
@@ -78,7 +78,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                     </svg>
-                    <span>Cerrar sesión</span>
+                    <span>{{ $t('DesktopAside.cerrarSesion') }}</span>
                 </button>
             </div>
         </div>

@@ -18,6 +18,7 @@ export default defineConfig({
     test: {
         environment: 'jsdom',
         include: ['tests/unit/**/*.spec.js'],
+        setupFiles: ['tests/setup.js'],
         restoreMocks: true,
         coverage: {
             provider: 'v8',

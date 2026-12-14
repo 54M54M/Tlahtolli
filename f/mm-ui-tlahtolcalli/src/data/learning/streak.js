@@ -1,14 +1,15 @@
 // src/data/learning/streak.js
 import { ref } from 'vue'
+import { t as tr } from '../../i18n/index.js'
 // Nivel de la racha según los días seguidos: cambia el color del fuego (StreakFlame.vue) y del número.
 //   0 → gris · 1–49 → fuego normal · 50–199 → rojo · 200–499 → morado · 500+ → azul
 
 export const STREAK_TIERS = [
-    { min: 500, id: 'azul',    name: 'Fuego azul',    outer: '#2563EB', inner: '#67E8F9', text: 'text-sky-300',    glow: true },
-    { min: 200, id: 'morado',  name: 'Fuego morado',  outer: '#7C3AED', inner: '#E879F9', text: 'text-violet-300' , glow: true },
-    { min: 50,  id: 'rojo',    name: 'Fuego rojo',    outer: '#DC2626', inner: '#FB923C', text: 'text-red-400',     glow: false },
-    { min: 1,   id: 'normal',  name: 'Fuego',         outer: '#F97316', inner: '#FCD34D', text: 'text-amber-300',   glow: false },
-    { min: 0,   id: 'apagado', name: 'Sin racha',     outer: '#6B7280', inner: '#9CA3AF', text: 'text-gray-400',    glow: false },
+    { min: 500, id: 'azul',    name: tr('js.streak.fuegoAzul'),    outer: '#2563EB', inner: '#67E8F9', text: 'text-sky-300',    glow: true },
+    { min: 200, id: 'morado',  name: tr('js.streak.fuegoMorado'),  outer: '#7C3AED', inner: '#E879F9', text: 'text-violet-300' , glow: true },
+    { min: 50,  id: 'rojo',    name: tr('js.streak.fuegoRojo'),    outer: '#DC2626', inner: '#FB923C', text: 'text-red-400',     glow: false },
+    { min: 1,   id: 'normal',  name: tr('js.streak.fuego'),         outer: '#F97316', inner: '#FCD34D', text: 'text-amber-300',   glow: false },
+    { min: 0,   id: 'apagado', name: tr('js.streak.sinRacha'),     outer: '#6B7280', inner: '#9CA3AF', text: 'text-gray-400',    glow: false },
 ]
 
 export function streakTier(days) {
@@ -19,8 +20,8 @@ export function streakTier(days) {
 // ─────────────────────────────────────────────
 // Semana de la racha (Estadísticas y final de lección)
 // ─────────────────────────────────────────────
-export const WEEK_LABELS = ['D', 'L', 'M', 'M', 'J', 'V', 'S']
-export const WEEK_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+export const WEEK_LABELS = tr('js.streak.semanaLetras').split(',')
+export const WEEK_NAMES = tr('js.streak.semanaNombres').split(',')
 
 /** Metas de racha: el "reto" es la siguiente que falta. */
 export const STREAK_GOALS = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000]
@@ -143,18 +144,18 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
 /** Texto del botón al final de la lección, al azar. */
 export function streakButtonText({ lit, after }) {
-    if (lit && after.streak === 1) return pick(['¡Aquí empieza mi racha!', '¡Mañana vuelvo!', '¡Puedo hacerlo!', '¡Vamos con todo!'])
-    if (lit) return pick(['¡Puedo hacerlo!', '¡Que no se apague!', '¡Voy por más!', '¡Mañana vuelvo!', '¡A seguir ardiendo!', '¡Nadie me para!'])
-    return pick(['¡Sigo encendido!', '¡Una más y listo!', '¡Vamos bien!', '¡Puedo hacerlo!'])
+    if (lit && after.streak === 1) return pick([tr('js.streak.aquiEmpiezaMiRacha'), tr('js.streak.mananaVuelvo'), tr('js.streak.puedoHacerlo'), tr('js.streak.vamosConTodo')])
+    if (lit) return pick([tr('js.streak.puedoHacerlo'), tr('js.streak.queNoSeApague'), tr('js.streak.voyPorMas'), tr('js.streak.mananaVuelvo'), tr('js.streak.aSeguirArdiendo'), tr('js.streak.nadieMePara')])
+    return pick([tr('js.streak.sigoEncendido'), tr('js.streak.unaMasYListo'), tr('js.streak.vamosBien'), tr('js.streak.puedoHacerlo')])
 }
 
 /** Frase bajo el número. */
 export function streakMessage({ lit, before, after }) {
     const n = after.streak
     const newTier = streakTier(n).id !== streakTier(before.streak).id && n > 1
-    if (lit && newTier) return `¡Tu racha subió de nivel: ${streakTier(n).name.toLowerCase()}!`
-    if (lit && STREAK_GOALS.includes(n)) return `¡Llegaste a ${n} días seguidos!`
-    if (lit && n === 1) return '¡Encendiste tu racha! Vuelve mañana para mantenerla.'
-    if (lit) return '¡Tu racha sigue viva! Vuelve mañana para que crezca.'
-    return 'Ya cumpliste hoy. ¡Sigue así!'
+    if (lit && newTier) return tr('js.streak.tuRachaSubioDeNivel', [streakTier(n).name.toLowerCase()])
+    if (lit && STREAK_GOALS.includes(n)) return tr('js.streak.llegasteA0DiasSeguidos', [n])
+    if (lit && n === 1) return tr('js.streak.encendisteTuRachaVuelveManana')
+    if (lit) return tr('js.streak.tuRachaSigueVivaVuelve')
+    return tr('js.streak.yaCumplisteHoySigueAsi')
 }

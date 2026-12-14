@@ -179,12 +179,14 @@ create table if not exists ta_users (
     notify_reminder      boolean       not null default true, -- avisos: recordatorio diario
     notify_follows       boolean       not null default true, -- avisos: alguien te sigue o te pide seguirte
     remind_hour          smallint,                            -- hora del recordatorio (7 a 21); null = automático (9, 15 y 20 h)
+    ui_lang              varchar(2)    not null default 'es', -- idioma de la app: es | en (correos y avisos)
     constraint pk_users             primary key (id),
     constraint uq_users_username    unique (username),
     constraint uq_users_email       unique (email),
     constraint uq_users_google_sub  unique (google_sub),
     constraint chk_users_role       check (role in ('user', 'tester', 'admin')),
     constraint chk_users_remind     check (remind_hour between 7 and 21),
+    constraint chk_users_ui_lang    check (ui_lang in ('es', 'en')),
     constraint fk_users_lang        foreign key (current_lang) references ct_languages (id)
 );
 
@@ -328,6 +330,7 @@ create table if not exists ta_push_subs (
     time_zone    varchar(64)   not null default 'America/Mexico_City',
     last_sent    date,                                            -- día local del último recordatorio
     last_sent_at timestamptz,                                     -- momento del último (hay hasta 3 al día)
+    lang         varchar(2)    not null default 'es',             -- idioma de los avisos (el de la app de la cuenta)
     created_at   timestamptz   not null default now(),
     constraint pk_push_subs           primary key (id),
     constraint uq_push_subs_endpoint  unique (endpoint),
@@ -568,6 +571,12 @@ alter table ta_users add constraint chk_users_remind check (remind_hour between 
 alter table ta_tomin_moves add column if not exists note varchar(200);
 alter table ta_streak_freezes add column if not exists seen boolean not null default true;
 alter table ta_streak_freezes alter column seen set default false;
+
+-- idioma de la app (es | en): cuenta y avisos de cada dispositivo (bases donde ya existían las tablas)
+alter table ta_users add column if not exists ui_lang varchar(2) not null default 'es';
+alter table ta_users drop constraint if exists chk_users_ui_lang;
+alter table ta_users add constraint chk_users_ui_lang check (ui_lang in ('es', 'en'));
+alter table ta_push_subs add column if not exists lang varchar(2) not null default 'es';
 
 -- ─────────────────────────────────────────────
 --  ajustes para bases que ya existían (re-ejecutables)

@@ -71,6 +71,7 @@ public class UserController {
             user.setFullName(dto.fullName());
             user.setEmail(dto.email());
             user.setPasswordHash(dto.password());
+            user.setUiLang(dto.uiLang());
             if (dto.currentLang() != null) {
                 courses.requireLanguage(Math.toIntExact(dto.currentLang()));
                 user.setCurrentLang(Math.toIntExact(dto.currentLang()));

@@ -50,6 +50,11 @@ public class PushSubscription {
 	@Column(name = "LAST_SENT")
 	private LocalDate lastSent;
 
+	/** Idioma de los avisos en este dispositivo (el de la cuenta al suscribirse o al cambiarlo): es | en. */
+	@Column(name = "LANG", nullable = false, length = 2)
+	@lombok.Builder.Default
+	private String lang = "es";
+
 	/** Momento del último recordatorio (hay varios al día). */
 	@Column(name = "LAST_SENT_AT")
 	private Instant lastSentAt;

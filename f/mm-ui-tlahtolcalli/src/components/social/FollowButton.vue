@@ -7,9 +7,9 @@
         <component :is="icon" :class="compact ? 'w-4 h-4' : 'w-5 h-5'" aria-hidden="true" />
         <span>{{ label }}</span>
     </button>
-    <ConfirmDialog :open="asking" :title="`¿Dejar de seguir a @${username}?`"
-        :message="isPublic ? 'Dejarás de ver su progreso en tu lista de Siguiendo.' : 'Su perfil es privado: para volver a seguirlo tendrá que aceptar tu solicitud.'"
-        confirm-text="Dejar de seguir" danger @confirm="asking = false; run()" @cancel="asking = false" />
+    <ConfirmDialog :open="asking" :title="$t('FollowButton.dejarDeSeguirA0', [username])"
+        :message="isPublic ? $t('FollowButton.dejarasDeVerSuProgreso') : $t('FollowButton.suPerfilEsPrivadoPara')"
+        :confirm-text="$t('FollowButton.dejarDeSeguir')" danger @confirm="asking = false; run()" @cancel="asking = false" />
 </template>
 
 <script setup>
@@ -17,6 +17,7 @@ import { computed, ref } from 'vue'
 import { UserPlus, UserCheck, Clock } from 'lucide-vue-next'
 import { profilesApi } from '../../api/apiClient.js'
 import ConfirmDialog from '../ui/ConfirmDialog.vue'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
     username: { type: String, required: true },
@@ -35,13 +36,13 @@ const label = computed(() => {
     if (props.relation === 'accepted') return 'Siguiendo'
     if (props.relation === 'pending') return 'Solicitado'
     if (!props.isPublic) return 'Solicitar'
-    return props.followsMe ? 'Seguir también' : 'Seguir'
+    return props.followsMe ? tr('js.FollowButton.seguirTambien') : 'Seguir'
 })
 const icon = computed(() => (props.relation === 'accepted' ? UserCheck : props.relation === 'pending' ? Clock : UserPlus))
 const style = computed(() => (props.relation === 'none'
     ? 'bg-turquesa-deep hover:bg-turquesa-deeper text-white'
     : 'border border-gray-600 text-gray-200 hover:border-error hover:text-error'))
-const aria = computed(() => (props.relation === 'accepted' ? `Dejar de seguir a ${props.username}`
+const aria = computed(() => (props.relation === 'accepted' ? tr('js.FollowButton.dejarDeSeguirA0', [props.username])
     : props.relation === 'pending' ? `Cancelar solicitud a ${props.username}` : `Seguir a ${props.username}`))
 
 function toggle() {

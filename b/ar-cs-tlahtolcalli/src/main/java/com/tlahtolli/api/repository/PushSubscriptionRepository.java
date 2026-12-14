@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.tlahtolli.api.entity.PushSubscription;
@@ -16,4 +19,10 @@ public interface PushSubscriptionRepository extends JpaRepository<PushSubscripti
 
 	@Transactional
 	long deleteByEndpointAndUserId(String endpoint, Integer userId);
+
+	/** Idioma de los avisos de todos los dispositivos de una cuenta (al cambiar el idioma de la app). */
+	@Transactional
+	@Modifying
+	@Query("update PushSubscription s set s.lang = :lang where s.userId = :userId")
+	int updateLang(@Param("userId") Integer userId, @Param("lang") String lang);
 }

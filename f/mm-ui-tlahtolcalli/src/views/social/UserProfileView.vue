@@ -1,23 +1,23 @@
 <template>
     <div class="bg-surface-0 text-white md:pt-4">
-        <Header variant="simple" :title="profile ? profile.username : 'Perfil'" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
+        <Header variant="simple" :title="profile ? profile.username : $t('UserProfileView.perfil')" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
         <main class="pt-0 md:py-2 pb-20 md:pb-8 w-full md:max-w-xl mx-auto space-y-4">
-            <p v-if="state === 'loading'" class="text-center text-gray-400 py-16" role="status">Cargando perfil…</p>
+            <p v-if="state === 'loading'" class="text-center text-gray-400 py-16" role="status">{{ $t('UserProfileView.cargandoPerfil') }}</p>
 
             <div v-else-if="state === 'missing'" class="text-center py-16">
-                <p class="text-lg font-bold">No encontramos a @{{ route.params.username }}</p>
-                <router-link to="/app" class="text-turquesa text-sm hover:underline">Volver al inicio</router-link>
+                <p class="text-lg font-bold">{{ $t('UserProfileView.noEncontramosA0', [route.params.username]) }}</p>
+                <router-link to="/app" class="text-turquesa text-sm hover:underline">{{ $t('UserProfileView.volverAlInicio') }}</router-link>
             </div>
-            <p v-else-if="state === 'error'" class="text-center text-gray-400 py-16">No se pudo cargar el perfil.</p>
+            <p v-else-if="state === 'error'" class="text-center text-gray-400 py-16">{{ $t('UserProfileView.noSePudoCargarEl') }}</p>
 
             <!-- Bloqueado por mí -->
             <section v-else-if="profile?.blockedByMe" class="bg-gray-800 rounded-lg p-6 text-center">
                 <Ban class="w-8 h-8 mx-auto text-gray-500 mb-2" aria-hidden="true" />
-                <p class="font-bold">Bloqueaste a @{{ profile.username }}</p>
-                <p class="text-sm text-gray-400 mt-1">No puede ver tu perfil ni seguirte, y no aparece en tus listas ni búsquedas.</p>
+                <p class="font-bold">{{ $t('UserProfileView.bloqueasteA0', [profile.username]) }}</p>
+                <p class="text-sm text-gray-400 mt-1">{{ $t('UserProfileView.noPuedeVerTuPerfil') }}</p>
                 <button type="button" :disabled="busy" class="mt-4 px-5 py-2.5 rounded-lg bg-gray-700 hover:bg-gray-600 font-semibold disabled:opacity-50"
-                    @click="unblock">Desbloquear</button>
+                    @click="unblock">{{ $t('UserProfileView.desbloquear') }}</button>
             </section>
 
             <template v-else-if="profile">
@@ -26,24 +26,24 @@
                     <div class="relative flex justify-center py-6 bg-gradient-to-b from-turquesa-deep/40 to-transparent">
                         <UserAvatar :name="profile.username" :size="128" />
                         <div class="absolute top-2 right-2">
-                            <button type="button" class="p-2 rounded-full hover:bg-black/30" aria-label="Más opciones"
+                            <button type="button" class="p-2 rounded-full hover:bg-black/30" :aria-label="$t('UserProfileView.masOpciones')"
                                 :aria-expanded="menu" aria-haspopup="menu" @click="menu = !menu">
                                 <MoreHorizontal class="w-5 h-5" aria-hidden="true" />
                             </button>
                             <div v-if="menu" class="fixed inset-0 z-10" aria-hidden="true" @click="menu = false"></div>
                             <ul v-if="menu" role="menu" class="absolute right-0 mt-1 z-20 w-44 bg-gray-900 border border-gray-700 rounded-lg py-1 shadow-lg">
                                 <li role="none"><button role="menuitem" type="button" class="w-full flex items-center gap-2 px-3 py-2.5 text-sm hover:bg-gray-800"
-                                    @click="menu = false; reporting = true"><Flag class="w-4 h-4" aria-hidden="true" />Reportar</button></li>
+                                    @click="menu = false; reporting = true"><Flag class="w-4 h-4" aria-hidden="true" />{{ $t('UserProfileView.reportar') }}</button></li>
                                 <li role="none"><button role="menuitem" type="button" class="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-error hover:bg-gray-800"
-                                    @click="menu = false; confirmBlock = true"><Ban class="w-4 h-4" aria-hidden="true" />Bloquear</button></li>
+                                    @click="menu = false; confirmBlock = true"><Ban class="w-4 h-4" aria-hidden="true" />{{ $t('UserProfileView.bloquear') }}</button></li>
                             </ul>
                         </div>
                     </div>
                     <div class="px-4 pb-4 space-y-4">
                         <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
-                            @{{ profile.username }} · se unió en {{ joinYear }}
+                            {{ $t('UserProfileView.n0SeUnioEn1', [profile.username, joinYear]) }}
                             <span v-if="!profile.isPublic" class="ml-1 inline-flex items-center gap-1 normal-case tracking-normal">
-                                <Lock class="w-3 h-3" aria-hidden="true" />privado
+                                <Lock class="w-3 h-3" aria-hidden="true" />{{ $t('UserProfileView.privado') }}
                             </span>
                         </p>
                         <CollaboratorBadge :items="profile.collaborator" />
@@ -51,41 +51,41 @@
                             @open="openList" />
                         <FollowButton :username="profile.username" :relation="profile.relation" :follows-me="profile.followsMe"
                             :is-public="profile.isPublic" @change="onFollow" />
-                        <p v-if="profile.followsMe && profile.relation === 'none'" class="text-xs text-gray-400 text-center -mt-2">Te sigue</p>
+                        <p v-if="profile.followsMe && profile.relation === 'none'" class="text-xs text-gray-400 text-center -mt-2">{{ $t('UserProfileView.teSigue') }}</p>
                     </div>
                 </section>
 
                 <!-- Perfil privado -->
                 <section v-if="!profile.canView" class="bg-gray-800 rounded-lg p-6 text-center">
                     <Lock class="w-8 h-8 mx-auto text-gray-500 mb-2" aria-hidden="true" />
-                    <p class="font-bold">Este perfil es privado</p>
+                    <p class="font-bold">{{ $t('UserProfileView.estePerfilEsPrivado') }}</p>
                     <p class="text-sm text-gray-400 mt-1">
                         {{ profile.relation === 'pending'
-                            ? 'Tu solicitud está enviada. Verás su progreso cuando la acepte.'
-                            : 'Síguelo para ver su progreso; tendrá que aceptar tu solicitud.' }}
+                            ? $t('UserProfileView.tuSolicitudEstaEnviadaVeras')
+                            : $t('UserProfileView.sigueloParaVerSuProgreso') }}
                     </p>
                 </section>
 
                 <template v-else>
                     <!-- Resumen -->
                     <section class="bg-gray-800 rounded-lg p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Resumen</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">{{ $t('UserProfileView.resumen') }}</h3>
                         <dl class="grid grid-cols-2 gap-3">
                             <div class="flex items-center gap-2">
                                 <StreakFlame :days="profile.streak || 0" size="1.6em" />
-                                <div><dd class="font-bold">{{ profile.streak || 0 }} {{ profile.streak === 1 ? 'día' : 'días' }}</dd><dt class="text-xs text-gray-400">Racha</dt></div>
+                                <div><dd class="font-bold">{{ profile.streak || 0 }} {{ profile.streak === 1 ? $t('UserProfileView.dia') : $t('UserProfileView.dias') }}</dd><dt class="text-xs text-gray-400">{{ $t('UserProfileView.racha') }}</dt></div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <Zap class="w-6 h-6 text-cempasuchil" aria-hidden="true" />
-                                <div><dd class="font-bold">{{ (profile.totalXp || 0).toLocaleString('es-MX') }} XP</dd><dt class="text-xs text-gray-400">Total</dt></div>
+                                <div><dd class="font-bold">{{ (profile.totalXp || 0).toLocaleString($i18n.locale === 'en' ? 'en-US' : 'es-MX') }} XP</dd><dt class="text-xs text-gray-400">{{ $t('UserProfileView.total') }}</dt></div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-full bg-turquesa-deep text-xs font-bold flex items-center justify-center" aria-hidden="true">{{ profile.level }}</span>
-                                <div><dd class="font-bold">Nivel {{ profile.level }}</dd><dt class="text-xs text-gray-400">Nivel</dt></div>
+                                <div><dd class="font-bold">{{ $t('UserProfileView.nivel0', [profile.level]) }}</dd><dt class="text-xs text-gray-400">{{ $t('UserProfileView.nivel') }}</dt></div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <Trophy class="w-6 h-6 text-cempasuchil" aria-hidden="true" />
-                                <div><dd class="font-bold">{{ profile.achievements || 0 }}</dd><dt class="text-xs text-gray-400">{{ profile.achievements === 1 ? 'Logro' : 'Logros' }}</dt></div>
+                                <div><dd class="font-bold">{{ profile.achievements || 0 }}</dd><dt class="text-xs text-gray-400">{{ profile.achievements === 1 ? $t('UserProfileView.logro') : $t('UserProfileView.logros') }}</dt></div>
                             </div>
                         </dl>
                     </section>
@@ -96,8 +96,8 @@
         </main>
 
         <ProfileReportModal v-if="profile" :open="reporting" :username="profile.username" @close="reporting = false" @blocked="blockedFromReport = true" />
-        <WarningModal :show="confirmBlock" :title="`¿Bloquear a @${profile?.username}?`"
-            message="Dejarán de seguirse mutuamente, no podrá ver tu perfil ni seguirte, y no se le avisará. Puedes desbloquearlo después desde Preferencias."
+        <WarningModal :show="confirmBlock" :title="$t('UserProfileView.bloquearA0', [profile?.username])"
+            :message="$t('UserProfileView.dejaranDeSeguirseMutuamenteNo')"
             confirm-button-text="Bloquear" close-button-text="Cancelar" @confirm="block" @close="confirmBlock = false" />
     </div>
 </template>

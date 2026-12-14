@@ -5,7 +5,7 @@
         <!-- Cortina: sube al abrir y baja al cerrar -->
         <Transition name="cortina" appear>
         <div v-if="open" ref="root" tabindex="-1" role="dialog" aria-modal="true"
-            :aria-label="tab === 'register' ? 'Crear cuenta' : 'Iniciar sesión'"
+            :aria-label="tab === 'register' ? $t('AuthModal.crearCuenta') : $t('AuthModal.iniciarSesion')"
             class="fixed inset-0 z-[100] bg-surface-0 overflow-y-auto outline-none flex flex-col" @keydown.esc="close">
 
             <!-- Móvil: barra fija arriba. Escritorio: logo y ✕ flotan en las esquinas y el formulario usa toda la altura,
@@ -13,12 +13,15 @@
             <div class="sticky top-0 md:absolute md:inset-x-0 z-10 shrink-0 flex items-center justify-between px-4 py-3 bg-surface-0 md:bg-transparent">
                 <router-link to="/" @click.prevent="close" class="flex items-center gap-2 text-gray-100">
                     <img src="/android-chrome-192x192.png" alt="" class="w-8 h-8">
-                    <span class="text-lg font-bold font-display">Tlahtolcalli</span>
+                    <span class="text-lg font-bold font-display">{{ $t('AuthModal.tlahtolcalli') }}</span>
                 </router-link>
-                <button @click="close" aria-label="Cerrar"
+                <div class="flex items-center gap-2">
+                <LangMenu />
+                <button @click="close" :aria-label="$t('AuthModal.cerrar')"
                     class="w-11 h-11 rounded-full border border-line bg-surface-3 text-gray-100 text-xl leading-none hover:border-turquesa transition-colors">
                     ✕
                 </button>
+                </div>
             </div>
 
             <LoginView embedded :tab="tab" @tab-change="setTab" class="flex-1" />
@@ -30,6 +33,7 @@
 <script setup>
 import { computed, watch, nextTick, ref, onBeforeUnmount, defineAsyncComponent } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import LangMenu from '../app/LangMenu.vue'
 
 // Se descarga solo cuando se abre el modal (la portada carga más ligera)
 const LoginView = defineAsyncComponent(() => import('../../views/auth/LoginView.vue'))

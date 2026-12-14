@@ -40,14 +40,14 @@
                     <p class="mb-3 text-sm md:text-base">{{ modalMessage }}</p>
                     <div class="bg-gray-900/50 p-3 md:p-4 rounded-lg">
                         <p class="text-sm font-medium text-yellow-300 mb-1">
-                            Actualmente tienes {{ currentEnergy }} de energía
+                            {{ $t('NoEnergyModal.actualmenteTienes0DeEnergia', [currentEnergy]) }}
                         </p>
-                        <p class="text-xs md:text-sm">Recuperarás 1 punto de energía cada 20 minutos</p>
+                        <p class="text-xs md:text-sm">{{ $t('NoEnergyModal.recuperaras1PuntoDeEnergia') }}</p>
                         <p v-if="modalType === 'insufficient'" class="text-xs text-gray-400 mt-2">
-                            Se requieren al menos {{ requiredEnergy }} para esta lección
+                            {{ $t('NoEnergyModal.seRequierenAlMenos0', [requiredEnergy]) }}
                         </p>
                         <p v-else class="text-xs text-gray-400 mt-2">
-                            Tiempo para recuperar completamente tu energía: {{ recoveryTime }}
+                            {{ $t('NoEnergyModal.tiempoParaRecuperarCompletamenteTu', [recoveryTime]) }}
                         </p>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                         <!-- Botón Seguir adelante -->
                         <button @click="handleClose" v-if="modalType === 'insufficient'"
                             class="text-turquesa hover:text-turquesa py-3 px-4 border border-turquesa-deep hover:border-turquesa rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base w-full">
-                            Seguir adelante
+                            {{ $t('NoEnergyModal.seguirAdelante') }}
                         </button>
 
                         <!-- Botón Practicar -->
@@ -84,7 +84,7 @@
                 <!-- Información adicional -->
                 <div class="mt-5 md:mt-6 pt-4 border-t border-gray-700/50">
                     <p class="text-xs text-gray-400 text-center">
-                        💡 <span class="font-medium text-gray-300">Consejo:</span>
+                        💡 <span class="font-medium text-gray-300">{{ $t('NoEnergyModal.consejo') }}</span>
                         {{ tipMessage }}
                     </p>
                 </div>
@@ -95,6 +95,7 @@
 
 <script>
 import { ref, watch, nextTick } from 'vue';
+import { t as tr } from '../../i18n/index.js'
 
 export default {
     name: 'NoEnergyModal',
@@ -197,27 +198,27 @@ export default {
     computed: {
         modalTitle() {
             return this.modalType === 'insufficient'
-                ? '¡Energía insuficiente!'
-                : '¡Energía agotada!';
+                ? tr('js.NoEnergyModal.energiaInsuficiente')
+                : tr('js.NoEnergyModal.energiaAgotada');
         },
         modalMessage() {
             if (this.modalType === 'insufficient') {
-                return 'Necesitas al menos 10 de energía para seguir haciendo tus lecciones';
+                return tr('js.NoEnergyModal.necesitasAlMenos10De');
             }
 
             if (this.currentEnergy === 0) {
-                return '¡Oh no! Te quedaste sin energía... ¿Y si nos tomamos un descanso?';
+                return tr('js.NoEnergyModal.ohNoTeQuedasteSin');
             }
 
-            return 'Tu energía está muy baja. ¡Es momento de recargar!';
+            return tr('js.NoEnergyModal.tuEnergiaEstaMuyBaja');
         },
         returnButtonText() {
-            return this.modalType === 'insufficient' ? 'Volver' : 'Salir de la lección';
+            return this.modalType === 'insufficient' ? 'Volver' : tr('js.NoEnergyModal.salirDeLaLeccion');
         },
         tipMessage() {
             return this.modalType === 'insufficient'
-                ? 'Espera un poco para que tu energía se recupere o practica para ganar más'
-                : 'Completa ejercicios de práctica para recuperar energía más rápido';
+                ? tr('js.NoEnergyModal.esperaUnPocoParaQue')
+                : tr('js.NoEnergyModal.completaEjerciciosDePracticaPara');
         },
 
         buttonCount() {

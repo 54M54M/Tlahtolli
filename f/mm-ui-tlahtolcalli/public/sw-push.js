@@ -10,7 +10,29 @@ const BUNNIES = {
 }
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
-function reminder(hour = new Date().getHours()) {
+// Idioma de la app (lo manda la app con 'tl:lang'; se guarda en Cache Storage para cuando la app está cerrada)
+const LANG_CACHE = 'tl-prefs'
+const LANG_URL = '/__tl-lang'
+self.addEventListener('message', (event) => {
+    const d = event.data
+    if (!d || d.type !== 'tl:lang' || (d.lang !== 'es' && d.lang !== 'en')) return
+    event.waitUntil(caches.open(LANG_CACHE).then((c) => c.put(LANG_URL, new Response(d.lang))).catch(() => {}))
+})
+async function appLang() {
+    try {
+        const r = await (await caches.open(LANG_CACHE)).match(LANG_URL)
+        return r ? await r.text() : 'es'
+    } catch {
+        return 'es'
+    }
+}
+
+function reminder(hour = new Date().getHours(), lang = 'es') {
+    if (lang === 'en') {
+        if (hour < 12) return { body: 'Shall we start the day with a lesson? It only takes a few minutes.', icon: pick(BUNNIES.lupa) }
+        if (hour < 18) return { body: 'A quick lesson and your streak stays alive.', icon: pick([...BUNNIES.lupa, ...BUNNIES.megafono]) }
+        return { body: "Last reminder today: do a lesson before your streak goes out.", icon: pick(BUNNIES.megafono) }
+    }
     if (hour < 12) return { body: '¿Empezamos el día con una lección? Son solo unos minutos.', icon: pick(BUNNIES.lupa) }
     if (hour < 18) return { body: 'Una lección rápida y tu racha sigue viva.', icon: pick([...BUNNIES.lupa, ...BUNNIES.megafono]) }
     return { body: 'Último aviso de hoy: haz una lección antes de que se apague tu racha.', icon: pick(BUNNIES.megafono) }
@@ -39,17 +61,19 @@ self.addEventListener('push', (event) => {
         }))
         return
     }
-    const { body, icon } = reminder()
     // De paso busca versión nueva de la app: si la hay, se descarga ahora y, como la app está cerrada,
     // queda instalada sin esperar al aviso de «Nueva versión». Si falla no pasa nada.
     const update = self.registration.update().catch(() => {})
-    event.waitUntil(Promise.all([update, self.registration.showNotification('Tlahtolcalli', {
-        body,
-        icon,                                  // imagen grande de la notificación (a la derecha en Android)
-        badge: '/favicon-96x96.png',
-        tag: 'recordatorio',   // uno nuevo reemplaza al anterior
-        renotify: true,       // el de la tarde también suena aunque siga el de la mañana
-        data: { url: '/app' },
+    event.waitUntil(Promise.all([update, appLang().then((lang) => {
+        const { body, icon } = reminder(new Date().getHours(), lang)
+        return self.registration.showNotification('Tlahtolcalli', {
+            body,
+            icon,                                  // imagen grande de la notificación (a la derecha en Android)
+            badge: '/favicon-96x96.png',
+            tag: 'recordatorio',   // uno nuevo reemplaza al anterior
+            renotify: true,       // el de la tarde también suena aunque siga el de la mañana
+            data: { url: '/app' },
+        })
     })]))
 })
 

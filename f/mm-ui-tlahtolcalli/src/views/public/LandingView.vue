@@ -5,21 +5,20 @@
             <div class="container mx-auto px-4 relative z-10 py-10 md:py-0 md:min-h-[640px] flex items-center">
                 <div class="md:w-1/2 md:pr-6">
                     <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight text-balance">
-                        Lenguas originarias de México, palabra por palabra</h1>
-                    <p class="text-lg md:text-xl mb-8 text-gray-400 max-w-xl">Tlahtolcalli es una app web gratuita para
-                        aprender con lecciones cortas, vocabulario con pronunciación y práctica diaria.</p>
+                        {{ $t('LandingView.lenguasOriginariasDeMexicoPalabra') }}</h1>
+                    <p class="text-lg md:text-xl mb-8 text-gray-400 max-w-xl">{{ $t('LandingView.tlahtolcalliEsUnaAppWeb') }}</p>
                     <div class="flex flex-col sm:flex-row gap-4">
                         <router-link :to="authStore.user ? '/app' : { query: { auth: 'register' } }"
                             class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-bold py-3 px-6 rounded-lg text-center transition-colors">
-                            {{ authStore.user ? 'Continuar aprendiendo' : 'Empezar gratis' }}
+                            {{ authStore.user ? $t('LandingView.continuarAprendiendo') : $t('LandingView.empezarGratis') }}
                         </router-link>
                         <router-link v-if="!authStore.user" :to="{ query: { auth: 'login' } }"
                             class="border-2 border-line hover:border-turquesa text-gray-100 font-bold py-3 px-6 rounded-lg text-center transition-colors">
-                            Ya tengo cuenta
+                            {{ $t('LandingView.yaTengoCuenta') }}
                         </router-link>
                         <a v-else href="/#idiomas" @click.prevent="scrollTo('idiomas')"
                             class="border-2 border-line hover:border-turquesa text-gray-100 font-bold py-3 px-6 rounded-lg text-center transition-colors">
-                            Ver idiomas disponibles
+                            {{ $t('LandingView.verIdiomasDisponibles') }}
                         </a>
                     </div>
                 </div>
@@ -27,7 +26,7 @@
 
             <!-- 3 columnas desfasadas, giradas en conjunto (capturas en public/landing/pantallas) -->
             <div class="telefonos relative h-[460px] md:h-auto md:absolute md:inset-y-0 md:right-0 md:w-[55%]"
-                role="img" aria-label="Pantallas de la app Tlahtolcalli">
+                role="img" :aria-label="$t('LandingView.pantallasDeLaAppTlahtolcalli')">
                 <div class="inclinado">
                     <div v-for="(col, c) in COLUMNAS" :key="c" class="columna" :style="{ '--y': ['-12%', '6%', '-22%'][c] }">
                         <div v-for="(sc, i) in col" :key="sc + i" class="tel">
@@ -47,16 +46,14 @@
         <!-- Qué significa el nombre (también ayuda a que Google encuentre las otras formas de escribirlo) -->
         <section id="nombre" class="py-14 md:py-16 px-4 scroll-mt-20">
             <div class="container mx-auto md:px-10 max-w-3xl text-center">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4">¿Qué significa Tlahtolcalli?</h2>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">{{ $t('LandingView.queSignificaTlahtolcalli') }}</h2>
                 <p class="text-lg mb-6">
-                    En náhuatl, <strong class="text-turquesa">tlahtōlli</strong> es «palabra» o «lengua» y
-                    <strong class="text-turquesa">calli</strong> es «casa»: <strong>Tlahtolcalli</strong> es
-                    <em>la casa de la palabra</em>, un lugar para aprender y cuidar las lenguas originarias de México.
+                    {{ $t('LandingView.enNahuatl') }} <strong class="text-turquesa">{{ $t('LandingView.tlahtolli') }}</strong> {{ $t('LandingView.esPalabraOLenguaY') }}
+                    <strong class="text-turquesa">{{ $t('LandingView.calli') }}</strong> {{ $t('LandingView.esCasa') }} <strong>{{ $t('LandingView.tlahtolcalli') }}</strong> {{ $t('LandingView.es') }}
+                    <em>{{ $t('LandingView.laCasaDeLaPalabra') }}</em>{{ $t('LandingView.unLugarParaAprenderY') }}
                 </p>
                 <p class="text-sm text-gray-400">
-                    Según la variante y la escritura, también lo encontrarás como tlahtolcali, tlajtolcalli, tlajtolcali,
-                    tla'tolcalli o tla'tolcali. La raíz, tlahtolli, se escribe también tlahtoli, tlajtolli, tlajtoli,
-                    tla'tolli o tla'toli.
+                    {{ $t('LandingView.segunLaVarianteYLa') }}
                 </p>
             </div>
         </section>
@@ -65,7 +62,7 @@
         <section class="py-16 md:py-20 px-4 bg-surface-1">
             <div class="container mx-auto md:px-10 grid md:grid-cols-2 gap-8">
                 <div class="bg-surface-2 border border-line p-8 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-6 text-grana">El desafío</h2>
+                    <h2 class="text-2xl font-bold mb-6 text-grana">{{ $t('LandingView.elDesafio') }}</h2>
                     <ul class="space-y-4">
                         <li v-for="t in CHALLENGES" :key="t" class="flex gap-3">
                             <span class="mt-2 w-2 h-2 rounded-full bg-grana shrink-0"></span>
@@ -74,13 +71,9 @@
                     </ul>
                 </div>
                 <div class="bg-surface-2 border border-line p-8 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-6 text-turquesa">Nuestra propuesta</h2>
-                    <p class="text-lg mb-6">Una app gratuita y gamificada que hace el aprendizaje accesible y respetuoso
-                        con cada lengua y su variante.</p>
-                    <p class="text-gray-400">Cada variante se escribe con una sola norma ortográfica. Los cursos se
-                        crearon a partir de investigación en fuentes publicadas (gramáticas, diccionarios y normas de
-                        escritura). El de náhuatl recibió comentarios de un hablante; ninguno ha tenido una revisión
-                        completa de hablantes nativos, así que pueden tener errores.</p>
+                    <h2 class="text-2xl font-bold mb-6 text-turquesa">{{ $t('LandingView.nuestraPropuesta') }}</h2>
+                    <p class="text-lg mb-6">{{ $t('LandingView.unaAppGratuitaYGamificada') }}</p>
+                    <p class="text-gray-400">{{ $t('LandingView.cadaVarianteSeEscribeCon') }}</p>
                 </div>
             </div>
         </section>
@@ -88,8 +81,8 @@
         <!-- Características -->
         <section id="caracteristicas" class="py-16 md:py-20 px-4 scroll-mt-20">
             <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Características</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Lo que ya puedes usar hoy en la app.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.caracteristicas') }}</h2>
+                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.loQueYaPuedesUsar') }}</p>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div v-for="f in FEATURES" :key="f.title" class="bg-surface-2 border border-line p-7 rounded-xl">
                         <p class="font-semibold text-sm uppercase tracking-wider mb-2" :class="f.color">{{ f.tag }}</p>
@@ -103,8 +96,8 @@
         <!-- Método -->
         <section id="metodo" class="py-16 md:py-20 px-4 bg-surface-1 scroll-mt-20">
             <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Cómo se aprende</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Cada idioma tiene 6 niveles con 6 unidades cada uno.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.comoSeAprende') }}</h2>
+                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.cadaIdiomaTiene6Niveles') }}</p>
                 <ol class="grid md:grid-cols-2 gap-x-12 gap-y-8">
                     <li v-for="(l, i) in LEVELS" :key="l.title" class="flex gap-4">
                         <span class="shrink-0 w-9 h-9 rounded-lg text-surface-3 font-bold flex items-center justify-center"
@@ -121,19 +114,16 @@
         <!-- Idiomas y estado del proyecto -->
         <section id="idiomas" class="py-16 md:py-20 px-4 scroll-mt-20">
             <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Idiomas disponibles</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Tlahtolcalli está en desarrollo activo. Esto es lo que hay hoy.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.idiomasDisponibles') }}</h2>
+                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.tlahtolcalliEstaEnDesarrolloActivo') }}</p>
                 <p class="bg-cempasuchil/10 border border-cempasuchil/40 text-gray-200 rounded-xl p-5 mb-10 max-w-3xl mx-auto text-center">
-                    <strong class="text-cempasuchil">Sobre el contenido:</strong> los cursos se armaron a partir de
-                    investigación en fuentes publicadas. El de náhuatl central incorpora los comentarios de un hablante;
-                    ninguno ha tenido todavía una revisión completa de hablantes nativos. Si hablas
-                    la lengua y ves un error, <a href="#colabora" @click.prevent="scrollTo('colabora')"
-                    class="text-turquesa font-semibold hover:underline">ayúdanos a corregirlo</a>.</p>
+                    <strong class="text-cempasuchil">{{ $t('LandingView.sobreElContenido') }}</strong> {{ $t('LandingView.losCursosSeArmaronA') }} <a href="#colabora" @click.prevent="scrollTo('colabora')"
+                    class="text-turquesa font-semibold hover:underline">{{ $t('LandingView.ayudanosACorregirlo') }}</a>.</p>
                 <div class="grid md:grid-cols-2 gap-6 mb-10">
                     <article v-for="c in COURSES" :key="c.name" class="bg-surface-2 border border-line rounded-xl p-7">
                         <div class="flex items-center justify-between gap-3 mb-4">
                             <h3 class="text-2xl font-bold">{{ c.name }}</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap" :class="c.badge">Curso en desarrollo</span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap" :class="c.badge">{{ $t('LandingView.cursoEnDesarrollo') }}</span>
                         </div>
                         <p class="text-gray-400 mb-6">{{ c.text }}</p>
                         <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center tabular-nums">
@@ -147,13 +137,13 @@
 
                 <div class="bg-surface-1 border border-line rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                        <h3 class="text-lg font-bold">Estado del servicio</h3>
-                        <p class="text-gray-400 text-sm">Disponibilidad del servidor de la app, revisada cada 5 minutos.</p>
+                        <h3 class="text-lg font-bold">{{ $t('LandingView.estadoDelServicio') }}</h3>
+                        <p class="text-gray-400 text-sm">{{ $t('LandingView.disponibilidadDelServidorDeLa') }}</p>
                     </div>
                     <a href="https://stats.uptimerobot.com/iG8x8aeb43?utm_source=status_badge&utm_medium=referral"
                         target="_blank" rel="noopener" class="shrink-0 bg-white rounded-lg px-3 py-2">
                         <img src="https://badge.uptimerobot.com/psp/637355e694476be4e90904f07614a3f3.svg?style=logo&theme=dark"
-                            alt="Estado del servidor de Tlahtolcalli" height="24" loading="lazy">
+                            :alt="$t('LandingView.estadoDelServidorDeTlahtolcalli')" height="24" loading="lazy">
                     </a>
                 </div>
             </div>
@@ -162,10 +152,8 @@
         <!-- Colabora -->
         <section id="colabora" class="py-16 md:py-20 px-4 scroll-mt-20">
             <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Colabora</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">Tlahtolcalli crece con la comunidad. Ningún
-                    curso ha tenido todavía una revisión completa de hablantes: si hablas o enseñas una lengua originaria, tu
-                    ayuda hace que el contenido sea correcto y respetuoso.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.colabora') }}</h2>
+                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.tlahtolcalliCreceConLaComunidad') }}</p>
                 <div class="grid md:grid-cols-3 gap-6 mb-10">
                     <a v-for="c in COLLAB" :key="c.title" :href="`mailto:${MAIL}?subject=${encodeURIComponent(c.subject)}`"
                         class="block bg-surface-2 border border-line hover:border-turquesa p-7 rounded-xl transition-colors">
@@ -174,7 +162,7 @@
                         <p class="text-gray-400">{{ c.text }}</p>
                     </a>
                 </div>
-                <p class="text-center text-gray-400">Escríbenos a
+                <p class="text-center text-gray-400">{{ $t('LandingView.escribenosA') }}
                     <a :href="`mailto:${MAIL}`" class="text-turquesa font-semibold hover:underline break-all">{{ MAIL }}</a></p>
                 <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
                 <SupportCard class="max-w-md mx-auto mt-10" />
@@ -189,12 +177,11 @@
                         class="h-12 bg-azul-maya"></span><span class="h-16 bg-cempasuchil"></span><span
                         class="h-12 bg-grana"></span><span class="h-8 bg-barro"></span><span class="h-4 bg-barro"></span>
                 </div>
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">{{ authStore.user ? 'Sigue aprendiendo' : 'Empieza hoy' }}</h2>
-                <p class="text-lg mb-8 max-w-xl mx-auto text-gray-400">Crea tu cuenta, elige tu idioma y aprende tus
-                    primeras palabras en unos minutos.</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">{{ authStore.user ? $t('LandingView.sigueAprendiendo') : $t('LandingView.empiezaHoy') }}</h2>
+                <p class="text-lg mb-8 max-w-xl mx-auto text-gray-400">{{ $t('LandingView.creaTuCuentaEligeTu') }}</p>
                 <router-link :to="authStore.user ? '/app' : { query: { auth: 'register' } }"
                     class="inline-block bg-turquesa-deep hover:bg-turquesa-deeper text-white font-bold py-3 px-8 rounded-lg transition-colors">
-                    {{ authStore.user ? 'Continuar aprendiendo' : 'Crear mi cuenta' }}
+                    {{ authStore.user ? $t('LandingView.continuarAprendiendo') : $t('LandingView.crearMiCuenta') }}
                 </router-link>
             </div>
         </section>
@@ -207,6 +194,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import PublicShell from '../../components/public/PublicShell.vue'
 import SupportCard from '../../components/app/SupportCard.vue'
+import { t as tr } from '../../i18n/index.js'
 
 const authStore = useAuthStore()
 const route = useRoute()
@@ -231,46 +219,46 @@ const COLUMNAS = [
 ]
 
 const CHALLENGES = [
-    'México tiene 68 agrupaciones lingüísticas originarias y 364 variantes, y muchas están en riesgo de desaparecer.',
-    'Hay pocos recursos digitales para aprenderlas, sobre todo para variantes vivas como el tének.',
-    'Muchas personas jóvenes ya no las aprenden en casa.',
+    tr('js.LandingView.mexicoTiene68AgrupacionesLinguisticas'),
+    tr('js.LandingView.hayPocosRecursosDigitalesPara'),
+    tr('js.LandingView.muchasPersonasJovenesYaNo'),
 ]
 
 const FEATURES = [
-    { tag: 'Progreso', color: 'text-cempasuchil', title: 'Aprendizaje gamificado', text: 'XP, rachas, energía y logros que premian la práctica constante.' },
-    { tag: 'Glosario', color: 'text-azul-maya', title: 'Diccionario y silabario', text: 'Cada palabra con traducción, sílabas y guía de pronunciación.' },
-    { tag: 'Escritura', color: 'text-barro', title: 'Una norma por variante', text: 'Reglas de escritura documentadas: dígrafos, saltillo y silabeo correcto.' },
-    { tag: 'Niveles', color: 'text-grana', title: 'Progresión por unidades', text: 'Las unidades se desbloquean al completar la anterior. Con el nivel rápido puedes saltar lo que ya sabes.' },
-    { tag: 'Pronunciación', color: 'text-turquesa', title: 'Escucha y lee en voz alta', text: 'Guía sílaba por sílaba y lectura en voz desde el navegador (en desarrollo).' },
-    { tag: 'Acceso', color: 'text-cempasuchil', title: 'Gratis, en cualquier pantalla', text: 'Funciona en el navegador del teléfono, la tableta o la computadora. No necesitas instalar nada.' },
+    { tag: 'Progreso', color: 'text-cempasuchil', title: tr('js.LandingView.aprendizajeGamificado'), text: tr('js.LandingView.xpRachasEnergiaYLogros') },
+    { tag: 'Glosario', color: 'text-azul-maya', title: tr('js.LandingView.diccionarioYSilabario'), text: tr('js.LandingView.cadaPalabraConTraduccionSilabas') },
+    { tag: 'Escritura', color: 'text-barro', title: tr('js.LandingView.unaNormaPorVariante'), text: tr('js.LandingView.reglasDeEscrituraDocumentadasDigrafos') },
+    { tag: 'Niveles', color: 'text-grana', title: tr('js.LandingView.progresionPorUnidades'), text: tr('js.LandingView.lasUnidadesSeDesbloqueanAl') },
+    { tag: 'Pronunciación', color: 'text-turquesa', title: tr('js.LandingView.escuchaYLeeEnVoz'), text: tr('js.LandingView.guiaSilabaPorSilabaY') },
+    { tag: 'Acceso', color: 'text-cempasuchil', title: tr('js.LandingView.gratisEnCualquierPantalla'), text: tr('js.LandingView.funcionaEnElNavegadorDel') },
 ]
 
 const LEVELS = [
-    { color: 'bg-turquesa', title: 'Saluda y preséntate', text: 'Saludos, despedidas, tu nombre y cómo te sientes.' },
-    { color: 'bg-azul-maya', title: 'Describe a tu familia', text: 'Pronombres, parentesco y adjetivos.' },
-    { color: 'bg-cempasuchil', title: 'Pide y da información', text: 'Preguntas, lugares, necesidades y números.' },
-    { color: 'bg-grana', title: 'Habla en el tiempo', text: 'Ayer, hoy y mañana: pasado y futuro.' },
-    { color: 'bg-barro', title: 'Describe tu día', text: 'Rutinas, comida y partes del día.' },
-    { color: 'bg-turquesa', title: 'Expresa tus gustos', text: 'Lo que te gusta, lo que quieres y cómo pedir algo.' },
+    { color: 'bg-turquesa', title: tr('js.LandingView.saludaYPresentate'), text: tr('js.LandingView.saludosDespedidasTuNombreY') },
+    { color: 'bg-azul-maya', title: tr('js.LandingView.describeATuFamilia'), text: tr('js.LandingView.pronombresParentescoYAdjetivos') },
+    { color: 'bg-cempasuchil', title: tr('js.LandingView.pideYDaInformacion'), text: tr('js.LandingView.preguntasLugaresNecesidadesYNumeros') },
+    { color: 'bg-grana', title: tr('js.LandingView.hablaEnElTiempo'), text: tr('js.LandingView.ayerHoyYMananaPasado') },
+    { color: 'bg-barro', title: tr('js.LandingView.describeTuDia'), text: tr('js.LandingView.rutinasComidaYPartesDel') },
+    { color: 'bg-turquesa', title: tr('js.LandingView.expresaTusGustos'), text: tr('js.LandingView.loQueTeGustaLo') },
 ]
 
 const COURSES = [
     {
-        name: 'Náhuatl central', badge: 'bg-turquesa/15 text-turquesa',
-        text: 'Variante nhn, escrita en ortografía moderna con macrones. Creado a partir de investigación; incorpora los comentarios de un hablante, pero no tiene una revisión completa.',
+        name: tr('js.LandingView.nahuatlCentral'), badge: 'bg-turquesa/15 text-turquesa',
+        text: tr('js.LandingView.varianteNhnEscritaEnOrtografia'),
         stats: [['Niveles', 6], ['Unidades', 36], ['Palabras', 195], ['Ejercicios', 216]],
     },
     {
-        name: 'Tének', badge: 'bg-azul-maya/15 text-azul-maya',
-        text: 'Variante hus de San Luis Potosí, con la norma de escritura del INALI. Creado a partir de investigación, sin revisión de hablantes.',
+        name: tr('js.LandingView.tenek'), badge: 'bg-azul-maya/15 text-azul-maya',
+        text: tr('js.LandingView.varianteHusDeSanLuis'),
         stats: [['Niveles', 6], ['Unidades', 36], ['Palabras', 175], ['Ejercicios', 216]],
     },
 ]
 
 const COLLAB = [
-    { tag: 'Revisar', color: 'text-turquesa', title: 'Corrige una palabra', subject: '[Revisar] Corrección de contenido', text: '¿Encontraste una traducción, escritura o pronunciación incorrecta? Avísanos.' },
-    { tag: 'Proponer', color: 'text-cempasuchil', title: 'Suma tu lengua o variante', subject: '[Proponer] Propuesta de idioma', text: 'Si hablas una lengua o variante que no está, podemos armar su curso contigo.' },
-    { tag: 'Reportar', color: 'text-grana', title: 'Algo no funciona', subject: '[Reportar] Reporte de error', text: 'Cuéntanos qué pasó, en qué pantalla y desde qué dispositivo.' },
+    { tag: 'Revisar', color: 'text-turquesa', title: tr('js.LandingView.corrigeUnaPalabra'), subject: '[Revisar] Corrección de contenido', text: tr('js.LandingView.encontrasteUnaTraduccionEscrituraO') },
+    { tag: 'Proponer', color: 'text-cempasuchil', title: tr('js.LandingView.sumaTuLenguaOVariante'), subject: '[Proponer] Propuesta de idioma', text: tr('js.LandingView.siHablasUnaLenguaO') },
+    { tag: 'Reportar', color: 'text-grana', title: tr('js.LandingView.algoNoFunciona'), subject: '[Reportar] Reporte de error', text: tr('js.LandingView.cuentanosQuePasoEnQue') },
 ]
 </script>
 

@@ -17,21 +17,21 @@
       <div class="max-w-sm w-full text-center space-y-4">
         <img :src="image" alt="" class="mx-auto h-44 object-contain">
         <h2 id="off-title" class="text-2xl font-bold font-display text-white">
-          Esta pantalla no esta disponible en este momento
+          {{ $t('OfflineScreen.estaPantallaNoEstaDisponible') }}
         </h2>
         <p class="text-gray-400">
-          Parece que estas offline. ¡Revisa tu conexión!
+          {{ $t('OfflineScreen.pareceQueEstasOfflineRevisa') }}
         </p>
         <p v-if="pendingCount > 0" class="text-sm text-amber-200">
-          Tranquilo, tu avance está guardado, se enviará al recuperar la conexión.
+          {{ $t('OfflineScreen.tranquiloTuAvanceEstaGuardado') }}
         </p>
         <button @click="retry" :disabled="checking"
                 class="tl-duo w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-60 text-white font-bold py-3 rounded-lg">
-          {{ checking ? 'Comprobando…' : 'Reintentar' }}
+          {{ checking ? $t('OfflineScreen.comprobando') : $t('OfflineScreen.reintentar') }}
         </button>
         <button v-if="canGoBack" @click="goBack"
                 class="w-full text-gray-300 hover:text-white font-semibold py-2">
-          Volver
+          {{ $t('OfflineScreen.volver') }}
         </button>
       </div>
     </div>
@@ -45,7 +45,7 @@
     </div>
     <div v-else-if="offline && !isAppRoute" role="status"
          class="fixed top-0 inset-x-0 z-[150] bg-amber-500 text-black text-sm font-semibold text-center py-2 px-4">
-      Sin conexión: algunas partes no van a cargar.
+      {{ $t('OfflineScreen.sinConexionAlgunasPartesNo') }}
     </div>
   </Transition>
 </template>

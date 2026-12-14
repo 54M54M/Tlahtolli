@@ -11,7 +11,7 @@
                                 d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                         </svg>
                     </div>
-                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Inicio</span>
+                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.inicio') }}</span>
                 </router-link>
 
                 <router-link to="/app/glosario" class="flex flex-col items-center group" active-class="text-blue-400"
@@ -23,7 +23,7 @@
                                 d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                         </svg>
                     </div>
-                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Glosario</span>
+                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.glosario') }}</span>
                 </router-link>
 
                 <!-- <router-link to="/app/mapa" class="flex flex-col items-center group" active-class="text-blue-400"
@@ -45,7 +45,7 @@
                         <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
                         <NovedadesIcon />
                     </div>
-                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Novedades</span>
+                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.novedades') }}</span>
                 </router-link>
 
                 <router-link to="/app/estadisticas" class="flex flex-col items-center group" active-class="text-blue-400"
@@ -58,7 +58,7 @@
                         </svg>
                     </div>
                     <span
-                        class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Estadísticas</span>
+                        class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.estadisticas') }}</span>
                 </router-link>
 
                 <router-link to="/app/perfil" class="flex flex-col items-center group" active-class="text-blue-400"
@@ -70,7 +70,7 @@
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                     </div>
-                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Perfil</span>
+                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.perfil') }}</span>
                 </router-link>
 
                 <!-- <button @click="logout" class="flex flex-col items-center group" exact-active-class="text-blue-500">

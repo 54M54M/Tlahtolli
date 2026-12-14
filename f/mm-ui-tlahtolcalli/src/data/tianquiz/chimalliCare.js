@@ -2,6 +2,7 @@
 // se muestra la vista completa /app/chimalli una sola vez (POST /tianquiz/cuidado/visto al continuar).
 import { ref } from 'vue'
 import { tianquizApi } from '../../api/apiClient.js'
+import { t as tr } from '../../i18n/index.js'
 
 /** { days: [fechas], streak, chimalli, chimalliMax, nextFree } de la última revisión */
 export const care = ref(null)
@@ -34,9 +35,9 @@ export function careText(days, today = new Date()) {
     if (n === 1) {
         const y = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)
         const iso = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`
-        return days[0] === iso ? 'Ayer no estudiaste' : 'Un día no estudiaste'
+        return days[0] === iso ? tr('js.chimalliCare.ayerNoEstudiaste') : tr('js.chimalliCare.unDiaNoEstudiaste')
     }
-    return `No estudiaste ${n} días`
+    return tr('js.chimalliCare.noEstudiaste0Dias', [n])
 }
 
 /** Para pruebas y al cerrar sesión. */

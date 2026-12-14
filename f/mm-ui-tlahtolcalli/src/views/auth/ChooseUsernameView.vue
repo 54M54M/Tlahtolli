@@ -2,9 +2,9 @@
     <div class="min-h-screen flex items-center justify-center px-4 py-8 bg-surface-0 text-white">
         <div class="w-full max-w-md bg-surface-6 rounded-xl p-6 md:p-8 shadow-lg space-y-5">
             <div class="text-center space-y-1">
-                <p class="text-xs tracking-widest uppercase text-turquesa font-bold">Tlahtolcalli</p>
-                <h1 class="text-2xl font-bold">¡Bienvenido, {{ firstName }}!</h1>
-                <p class="text-sm text-gray-400">Este será tu nombre de usuario. Puedes dejarlo así o cambiarlo ahora.</p>
+                <p class="text-xs tracking-widest uppercase text-turquesa font-bold">{{ $t('ChooseUsernameView.tlahtolcalli') }}</p>
+                <h1 class="text-2xl font-bold">{{ $t('ChooseUsernameView.bienvenido0', [firstName]) }}</h1>
+                <p class="text-sm text-gray-400">{{ $t('ChooseUsernameView.esteSeraTuNombreDe') }}</p>
             </div>
 
             <div class="flex justify-center">
@@ -12,15 +12,15 @@
             </div>
 
             <div>
-                <label class="block text-sm font-medium mb-1 text-gray-300">Usuario</label>
+                <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('ChooseUsernameView.usuario') }}</label>
                 <input v-model="username" @input="check" type="text" v-bind="USERNAME_INPUT" autocomplete="username"
                     class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                     @keyup.enter="save" />
-                <p v-if="state === 'checking'" class="mt-1 text-xs text-gray-400">Revisando…</p>
-                <p v-else-if="state === 'ok'" class="mt-1 text-xs text-turquesa">Disponible</p>
+                <p v-if="state === 'checking'" class="mt-1 text-xs text-gray-400">{{ $t('ChooseUsernameView.revisando') }}</p>
+                <p v-else-if="state === 'ok'" class="mt-1 text-xs text-turquesa">{{ $t('ChooseUsernameView.disponible') }}</p>
                 <p v-else-if="state === 'bad'" class="mt-1 text-xs text-error">{{ reason }}</p>
                 <p class="mt-1 text-xs text-gray-400">
-                    De 3 a 30 caracteres: letras, números, punto o guion bajo. Después podrás cambiarlo una vez cada {{ cooldown }} días.
+                    {{ $t('ChooseUsernameView.de3A30Caracteres', [cooldown]) }}
                 </p>
             </div>
 
@@ -28,10 +28,10 @@
 
             <button @click="save" :disabled="saving || state === 'bad' || state === 'checking'"
                 class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 rounded-lg transition-colors">
-                {{ saving ? 'Guardando…' : changed ? 'Usar este usuario' : 'Continuar' }}
+                {{ saving ? $t('ChooseUsernameView.guardando') : changed ? $t('ChooseUsernameView.usarEsteUsuario') : $t('ChooseUsernameView.continuar') }}
             </button>
 
-            <button @click="logout" class="w-full text-sm text-gray-400 hover:text-white">Salir</button>
+            <button @click="logout" class="w-full text-sm text-gray-400 hover:text-white">{{ $t('ChooseUsernameView.salir') }}</button>
         </div>
     </div>
 </template>
@@ -43,6 +43,7 @@ import { useAuthStore } from '../../stores/auth'
 import { accountApi } from '../../api/apiClient'
 import AvatarStage from '../../components/account/AvatarStage.vue'
 import { noSpaces, USERNAME_INPUT } from '../../data/account/username.js'
+import { t as tr } from '../../i18n/index.js'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -69,7 +70,7 @@ function check() {
     if (!changed.value) { state.value = ''; return }
     if (!/^[A-Za-z0-9_.]{3,30}$/.test(u)) {
         state.value = 'bad'
-        reason.value = 'Usa de 3 a 30 caracteres: letras, números, punto o guion bajo'
+        reason.value = tr('js.ChooseUsernameView.usaDe3A30')
         return
     }
     state.value = 'checking'
@@ -93,7 +94,7 @@ async function save() {
         authStore.user = { ...authStore.user, username: info.username, mustPickUsername: false }
         router.replace(authStore.selectedLanguage ? '/app' : '/app/idioma')
     } catch (e) {
-        errorMsg.value = e.message || 'No se pudo guardar tu usuario.'
+        errorMsg.value = e.message || tr('js.ChooseUsernameView.noSePudoGuardarTu')
     } finally {
         saving.value = false
     }

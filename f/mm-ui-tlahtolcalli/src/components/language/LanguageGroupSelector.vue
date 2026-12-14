@@ -50,7 +50,7 @@
               <div class="flex-1">
                 <p class="font-semibold">
                   {{ lang.name }}
-                  <span v-if="lang.draft" class="ml-1 align-middle text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">En pruebas</span>
+                  <span v-if="lang.draft" class="ml-1 align-middle text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">{{ $t('LanguageGroupSelector.enPruebas') }}</span>
                 </p>
                 <p class="text-sm text-gray-300">{{ lang.nativeName }}</p>
               </div>
@@ -70,6 +70,7 @@
 <script setup>
 import { languageColor } from '../../utils/palette.js'
 import { ref, computed, watch } from 'vue'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
   initialLanguage: {
@@ -118,7 +119,7 @@ const groupedLanguages = computed(() => {
       groupsMap.set(familyKey, {
         id: familyKey,
         name: familyKey,
-        description: `Idiomas ${familyKey}`,
+        description: tr('js.LanguageGroupSelector.idiomas0', [familyKey]),
         color: languageColor(lang),
         languages: []
       })

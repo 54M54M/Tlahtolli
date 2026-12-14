@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { clearCopies } from '../offline/copies.js'
 import { forgetDevice } from '../data/account/push.js'
 import { usersApi, authApi, languagesApi, progressApi, learningApi } from '../api/apiClient.js'
+import { t as tr } from '../i18n/index.js'
+import { syncAccountLang } from '../i18n/accountLang.js'
 
 // "Verificar más tarde" del modal de correo: dura hasta cerrar sesión o volver a iniciarla
 function clearVerifyLater() {
@@ -61,7 +63,7 @@ export const useAuthStore = defineStore('auth', {
         async _startSession(res) {
             const { token, expiresAt, isNewUser, ...user } = res || {}
             if (!user || !user.id || !token) {
-                throw new Error('Usuario o contraseña incorrectos.')
+                throw new Error(tr('js.auth.usuarioOContrasenaIncorrectos'))
             }
 
             this.user = user
@@ -75,6 +77,8 @@ export const useAuthStore = defineStore('auth', {
 
             localStorage.removeItem('selectedLanguage')
             clearVerifyLater()   // el aviso de verificar correo vuelve a salir en cada inicio de sesión
+            // Idioma de la app: el elegido en este dispositivo se guarda en la cuenta; si no, se usa el de la cuenta
+            syncAccountLang(user)
 
             // Usuario existente → restaurar el último idioma guardado en BD (currentLang)
             if (user.currentLang) {

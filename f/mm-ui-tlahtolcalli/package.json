@@ -1,7 +1,7 @@
 {
   "name": "tlahtolli",
   "private": true,
-  "version": "4.14.1",
+  "version": "4.15.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -21,6 +21,7 @@
     "qrcode": "^1.5.4",
     "radix-vue": "^1.9.17",
     "vue": "^3.4.19",
+    "vue-i18n": "^9.14.5",
     "vue-router": "^4.5.1"
   },
   "devDependencies": {

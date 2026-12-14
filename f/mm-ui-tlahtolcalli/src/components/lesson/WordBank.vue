@@ -4,20 +4,20 @@
     <div class="w-full select-none">
         <!-- Respuesta -->
         <div class="min-h-[72px] md:min-h-[64px] border-b-2 border-line pb-2 mb-2 flex flex-wrap gap-2 content-start"
-            :class="stateClass" aria-label="Tu respuesta" role="list">
+            :class="stateClass" :aria-label="$t('WordBank.tuRespuesta')" role="list">
             <button v-for="idx in modelValue" :key="`a-${idx}`" type="button" role="listitem"
                 class="tl-choice tile" :class="answerTileClass" :disabled="disabled" @click="remove(idx)">
                 {{ tiles[idx] }}
             </button>
             <span v-if="!modelValue.length" class="text-gray-500 text-sm self-center">
-                Toca las palabras en orden
+                {{ $t('WordBank.tocaLasPalabrasEnOrden') }}
             </span>
         </div>
       <!-- Linea inferior -->
         <div class="border-b-1 border-line mb-5"></div>
 
         <!-- Banco -->
-        <div class="flex flex-wrap gap-2 justify-center" aria-label="Palabras disponibles" role="list">
+        <div class="flex flex-wrap gap-2 justify-center" :aria-label="$t('WordBank.palabrasDisponibles')" role="list">
             <template v-for="(tile, idx) in tiles" :key="`b-${idx}`">
                 <span v-if="modelValue.includes(idx)" class="tl-choice tile is-placeholder" aria-hidden="true">{{ tile }}</span>
                 <button v-else type="button" role="listitem" class="tl-choice tile"

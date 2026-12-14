@@ -1,5 +1,5 @@
 <template>
-    <img :src="image" alt="Toch" class="mx-auto mb-4 h-64 object-contain" />
+    <img :src="image" :alt="$t('TochImage.toch')" class="mx-auto mb-4 h-64 object-contain" />
 </template>
 
 <script setup>

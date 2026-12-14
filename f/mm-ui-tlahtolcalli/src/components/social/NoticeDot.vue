@@ -7,6 +7,7 @@
 <script setup>
 import { computed } from 'vue'
 import { notice } from '../../data/social/socialNotice.js'
+import { t as tr } from '../../i18n/index.js'
 
 defineProps({
     show: { type: Boolean, default: false },
@@ -15,10 +16,10 @@ defineProps({
 const label = computed(() => {
     const n = notice.value || {}
     const parts = []
-    if (n.requests) parts.push(`${n.requests} ${n.requests === 1 ? 'solicitud' : 'solicitudes'}`)
-    if (n.newFollowers) parts.push(`${n.newFollowers} ${n.newFollowers === 1 ? 'seguidor nuevo' : 'seguidores nuevos'}`)
-    if (n.invites) parts.push(`${n.invites} ${n.invites === 1 ? 'invitación a racha' : 'invitaciones a racha'}`)
-    if (n.highFives) parts.push(`${n.highFives} ${n.highFives === 1 ? 'choque de mano' : 'choques de mano'}`)
-    return parts.join(', ') || 'Hay novedades'
+    if (n.requests) parts.push(tr('js.NoticeDot.solicitudes', { n: n.requests }, n.requests))
+    if (n.newFollowers) parts.push(tr('js.NoticeDot.seguidores', { n: n.newFollowers }, n.newFollowers))
+    if (n.invites) parts.push(tr('js.NoticeDot.invitaciones', { n: n.invites }, n.invites))
+    if (n.highFives) parts.push(tr('js.NoticeDot.choques', { n: n.highFives }, n.highFives))
+    return parts.join(', ') || tr('js.NoticeDot.hayNovedades')
 })
 </script>

@@ -4,7 +4,7 @@
             <!-- Search Input -->
             <div class="relative mb-3 md:mb-4">
                 <Search class="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
-                <input type="text" placeholder="Buscar palabra..."
+                <input type="text" :placeholder="$t('DictionaryContent.buscarPalabra')"
                     class="pl-9 text-xs md:text-sm bg-gray-800 border-gray-700 text-white w-full p-2 rounded border focus:outline-none focus:ring-1 focus:ring-blue-500"
                     :value="searchTerm" @input="$emit('update:searchTerm', $event.target.value)" />
             </div>
@@ -14,7 +14,7 @@
                 <!-- Category Select -->
                 <select :value="selectedCategory" @change="$emit('update:selectedCategory', $event.target.value)"
                     class="text-xs md:text-sm bg-gray-800 border-gray-700 text-white w-full p-2 rounded border focus:outline-none focus:ring-1 focus:ring-blue-500">
-                    <option value="all">Todas las categorías</option>
+                    <option value="all">{{ $t('DictionaryContent.todasLasCategorias') }}</option>
                     <option v-for="category in categories" :key="category" :value="category">{{ category }}
                     </option>
                 </select>
@@ -47,12 +47,12 @@
 
                                 <!-- Mostrar pronunciación si está disponible -->
                                 <div v-if="entry.pronunciation" class="flex items-center gap-1 md:gap-2">
-                                    <span class="text-xs font-medium text-gray-400">Pronunciación:</span>
+                                    <span class="text-xs font-medium text-gray-400">{{ $t('DictionaryContent.pronunciacion') }}</span>
                                     <span class="text-xs text-gray-400 truncate">{{ entry.pronunciation }}</span>
                                 </div>
                             </div>
                             <p class="mt-1 md:mt-2 text-xs text-gray-400" v-if="entry.example">
-                                <span class="font-medium">Ejemplo:</span> {{ entry.example }}
+                                <span class="font-medium">{{ $t('DictionaryContent.ejemplo') }}</span> {{ entry.example }}
                             </p>
                         </div>
                         <Badge class="bg-turquesa-soft text-turquesa flex-shrink-0 text-xs md:text-sm px-2 py-1">{{
@@ -62,7 +62,7 @@
                 </Card>
             </div>
             <div v-else class="text-center py-4 md:py-6">
-                <p class="text-gray-400 text-xs md:text-sm">No se encontraron resultados para "{{ searchTerm }}"
+                <p class="text-gray-400 text-xs md:text-sm">{{ $t('DictionaryContent.noSeEncontraronResultadosPara', [searchTerm]) }}
                 </p>
             </div>
         </div>

@@ -8,26 +8,25 @@
                 <button @click="switchTab('login')"
                     :class="activeTab === 'login' ? 'bg-turquesa-deep text-white' : 'text-gray-400 hover:text-white'"
                     class="tl-flat flex-1 py-2 rounded-md text-sm font-semibold transition-colors">
-                    Iniciar sesión
+                    {{ $t('LoginView.iniciarSesion') }}
                 </button>
                 <button @click="switchTab('register')"
                     :class="activeTab === 'register' ? 'bg-turquesa-deep text-white' : 'text-gray-400 hover:text-white'"
                     class="tl-flat flex-1 py-2 rounded-md text-sm font-semibold transition-colors">
-                    Registrarse
+                    {{ $t('LoginView.registrarse') }}
                 </button>
             </div>
 
             <!-- Olvidé mi contraseña -->
             <div v-if="activeTab === 'login' && forgot" class="space-y-4">
                 <div>
-                    <h2 class="text-xl font-bold">Recupera tu cuenta</h2>
-                    <p class="text-sm text-gray-400 mt-1">Escribe tu usuario o tu correo y te mandamos un enlace para crear
-                        una contraseña nueva.</p>
+                    <h2 class="text-xl font-bold">{{ $t('LoginView.recuperaTuCuenta') }}</h2>
+                    <p class="text-sm text-gray-400 mt-1">{{ $t('LoginView.escribeTuUsuarioOTu') }}</p>
                 </div>
                 <template v-if="!forgotSent">
                     <div>
-                        <label class="block text-sm font-medium mb-1 text-gray-300">Usuario o correo</label>
-                        <input v-model="forgotId" type="text" placeholder="mi_usuario o correo@ejemplo.com" autocomplete="username"
+                        <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.usuarioOCorreo') }}</label>
+                        <input v-model="forgotId" type="text" :placeholder="$t('LoginView.miUsuarioOCorreoEjemplo')" autocomplete="username"
                             class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                             @keyup.enter="sendForgot" />
                     </div>
@@ -36,17 +35,16 @@
                     </div>
                     <button @click="sendForgot" :disabled="loading"
                         class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 px-4 rounded-lg transition-colors">
-                        {{ loading ? 'Enviando...' : 'Enviarme el enlace' }}
+                        {{ loading ? $t('LoginView.enviando') : $t('LoginView.enviarmeElEnlace') }}
                     </button>
                 </template>
                 <div v-else class="p-4 bg-turquesa/10 border border-turquesa/40 rounded-lg text-sm text-gray-200 space-y-2">
-                    <p class="font-semibold text-turquesa">Revisa tu correo</p>
-                    <p>Si hay una cuenta con esos datos, te enviamos un enlace para crear una contraseña nueva. Vence en
-                        1 hora. Si no lo ves, revisa la carpeta de spam.</p>
-                    <p class="text-gray-400">Si entraste con Google, también puedes usar <b>Continuar con Google</b>.</p>
+                    <p class="font-semibold text-turquesa">{{ $t('LoginView.revisaTuCorreo') }}</p>
+                    <p>{{ $t('LoginView.siHayUnaCuentaCon') }}</p>
+                    <p class="text-gray-400">{{ $t('LoginView.siEntrasteConGoogleTambien') }} <b>{{ $t('LoginView.continuarConGoogle') }}</b>.</p>
                 </div>
                 <button @click="closeForgot" class="w-full text-sm text-gray-400 hover:text-white font-semibold py-1">
-                    ← Volver a iniciar sesión
+                    {{ $t('LoginView.volverAIniciarSesion') }}
                 </button>
             </div>
 
@@ -56,13 +54,13 @@
                     <AvatarStage :name="username" :size="72" />
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">Usuario</label>
-                    <input v-model="username" type="text" placeholder="mi_usuario" v-bind="USERNAME_INPUT"
+                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.usuario') }}</label>
+                    <input v-model="username" type="text" :placeholder="$t('LoginView.miUsuario')" v-bind="USERNAME_INPUT"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                         @keyup.enter="login" />
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">Contraseña</label>
+                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.contrasena') }}</label>
                     <div class="relative">
                         <input v-model="password" :type="showPassword ? 'text' : 'password'" placeholder="••••••••"
                             class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 pr-11 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
@@ -75,7 +73,7 @@
                     </div>
                     <div class="text-right mt-2">
                         <button type="button" @click="openForgot(username)"
-                            class="text-sm text-turquesa hover:underline font-semibold">¿Olvidaste tu contraseña?</button>
+                            class="text-sm text-turquesa hover:underline font-semibold">{{ $t('LoginView.olvidasteTuContrasena') }}</button>
                     </div>
                 </div>
 
@@ -85,7 +83,7 @@
 
                 <button @click="login" :disabled="loading"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 px-4 rounded-lg transition-colors">
-                    {{ loading ? 'Entrando...' : 'Iniciar sesión' }}
+                    {{ loading ? $t('LoginView.entrando') : $t('LoginView.iniciarSesion') }}
                 </button>
 
                 <!-- Continuar con Google -->
@@ -118,37 +116,37 @@
                 <div class="flex flex-col items-center gap-2">
                     <AvatarStage :name="newUsername" :size="72" />
                     <p class="text-xs text-gray-400">
-                        {{ newUsername.trim() ? 'Este será tu avatar' : 'Escribe tu usuario para ver tu avatar' }}
+                        {{ newUsername.trim() ? $t('LoginView.esteSeraTuAvatar') : $t('LoginView.escribeTuUsuarioParaVer') }}
                     </p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">Usuario <span class="text-error">*</span></label>
-                    <input v-model="newUsername" type="text" placeholder="mi_usuario" v-bind="USERNAME_INPUT"
+                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.usuario') }} <span class="text-error">*</span></label>
+                    <input v-model="newUsername" type="text" :placeholder="$t('LoginView.miUsuario')" v-bind="USERNAME_INPUT"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                         @keyup.enter="register" />
                 </div>
                 <div class="flex gap-3">
                     <div class="flex-1">
-                        <label class="block text-sm font-medium mb-1 text-gray-300">Nombre(s) <span class="text-error">*</span></label>
-                        <input v-model="newFirstName" type="text" placeholder="Jose"
+                        <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.nombreS') }} <span class="text-error">*</span></label>
+                        <input v-model="newFirstName" type="text" :placeholder="$t('LoginView.jose')"
                             class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                             @keyup.enter="register" />
                     </div>
                     <div class="flex-1">
-                        <label class="block text-sm font-medium mb-1 text-gray-300">Apellido(s) <span class="text-error">*</span></label>
-                        <input v-model="newLastName" type="text" placeholder="Pérez"
+                        <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.apellidoS') }} <span class="text-error">*</span></label>
+                        <input v-model="newLastName" type="text" :placeholder="$t('LoginView.perez')"
                             class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                             @keyup.enter="register" />
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">Correo electrónico <span class="text-error">*</span></label>
-                    <input v-model="newEmail" type="email" placeholder="correo@ejemplo.com"
+                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.correoElectronico') }} <span class="text-error">*</span></label>
+                    <input v-model="newEmail" type="email" :placeholder="$t('LoginView.correoEjemploCom')"
                         class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                         @keyup.enter="register" />
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">Contraseña <span class="text-error">*</span></label>
+                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.contrasena') }} <span class="text-error">*</span></label>
                     <div class="relative">
                         <input v-model="newPassword" :type="showNewPassword ? 'text' : 'password'" placeholder="••••••••"
                             class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 pr-11 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
@@ -159,10 +157,10 @@
                             <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.97 9.97 0 012.163-3.592M6.53 6.533A9.956 9.956 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.97 9.97 0 01-1.357 2.56M6.53 6.533L3 3m3.53 3.533l11.94 11.934M15.47 15.47A3 3 0 019.17 9.17" /></svg>
                         </button>
                     </div>
-                    <p v-if="newPassword && newPassword.length < 8" class="mt-1 text-xs text-error">Mínimo 8 caracteres</p>
+                    <p v-if="newPassword && newPassword.length < 8" class="mt-1 text-xs text-error">{{ $t('LoginView.minimo8Caracteres') }}</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">Confirmar contraseña <span class="text-error">*</span></label>
+                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.confirmarContrasena') }} <span class="text-error">*</span></label>
                     <div class="relative">
                         <input v-model="confirmPassword" :type="showConfirmPassword ? 'text' : 'password'" placeholder="••••••••"
                             :class="confirmPassword ? (passwordMatch ? 'border-turquesa' : 'border-error') : 'border-gray-600'"
@@ -174,26 +172,26 @@
                             <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.97 9.97 0 012.163-3.592M6.53 6.533A9.956 9.956 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.97 9.97 0 01-1.357 2.56M6.53 6.533L3 3m3.53 3.533l11.94 11.934M15.47 15.47A3 3 0 019.17 9.17" /></svg>
                         </button>
                     </div>
-                    <p v-if="confirmPassword && !passwordMatch" class="mt-1 text-xs text-error">Las contraseñas no coinciden</p>
-                    <p v-if="confirmPassword && passwordMatch" class="mt-1 text-xs text-turquesa">Las contraseñas coinciden</p>
+                    <p v-if="confirmPassword && !passwordMatch" class="mt-1 text-xs text-error">{{ $t('LoginView.lasContrasenasNoCoinciden') }}</p>
+                    <p v-if="confirmPassword && passwordMatch" class="mt-1 text-xs text-turquesa">{{ $t('LoginView.lasContrasenasCoinciden') }}</p>
                 </div>
 
                 <div v-if="errorMsg" class="p-3 bg-error-soft/40 border border-error rounded-lg text-error text-sm">
                     {{ errorMsg }}
                     <button v-if="accountExists" type="button" @click="recoverFromRegister"
-                        class="block mt-2 text-turquesa font-semibold hover:underline">Recuperar mi contraseña →</button>
+                        class="block mt-2 text-turquesa font-semibold hover:underline">{{ $t('LoginView.recuperarMiContrasena') }}</button>
                 </div>
 
                 <p class="text-xs text-gray-400 text-center">
-                    Al crear tu cuenta aceptas los
-                    <a href="/terminos" target="_blank" rel="noopener" class="text-turquesa hover:underline">Términos</a>
-                    y el
-                    <a href="/privacidad" target="_blank" rel="noopener" class="text-turquesa hover:underline">Aviso de privacidad</a>.
+                    {{ $t('LoginView.alCrearTuCuentaAceptas') }}
+                    <a href="/terminos" target="_blank" rel="noopener" class="text-turquesa hover:underline">{{ $t('LoginView.terminos') }}</a>
+                    {{ $t('LoginView.yEl') }}
+                    <a href="/privacidad" target="_blank" rel="noopener" class="text-turquesa hover:underline">{{ $t('LoginView.avisoDePrivacidad') }}</a>.
                 </p>
 
                 <button @click="register" :disabled="loading"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 px-4 rounded-lg transition-colors">
-                    {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+                    {{ loading ? $t('LoginView.creandoCuenta') : $t('LoginView.crearCuenta') }}
                 </button>
 
                 <!-- Continuar con Google -->
@@ -204,7 +202,7 @@
             </div>
         </div>
       <p class="mt-3 text-sm text-ink-muted">
-        Aprende lenguas originarias de México, con lecciones cortas y gratuitas.
+        {{ $t('LoginView.aprendeLenguasOriginariasDeMexico') }}
       </p>
     </div>
 </template>
@@ -218,6 +216,8 @@ import UserAvatar from '../../components/ui/UserAvatar.vue'
 import AvatarStage from '../../components/account/AvatarStage.vue'
 import GoogleButton from '../../components/account/GoogleButton.vue'
 import { noSpaces, USERNAME_INPUT } from '../../data/account/username.js'
+import { t as tr } from '../../i18n/index.js'
+import { lang } from '../../i18n/index.js'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -279,7 +279,7 @@ const recoverFromRegister = () => {
 }
 const sendForgot = async () => {
     if (!forgotId.value.trim()) {
-        errorMsg.value = 'Escribe tu usuario o tu correo.'
+        errorMsg.value = tr('js.LoginView.escribeTuUsuarioOTu')
         return
     }
     loading.value = true
@@ -288,7 +288,7 @@ const sendForgot = async () => {
         await authApi.forgotPassword(forgotId.value.trim())
         forgotSent.value = true
     } catch (err) {
-        errorMsg.value = err.message || 'No se pudo enviar el enlace. Intenta de nuevo.'
+        errorMsg.value = err.message || tr('js.LoginView.noSePudoEnviarEl')
     } finally {
         loading.value = false
     }
@@ -305,7 +305,7 @@ const fillDemo = () => {
 
 const login = async () => {
     if (!username.value || !password.value) {
-        errorMsg.value = 'Por favor ingresa usuario y contraseña.'
+        errorMsg.value = tr('js.LoginView.porFavorIngresaUsuarioY')
         return
     }
     loading.value = true
@@ -315,7 +315,7 @@ const login = async () => {
         // Usuario con idioma previo → home; sin idioma (nuevo) → selector
         router.push(authStore.selectedLanguage ? '/app' : '/app/idioma')
     } catch (err) {
-        errorMsg.value = err.message || 'Usuario o contraseña incorrectos.'
+        errorMsg.value = err.message || tr('js.LoginView.usuarioOContrasenaIncorrectos')
     } finally {
         loading.value = false
     }
@@ -323,29 +323,29 @@ const login = async () => {
 
 const register = async () => {
     if (!newUsername.value || !newFirstName.value || !newLastName.value || !newEmail.value || !newPassword.value || !confirmPassword.value) {
-        errorMsg.value = 'Por favor completa todos los campos.'
+        errorMsg.value = tr('js.LoginView.porFavorCompletaTodosLos')
         return
     }
     if (!/^[A-Za-z0-9_.]{3,30}$/.test(newUsername.value.trim())) {
-        errorMsg.value = 'El usuario debe tener de 3 a 30 caracteres: letras, números, punto o guion bajo.'
+        errorMsg.value = tr('js.LoginView.elUsuarioDebeTenerDe')
         return
     }
     if (newPassword.value.length < 8) {
-        errorMsg.value = 'La contraseña debe tener al menos 8 caracteres.'
+        errorMsg.value = tr('js.LoginView.laContrasenaDebeTenerAl')
         return
     }
     if (newPassword.value !== confirmPassword.value) {
-        errorMsg.value = 'Las contraseñas no coinciden.'
+        errorMsg.value = tr('js.LoginView.lasContrasenasNoCoinciden')
         return
     }
     loading.value = true
     errorMsg.value = ''
     try {
-        await usersApi.create({ username: newUsername.value.trim(), fullName: `${newFirstName.value.trim()} ${newLastName.value.trim()}`, email: newEmail.value.trim(), password: newPassword.value, currentLang: null })
+        await usersApi.create({ username: newUsername.value.trim(), fullName: `${newFirstName.value.trim()} ${newLastName.value.trim()}`, email: newEmail.value.trim(), password: newPassword.value, currentLang: null, uiLang: lang() })
         await authStore.login(newUsername.value, newPassword.value)
         router.push('/app/idioma')
     } catch (err) {
-        errorMsg.value = err.message || 'No se pudo crear la cuenta.'
+        errorMsg.value = err.message || tr('js.LoginView.noSePudoCrearLa')
     } finally {
         loading.value = false
     }
@@ -363,7 +363,7 @@ const loginGoogle = async (credential) => {
         if (authStore.user?.mustPickUsername) router.push('/app/elegir-usuario')
         else router.push(authStore.selectedLanguage ? '/app' : '/app/idioma')
     } catch (err) {
-        errorMsg.value = err.message || 'No se pudo entrar con Google.'
+        errorMsg.value = err.message || tr('js.LoginView.noSePudoEntrarCon')
     } finally {
         loading.value = false
     }

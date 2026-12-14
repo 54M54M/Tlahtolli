@@ -19,10 +19,9 @@
                             </div>
                         </div>
 
-                        <h3 id="np-title" class="text-lg md:text-2xl font-semibold text-center mb-2">¿Te recordamos estudiar?</h3>
+                        <h3 id="np-title" class="text-lg md:text-2xl font-semibold text-center mb-2">{{ $t('NotificationsPrompt.teRecordamosEstudiar') }}</h3>
                         <p class="text-gray-300 text-center mb-4">
-                            Te avisamos hasta 3 veces al día (9 a. m., 3 p. m. y 8 p. m.) solo si ese día aún no has
-                            estudiado en ningún idioma. En cuanto haces una lección, paramos. Nunca de noche.
+                            {{ $t('NotificationsPrompt.teAvisamosHasta3Veces') }}
                         </p>
 
                         <p v-if="msg" class="mb-4 text-sm text-center" :class="ok ? 'text-turquesa' : 'text-error'" role="status">{{ msg }}</p>
@@ -31,26 +30,26 @@
                             <template v-if="!ok">
                                 <button @click="activate" :disabled="busy"
                                     class="bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-60 text-white py-4 md:py-3 px-3 rounded-lg font-semibold transition-colors">
-                                    {{ busy ? 'Activando…' : 'Activar recordatorio' }}
+                                    {{ busy ? $t('NotificationsPrompt.activando') : $t('NotificationsPrompt.activarRecordatorio') }}
                                 </button>
                                 <button @click="close" :disabled="busy"
                                     class="bg-gray-700 hover:bg-gray-600 text-white py-4 md:py-3 px-4 rounded-lg font-semibold transition-colors">
-                                    Ahora no
+                                    {{ $t('NotificationsPrompt.ahoraNo') }}
                                 </button>
                             </template>
                             <template v-else>
                                 <button @click="test" :disabled="busy"
                                     class="border border-turquesa-deep hover:border-turquesa text-turquesa py-4 md:py-3 px-3 rounded-lg font-semibold transition-colors">
-                                    Probar aviso
+                                    {{ $t('NotificationsPrompt.probarAviso') }}
                                 </button>
                                 <button @click="close"
                                     class="bg-turquesa-deep hover:bg-turquesa-deeper text-white py-4 md:py-3 px-3 rounded-lg font-semibold transition-colors">
-                                    Listo
+                                    {{ $t('NotificationsPrompt.listo') }}
                                 </button>
                             </template>
                         </div>
                         <p class="mt-3 text-xs text-gray-400 text-center">
-                            Puedes cambiarlo cuando quieras en Perfil → Ajustes → Notificaciones.
+                            {{ $t('NotificationsPrompt.puedesCambiarloCuandoQuierasEn') }}
                         </p>
                     </div>
                 </div>
@@ -65,6 +64,7 @@ import { useRoute } from 'vue-router'
 import { useAuthStore } from '../../stores/auth.js'
 import { isWelcomePending } from '../../data/learning/welcome.js'
 import { pushPrompt, wasPrompted, markPrompted, support, serverEnabled, reminder, enable, sendTest } from '../../data/account/push.js'
+import { t as tr } from '../../i18n/index.js'
 
 // Mismas pantallas donde no sale el aviso de correo: no interrumpir lecciones ni la bienvenida
 const HIDDEN_ON = ['LanguageSelection', 'Bienvenida', 'Leccion', 'NivelRapido', 'EditarPerfil', 'VerificarCorreo', 'Preferencias']
@@ -115,15 +115,15 @@ async function run(fn, okText) {
         ok.value = true
         msg.value = okText
     } catch (e) {
-        msg.value = e?.message || 'No se pudo activar. Intenta de nuevo.'
+        msg.value = e?.message || tr('js.NotificationsPrompt.noSePudoActivarIntenta')
     } finally {
         busy.value = false
     }
 }
 
-const activate = () => run(() => enable(), '¡Listo! Si un día no has estudiado, te mandamos un aviso.')
+const activate = () => run(() => enable(), tr('js.NotificationsPrompt.listoSiUnDiaNo'))
 const test = async () => {
-    await run(() => sendTest(), 'Enviado. Debe llegarte en unos segundos.')
+    await run(() => sendTest(), tr('js.NotificationsPrompt.enviadoDebeLlegarteEnUnos'))
 }
 
 function close() {

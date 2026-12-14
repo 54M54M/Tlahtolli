@@ -40,7 +40,7 @@
                 <span>{{ it.label }}</span><span class="text-barro font-semibold">+{{ it.amount }}</span>
             </p>
             <div class="border-t border-line pt-1.5 flex justify-between items-center">
-                <span class="font-semibold">En tu costal</span>
+                <span class="font-semibold">{{ $t('TominReward.enTuCostal') }}</span>
                 <span class="flex items-center gap-1 font-bold text-barro"><TominIcon :size="16" />{{ shown }}</span>
             </div>
         </div>
@@ -48,7 +48,7 @@
         <div class="w-full flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:static md:p-0 md:mt-6 md:bg-transparent">
             <button type="button" @click="$emit('continue')" data-tl-sound="tap"
                 class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full uppercase">
-                Continuar
+                {{ $t('TominReward.continuar') }}
             </button>
         </div>
         <div class="h-20 md:hidden"></div>
@@ -61,6 +61,7 @@ import TominIcon from './TominIcon.vue'
 import { TOMIN } from '../../data/tianquiz/tianquiz.js'
 import { animationsOn } from '../../data/account/uiPrefs.js'
 import { feedback } from '../../data/app/feedback.js'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
     /** { earned, balance, items: [{ label, amount }] } (TominResult del servidor) */
@@ -106,10 +107,10 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
 
 const message = computed(() => {
     const has = (prefix) => props.result.items?.some(it => it.label.startsWith(prefix))
-    if (has('Reto de racha')) return '¡Cumpliste un reto de racha! Tu costal se llena.'
-    if (has('Subiste al nivel')) return '¡Subiste de nivel! Tu costal se llena.'
-    if (has('Logro:')) return '¡Desbloqueaste un logro! Tu costal se llena.'
-    return '¡Tu costal se va llenando! Úsalos en el Tianquiz.'
+    if (has(tr('js.TominReward.retoDeRacha'))) return tr('js.TominReward.cumplisteUnRetoDeRacha')
+    if (has(tr('js.TominReward.subisteAlNivel'))) return tr('js.TominReward.subisteDeNivelTuCostal')
+    if (has('Logro:')) return tr('js.TominReward.desbloqueasteUnLogroTuCostal')
+    return tr('js.TominReward.tuCostalSeVaLlenando')
 })
 </script>
 

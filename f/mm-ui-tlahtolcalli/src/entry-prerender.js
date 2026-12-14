@@ -6,6 +6,7 @@ import { renderToString } from 'vue/server-renderer'
 import { createRouter, createMemoryHistory, RouterView } from 'vue-router'
 import { createPinia } from 'pinia'
 import { publicRoutes, SITE_URL } from './router/publicRoutes'
+import { i18n } from './i18n/index.js'
 
 export { SITE_URL }
 export const PAGES = publicRoutes.map((r) => ({ path: r.path, ...r.meta }))
@@ -13,7 +14,7 @@ export const PAGES = publicRoutes.map((r) => ({ path: r.path, ...r.meta }))
 export async function render(url) {
     const app = createSSRApp({ render: () => h(RouterView) })
     const router = createRouter({ history: createMemoryHistory(), routes: publicRoutes })
-    app.use(createPinia()).use(router)
+    app.use(i18n).use(createPinia()).use(router)
     await router.push(url)
     await router.isReady()
     return renderToString(app)

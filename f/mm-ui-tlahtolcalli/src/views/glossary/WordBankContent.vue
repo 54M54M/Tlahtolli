@@ -31,8 +31,8 @@
 
         <div v-else class="text-center py-8">
             <BookOpen class="h-12 w-12 text-gray-600 mx-auto mb-4" />
-            <p class="text-gray-400 mb-2">Aún no has completado ninguna unidad</p>
-            <p class="text-sm text-gray-500">Completa lecciones para ver tus palabras aprendidas aquí.</p>
+            <p class="text-gray-400 mb-2">{{ $t('WordBankContent.aunNoHasCompletadoNinguna') }}</p>
+            <p class="text-sm text-gray-500">{{ $t('WordBankContent.completaLeccionesParaVerTus') }}</p>
         </div>
     </div>
 </template>

@@ -12,6 +12,7 @@
 --
 --  formas del hablante:
 --    · cuando dio dos formas se cargan las dos: la conservada (xi nuu xou') y la común (xi modo nuulu')
+--    · cada forma lleva su aclaración (forma tradicional, forma común, forma con «tal»…) para no confundir
 --    · nosotros: -nu inclusivo (cadu'yanu), -du exclusivo (cadu'yadu)
 --    · xquixepe' siempre con a quién va dirigido (lii, laatu); «muchas gracias» no tiene forma directa
 --    · se escribe xquixepe' sin acento en todas las frases (en la conversación venía xquíxepe')
@@ -109,11 +110,11 @@ where la.code = 'zai' and l.level_num = 1;
 -- ─────────────────────────────────────────────
 -- nivel 1 · unidad 1: saludos
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xi nuu xou''?', '¿cómo estás?', 'xi nuu xou''', null, 'xi = qué, cuál; nuu = estar; xou'' = tú (de xa: amigo, conocido)' from ct_languages where code = 'zai';
+select id, 'Xi nuu xou''?', '¿cómo estás? (forma tradicional)', 'xi nuu xou''', null, 'xi = qué, cuál; nuu = estar; xou'' = tú (de xa: amigo, conocido)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Xi modo nuulu''?', '¿cómo estás? (forma común)', 'xi mo-do nuu-lu''', null, 'xi modo = cómo (del español «de qué modo»); nuulu'' = estás (de nuu, estar)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xi tal xa?', '¿cómo estás? (otra forma)', 'xi tal xa', null, 'xi = qué; tal = (del español); xa = amigo, conocido' from ct_languages where code = 'zai';
+select id, 'Xi tal xa?', '¿cómo estás? (forma con «tal»)', 'xi tal xa', null, 'xi = qué; tal = palabra del español; xa = amigo, conocido' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Lii ya?', '¿y tú?', 'lii ya', null, 'lii = tú; ya = marca de pregunta (no es «y»)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -129,7 +130,7 @@ select id, 'Sicarú beda ndaatu', 'bienvenidos (a ustedes)', 'si-ca-rú be-da nd
 
 -- nivel 1 · unidad 2: despedidas
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Cadu''yanu', 'nos vemos', 'ca-du''-ya-nu', null, 'cadu''ya = nos vemos; -nu = nosotros (inclusivo)' from ct_languages where code = 'zai';
+select id, 'Cadu''yanu', 'nos vemos (todos)', 'ca-du''-ya-nu', null, 'cadu''ya = nos vemos; -nu = nosotros (inclusivo)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Cadu''yadu', 'nos vemos (solo nuestro grupo)', 'ca-du''-ya-du', null, 'cadu''ya = nos vemos; -du = nosotros (exclusivo)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -185,9 +186,9 @@ select id, 'Co'', xquixepe'' lii', 'no, gracias', 'co'' xqui-xe-pe'' lii', null,
 
 -- nivel 1 · unidad 5: cómo me siento
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xi sica nuu ladxidólu?', '¿cómo te sientes?', 'xi si-ca nuu la-dxi-dó-lu', null, 'xi = qué; sica = de qué manera; nuu = estar; ladxidó'' = corazón; -lu = tu' from ct_languages where code = 'zai';
+select id, 'Xi sica nuu ladxidólu?', '¿cómo te sientes? (forma tradicional)', 'xi si-ca nuu la-dxi-dó-lu', null, 'xi = qué; sica = de qué manera; nuu = estar; ladxidó'' = corazón; -lu = tu' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xi sica nuu ladxidótu?', '¿cómo se sienten? (a ustedes)', 'xi si-ca nuu la-dxi-dó-tu', null, 'xi = qué; sica = de qué manera; nuu = estar; ladxidó'' = corazón; -tu = ustedes' from ct_languages where code = 'zai';
+select id, 'Xi sica nuu ladxidótu?', '¿cómo se sienten? (forma tradicional)', 'xi si-ca nuu la-dxi-dó-tu', null, 'xi = qué; sica = de qué manera; nuu = estar; ladxidó'' = corazón; -tu = ustedes' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Xi modo runi'' sentirlu la?', '¿cómo te sientes? (forma común)', 'xi mo-do ru-ni'' sen-tir-lu la', null, 'xi modo = cómo; runi'' = hacer; sentirlu = tu sentir (del español, con -lu); la = marca de pregunta' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -201,9 +202,9 @@ select id, 'Ma'' bidxága''', 'estoy cansado(a)', 'ma'' bi-dxá-ga''', null, 'ma
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Huara''ya''', 'estoy enfermo(a)', 'hua-ra''-ya''', null, 'huará = enfermo; ya'' = mi (1.ª persona)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xi modo nuube?', '¿cómo está él / ella?', 'xi mo-do nuu-be', null, 'xi modo = cómo; nuu = estar; -be = él, ella' from ct_languages where code = 'zai';
+select id, 'Xi modo nuube?', '¿cómo está él / ella? (forma común)', 'xi mo-do nuu-be', null, 'xi modo = cómo; nuu = estar; -be = él, ella' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Xi nuu xabe?', '¿cómo está él / ella? (otra forma)', 'xi nuu xa-be', null, 'xi = qué; nuu = estar; xa = persona; -be = él, ella' from ct_languages where code = 'zai';
+select id, 'Xi nuu xabe?', '¿cómo está él / ella? (forma tradicional)', 'xi nuu xa-be', null, 'xi = qué; nuu = estar; xa = persona; -be = él, ella' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ma'' bidxágabe', 'él / ella está cansado(a)', 'ma'' bi-dxá-ga-be', null, 'ma'' = ya; bidxága = cansado; -be = él, ella' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -286,7 +287,7 @@ and v.word in ('Padiuxi', 'Nuaa xneza, lii ya?', 'Galán, tulálu?', 'Sicarú be
 -- nivel 1 · unidad 1: saludos
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       '¿Cómo estás?',
+       '¿Cómo estás? (forma tradicional)',
        '["Xi nuu xou''?"]',
        '["Xi nuu xou''?", "Lii ya?", "Xi modo nuube?", "Tulálu?"]',
        'citlali',
@@ -308,11 +309,11 @@ where la.code = 'zai' and l.level_num = 1 and u.unit_num = 1;
 
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       '¿Cómo estás? (otra forma)',
+       '¿Cómo estás? (forma con «tal»)',
        '["Xi tal xa?"]',
        '["Tulálu?", "Naa lá'' ya Ana, lii ya?", "Xi modo runi'' sentirtu la?", "Xi tal xa?"]',
        'neza',
-       'Xi tal xa?: xi (qué) + tal ((del español)) + xa (amigo, conocido)',
+       'Xi tal xa?: xi (qué) + tal (palabra del español) + xa (amigo, conocido)',
        15, 'medium', null
 from ct_units u join ct_levels l on u.level_id = l.id join ct_languages la on l.language_id = la.id
 where la.code = 'zai' and l.level_num = 1 and u.unit_num = 1;
@@ -355,7 +356,7 @@ where la.code = 'zai' and l.level_num = 1 and u.unit_num = 1;
 -- nivel 1 · unidad 2: despedidas
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Nos vemos',
+       'Nos vemos (todos)',
        '["Cadu''yanu"]',
        '["Nuaa xneza", "Co''", "Ma'' bidxágabe", "Cadu''yanu"]',
        'yohualli',
@@ -562,7 +563,7 @@ where la.code = 'zai' and l.level_num = 1 and u.unit_num = 4;
 -- nivel 1 · unidad 5: cómo me siento
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       '¿Cómo te sientes?',
+       '¿Cómo te sientes? (forma tradicional)',
        '["Xi sica nuu ladxidólu?"]',
        '["Xi sica nuu ladxidólu?", "Naa lá'' ya Ana, lii ya?", "Xi sica nuu ladxidótu?", "Nuaa xneza, lii ya?"]',
        'tonatiuh',
@@ -573,7 +574,7 @@ where la.code = 'zai' and l.level_num = 1 and u.unit_num = 5;
 
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       '¿Cómo se sienten? (a ustedes)',
+       '¿Cómo se sienten? (forma tradicional)',
        '["Xi sica nuu ladxidótu?"]',
        '["Xi modo nuulu''?", "Sicarú beda ndaalu, xi nuu xou''?", "Xi modo runi'' sentirlu la?", "Xi sica nuu ladxidótu?"]',
        'xochitl',
@@ -784,7 +785,7 @@ select id, 'Xhiiñe', 'mi hijo / mi hija', 'xhii-ñe', null, 'xhiiñi = hijo, hi
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Lidxe', 'mi casa', 'li-dxe', null, 'yoo = casa; lidxi = la casa de...; con mi: lidxe' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Binni lidxe', 'mi familia', 'bi-nni li-dxe', null, 'binni = persona, gente; lidxe = mi casa' from ct_languages where code = 'zai';
+select id, 'Binni lidxe', 'mi familia (la gente de mi casa)', 'bi-nni li-dxe', null, 'binni = persona, gente; lidxe = mi casa' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ca lisaa''', 'mi familia (mis parientes)', 'ca li-saa''', null, 'ca = plural; lisaa = pariente, miembro de la familia; con mi: lisaa''' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -936,15 +937,15 @@ select id, 'Ya'', napa'' chupa biché', 'sí, tengo dos hermanos (lo dice un hom
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Ya'', napa'' chupa bizana''', 'sí, tengo dos hermanos (lo dice una mujer)', 'ya'' na-pa'' chu-pa bi-za-na''', null, 'ya'' = sí; napa'' = tengo; chupa = dos; bizana'' = mi hermano (del sexo opuesto)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Tulá jñou''?', '¿cómo se llama tu mamá?', 'tu-lá jñou''', null, 'tu = quién; lá = nombre; jñou'' = tu mamá' from ct_languages where code = 'zai';
+select id, 'Tulá jñou''?', '¿cómo se llama tu mamá? (forma corta)', 'tu-lá jñou''', null, 'tu = quién; lá = nombre; jñou'' = tu mamá' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Tulá jñaalu?', '¿cómo se llama tu mamá? (otra forma)', 'tu-lá jñaa-lu', null, 'tu = quién; lá = nombre; jñaalu = tu mamá (-lu = tu)' from ct_languages where code = 'zai';
+select id, 'Tulá jñaalu?', '¿cómo se llama tu mamá? (forma con -lu)', 'tu-lá jñaa-lu', null, 'tu = quién; lá = nombre; jñaalu = tu mamá (-lu = tu)' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Jñaa'' lá''be María', 'mi mamá se llama María', 'jñaa'' lá''-be ma-rí-a', null, 'jñaa'' = mi mamá; lá''be = su nombre' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Napa'' ti xhamigo, lá''be Juan', 'tengo un amigo, se llama Juan', 'na-pa'' ti xha-mi-go lá''-be juan', null, 'napa'' = tengo; ti = un; xhamigo = amigo; lá''be = su nombre' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Nabeza'' ne binni lidxe', 'vivo con mi familia', 'na-be-za'' ne bi-nni li-dxe', null, 'nabeza'' = vivo (de residencia); ne = con; binni lidxe = mi familia' from ct_languages where code = 'zai';
+select id, 'Nabeza'' ne binni lidxe', 'vivo con mi familia (la gente de mi casa)', 'na-be-za'' ne bi-nni li-dxe', null, 'nabeza'' = vivo (de residencia); ne = con; binni lidxe = mi familia' from ct_languages where code = 'zai';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Nabeza'' ne ca lisaa''', 'vivo con mi familia (mis parientes)', 'na-be-za'' ne ca li-saa''', null, 'nabeza'' = vivo (de residencia); ne = con; ca lisaa'' = mi familia' from ct_languages where code = 'zai';
 
@@ -1096,7 +1097,7 @@ where la.code = 'zai' and l.level_num = 2 and u.unit_num = 2;
 
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Mi familia',
+       'Mi familia (la gente de mi casa)',
        '["Binni lidxe"]',
        '["Ndi'' nga xhiiñe", "Lidxe nga nahuiini''", "Jñaa'' ne bixhoze''", "Binni lidxe"]',
        'neza',

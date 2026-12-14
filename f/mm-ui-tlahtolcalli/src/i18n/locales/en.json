@@ -1,0 +1,1364 @@
+{
+  "AchievementsList": {
+    "completaLeccionesParaDesbloquearLogros": "Complete lessons to unlock achievements!",
+    "logrosDesbloqueados": "Unlocked achievements",
+    "n0Xp": "+{0} XP",
+    "noHasDesbloqueadoLogrosTodavia": "You haven't unlocked any achievements yet."
+  },
+  "App": {
+    "desarrollo": "Development"
+  },
+  "AuthModal": {
+    "cerrar": "Close",
+    "crearCuenta": "Create account",
+    "iniciarSesion": "Sign in",
+    "tlahtolcalli": "Tlahtolcalli"
+  },
+  "ChangelogView": {
+    "loQueCambiaEnTlahtolcalli": "What changes in Tlahtolcalli, version by version. Found an error or have an idea? Write to us at",
+    "novedades": "News",
+    "tambienPublicamosLosAvancesEn": "We also post updates on X:",
+    "tlahtolcalli": "{'@'}tlahtolcalli"
+  },
+  "ChimalliCareView": {
+    "continuar": "Continue",
+    "n0PeroTuRachaDe": "{0}, but your streak of",
+    "otroEl0": "· another one on {0}",
+    "sigueEnPie": "is still standing.",
+    "teQuedan": "You have {n} of {max} left | You have {n} of {max} left",
+    "tuChimalliCuidoTuRacha": "Your chimalli protected your streak"
+  },
+  "ChooseUsernameView": {
+    "bienvenido0": "Welcome, {0}!",
+    "continuar": "Continue",
+    "de3A30Caracteres": "3 to 30 characters: letters, numbers, dot or underscore. After that you can change it once every {0} days.",
+    "disponible": "Available",
+    "esteSeraTuNombreDe": "This will be your username. You can keep it or change it now.",
+    "guardando": "Saving…",
+    "revisando": "Checking…",
+    "salir": "Exit",
+    "tlahtolcalli": "Tlahtolcalli",
+    "usarEsteUsuario": "Use this username",
+    "usuario": "Username"
+  },
+  "CollaboratorBadge": {
+    "colaborador": "Contributor ·"
+  },
+  "CompletionMessage": {
+    "hasCompletado0De1": "You completed {0} of {1} exercises correctly.",
+    "necesitasAlMenos80De": "You need at least 80% correct answers to unlock the next level.",
+    "nivel0Unidad1Disponible": "Level {0}, unit 1 available",
+    "pareceQueEstasOfflineTranquilo": "Looks like you're offline. Don't worry, your progress is saved, we'll take care of the rest.",
+    "siguePracticando": "Keep practicing"
+  },
+  "CoursesView": {
+    "actual": "Current",
+    "cargando": "Loading…",
+    "estudiar": "Study",
+    "misCursos": "My courses",
+    "noSePudieronCargarTus": "Your courses couldn't be loaded.",
+    "quitar": "Remove",
+    "quitar0": "Remove {0}?",
+    "reintentar": "Retry",
+    "seBorraraTuAvanceEn": "Your progress in this language will be deleted: units, history and days studied, XP, level and achievements. This can't be undone. Be careful!",
+    "tuIdiomaActualNoSe": "Your current language can't be removed: to remove it, first start studying another one. Removing a language deletes your progress in it; your XP, level and achievements."
+  },
+  "CreditsView": {
+    "armadoAPartirDeInvestigacion": "Built from research, not yet reviewed by speakers.",
+    "cargandoCreditos": "Loading credits…",
+    "creditos": "Credits",
+    "enPruebas": "In testing",
+    "escribenos": "Write to us",
+    "hablas0AyudanosAExtender": "Do you speak {0}? Help us extend and fix the course!",
+    "intentaDeNuevo": "Try again",
+    "losCursosQueTodaviaNo": "Courses that don't have speakers yet were built from research and may have errors. Do you speak any of these languages?",
+    "n0De1SeAbre": "{0} of {1} (opens in a new tab)",
+    "noPudimosCargarLosCreditos": "We couldn't load the credits.",
+    "proponerColaborarEn0": "[Proponer] Colaborar en {0}",
+    "tlahtolcalliExisteGraciasAPersonas": "Tlahtolcalli exists thanks to people who share their language. Here are those who gave or reviewed the material of each course, with their permission and as they chose to appear."
+  },
+  "DesktopAside": {
+    "cerrarSesion": "Sign out",
+    "glosario": "Glossary",
+    "inicio": "Home",
+    "novedades": "News",
+    "perfil": "Profile"
+  },
+  "DialectProgress": {
+    "progresoDelIdioma": "Language progress"
+  },
+  "DictionaryContent": {
+    "buscarPalabra": "Search word...",
+    "ejemplo": "Example:",
+    "noSeEncontraronResultadosPara": "No results found for \"{0}\"",
+    "pronunciacion": "Pronunciation:",
+    "todasLasCategorias": "All categories"
+  },
+  "DocPage": {
+    "tlahtolcalli": "Tlahtolcalli",
+    "ultimaActualizacion0": "Last updated: {0}"
+  },
+  "EditProfileModal": {
+    "apellidoS": "Last name(s)",
+    "cancelar": "Cancel",
+    "correoElectronico": "Email",
+    "editarPerfil": "Edit profile",
+    "guardando": "Saving...",
+    "guardar": "Save",
+    "nombreS": "First name(s)",
+    "tuAvatarSeGeneraA": "Your avatar is generated from your username",
+    "usuario": "Username"
+  },
+  "EditProfileView": {
+    "abreElEnlaceQueEnviamos": ". Open the link we sent to that email to finish.",
+    "cambiarContrasena": "Change password",
+    "cambiarCorreo": "Change email",
+    "cambioPendienteA": "Pending change to",
+    "cancelar": "Cancel",
+    "cancelarCambio": "Cancel change",
+    "confirmarNuevaContrasena": "Confirm new password",
+    "contrasena": "Password",
+    "contrasenaActual": "Current password",
+    "correoElectronico": "Email",
+    "crearContrasena": "Create password",
+    "descargaEnUnArchivoTodo": "Download a file with everything the app keeps about your account: profile, progress, history, achievements, who you follow and who follows you. It doesn't include your password.",
+    "descargarMisDatos": "Download my data",
+    "despuesDeCambiarloTendrasQue": "After changing it you'll have to wait {0} days to do it again.",
+    "disponible": "Available",
+    "editarPerfil": "Edit profile",
+    "eliminando": "Deleting…",
+    "eliminarCuenta": "Delete account",
+    "eliminarMiCuenta": "Delete my account",
+    "eliminarParaSiempre": "Delete forever",
+    "entrasConGoogleCreaUna": "You sign in with Google. Create a password if you also want to sign in with your username.",
+    "enviando": "Sending…",
+    "enviarEnlaceAlNuevoCorreo": "Send link to the new email",
+    "googleVinculado": "Google linked",
+    "guardando": "Saving…",
+    "guardarPerfil": "Save profile",
+    "minimo8Caracteres": "At least 8 characters",
+    "noCoinciden": "They don't match",
+    "nombreCompleto": "Full name",
+    "nuevaContrasena": "New password",
+    "nuevoCorreo": "New email",
+    "perfil": "Profile",
+    "podrasCambiarloDeNuevoEl": "You can change it again on {0}.",
+    "preparando": "Preparing…",
+    "reenviarCorreoDeVerificacion": "Resend verification email",
+    "reenviarEnlace": "Resend link",
+    "revisando": "Checking…",
+    "seBorranTuProgresoLogros": "Your progress, achievements, stats and history are deleted. This can't be undone.",
+    "sinVerificar": "Not verified",
+    "tuAvatarSeGeneraA": "Your avatar is generated from your username",
+    "tuCorreoActualSeguiraActivo": "Your current email will stay active until you confirm the new one.",
+    "tusDatos": "Your data",
+    "usuario": "Username",
+    "verificado": "Verified"
+  },
+  "EnergySheet": {
+    "cerrar": "Close",
+    "enTuCostal": "In your bag:",
+    "energia": "Energy",
+    "irAlTianquiz": "Go to the Tianquiz ›",
+    "llenaEn0": "· full in {0}",
+    "recuperarEnergia": "Recover energy",
+    "repasoRapido": "Quick review",
+    "siguientePuntoEn": "Next point in",
+    "tienesTodaTuEnergia": "You have all your energy!"
+  },
+  "ExitConfirmModal": {
+    "continuarLeccion": "Continue lesson",
+    "salir": "Exit",
+    "salirDeLaLeccion": "Leave the lesson?",
+    "siSalesAhoraPerderasEl": "If you leave now, you'll lose this lesson's progress. Are you sure?"
+  },
+  "FeedbackModal": {
+    "entendido": "Got it",
+    "reportarUnProblema": "Report a problem"
+  },
+  "FindFriendsView": {
+    "agregarAmigos": "Add friends",
+    "aunNoHaySugerenciasEscribe": "No suggestions yet. Type the username of the person you want to follow, or share yours.",
+    "buscaPorNombreDeUsuario": "Search by username (at least 3 letters).",
+    "buscando": "Searching…",
+    "cargando": "Loading…",
+    "lasSugerenciasApareceranCuandoVuelva": "Suggestions will show up when the internet is back.",
+    "nadieConUnUsuarioQue": "No one with a username starting with “{0}”.",
+    "nombreDeUsuario": "Username",
+    "personasQueQuizaConozcas": "People you may know",
+    "sinConexion": "Offline",
+    "usuario": "Username",
+    "verMas": "See more"
+  },
+  "FollowButton": {
+    "dejarDeSeguir": "Unfollow",
+    "dejarDeSeguirA0": "Unfollow {'@'}{0}?",
+    "dejarasDeVerSuProgreso": "You'll stop seeing their progress in your Following list.",
+    "suPerfilEsPrivadoPara": "Their profile is private: to follow them again they'll have to accept your request."
+  },
+  "FriendsCard": {
+    "aceptar": "Accept",
+    "agregarAmigos": "Add friends",
+    "amigos": "Friends",
+    "aprenderEsMasDivertidoCon": "Learning is more fun with friends.",
+    "cargando": "Loading…",
+    "compartir": "Share",
+    "dejaraDeVerTuProgreso": "They will stop seeing your progress if your profile is private. They won't be notified.",
+    "nivel0": "Level {0}",
+    "noSePudoCargarLa": "The list couldn't be loaded.",
+    "noTienesSolicitudesPendientes": "You have no pending requests.",
+    "quitar": "Remove",
+    "quitarA0DeTus": "Remove {'@'}{0} from your followers?",
+    "quitarSeguidor": "Remove follower",
+    "rechazar": "Decline",
+    "teSigue": "· follows you",
+    "tuPerfilEsPrivadoCuando": "Your profile is private: when someone wants to follow you, their request will show up here.",
+    "verMas": "See more"
+  },
+  "GoogleButton": {
+    "noSePudoCargarEl": "The Google button couldn't be loaded. Check your connection or turn off your ad blocker."
+  },
+  "GuideView": {
+    "anterior": "Previous",
+    "comoSeUsa": "How it works",
+    "empezar": "Start",
+    "funcionaIgualEnElTelefono": "Works the same on your phone and on your computer. Open it from any browser; there's nothing to install.",
+    "irALaApp": "Go to the app",
+    "irAUnPaso": "Go to a step",
+    "paso01": "Step {0}: {1}",
+    "paso0De1": "Step {0} of {1}",
+    "pasosDeUso": "Steps",
+    "siguiente": "Next",
+    "tlahtolcalli": "Tlahtolcalli"
+  },
+  "HomeView": {
+    "n01Unidades": "{0}/{1} units",
+    "noSePudoConectarCon": "Couldn't connect to the server.",
+    "queVamosAAprenderHoy": "What are we learning today?",
+    "reintentar": "Retry"
+  },
+  "KeepGoing": {
+    "corregir": "Review",
+    "estaRondaNoGastaEnergia": "This round doesn't use energy",
+    "seguir": "Continue",
+    "toch": "Toch"
+  },
+  "LandingView": {
+    "ayudanosACorregirlo": "help us fix it",
+    "cadaIdiomaTiene6Niveles": "Each language has 6 levels with 6 units each.",
+    "cadaVarianteSeEscribeCon": "Each variant is written with a single spelling standard. The courses were created from research in published sources (grammars, dictionaries and writing standards). The Nahuatl one got feedback from a speaker; none has had a full review by native speakers, so they may have errors.",
+    "calli": "calli",
+    "caracteristicas": "Features",
+    "colabora": "Contribute",
+    "comoSeAprende": "How you learn",
+    "continuarAprendiendo": "Keep learning",
+    "creaTuCuentaEligeTu": "Create your account, pick your language and learn your first words in a few minutes.",
+    "crearMiCuenta": "Create my account",
+    "cursoEnDesarrollo": "Course in development",
+    "disponibilidadDelServidorDeLa": "Availability of the app's server, checked every 5 minutes.",
+    "elDesafio": "The challenge",
+    "empezarGratis": "Start for free",
+    "empiezaHoy": "Start today",
+    "enNahuatl": "In Nahuatl,",
+    "es": "is",
+    "esCasa": "is “house”:",
+    "esPalabraOLenguaY": "is “word” or “language” and",
+    "escribenosA": "Write to us at",
+    "estadoDelServicio": "Service status",
+    "estadoDelServidorDeTlahtolcalli": "Tlahtolcalli server status",
+    "idiomasDisponibles": "Available languages",
+    "laCasaDeLaPalabra": "the house of the word",
+    "lenguasOriginariasDeMexicoPalabra": "Indigenous languages of Mexico, word by word",
+    "loQueYaPuedesUsar": "What you can already use in the app today.",
+    "losCursosSeArmaronA": "the courses were built from research in published sources. The Central Nahuatl one includes feedback from a speaker; none has had a full review by native speakers yet. If you speak the language and see an error,",
+    "nuestraPropuesta": "Our proposal",
+    "pantallasDeLaAppTlahtolcalli": "Screens of the Tlahtolcalli app",
+    "queSignificaTlahtolcalli": "What does Tlahtolcalli mean?",
+    "segunLaVarianteYLa": "Depending on the variant and spelling, you'll also find it as tlahtolcali, tlajtolcalli, tlajtolcali, tla'tolcalli or tla'tolcali. The root, tlahtolli, is also written tlahtoli, tlajtolli, tlajtoli, tla'tolli or tla'toli.",
+    "sigueAprendiendo": "Keep learning",
+    "sobreElContenido": "About the content:",
+    "tlahtolcalli": "Tlahtolcalli",
+    "tlahtolcalliCreceConLaComunidad": "Tlahtolcalli grows with the community. No course has had a full review by speakers yet: if you speak or teach an Indigenous language, your help makes the content correct and respectful.",
+    "tlahtolcalliEsUnaAppWeb": "Tlahtolcalli is a free web app to learn with short lessons, vocabulary with pronunciation and daily practice.",
+    "tlahtolcalliEstaEnDesarrolloActivo": "Tlahtolcalli is in active development. This is what's there today.",
+    "tlahtolli": "tlahtōlli",
+    "unLugarParaAprenderY": ", a place to learn and care for the Indigenous languages of Mexico.",
+    "unaAppGratuitaYGamificada": "A free, gamified app that makes learning accessible and respectful of each language and its variant.",
+    "verIdiomasDisponibles": "See available languages",
+    "yaTengoCuenta": "I already have an account"
+  },
+  "LanguageGroupSelector": {
+    "enPruebas": "In testing"
+  },
+  "Layout": {
+    "cargandoTuIdioma": "Loading your language..."
+  },
+  "LearningPrefsPanel": {
+    "alAcertarAlFallarY": "When you get it right, when you miss and when you tap an option.",
+    "animaciones": "Animations",
+    "apagalasSiTeMareanO": "Turn them off if they make you dizzy or your phone is slow.",
+    "botonesOpcionesYFichasCon": "Buttons, options and tiles with a bottom edge.",
+    "correcta": "Correct",
+    "diseno": "Design",
+    "efectosDeSonido": "Sound effects",
+    "elegida": "Chosen",
+    "enLasLecciones": "In lessons",
+    "enLosAjustesDeSonido": "in your phone's sound settings.",
+    "laCelebracionCuandoSeEnciende": "The celebration when your streak of the day lights up.",
+    "mensajesDeMotivacion": "Motivational messages",
+    "noSientesLaVibracionActiva": "Don't feel the vibration? Turn on",
+    "opcion": "Option",
+    "pantallaDeRachaAlTerminar": "Streak screen at the end",
+    "probarVibracion": "Test vibration",
+    "queBuenOjoImparableY": "“Sharp eye!”, “Unstoppable!” and other cheers.",
+    "relieve": "Raised style",
+    "respuestaTactil": "Haptic feedback",
+    "unaVibracionCortaConCada": "A short vibration with each answer.",
+    "vibracion": "Vibration"
+  },
+  "LearningStats": {
+    "estadisticasDeAprendizaje": "Learning stats"
+  },
+  "LessonView": {
+    "continuar": "Continue",
+    "escribeTuRespuesta": "Write your answer...",
+    "leccionCompletada": "Lesson completed!",
+    "nivel0Unidad1": "Level {0}, Unit {1}",
+    "noPuedoEscribirAhora": "I can't write now",
+    "personaje0": "Character {0}",
+    "verificar": "Check"
+  },
+  "LetterSheet": {
+    "cerrar": "Close",
+    "ejemplo": "Example:",
+    "letra0": "Letter {0}",
+    "suena": "Sounds like",
+    "suenaComoSeEscribe": "Sounds as it's written"
+  },
+  "LevelView": {
+    "completaLaUnidadAnterior": "Complete the previous unit",
+    "empezarLeccion": "Start lesson",
+    "gramaticaBasica": "Basic grammar",
+    "objetivo": "Goal",
+    "repasarLeccion": "Review lesson",
+    "unidadBloqueada": "Unit locked"
+  },
+  "LoginView": {
+    "alCrearTuCuentaAceptas": "By creating your account you accept the",
+    "apellidoS": "Last name(s)",
+    "aprendeLenguasOriginariasDeMexico": "Learn Indigenous languages of Mexico with short, free lessons.",
+    "avisoDePrivacidad": "Privacy notice",
+    "confirmarContrasena": "Confirm password",
+    "continuarConGoogle": "Continue with Google",
+    "contrasena": "Password",
+    "correoEjemploCom": "email@example.com",
+    "correoElectronico": "Email",
+    "creandoCuenta": "Creating account...",
+    "crearCuenta": "Create account",
+    "entrando": "Signing in...",
+    "enviando": "Sending...",
+    "enviarmeElEnlace": "Send me the link",
+    "escribeTuUsuarioOTu": "Write your username or your email and we'll send you a link to create a new password.",
+    "escribeTuUsuarioParaVer": "Type your username to see your avatar",
+    "esteSeraTuAvatar": "This will be your avatar",
+    "iniciarSesion": "Sign in",
+    "jose": "Joe",
+    "lasContrasenasCoinciden": "The passwords match",
+    "lasContrasenasNoCoinciden": "The passwords don't match",
+    "miUsuario": "my_username",
+    "miUsuarioOCorreoEjemplo": "my_username or email@example.com",
+    "minimo8Caracteres": "At least 8 characters",
+    "nombreS": "First name(s)",
+    "olvidasteTuContrasena": "Forgot your password?",
+    "perez": "Smith",
+    "recuperaTuCuenta": "Recover your account",
+    "recuperarMiContrasena": "Recover my password →",
+    "registrarse": "Sign up",
+    "revisaTuCorreo": "Check your email",
+    "siEntrasteConGoogleTambien": "If you signed in with Google, you can also use",
+    "siHayUnaCuentaCon": "If there's an account with those details, we sent you a link to create a new password. It expires in 1 hour. If you don't see it, check your spam folder.",
+    "terminos": "Terms",
+    "usuario": "Username",
+    "usuarioOCorreo": "Username or email",
+    "volverAIniciarSesion": "← Back to sign in",
+    "yEl": "and the"
+  },
+  "MapView": {
+    "mapaDialectal": "Dialect map"
+  },
+  "MobileNav": {
+    "estadisticas": "Stats",
+    "glosario": "Glossary",
+    "inicio": "Home",
+    "novedades": "News",
+    "perfil": "Profile"
+  },
+  "NextStage": {
+    "nivel": "Level",
+    "queSigueDespues": "WHAT'S NEXT?"
+  },
+  "NoEnergyModal": {
+    "actualmenteTienes0DeEnergia": "You currently have {0} energy",
+    "consejo": "Tip:",
+    "recuperaras1PuntoDeEnergia": "You'll recover 1 energy point every 20 minutes",
+    "seRequierenAlMenos0": "At least {0} is required for this lesson",
+    "seguirAdelante": "Keep going",
+    "tiempoParaRecuperarCompletamenteTu": "Time to fully recover your energy: {0}"
+  },
+  "NotFoundView": {
+    "comoSeUsa": "How it works",
+    "error404": "Error 404",
+    "estaPaginaNoExiste": "This page doesn't exist",
+    "irAlInicio": "Go home",
+    "oSiguenosEn": "or follow us on",
+    "paraConocerLasNovedades": "to hear the news.",
+    "puedeQueElEnlaceEste": "The link may be misspelled or the page may have moved. Try visiting",
+    "tlahtolcalli": "Tlahtolcalli",
+    "tochElConejoDeTlahtolcalli": "Toch, Tlahtolcalli's rabbit, angry",
+    "volverALaApp": "Back to the app",
+    "xTwitter": "X (Twitter)"
+  },
+  "NotificationsPanel": {
+    "automatica3AlDia": "Automatic (3 a day)",
+    "avisosEnEsteDispositivo": "Notifications on this device",
+    "cuandoAlguienEmpiezaASeguirte": "When someone starts following you or asks to follow you.",
+    "detalle0": "Detail: {0}",
+    "enIphoneOIpadPrimero": "On iPhone or iPad, first install the app: Share → “Add to Home Screen”, and open it from there.",
+    "esteNavegadorNoPermiteAvisos": "This browser doesn't support notifications.",
+    "horaDelRecordatorio": "Reminder time",
+    "lasNotificacionesEstanBloqueadasPara": "Notifications are blocked for Tlahtolcalli. Turn them on in the browser or phone settings.",
+    "losAvisosNoEstanDisponibles": "Notifications aren't available right now.",
+    "losDiasQueNoEstudies": "On days you don't study: up to 3 notifications (9 a.m., 3 p.m. and 8 p.m.).",
+    "losDiasQueNoEstudies2": "On days you don't study: one notification at {0}.",
+    "nuevosSeguidores": "New followers",
+    "probarAviso": "Test notification",
+    "queAvisosRecibir": "Which notifications to get",
+    "recibeAquiLosAvisosQue": "Get the notifications you choose below here. Never at night.",
+    "recordatorioDiario": "Daily reminder"
+  },
+  "NotificationsPrompt": {
+    "activando": "Turning on…",
+    "activarRecordatorio": "Turn on reminder",
+    "ahoraNo": "Not now",
+    "listo": "Done",
+    "probarAviso": "Test notification",
+    "puedesCambiarloCuandoQuierasEn": "You can change it anytime in Profile → Settings → Notifications.",
+    "teAvisamosHasta3Veces": "We remind you up to 3 times a day (9 a.m., 3 p.m. and 8 p.m.) only if you haven't studied any language that day yet. As soon as you do a lesson, we stop. Never at night.",
+    "teRecordamosEstudiar": "Shall we remind you to study?"
+  },
+  "NotificationsView": {
+    "notificaciones": "Notifications"
+  },
+  "NovedadesView": {
+    "aceptar": "Accept",
+    "ahoraNo": "Not now",
+    "amigosQueSeSiguenEntre": "Friends who follow each other · resets every Monday",
+    "aunNoHayNovedades": "No news yet",
+    "buscarAmigos": "Find friends",
+    "cancelar": "Cancel",
+    "cargando": "Loading…",
+    "cerrar": "Close",
+    "chocar": "🙌 High five",
+    "chocaste": "🙌 High-fived",
+    "con0": "With {'@'}{0}",
+    "cuandoTusAmigosSubanDe": "When your friends level up, complete a streak goal or earn an achievement, it will show up here so you can give them a high five.",
+    "deTusAmigos": "From your friends",
+    "invitaAUnAmigoSu": "Invite a friend: your streak grows every day you both study.",
+    "invitar": "Invite",
+    "invitarAUnaRacha": "+ Invite to a streak",
+    "invitarAUnaRacha2": "Invite to a streak",
+    "laRachaCreceCadaDia": "The streak grows every day you both study.",
+    "n0Exp": "{0} EXP",
+    "noSePudieronCargarLas": "The news couldn't be loaded.",
+    "novedades": "News",
+    "paraTi": "For you",
+    "quiereSeguirte": "wants to follow you",
+    "rachasConAmigos": "Streaks with friends",
+    "rechazarSolicitud": "Decline request",
+    "reintentar": "Retry",
+    "sigueAOtrasPersonasY": "Follow other people and, when they follow you back, here you'll see their progress, the weekly leaderboard and their streaks with you.",
+    "tablaDeLaSemana": "🏆 Weekly leaderboard",
+    "teInvitoAUnaRacha": "invited you to a streak together",
+    "tu": "You",
+    "yaTienesRachaConTodos": "You already have a streak with all your friends."
+  },
+  "OfflineScreen": {
+    "comprobando": "Checking…",
+    "estaPantallaNoEstaDisponible": "This screen is not available right now",
+    "pareceQueEstasOfflineRevisa": "Looks like you're offline. Check your connection!",
+    "reintentar": "Retry",
+    "sinConexionAlgunasPartesNo": "Offline: some parts won't load.",
+    "tranquiloTuAvanceEstaGuardado": "Don't worry, your progress is saved and will be sent when you're back online.",
+    "volver": "Back"
+  },
+  "PersonRow": {
+    "siguiendo": "Following"
+  },
+  "PreferencesView": {
+    "preferencias": "Preferences"
+  },
+  "PrivacyPanel": {
+    "cargando": "Loading…",
+    "cualquierPersonaConCuentaPuede": "Anyone with an account can see your progress and follow you.",
+    "desbloquear": "Unblock",
+    "descargarMisDatosOEliminar": "Download my data or delete the account",
+    "noHasBloqueadoANadie": "You haven't blocked anyone.",
+    "perfilPublico": "Public profile",
+    "soloTusSeguidoresAprobadosVen": "Only your approved followers see your progress; whoever wants to follow you sends you a request.",
+    "tusDatos": "Your data",
+    "usuariosBloqueados": "Blocked users"
+  },
+  "PrivacySettingsView": {
+    "privacidad": "Privacy"
+  },
+  "ProfileReportModal": {
+    "bloqueando": "Blocking…",
+    "bloqueasteA0": "You blocked {'@'}{0}.",
+    "cancelar": "Cancel",
+    "cerrar": "Close",
+    "comentarioOpcional": "Comment (optional)",
+    "enviando": "Sending…",
+    "loRevisamosNosotrosLaOtra": "We review it ourselves; the other person won't know who reported them.",
+    "motivos": "Reasons",
+    "quieresBloquearAlUsuario": "Do you want to block this user?",
+    "reportar": "Report",
+    "reportarA0": "Report {'@'}{0}",
+    "siLoBloqueasDejaranDe": "If you block them, you'll stop following each other and they won't be able to see your profile. You can unblock them in Profile → Settings → Privacy."
+  },
+  "ProfileView": {
+    "ajustes": "Settings",
+    "amigos": "Friends",
+    "amigos0": "Friends ({0})",
+    "cargandoPerfil": "Loading profile...",
+    "completaMasLeccionesParaVer": "Complete more lessons to see your achievement progress",
+    "logros": "Achievements",
+    "losLogrosApareceranAquiCuando": "Achievements will show up here when you start making progress",
+    "misLogros": "My achievements",
+    "perfil": "Profile"
+  },
+  "ProgressAside": {
+    "idiomaActivo": "Active language"
+  },
+  "PublicShell": {
+    "continuar": "Continue",
+    "empezar": "Start",
+    "escribenosPorCorreo": "Email us",
+    "estadoDelServicio": "Service status",
+    "lenguasOriginariasDeMexicoPalabra": "Indigenous languages of Mexico, word by word",
+    "n0TlahtolcalliProyectoIndependiente": "© {0} Tlahtolcalli. Independent project.",
+    "tlahtolcalli": "Tlahtolcalli",
+    "tlahtolcalliEnX": "Tlahtolcalli on X"
+  },
+  "QuickLevelView": {
+    "continuar": "Continue",
+    "escribeTuRespuesta": "Write your answer...",
+    "n0De1EjerciciosCompletados": "{0} of {1} exercises completed",
+    "nivelRapido": "Quick Level",
+    "nivelRapido0": "Quick Level {0}",
+    "nivelRapidoCompletado": "Quick Level completed!",
+    "noPuedoEscribirAhora": "I can't write now",
+    "personaje0": "Character {0}",
+    "verificar": "Check"
+  },
+  "QuickReviewView": {
+    "acertaste0De1A": "You got {0} of {1} right. Keep learning!",
+    "buenRepaso": "Nice review!",
+    "continuar": "Continue",
+    "deEnergia": "energy",
+    "gratisNoGastaEnergia": "Free · doesn't use energy",
+    "personaje0": "Character {0}",
+    "repaso": "Review",
+    "repasoRapido": "Quick review",
+    "toch": "Toch",
+    "todaviaNoHayQueRepasar": "Nothing to review yet",
+    "verificar": "Check",
+    "volver": "Back"
+  },
+  "ReportModal": {
+    "cancelar": "Cancel",
+    "ejHayUnErrorEn": "E.g.: There's an error in the translation…",
+    "enviando": "Sending…",
+    "enviar": "Send",
+    "graciasPorAvisar": "Thanks for letting us know!",
+    "reportarUnProblema": "Report a problem",
+    "revisaremosElEjercicio": "We'll review the exercise."
+  },
+  "ResetPasswordView": {
+    "confirmala": "Confirm it",
+    "contrasenaNueva": "New password",
+    "creaUnaContrasenaNueva": "Create a new password",
+    "elEnlaceEstaIncompletoAbrelo": "The link is incomplete. Open it again from the email or ask for another one.",
+    "guardando": "Saving…",
+    "guardarContrasena": "Save password",
+    "iniciarSesion": "Sign in",
+    "lasContrasenasNoCoinciden": "The passwords don't match",
+    "listo": "Done!",
+    "minimo8Caracteres": "At least 8 characters",
+    "mostrarContrasena": "Show password",
+    "porSeguridadCerramosTuSesion": "For your security we signed you out on every device.",
+    "tlahtolcalli": "Tlahtolcalli",
+    "tuContrasenaSeGuardoYa": "Your password was saved. You can now sign in with your username",
+    "volverAIniciarSesion": "Back to sign in",
+    "yTuContrasenaNueva": "and your new password."
+  },
+  "SettingsView": {
+    "ajustes": "Settings",
+    "apoyaElProyecto": "Support the project",
+    "app": "App",
+    "buscando": "Searching…",
+    "buscarActualizaciones": "Check for updates",
+    "cerrarSesion": "Sign out",
+    "cerrarSesion2": "Sign out?",
+    "cuenta": "Account",
+    "informacion": "Information",
+    "privacidad": "Privacy",
+    "queHayDeNuevo": "What's new",
+    "soporte": "Support",
+    "terminos": "Terms",
+    "tuAvanceEstaGuardadoEn": "Your progress is saved in your account. To come back you need your username and password, or sign in with Google.",
+    "version": "Version"
+  },
+  "ShareProfileModal": {
+    "cerrar": "Close",
+    "codigoQrDelPerfilDe": "QR code of {'@'}{0}'s profile",
+    "comparteTuPerfil": "Share your profile",
+    "compartir": "Share",
+    "copiado": "Copied",
+    "copiar": "Copy",
+    "copiarEnlace": "Copy link",
+    "enlaceCopiado": "Link copied",
+    "enlaceDeTuPerfil": "Your profile link",
+    "quienLoEscaneePodraSeguirte": "Whoever scans it will be able to follow you."
+  },
+  "SocialCounts": {
+    "curso": "Course",
+    "cursos": "Courses",
+    "misCursos": "My courses",
+    "seguidor": "Follower",
+    "seguidores": "Followers",
+    "siguiendo": "Following"
+  },
+  "StatsView": {
+    "comoLlegasteAqui": "How did you get here? 👀",
+    "estadisticas": "Stats",
+    "queHacesEnEstaSeccion": "What are you doing in this secret section?"
+  },
+  "StreakCard": {
+    "chimalli0De1": "Chimalli · {0} of {1}",
+    "dia0De1": "Day {0} of {1}",
+    "diaDeRacha": "day of streak",
+    "diasDeRacha": "days of streak",
+    "n0AlCumplirlo": "+{0} when you reach it",
+    "racha": "Streak",
+    "retoDe0Dias": "{0}-day goal",
+    "retoDeRacha": "Streak goal"
+  },
+  "StreakCelebration": {
+    "diaDeRacha": "day of streak",
+    "diasDeRacha": "days of streak",
+    "sinConexionTuRachaSe": "Offline: your streak is saved when the internet is back."
+  },
+  "StreakWeek": {
+    "rachaDeEstaSemana": "This week's streak"
+  },
+  "SupportCard": {
+    "apoyarEnKoFi": "Support on Ko-fi",
+    "noDaTominNiVentajas": "It doesn't give tomīn or advantages in the app.",
+    "siQuieresAyudarTuAportacion": "If you want to help, your voluntary contribution goes to the app's upkeep and to the speakers who work on the courses.",
+    "tlahtolcalliEsGratisYSeguira": "Tlahtolcalli is free and will stay that way"
+  },
+  "SyllabaryContent": {
+    "notasSobreEl0": "Notes on the {0}"
+  },
+  "Tab": {
+    "novedades": "(news)"
+  },
+  "TianquizView": {
+    "chimalli": "Chimalli",
+    "comoGano0": "How do I earn {0}?",
+    "comprar0DeEnergiaPor": "Buy {0} energy for {1} {2}",
+    "comprarChimalliPor01": "Buy chimalli for {0} {1}",
+    "cuidaTuRachaUnDia": "Protects your streak on a day you don't study. It's used automatically.",
+    "desbloquearUnLogro": "Unlock an achievement",
+    "gratisTeQuedan0Hoy": "Free · {0} left today",
+    "los0SoloSeGanan": "{0} can only be earned by playing.",
+    "n0De1Chimalli": "{0} of {1} chimalli",
+    "n0De1UnoGratis": "{0} of {1} · a free one every Monday",
+    "n0DeEnergia": "+{0} energy",
+    "n0DeSuExp": "{0}% of its EXP",
+    "n0Dias": "{0} days",
+    "protegeTuRacha": "Protect your streak",
+    "recuperaEnergia": "Recover energy",
+    "repasoRapido": "Quick review",
+    "retosDeRacha": "Streak goals",
+    "tianquiz": "Tianquiz",
+    "tuEnergiaEstaLlena": "Your energy is full."
+  },
+  "TipStep": {
+    "ahoraVuelveAIntentarEl": "Now try the exercise again.",
+    "completa": "Complete",
+    "eraLaOtra": "It was the other one",
+    "esoEs": "That's it!",
+    "laCorrectaEs0Ahora": "The right one is “{0}”. Now try the exercise again.",
+    "laQueElegiste": "The one you chose",
+    "verificar": "Check"
+  },
+  "TochImage": {
+    "toch": "Toch"
+  },
+  "TominReward": {
+    "continuar": "Continue",
+    "enTuCostal": "In your bag"
+  },
+  "UpdatePrompt": {
+    "actualizaParaTenerLasUltimas": "Update to get the latest improvements.",
+    "actualizando": "Updating…",
+    "actualizar": "Update",
+    "despues": "Later",
+    "hayUnaVersionNueva": "There's a new version"
+  },
+  "UserProfile": {
+    "cuandoEmpezamosTuRacha": "When do we start your streak?",
+    "dia": "day",
+    "dias": "days",
+    "hayQueRecuperarTuRacha": "Let's get your streak back!",
+    "n01Xp": "{0}/{1} XP",
+    "nivel0": "Level {0}",
+    "nivel01De2": "Level {0}: {1} of {2} XP"
+  },
+  "UserProfileView": {
+    "bloquear": "Block",
+    "bloquearA0": "Block {'@'}{0}?",
+    "bloqueasteA0": "You blocked {'@'}{0}",
+    "cargandoPerfil": "Loading profile…",
+    "dejaranDeSeguirseMutuamenteNo": "You'll stop following each other, they won't be able to see your profile or follow you, and they won't be notified. You can unblock them later from Preferences.",
+    "desbloquear": "Unblock",
+    "dia": "day",
+    "dias": "days",
+    "estePerfilEsPrivado": "This profile is private",
+    "logro": "Achievement",
+    "logros": "Achievements",
+    "masOpciones": "More options",
+    "n0SeUnioEn1": "{'@'}{0} · joined on {1}",
+    "nivel": "Level",
+    "nivel0": "Level {0}",
+    "noEncontramosA0": "We couldn't find {'@'}{0}",
+    "noPuedeVerTuPerfil": "They can't see your profile or follow you, and they don't show up in your lists or searches.",
+    "noSePudoCargarEl": "The profile couldn't be loaded.",
+    "perfil": "Profile",
+    "privado": "private",
+    "racha": "Streak",
+    "reportar": "Report",
+    "resumen": "Summary",
+    "sigueloParaVerSuProgreso": "Follow them to see their progress; they'll have to accept your request.",
+    "teSigue": "Follows you",
+    "total": "Total",
+    "tuSolicitudEstaEnviadaVeras": "Your request was sent. You'll see their progress when they accept it.",
+    "volverAlInicio": "Back to home"
+  },
+  "VariantSelection": {
+    "cargandoIdiomas": "Loading languages...",
+    "configurandoTuIdioma": "Setting up your language...",
+    "continuar": "CONTINUE",
+    "queTeGustariaAprender": "What would you like to learn?"
+  },
+  "VerifyEmailModal": {
+    "cambiarCorreo": "Change email",
+    "confirmaTuCuentaConEl": "Confirm your account with the link we sent to",
+    "confirmaTuNuevoCorreoCon": "Confirm your new email with the link we sent to",
+    "enviando": "Sending…",
+    "reenviar0": "Resend ({0})",
+    "reenviarCorreo": "Resend email",
+    "verificaTuCorreo": "Verify your email",
+    "verificarMasTarde": "Verify later"
+  },
+  "VerifyEmailView": {
+    "confirmaTuCorreo": "Confirm your email",
+    "confirmando": "Confirming…",
+    "confirmarMiCorreo": "Confirm my email",
+    "correoConfirmado": "Email confirmed!",
+    "elEnlaceEstaIncompletoAbrelo": "The link is incomplete. Open it again from the email.",
+    "iniciarSesion": "Sign in",
+    "irAEditarPerfil": "Go to edit profile",
+    "irALaApp": "Go to the app",
+    "noSePudoConfirmar": "Couldn't confirm",
+    "presionaElBotonParaTerminar": "Press the button to finish.",
+    "puedesPedirUnEnlaceNuevo": "You can ask for a new link from “Edit profile”.",
+    "tlahtolcalli": "Tlahtolcalli"
+  },
+  "WelcomeLessonView": {
+    "acertaste": "You got it right",
+    "ahoraSigueConLaPrimera": "Now continue with the first lesson of the course. There you earn experience and unlock the next units.",
+    "casi": "Almost",
+    "empezar": "Start",
+    "empezarElCurso": "Start the course",
+    "irAlInicio": "Go home",
+    "laRespuestaEra0": "The answer was: {0}",
+    "leccionDeBienvenida": "Welcome lesson",
+    "muyBien": "Very good!",
+    "n0De1": "{0} of {1}",
+    "n0PreguntasRapidasParaQue": "{0} quick questions so you can see how lessons work. This one doesn't use energy and doesn't count toward your progress.",
+    "personaje0": "Character {0}",
+    "respuestaCorrecta": "Correct answer.",
+    "tochCelebra": "Toch celebrates",
+    "tochTeDaLaBienvenida": "Toch welcomes you",
+    "tusPrimerasPalabrasEn0": "Your first words in {0}",
+    "verificar": "Check",
+    "yaDisteTusPrimerosPasos": "You took your first steps!"
+  },
+  "WordBank": {
+    "palabrasDisponibles": "Available words",
+    "tocaLasPalabrasEnOrden": "Tap the words in order",
+    "tuRespuesta": "Your answer"
+  },
+  "WordBankContent": {
+    "aunNoHasCompletadoNinguna": "You haven't completed any unit yet",
+    "completaLeccionesParaVerTus": "Complete lessons to see your learned words here."
+  },
+  "WritingSystem": {
+    "consonantes": "Consonants",
+    "digrafosYFonemasUnitarios": "Digraphs and single sounds",
+    "silabas": "Syllables",
+    "sonidosEyectivos": "Ejective sounds",
+    "sonidosGlotalizadosCaracteristicos": "Characteristic glottalized sounds",
+    "vocales": "Vowels",
+    "vocalesConDuracionExtendida": "Vowels with longer duration",
+    "vocalesLargas": "Long vowels"
+  },
+  "glossary": {
+    "sistemaDeEscritura": "Writing system",
+    "vocalesCortadas": "Cut vowels",
+    "vocalesCortadasNota": "They're written with an apostrophe after the vowel",
+    "vocalesQuebradas": "Broken vowels",
+    "vocalesQuebradasNota": "They're written with two equal vowels"
+  },
+  "js": {
+    "AchievementsList": {
+      "comun": "Common",
+      "epico": "Epic",
+      "legendario": "Legendary",
+      "raro": "Rare"
+    },
+    "ChangelogView": {
+      "correccion": "Fix",
+      "mejora": "Improvement",
+      "nuevo": "New"
+    },
+    "ChimalliCareView": {
+      "n0Dias": "{0} days",
+      "n1Dia": "1 day"
+    },
+    "ChooseUsernameView": {
+      "noSePudoGuardarTu": "Your username couldn't be saved.",
+      "usaDe3A30": "Use 3 to 30 characters: letters, numbers, dot or underscore"
+    },
+    "CompletionMessage": {
+      "bien": "Good!",
+      "buenRitmo": "Nice pace!",
+      "buenTrabajo": "Good job!",
+      "imparable": "Unstoppable!",
+      "increible": "Amazing!",
+      "precision": "Accuracy",
+      "queVeloz": "So fast!"
+    },
+    "CoursesView": {
+      "noSePudoCambiarDe": "Couldn't switch languages.",
+      "noSePudoQuitarIntenta": "Couldn't remove it. Try again."
+    },
+    "DialectProgress": {
+      "seleccionaUnIdioma": "Select a language"
+    },
+    "EditProfileModal": {
+      "noSePudoActualizarEl": "The profile couldn't be updated.",
+      "perfilActualizado": "Profile updated.",
+      "todosLosCamposSonObligatorios": "All fields are required."
+    },
+    "EditProfileView": {
+      "algoSalioMalIntentaDe": "Something went wrong. Try again.",
+      "cambiarTuUsuarioA0": "Change your username to \"{0}\"? You won't be able to change it again for {1} days.",
+      "cambioDeCorreoCancelado": "Email change canceled.",
+      "contrasenaGuardada": "Password saved.",
+      "enlaceEnviadoRevisaTuBandeja": "Link sent. Check your inbox and your spam folder.",
+      "escribeTuContrasenaParaConfirmar": "Type your password to confirm",
+      "escribeTuNombre": "Write your name.",
+      "escribeTuNombreDeUsuario": "Type your username to confirm",
+      "listoRevisaTusDescargas": "Done: check your downloads.",
+      "noSePudoCargarTu": "Your account couldn't be loaded.",
+      "noSePudoDescargarIntenta": "Couldn't download. Try again.",
+      "teEnviamosUnEnlaceAl": "We sent a link to the new email. The change happens when you confirm it.",
+      "usaDe3A30": "Use 3 to 30 characters: letters, numbers, dot or underscore"
+    },
+    "EnergySheet": {
+      "listoTuEnergiaSubio": "Done! Your energy went up.",
+      "noSePudoComprar": "Couldn't buy it.",
+      "sinConexionIntentaDeNuevo": "Offline. Try again with internet.",
+      "sinConexionNoSePudo": "Offline: the Tianquiz couldn't be loaded.",
+      "tuEnergiaEstaLlena": "Your energy is full",
+      "unosEjerciciosDeLoQue": "A few exercises from what you've seen · free",
+      "yaHicisteLosDeHoy": "You already did today's. Come back tomorrow"
+    },
+    "FindFriendsView": {
+      "demasiadasBusquedasEsperaUnMomento": "Too many searches; wait a moment.",
+      "noSePudoBuscarRevisa": "Couldn't search. Check your connection."
+    },
+    "FollowButton": {
+      "dejarDeSeguirA0": "Unfollow {0}",
+      "seguirTambien": "Follow back"
+    },
+    "FriendsCard": {
+      "seguidores": "Followers",
+      "siguiendo": "Following",
+      "solicitudes": "Requests",
+      "todaviaNoSigueANadie": "Not following anyone yet.",
+      "todaviaNoSiguesANadie": "You're not following anyone yet.",
+      "todaviaNoTieneSeguidores": "No followers yet.",
+      "todaviaNoTienesSeguidores": "You don't have followers yet."
+    },
+    "GlossaryView": {
+      "sistemaDeEscritura": "Writing system",
+      "tuNavegadorNoSoportaLa": "Your browser doesn't support text to speech"
+    },
+    "GuideView": {
+      "abreLaFamiliaDeLenguas": "Open the language family, check the language and tap <b>Continue</b>. Central Nahuatl is in Uto-Aztecan and Tének in Mayan.",
+      "alTerminarGanasExpY": "When you finish you earn EXP and tomīn, and the next unit opens. With your tomīn you buy chimalli (they protect your streak) or energy at the <b>Tianquiz</b>. In <b>Glossary</b> you find the language's alphabet; in <b>Stats</b> and <b>Profile</b>, your progress and achievements.",
+      "avanzaPorNiveles": "Move up through levels",
+      "cadaCursoTiene6Niveles": "Each course has 6 levels. The first one is open and each one opens when you finish the previous one. The lightning bolt at the top is your energy.",
+      "cadaNivelTiene6Unidades": "Each level has 6 units with their goal and a grammar note. Tap <b>Start lesson</b>; finished ones can be reviewed.",
+      "cambiaDeIdioma": "Change language",
+      "creaTuCuenta": "Create your account",
+      "editaTuPerfil": "Edit your profile",
+      "eligeLaTraduccionArmaLa": "Choose the translation, build the sentence with the tiles, match the pairs or write the missing word and tap <b>Check</b>. Tap an underlined word to see its pronunciation and the parts it's made of. If you miss, you lose 1 energy point and the exercise goes back to the end.",
+      "eligeTuIdioma": "Choose your language",
+      "enBPerfilAjustesEditar": "In <b>Profile → Settings → Edit profile</b> you change your name, username, email or password, or delete your account.",
+      "enElInicioTocaEl": "On the home screen, tap the circle with the language icon at the top left and choose another one. Your progress in each language is saved.",
+      "entraAUnaUnidad": "Open a unit",
+      "formularioParaCrearCuenta": "Sign-up form",
+      "ganaExpYRepasa": "Earn EXP and review",
+      "glosarioConElAlfabeto": "Glossary with the alphabet",
+      "hazLaLeccion": "Do the lesson",
+      "inicioConElBotonDe": "Home with the language button",
+      "listaParaElegirIdioma": "List to choose a language",
+      "nivelesDelCurso": "Course levels",
+      "tocaBEmpezarGratisB": "Tap <b>Start for free</b>, fill in your details and tap <b>Create account</b>; you'll get an email to verify it. You can also sign in with <b>Continue with Google</b>.",
+      "unidadesDeUnNivel": "Units of a level"
+    },
+    "KeepGoing": {
+      "hagamosUnaPausaParaCorregir": "Let's pause to fix this",
+      "repasemosAhoraLoQueSe": "Let's review what was hard for you before moving on.",
+      "tuPuedes": "You can do it!"
+    },
+    "LandingView": {
+      "algoNoFunciona": "Something doesn't work",
+      "aprendizajeGamificado": "Gamified learning",
+      "ayerHoyYMananaPasado": "Yesterday, today and tomorrow: past and future.",
+      "cadaPalabraConTraduccionSilabas": "Every word with translation, syllables and a pronunciation guide.",
+      "corrigeUnaPalabra": "Fix a word",
+      "cuentanosQuePasoEnQue": "Tell us what happened, on which screen and from which device.",
+      "describeATuFamilia": "Describe your family",
+      "describeTuDia": "Describe your day",
+      "diccionarioYSilabario": "Dictionary and syllabary",
+      "encontrasteUnaTraduccionEscrituraO": "Found a wrong translation, spelling or pronunciation? Let us know.",
+      "escuchaYLeeEnVoz": "Listen and read aloud",
+      "expresaTusGustos": "Express what you like",
+      "funcionaEnElNavegadorDel": "Works in the browser of your phone, tablet or computer. You don't need to install anything.",
+      "gratisEnCualquierPantalla": "Free, on any screen",
+      "guiaSilabaPorSilabaY": "Syllable-by-syllable guide and read-aloud in the browser (in development).",
+      "hablaEnElTiempo": "Talk about time",
+      "hayPocosRecursosDigitalesPara": "There are few digital resources to learn them, especially for living variants like Tének.",
+      "lasUnidadesSeDesbloqueanAl": "Units unlock when you complete the previous one. With the quick level you can skip what you already know.",
+      "loQueTeGustaLo": "What you like, what you want and how to ask for something.",
+      "mexicoTiene68AgrupacionesLinguisticas": "Mexico has 68 Indigenous language groups and 364 variants, and many are at risk of disappearing.",
+      "muchasPersonasJovenesYaNo": "Many young people no longer learn them at home.",
+      "nahuatlCentral": "Central Nahuatl",
+      "pideYDaInformacion": "Ask for and give information",
+      "preguntasLugaresNecesidadesYNumeros": "Questions, places, needs and numbers.",
+      "progresionPorUnidades": "Unit-by-unit progress",
+      "pronombresParentescoYAdjetivos": "Pronouns, family and adjectives.",
+      "reglasDeEscrituraDocumentadasDigrafos": "Documented writing rules: digraphs, saltillo and correct syllable splitting.",
+      "rutinasComidaYPartesDel": "Routines, food and times of day.",
+      "saludaYPresentate": "Say hello and introduce yourself",
+      "saludosDespedidasTuNombreY": "Greetings, goodbyes, your name and how you feel.",
+      "siHablasUnaLenguaO": "If you speak a language or variant that isn't here, we can build its course with you.",
+      "sumaTuLenguaOVariante": "Add your language or variant",
+      "tenek": "Tének",
+      "unaNormaPorVariante": "One standard per variant",
+      "varianteHusDeSanLuis": "Variant hus from San Luis Potosí, with INALI's writing standard. Built from research, without review by speakers.",
+      "varianteNhnEscritaEnOrtografia": "Variant nhn, written in modern spelling with macrons. Built from research; includes feedback from a speaker, but hasn't had a full review.",
+      "xpRachasEnergiaYLogros": "XP, streaks, energy and achievements that reward steady practice."
+    },
+    "LanguageGroupSelector": {
+      "idiomas0": "{0} languages"
+    },
+    "LearningPrefsPanel": {
+      "elNavegadorNoDejoVibrar": "The browser didn't allow vibration. Tap again.",
+      "esteNavegadorNoPermiteVibrar": "This browser can't vibrate."
+    },
+    "LessonView": {
+      "buenTrabajo": "Good job!",
+      "correccionSinGastarEnergia": "Review · no energy spent",
+      "equivocarseTambienEsParteDe": "Making mistakes is also part of learning. Keep it up!",
+      "errorAnterior": "Previous mistake",
+      "estasSeguroDeQueQuieres": "Are you sure you want to reload? You'll lose your progress.",
+      "excelente": "Excellent!",
+      "frescoComoUnaLechuga": "Fresh as a daisy!",
+      "intentaloDeNuevo": "Try again",
+      "laLengua": "the language",
+      "laRespuestaNoEsCorrecta": "The answer is not correct.",
+      "leccionCompletada": "Lesson completed!",
+      "leccionRepasada": "Lesson reviewed!",
+      "listoSaltaremosLosEjerciciosDe": "Done: we'll skip the writing exercises for {0} minutes.",
+      "loHicistePerfecto": "You did it perfectly!",
+      "loLograste": "You made it!",
+      "muyBien": "Very good!",
+      "palabraNueva": "New word",
+      "queBuenOjo": "Sharp eye!",
+      "repaso": "Review",
+      "sinConexionTuAvanceSe": "Offline: your progress will be saved when the internet is back."
+    },
+    "LoginView": {
+      "elUsuarioDebeTenerDe": "The username must have 3 to 30 characters: letters, numbers, dot or underscore.",
+      "escribeTuUsuarioOTu": "Write your username or your email.",
+      "laContrasenaDebeTenerAl": "The password must have at least 8 characters.",
+      "lasContrasenasNoCoinciden": "The passwords don't match.",
+      "noSePudoCrearLa": "The account couldn't be created.",
+      "noSePudoEntrarCon": "Couldn't sign in with Google.",
+      "noSePudoEnviarEl": "The link couldn't be sent. Try again.",
+      "porFavorCompletaTodosLos": "Please fill in all the fields.",
+      "porFavorIngresaUsuarioY": "Please enter your username and password.",
+      "usuarioOContrasenaIncorrectos": "Wrong username or password."
+    },
+    "NoEnergyModal": {
+      "completaEjerciciosDePracticaPara": "Complete practice exercises to recover energy faster",
+      "energiaAgotada": "Out of energy!",
+      "energiaInsuficiente": "Not enough energy!",
+      "esperaUnPocoParaQue": "Wait a bit for your energy to recover or practice to earn more",
+      "necesitasAlMenos10De": "You need at least 10 energy to keep doing your lessons",
+      "ohNoTeQuedasteSin": "Oh no! You ran out of energy... How about a break?",
+      "salirDeLaLeccion": "Exit the lesson",
+      "tuEnergiaEstaMuyBaja": "Your energy is very low. Time to recharge!"
+    },
+    "NoticeDot": {
+      "choques": "{n} high five | {n} high fives",
+      "hayNovedades": "There's news",
+      "invitaciones": "{n} streak invitation | {n} streak invitations",
+      "seguidores": "{n} new follower | {n} new followers",
+      "solicitudes": "{n} request | {n} requests"
+    },
+    "NotificationsPanel": {
+      "avisosDesactivadosEnEsteDispositivo": "Notifications turned off on this device.",
+      "enviadoSiNoLoVes": "Sent. If you don't see it, check that notifications are allowed.",
+      "listoAquiRecibirasLosAvisos": "Done: you'll get the notifications you chose here.",
+      "noSePudoGuardar": "Couldn't save.",
+      "noSePudoGuardarIntenta": "Couldn't save. Try again.",
+      "sinConexionIntentaDeNuevo": "Offline. Try again with internet."
+    },
+    "NotificationsPrompt": {
+      "enviadoDebeLlegarteEnUnos": "Sent. It should reach you in a few seconds.",
+      "listoSiUnDiaNo": "Done! If you haven't studied on a given day, we'll send you a reminder.",
+      "noSePudoActivarIntenta": "Couldn't turn it on. Try again."
+    },
+    "NovedadesView": {
+      "ahora0TeSigue": "Now {'@'}{0} follows you",
+      "noSePudoChocarLa": "Couldn't give the high five",
+      "noSePudoIntentaDe": "Couldn't do it; try again",
+      "rachaCon0EnMarcha": "Streak with {'@'}{0} is on! 🔥"
+    },
+    "PersonRow": {
+      "estudiaTuMismoIdioma": "Studies your same language",
+      "loSigue1DeTus": "Followed by 1 of your friends",
+      "loSiguen0DeTus": "Followed by {0} of your friends",
+      "teSigue": "Follows you"
+    },
+    "PrivacyPanel": {
+      "tuPerfilEsPrivadoQuien": "Your profile is private. Those who already follow you can still see it.",
+      "tuPerfilEsPublicoLas": "Your profile is public. Pending requests were accepted."
+    },
+    "ProfileReportModal": {
+      "graciasRecibimosTuReporte": "Thanks. We got your report.",
+      "noSePudoBloquearIntenta": "Couldn't block. Try again.",
+      "noSePudoEnviarIntenta": "Couldn't send. Try again.",
+      "seHacePasarPorOtra": "Pretends to be someone else"
+    },
+    "ProgressAside": {
+      "seleccionaUnIdioma": "Select a language"
+    },
+    "PublicShell": {
+      "app": "App",
+      "avisoDePrivacidad": "Privacy notice",
+      "caracteristicas": "Features",
+      "colabora": "Contribute",
+      "comoSeUsa": "How it works",
+      "contacto": "Contact",
+      "corrigeUnaPalabra": "Fix a word",
+      "crearCuenta": "Create account",
+      "creditos": "Credits",
+      "estadoDelServicio": "Service status",
+      "idiomas": "Languages",
+      "iniciarSesion": "Sign in",
+      "inicio": "Home",
+      "legal": "Legal",
+      "metodo": "Method",
+      "nahuatlCentral": "Central Nahuatl",
+      "novedades": "News",
+      "proximamenteMayaYZapoteco": "Coming soon: Maya and Zapotec",
+      "recursos": "Resources",
+      "reportaUnError": "Report a bug",
+      "sumaTuLenguaOVariante": "Add your language or variant",
+      "tenek": "Tének",
+      "terminosDeUso": "Terms of use"
+    },
+    "QuickLevelView": {
+      "correcto": "Correct!",
+      "estasSeguroDeQueQuieres": "Are you sure you want to reload? You'll lose your progress.",
+      "listoSaltaremosLosEjerciciosDe": "Done: we'll skip the writing exercises for {0} minutes."
+    },
+    "QuickReviewView": {
+      "buenTrabajo": "Good job!",
+      "equivocarseTambienEsParteDe": "Making mistakes is also part of learning.",
+      "loLograste": "You made it!",
+      "noSePudoSumarLa": "The energy couldn't be added.",
+      "queBuenOjo": "Sharp eye!",
+      "sinConexionElRepasoRapido": "Offline. The quick review needs internet.",
+      "sinConexionEstaVezNo": "Offline: the energy couldn't be added this time.",
+      "terminaTuPrimeraLeccionY": "Finish your first lesson and you'll review its words here."
+    },
+    "ReportModal": {
+      "enviasteMuchosReportesSeguidosIntentalo": "You sent many reports in a row. Try again later.",
+      "noSePudoEnviarIntentalo": "Couldn't send. Try again.",
+      "sinConexionIntentaloCuandoTengas": "Offline. Try when you have internet."
+    },
+    "ResetPasswordView": {
+      "noSePudoGuardarLa": "The password couldn't be saved."
+    },
+    "SettingsView": {
+      "comoSeUsa": "How it works",
+      "creditos": "Credits",
+      "cursos": "Courses",
+      "escribenosUnaIdeaOUn": "Send us an idea or a bug",
+      "esteNavegadorNoPermiteBuscar": "This browser can't check for updates; reload the page.",
+      "hablantesDeCadaCurso": "Speakers of each course",
+      "noSePudoBuscarIntenta": "Couldn't search. Try again.",
+      "nombreUsuarioCorreoYContrasena": "Name, username, email and password",
+      "notificaciones": "Notifications",
+      "perfil": "Profile",
+      "perfilPublicoBloqueadosYTus": "Public profile, blocked users and your data",
+      "preferencias": "Preferences",
+      "privacidad": "Privacy",
+      "recordatorioDiarioYSeguidores": "Daily reminder and followers",
+      "sinConexionIntentaDeNuevo": "Offline. Try again with internet.",
+      "sinIdioma": "No language",
+      "sonidoVibracionAnimacionesYRelieve": "Language, sound, vibration and animations",
+      "sugerencias": "Feedback",
+      "yaTienesLaVersionMas": "You already have the latest version."
+    },
+    "ShareProfileModal": {
+      "miPerfilEnTlahtolcalli": "My profile on Tlahtolcalli",
+      "siguemeEnTlahtolcalli0": "Follow me on Tlahtolcalli: {'@'}{0}"
+    },
+    "StreakCard": {
+      "cuidanTuRachaUnDia": "They protect your streak on a day you don't study.",
+      "el0TeCuidoLa": "On {0} your streak was protected. ",
+      "elLunesRecibesOtro": "You get a free one on Monday.",
+      "hazTuPrimeraLeccionPara": "Do your first lesson to light your streak.",
+      "hazUnaLeccionHoyPara": "Do a lesson today so it doesn't go out.",
+      "hoyYaEstudiasteVuelveManana": "You already studied today! Come back tomorrow so it keeps growing.",
+      "tuRachaSeApagoUna": "Your streak went out. One lesson and it lights up again."
+    },
+    "StreakFlame": {
+      "etiqueta": "{name}: {n} day | {name}: {n} days",
+      "pendienteHoy": "Today's streak is pending",
+      "sinRacha": "No streak"
+    },
+    "StreakWeek": {
+      "dia0DeRacha": "day {0} of streak",
+      "hoyFaltaEstudiar": "today, still to study",
+      "loCuidoUnChimalli": "a chimalli protected it",
+      "proximo": "next",
+      "sinEstudiar": "didn't study"
+    },
+    "SyllabaryContent": {
+      "sistemaDeEscritura": "Writing system"
+    },
+    "TianquizView": {
+      "listoTienesUnChimalliMas": "Done! You have one more chimalli.",
+      "listoTuEnergiaSubio": "Done! Your energy went up.",
+      "nivelRapido": "Quick level",
+      "noSePudoCargarEl": "The Tianquiz couldn't be loaded.",
+      "noSePudoComprar": "Couldn't buy it.",
+      "paraUnParDeEjercicios": "For a couple of exercises",
+      "repasarUnaLeccion": "Review a lesson",
+      "saleMasBarato": "It's cheaper",
+      "sinConexionAbreElTianquiz": "Offline. Open the Tianquiz when the internet is back.",
+      "sinConexionIntentaDeNuevo": "Offline. Try again with internet.",
+      "sinErrores": "No mistakes",
+      "subirDeNivel": "Level up",
+      "terminarUnaLeccion": "Finish a lesson"
+    },
+    "TominReward": {
+      "cumplisteUnRetoDeRacha": "You completed a streak goal! Your bag fills up.",
+      "desbloqueasteUnLogroTuCostal": "You unlocked an achievement! Your bag fills up.",
+      "retoDeRacha": "Streak goal",
+      "subisteAlNivel": "You reached level",
+      "subisteDeNivelTuCostal": "You leveled up! Your bag fills up.",
+      "tuCostalSeVaLlenando": "Your bag is filling up! Use them at the Tianquiz."
+    },
+    "UserAvatar": {
+      "avatarDe0": "Avatar of {0}"
+    },
+    "VerifyEmailModal": {
+      "listoRevisaTuBandejaDe": "Done. Check your inbox and your spam folder.",
+      "noSePudoEnviarIntenta": "Couldn't send. Try again."
+    },
+    "WarningModal": {
+      "esperaNoTeVayas": "Wait, don't go!",
+      "perderasTuProgresoSiTe": "You'll lose your progress if you give up now",
+      "terminarSesion": "End session"
+    },
+    "WelcomeLessonView": {
+      "tuNuevoIdioma": "your new language"
+    },
+    "apiClient": {
+      "sinConexion": "Offline"
+    },
+    "auth": {
+      "usuarioOContrasenaIncorrectos": "Wrong username or password."
+    },
+    "chimalliCare": {
+      "ayerNoEstudiaste": "Yesterday you didn't study",
+      "noEstudiaste0Dias": "You didn't study for {0} days",
+      "unDiaNoEstudiaste": "One day you didn't study"
+    },
+    "energy": {
+      "sinConexion": "Offline"
+    },
+    "keepGoing": {
+      "equivocarseEsParteDeAprender": "Making mistakes is part of learning. Read calmly and try again.",
+      "nadieNaceSabiendoSigueQue": "Nobody is born knowing. Keep going, you're getting there!",
+      "respiraCadaErrorTeAcerca": "Breathe: every mistake brings you closer to mastering it.",
+      "vasBienFijateEnLas": "You're doing well. Look at the hints on the underlined words."
+    },
+    "novedades": {
+      "cumplioUnaRachaDe0": "reached a {0}-day streak 🔥",
+      "desbloqueo01": "unlocked “{0}”{1}",
+      "empezoASeguirte": "started following you",
+      "esperandoAQueAcepte": "Waiting for them to accept",
+      "hoyFaltanLosDos": "Today: both of you are missing",
+      "hoyTuAmigoFaltasTu": "Today: ✓ your friend · you're missing",
+      "hoyTuFaltaTuAmigo": "Today: ✓ you · your friend is missing",
+      "hoyYaEstudiaronLosDos": "You both studied today",
+      "subioAlNivel0": "reached level {0}",
+      "subirAlNivel0": "reach level {0}",
+      "teChocoLaMano": "gave you a high five 🙌",
+      "teChocoLaManoPor": "gave you a high five 🙌 for {0}",
+      "terminaEn0D1": "Ends in {0} d {1} h",
+      "terminaEn0H": "Ends in {0} h",
+      "terminaEn0Min": "Ends in {0} min",
+      "tuAvance": "your progress",
+      "tuRachaDe0Dias": "your {0}-day streak"
+    },
+    "push": {
+      "activaPrimero": "Turn on the reminder first.",
+      "chromeTengaPermisoDeNotificaciones": "Chrome has notification permission and Google Play Services is up to date.",
+      "elServicioDeNotificacionesDel": "The phone's notification service didn't respond. Try in a few minutes; if it keeps happening, check that ",
+      "necesitamosPermiso": "We need your permission to send you notifications. Check it in your browser settings.",
+      "noDisponibles": "Reminders aren't available right now.",
+      "noSePudoEnviar": "Couldn't send. Try turning the reminder off and on.",
+      "recarga": "Reload the app and try again."
+    },
+    "report": {
+      "algoMasSalioMal": "Something else went wrong",
+      "laPronunciacionOElDesglose": "The pronunciation or the breakdown of a word is wrong",
+      "laTraduccionOLaRespuesta": "The translation or the correct answer has an error",
+      "miRespuestaDebioSerAceptada": "My answer should have been accepted",
+      "miRespuestaNoDebioSer": "My answer shouldn't have been accepted",
+      "unaImagenNoSeVe": "An image doesn't look right or doesn't show up"
+    },
+    "streak": {
+      "aSeguirArdiendo": "Keep on burning!",
+      "aquiEmpiezaMiRacha": "My streak starts here!",
+      "encendisteTuRachaVuelveManana": "You lit your streak! Come back tomorrow to keep it.",
+      "fuego": "Fire",
+      "fuegoAzul": "Blue fire",
+      "fuegoMorado": "Purple fire",
+      "fuegoRojo": "Red fire",
+      "llegasteA0DiasSeguidos": "You reached {0} days in a row!",
+      "mananaVuelvo": "I'll be back tomorrow!",
+      "nadieMePara": "Nobody can stop me!",
+      "puedoHacerlo": "I can do it!",
+      "queNoSeApague": "Don't let it go out!",
+      "semanaLetras": "S,M,T,W,T,F,S",
+      "semanaNombres": "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday",
+      "sigoEncendido": "Still burning!",
+      "sinRacha": "No streak",
+      "tuRachaSigueVivaVuelve": "Your streak is still alive! Come back tomorrow so it grows.",
+      "tuRachaSubioDeNivel": "Your streak leveled up: {0}!",
+      "unaMasYListo": "One more and done!",
+      "vamosBien": "We're doing well!",
+      "vamosConTodo": "Let's go all in!",
+      "voyPorMas": "Going for more!",
+      "yaCumplisteHoySigueAsi": "You're done for today. Keep it up!"
+    },
+    "tip": {
+      "fijateEnElSignificadoDe": "Look at the meaning of each one:",
+      "seParecenPeroCambiaEl": "They look alike, but the ending changes. Look at the difference:",
+      "seParecenPeroCambiaEl2": "They look alike, but the beginning changes. Look at the difference:",
+      "unConsejo": "A tip"
+    },
+    "vHeader": {
+      "seleccionaIdioma": "Select language"
+    }
+  },
+  "lang": {
+    "cambiar": "App language",
+    "cursosEnEspanol": "Lessons in this course are taught from Spanish for now.",
+    "desc_en": "Menus in English",
+    "desc_es": "Menus in Spanish",
+    "en": "English",
+    "es": "Spanish",
+    "nota": "It's saved in your account: it's used on all your devices, in emails and in notifications.",
+    "notasEspanol": "The notes for each version are in Spanish only.",
+    "soloEspanol": "This document is only available in Spanish.",
+    "titulo": "App language"
+  },
+  "lesson": {
+    "armaLaFrase": "Build the sentence",
+    "queSignifica": "What does it mean?",
+    "seleccionaLaTraduccion": "Select the correct translation",
+    "seleccionaLosPares": "Match the pairs",
+    "traduceEstaFrase": "Translate this sentence"
+  },
+  "routes": {
+    "Bienvenida": "Welcome",
+    "BuscarAmigos": "Add friends",
+    "EditarPerfil": "Edit profile",
+    "ElegirUsuario": "Choose your username",
+    "Estadsticas": "Stats",
+    "Glosario": "Glossary",
+    "Inicio": "Home",
+    "LanguageSelection": "Choose your language",
+    "Leccion": "Lesson",
+    "MisCursos": "My courses",
+    "Nivel": "Level",
+    "NivelRapido": "Quick level",
+    "Perfil": "Profile",
+    "PerfilUsuario": "Profile",
+    "Preferencias": "Preferences",
+    "RestablecerContrasena": "New password",
+    "VerificarCorreo": "Verify email",
+    "crearCuenta": "Create account",
+    "iniciarSesion": "Sign in",
+    "lema": "Learn Indigenous languages of Mexico"
+  },
+  "stats": {
+    "completadas": "Lessons completed",
+    "dias": "Days studied",
+    "mejor": "Best streak",
+    "palabras": "Words learned",
+    "perfectas": "Perfect lessons",
+    "racha": "Day(s) of streak"
+  },
+  "vHeader": {
+    "volver": "Back",
+    "volver2": "← Back"
+  }
+}

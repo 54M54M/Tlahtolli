@@ -7,6 +7,16 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.15.0',
+        date: '2026-12-13',
+        title: 'La app en inglés',
+        items: [
+            { type: 'nuevo', text: 'Ya puedes usar la app en inglés: menús, botones, avisos y correos. Cámbialo en Ajustes › Preferencias › Idioma de la app, o con el botón ES / EN al iniciar sesión o crear tu cuenta.' },
+            { type: 'nuevo', text: 'El idioma se guarda en tu cuenta: se usa en todos tus dispositivos, en los correos y en los avisos.' },
+            { type: 'mejora', text: 'Por ahora las lecciones de cada curso se enseñan desde el español; la traducción al inglés llegará curso por curso.' },
+        ],
+    },
+    {
         version: '4.14.1',
         date: '2026-12-13',
         title: 'Pistas y sonidos de las letras',

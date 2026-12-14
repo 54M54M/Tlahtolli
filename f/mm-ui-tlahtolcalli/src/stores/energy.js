@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { energyApi, isOfflineError } from '../api/apiClient.js'
 import { offline } from '../offline/status.js'
 import { queueAnswer, hasPending, flushOutbox } from '../offline/outbox.js'
+import { t as tr } from '../i18n/index.js'
 
 // Mismas reglas que EnergyService en el back (para calcularla sin conexión)
 const RECOVERY_MS = 20 * 60 * 1000
@@ -50,7 +51,7 @@ export const useEnergyStore = defineStore('energy', {
             try {
                 // Primero lo gastado sin conexión, para que el servidor lo descuente
                 if (!offline.value && hasPending(userId)) await flushOutbox(userId)
-                if (offline.value) throw Object.assign(new Error('Sin conexión'), { offline: true })
+                if (offline.value) throw Object.assign(new Error(tr('js.energy.sinConexion')), { offline: true })
                 // El backend aplica recuperación pasiva automáticamente en este GET.
                 // Si no existe, lo crea.
                 this.energy = await energyApi.get(userId)

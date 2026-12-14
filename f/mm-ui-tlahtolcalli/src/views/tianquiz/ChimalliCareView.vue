@@ -6,18 +6,18 @@
                 <span class="absolute inset-2 rounded-full blur-2xl bg-azul-maya/30" aria-hidden="true"></span>
                 <ChimalliIcon :size="150" class="relative" />
             </div>
-            <h1 class="text-3xl font-extrabold font-display text-azul-maya mb-3">Tu chimalli cuidó tu racha</h1>
+            <h1 class="text-3xl font-extrabold font-display text-azul-maya mb-3">{{ $t('ChimalliCareView.tuChimalliCuidoTuRacha') }}</h1>
             <p class="text-gray-300 mb-5">
-                {{ text }}, pero tu racha de <b class="text-amber-300">{{ streakLabel }}</b> sigue en pie.
+                {{ $t('ChimalliCareView.n0PeroTuRachaDe', [text]) }} <b class="text-amber-300">{{ streakLabel }}</b> {{ $t('ChimalliCareView.sigueEnPie') }}
             </p>
             <div class="flex items-center gap-2 text-sm text-gray-300 bg-gray-800 rounded-full px-4 py-2">
                 <ChimalliIcon :size="18" />
-                Te {{ left === 1 ? 'queda' : 'quedan' }} {{ left }} de {{ max }}<template v-if="next"> · otro el {{ next }}</template>
+                {{ $t('ChimalliCareView.teQuedan', { n: left, max }, left) }}<template v-if="next">&nbsp;{{ $t('ChimalliCareView.otroEl0', [next]) }}</template>
             </div>
         </div>
         <div class="p-5 w-full md:max-w-md pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <button type="button" class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-4 rounded-lg uppercase"
-                @click="close">Continuar</button>
+                @click="close">{{ $t('ChimalliCareView.continuar') }}</button>
         </div>
     </div>
 </template>
@@ -28,11 +28,12 @@ import { useRouter } from 'vue-router'
 import ChimalliIcon from '../../components/tianquiz/ChimalliIcon.vue'
 import { care, careText, markCareSeen } from '../../data/tianquiz/chimalliCare.js'
 import { nextFreeLabel } from '../../data/tianquiz/tianquiz.js'
+import { t as tr } from '../../i18n/index.js'
 
 const router = useRouter()
 const c = computed(() => care.value || {})
 const text = computed(() => careText(c.value.days))
-const streakLabel = computed(() => (c.value.streak === 1 ? '1 día' : `${c.value.streak ?? 0} días`))
+const streakLabel = computed(() => (c.value.streak === 1 ? tr('js.ChimalliCareView.n1Dia') : tr('js.ChimalliCareView.n0Dias', [c.value.streak ?? 0])))
 const left = computed(() => c.value.chimalli ?? 0)
 const max = computed(() => c.value.chimalliMax ?? 2)
 // Solo si le falta alguno: «el lunes 14 de dic. llega otro»

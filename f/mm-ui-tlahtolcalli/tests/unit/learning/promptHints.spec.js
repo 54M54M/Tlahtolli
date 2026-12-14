@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { segmentPrompt, wholeMatch, wordMatch } from '@/data/learning/promptHints.js'
+import { segmentPrompt, wholeMatch, wordMatch, answerOf } from '@/data/learning/promptHints.js'
 
 const vocab = [
     { word: "Xi nuu xou'?", translation: '¿cómo estás?', pronunciation: "xi nuu xou'", breakdown: 'xi = qué' },
@@ -39,5 +39,19 @@ describe('pistas de la burbuja', () => {
     it('«bien» con nota elige la forma', () => {
         expect(wholeMatch('bien', vocab, 'forma común').word).toBe('Galán')
         expect(wholeMatch('bien', vocab).word).toBe('Xneza')
+    })
+
+    it('sin nota, la respuesta del ejercicio elige la forma', () => {
+        expect(wholeMatch('¿Cómo estás?', vocab, '', "Xi modo nuulu'?").word).toBe("Xi modo nuulu'?")
+        expect(wholeMatch('¿Cómo estás?', vocab, '', 'Xi tal xa?').word).toBe('Xi tal xa?')
+        expect(wholeMatch('¿Cómo estás?', vocab, 'forma común', 'Xi tal xa').word).toBe('Xi tal xa?')
+        expect(segmentPrompt('¿Cómo estás?', vocab, '', 'Xi tal xa?')[0].item.pronunciation).toBe('xi tal xa')
+    })
+
+    it('respuesta del ejercicio según su tipo', () => {
+        expect(answerOf({ options: ['a', 'Xi tal xa?'], correctAnswer: 1 })).toBe('Xi tal xa?')
+        expect(answerOf({ accepted: ["Xi nuu xou'?"] })).toBe("Xi nuu xou'?")
+        expect(answerOf({ correctAnswer: ['ya', "Xi modo nuulu'? Galán, lii ya?"] })).toBe("Xi modo nuulu'? Galán, lii ya?")
+        expect(answerOf(null)).toBe('')
     })
 })

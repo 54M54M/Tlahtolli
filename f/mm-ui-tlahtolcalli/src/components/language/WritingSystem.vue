@@ -3,7 +3,7 @@
     <div v-if="writingSystem === 'syllabary'" class="space-y-4">
         <!-- Sección de Vocales -->
         <div v-if="availableVowels.length > 0" class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Vocales</h3>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.vocales') }}</h3>
 
             <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-2">
                 <div v-for="vowel in availableVowels" :key="vowel"
@@ -18,7 +18,7 @@
 
         <!-- Sección de Consonantes -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Consonantes</h3>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.consonantes') }}</h3>
 
             <!-- Consonantes básicas -->
             <div class="grid grid-cols-5 gap-3">
@@ -32,7 +32,7 @@
 
         <!-- Sección de Silabas (Consonante + Vocal) -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Silabas</h3>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.silabas') }}</h3>
 
             <!-- Consonantes básicas -->
             <div v-for="entry in basicConsonants.filter(e => Object.keys(e.syllables || {}).length > 0)" :key="entry.letter" class="grid grid-cols-4 gap-2 sm:gap-4 mb-2">
@@ -57,7 +57,7 @@
 
         <!-- Sección de Dígrafos -->
         <div v-if="specialCombinations.length > 0" class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-5 text-center">Dígrafos y fonemas unitarios</h3>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-5 text-center">{{ $t('WritingSystem.digrafosYFonemasUnitarios') }}</h3>
 
             <!-- Combinaciones -->
             <div v-for="entry in specialCombinations" :key="entry.letter" class="grid grid-cols-6 gap-2 sm:gap-4 mb-2">
@@ -89,8 +89,8 @@
         <!-- Sección de Vocales Largas -->
         <div v-if="longVowels && Object.keys(filteredLongVowels).length > 0"
             class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Vocales Largas</h3>
-            <p class="text-sm text-slate-400 mb-4 text-center">Vocales con duración extendida</p>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.vocalesLargas') }}</h3>
+            <p class="text-sm text-slate-400 mb-4 text-center">{{ $t('WritingSystem.vocalesConDuracionExtendida') }}</p>
 
             <!-- Vocales largas -->
             <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-2">
@@ -112,7 +112,7 @@
     <div v-else-if="writingSystem === 'alphabet'" class="space-y-4">
         <!-- Sección de Vocales -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Vocales</h3>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.vocales') }}</h3>
 
             <div class="grid grid-cols-5 gap-2 sm:gap-4 mb-2">
                 <div v-for="vowel in alphabetByType.vowels" :key="vowel.letter"
@@ -128,7 +128,7 @@
 
         <!-- Sección de Consonantes -->
         <div class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Consonantes</h3>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.consonantes') }}</h3>
 
             <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-2">
                 <div v-for="consonant in alphabetByType.consonants" :key="consonant.letter"
@@ -144,8 +144,8 @@
 
         <!-- Sección de Sonidos Eyectivos -->
         <div v-if="alphabetByType.ejectives.length > 0" class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Sonidos Eyectivos</h3>
-            <p class="text-sm text-slate-400 mb-4 text-center">Sonidos glotalizados característicos</p>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.sonidosEyectivos') }}</h3>
+            <p class="text-sm text-slate-400 mb-4 text-center">{{ $t('WritingSystem.sonidosGlotalizadosCaracteristicos') }}</p>
 
             <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-2">
                 <div v-for="ejective in alphabetByType.ejectives" :key="ejective.letter"
@@ -164,8 +164,8 @@
         <!-- Sección de Vocales Largas -->
         <div v-if="writingSystem === 'alphabet' && alphabetByType.longVowels.length > 0"
             class="rounded-2xl bg-slate-800/60 p-4 sm:p-6">
-            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">Vocales Largas</h3>
-            <p class="text-sm text-slate-400 mb-4 text-center">Vocales con duración extendida</p>
+            <h3 class="text-lg font-semibold text-cyan-400 mb-4 text-center">{{ $t('WritingSystem.vocalesLargas') }}</h3>
+            <p class="text-sm text-slate-400 mb-4 text-center">{{ $t('WritingSystem.vocalesConDuracionExtendida') }}</p>
 
             <div class="grid grid-cols-5 gap-2 sm:gap-4 mb-2">
                 <div v-for="longVowel in alphabetByType.longVowels" :key="longVowel.letter"

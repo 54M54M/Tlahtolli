@@ -158,19 +158,20 @@ public class FollowNotifier {
     }
 
     private void send(Batch b) {
-        String body;
-        try {
-            body = json.writeValueAsString(Map.of(
-                    "title", "Tlahtolcalli",
-                    "body", text(b.kind(), b.names()),
-                    "tag", topic(b.kind()),
-                    "url", "/app/novedades"));
-        } catch (JsonProcessingException e) {
-            LOGGER.error("[seguidores] no se pudo armar el aviso: {}", e.getMessage());
-            return;
-        }
         int sent = 0;
         for (PushSubscription s : b.subs()) {
+            // Cada dispositivo en el idioma de la app de su cuenta
+            String body;
+            try {
+                body = json.writeValueAsString(Map.of(
+                        "title", "Tlahtolcalli",
+                        "body", text(b.kind(), b.names(), s.getLang()),
+                        "tag", topic(b.kind()),
+                        "url", "/app/novedades"));
+            } catch (JsonProcessingException e) {
+                LOGGER.error("[seguidores] no se pudo armar el aviso: {}", e.getMessage());
+                return;
+            }
             switch (push.send(s.getEndpoint(), s.getP256dh(), s.getAuthKey(), topic(b.kind()), body, TTL_SECONDS)) {
                 case SENT -> sent++;
                 case GONE -> {
@@ -195,6 +196,16 @@ public class FollowNotifier {
 
     /** «hernan empezó a seguirte» · «hernan y 2 más empezaron a seguirte» · «hernan quiere seguirte» … */
     static String text(Kind kind, List<String> names) {
+        return text(kind, names, com.tlahtolli.api.util.UiLang.ES);
+    }
+
+    /** Igual, en el idioma del dispositivo (es | en). */
+    static String text(Kind kind, List<String> names, String lang) {
+        if (com.tlahtolli.api.util.UiLang.isEn(lang)) {
+            String who = names.size() == 1 ? names.get(0) : names.get(0) + " and " + (names.size() - 1) + " more";
+            if (kind == Kind.FOLLOW) return who + (names.size() == 1 ? " started following you" : " started following you");
+            return who + (names.size() == 1 ? " wants to follow you" : " want to follow you");
+        }
         String who = names.size() == 1 ? names.get(0) : names.get(0) + " y " + (names.size() - 1) + " más";
         if (kind == Kind.FOLLOW) return who + (names.size() == 1 ? " empezó a seguirte" : " empezaron a seguirte");
         return who + (names.size() == 1 ? " quiere seguirte" : " quieren seguirte");

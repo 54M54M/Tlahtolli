@@ -1,3 +1,4 @@
+import { t as tr } from '../../i18n/index.js'
 // src/data/learning/keepGoing.js
 // keepGoing: ánimo cuando la lección se complica.
 //   · 2 errores seguidos → un mensaje de ánimo (si los mensajes de motivación están encendidos)
@@ -48,9 +49,10 @@ export function startCorrectionRound(list, currentIndex) {
 const pick = (list, rnd = Math.random) => list[Math.floor(rnd() * list.length)]
 
 export const CHEERS = [
-    'Equivocarse es parte de aprender. Lee con calma y vuelve a intentarlo.',
-    'Vas bien. Fíjate en las pistas de las palabras subrayadas.',
-    'Nadie nace sabiendo. ¡Sigue, que lo estás logrando!',
+    tr('js.keepGoing.equivocarseEsParteDeAprender'),
+    tr('js.keepGoing.respiraCadaErrorTeAcerca'),
+    tr('js.keepGoing.vasBienFijateEnLas'),
+    tr('js.keepGoing.nadieNaceSabiendoSigueQue'),
 ]
 
 export function cheerMessage(rnd = Math.random) {

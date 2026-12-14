@@ -3,6 +3,7 @@
 // correcta y la que eligió, con su significado y la explicación del curso, y se hace un mini ejercicio de 2 opciones.
 // Todo sale de datos que ya existen (ejercicio + vocabulario de la unidad); no inventa reglas de gramática.
 import { normalize, translationsOf } from './lessonPlan.js'
+import { t as tr } from '../../i18n/index.js'
 
 /** Texto de la respuesta que dio el usuario (para guardarlo en la copia "Error anterior"). */
 export function answerText(ex, { selected = null, text = '', tiles = [] } = {}) {
@@ -50,9 +51,9 @@ export function diffParts(correct, chosen) {
 }
 
 const INTRO = {
-    end: 'Se parecen, pero cambia el final. Fíjate en la diferencia:',
-    start: 'Se parecen, pero cambia el inicio. Fíjate en la diferencia:',
-    none: 'Fíjate en el significado de cada una:',
+    end: tr('js.tip.seParecenPeroCambiaEl'),
+    start: tr('js.tip.seParecenPeroCambiaEl2'),
+    none: tr('js.tip.fijateEnElSignificadoDe'),
 }
 
 /**
@@ -96,7 +97,7 @@ export function insertTips(list, fromIndex, vocab = [], rnd = Math.random) {
         if (left > 0 && ex?.freeRound && ex.type !== 'tip' && !ex.tipShown) {
             const tip = buildTip(ex, vocab, rnd)
             if (tip) {
-                out.push({ type: 'tip', question: 'Un consejo', tip, freeRound: true, isRetry: true })
+                out.push({ type: 'tip', question: tr('js.tip.unConsejo'), tip, freeRound: true, isRetry: true })
                 left--
                 out.push({ ...ex, tipShown: true })
                 continue

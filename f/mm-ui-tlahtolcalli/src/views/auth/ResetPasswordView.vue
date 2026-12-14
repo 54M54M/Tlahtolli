@@ -2,58 +2,58 @@
     <!-- Enlace del correo "Crea una contraseña nueva": /restablecer?token=… -->
     <div class="min-h-screen flex items-center justify-center px-4 bg-surface-0 text-white">
         <div class="w-full max-w-sm bg-surface-1 rounded-xl p-6 space-y-4">
-            <p class="text-xs tracking-widest uppercase text-turquesa font-bold text-center">Tlahtolcalli</p>
+            <p class="text-xs tracking-widest uppercase text-turquesa font-bold text-center">{{ $t('ResetPasswordView.tlahtolcalli') }}</p>
 
             <template v-if="state === 'form'">
-                <h1 class="text-xl font-bold text-center">Crea una contraseña nueva</h1>
+                <h1 class="text-xl font-bold text-center">{{ $t('ResetPasswordView.creaUnaContrasenaNueva') }}</h1>
                 <p v-if="!token" class="text-sm text-error text-center">
-                    El enlace está incompleto. Ábrelo de nuevo desde el correo o pide otro.
+                    {{ $t('ResetPasswordView.elEnlaceEstaIncompletoAbrelo') }}
                 </p>
                 <template v-else>
                     <div>
-                        <label class="block text-sm font-medium mb-1 text-gray-300">Contraseña nueva</label>
+                        <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('ResetPasswordView.contrasenaNueva') }}</label>
                         <input v-model="password" :type="show ? 'text' : 'password'" placeholder="••••••••"
                             autocomplete="new-password"
                             class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
                             @keyup.enter="submit" />
-                        <p v-if="password && password.length < 8" class="mt-1 text-xs text-error">Mínimo 8 caracteres</p>
+                        <p v-if="password && password.length < 8" class="mt-1 text-xs text-error">{{ $t('ResetPasswordView.minimo8Caracteres') }}</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1 text-gray-300">Confírmala</label>
+                        <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('ResetPasswordView.confirmala') }}</label>
                         <input v-model="confirm" :type="show ? 'text' : 'password'" placeholder="••••••••"
                             autocomplete="new-password"
                             :class="confirm ? (confirm === password ? 'border-turquesa' : 'border-error') : 'border-gray-600'"
                             class="w-full bg-surface-0 border rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none transition-colors"
                             @keyup.enter="submit" />
-                        <p v-if="confirm && confirm !== password" class="mt-1 text-xs text-error">Las contraseñas no coinciden</p>
+                        <p v-if="confirm && confirm !== password" class="mt-1 text-xs text-error">{{ $t('ResetPasswordView.lasContrasenasNoCoinciden') }}</p>
                     </div>
                     <label class="flex items-center gap-2 text-sm text-gray-400 select-none">
-                        <input v-model="show" type="checkbox" class="accent-turquesa"> Mostrar contraseña
+                        <input v-model="show" type="checkbox" class="accent-turquesa"> {{ $t('ResetPasswordView.mostrarContrasena') }}
                     </label>
                     <p v-if="error" class="p-3 bg-error-soft/40 border border-error rounded-lg text-error text-sm">{{ error }}</p>
                     <button @click="submit" :disabled="loading || password.length < 8 || password !== confirm"
                         class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 rounded-lg transition-colors">
-                        {{ loading ? 'Guardando…' : 'Guardar contraseña' }}
+                        {{ loading ? $t('ResetPasswordView.guardando') : $t('ResetPasswordView.guardarContrasena') }}
                     </button>
                 </template>
                 <router-link :to="{ path: '/', query: { auth: 'login' } }"
                     class="block text-center text-sm text-gray-400 hover:text-white font-semibold">
-                    Volver a iniciar sesión
+                    {{ $t('ResetPasswordView.volverAIniciarSesion') }}
                 </router-link>
             </template>
 
             <template v-else>
-                <h1 class="text-xl font-bold text-center">¡Listo!</h1>
+                <h1 class="text-xl font-bold text-center">{{ $t('ResetPasswordView.listo') }}</h1>
                 <p class="text-sm text-gray-300 text-center">
-                    Tu contraseña se guardó. Ya puedes entrar con tu usuario
-                    <strong class="text-turquesa">{{ username }}</strong> y tu contraseña nueva.
+                    {{ $t('ResetPasswordView.tuContrasenaSeGuardoYa') }}
+                    <strong class="text-turquesa">{{ username }}</strong> {{ $t('ResetPasswordView.yTuContrasenaNueva') }}
                 </p>
                 <p class="text-xs text-gray-400 text-center">
-                    Por seguridad cerramos tu sesión en todos los dispositivos.
+                    {{ $t('ResetPasswordView.porSeguridadCerramosTuSesion') }}
                 </p>
                 <router-link :to="{ path: '/', query: { auth: 'login' } }"
                     class="block w-full text-center bg-turquesa-deep hover:bg-turquesa-deeper text-white font-bold py-3 rounded-lg transition-colors">
-                    Iniciar sesión
+                    {{ $t('ResetPasswordView.iniciarSesion') }}
                 </router-link>
             </template>
         </div>
@@ -65,6 +65,7 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { authApi } from '../../api/apiClient'
 import { useAuthStore } from '../../stores/auth'
+import { t as tr } from '../../i18n/index.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -93,7 +94,7 @@ const submit = async () => {
         const auth = useAuthStore()
         if (auth.token) auth.logout()
     } catch (e) {
-        error.value = e.message || 'No se pudo guardar la contraseña.'
+        error.value = e.message || tr('js.ResetPasswordView.noSePudoGuardarLa')
     } finally {
         loading.value = false
     }

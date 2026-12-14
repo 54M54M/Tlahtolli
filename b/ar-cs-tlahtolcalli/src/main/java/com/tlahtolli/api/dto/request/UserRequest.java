@@ -10,5 +10,7 @@ public record UserRequest(
         @NotBlank @Size(max = 100) String fullName,
         @NotBlank @Email @Size(max = 150) String email,
         @NotBlank @Size(min = 8, max = 100, message = "mínimo 8 caracteres") String password,
-        Long currentLang
+        Long currentLang,
+        /** Idioma de la interfaz elegido al registrarse (es | en); opcional. */
+        String uiLang
 ) {}

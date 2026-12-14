@@ -16,25 +16,25 @@
             <p class="mt-1 text-sm flex items-center gap-1" :class="streakTier(user.streak).text">
                 <StreakFlame :days="user.streak || 0" size="1.1em" />
               <span v-if="user.streak > 0">
-                {{ user.streak }} {{ user.streak === 1 ? 'día' : 'días' }}
+                {{ user.streak }} {{ user.streak === 1 ? $t('UserProfile.dia') : $t('UserProfile.dias') }}
               </span>
               <span v-else-if="user.lastStudyDate">
-                ¡Hay que recuperar tu racha!
+                {{ $t('UserProfile.hayQueRecuperarTuRacha') }}
               </span>
               <span v-else>
-                ¿Cuándo empezamos tu racha?
+                {{ $t('UserProfile.cuandoEmpezamosTuRacha') }}
               </span>
             </p>
 
             <!-- Nivel y experiencia: los calcula el back (UserLevelService, XP por nivel tomada de los ejercicios) -->
             <div class="mt-2">
                 <div class="flex justify-between text-xs text-gray-400 mb-1">
-                    <span>Nivel {{ user.level }}</span>
-                    <span>{{ user.xpInLevel }}/{{ user.xpToNextLevel }} XP</span>
+                    <span>{{ $t('UserProfile.nivel0', [user.level]) }}</span>
+                    <span>{{ $t('UserProfile.n01Xp', [user.xpInLevel, user.xpToNextLevel]) }}</span>
                 </div>
                 <div class="h-1.5 w-full bg-gray-700 rounded-full overflow-hidden" role="progressbar"
                     :aria-valuenow="user.xpInLevel" aria-valuemin="0" :aria-valuemax="user.xpToNextLevel"
-                    :aria-label="`Nivel ${user.level}: ${user.xpInLevel} de ${user.xpToNextLevel} XP`">
+                    :aria-label="$t('UserProfile.nivel01De2', [user.level, user.xpInLevel, user.xpToNextLevel])">
                     <div class="h-full rounded-full bg-turquesa transition-all duration-500"
                         :style="{ width: `${progress}%` }"></div>
                 </div>

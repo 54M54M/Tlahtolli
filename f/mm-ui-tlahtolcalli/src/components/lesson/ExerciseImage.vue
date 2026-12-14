@@ -26,7 +26,7 @@ const CHARACTER_MAP = {
 };
 
 export default {
-    name: "ExerciseImage",
+    name: 'ExerciseImage',
     props: {
         characterName: {
             type: String,

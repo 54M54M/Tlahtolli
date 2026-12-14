@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.tlahtolli.api.entity.User;
+import com.tlahtolli.api.repository.PushSubscriptionRepository;
 import com.tlahtolli.api.repository.UserRepository;
 
 /** Cuenta del usuario que inició sesión: perfil, usuario (con espera), contraseña, correo y baja. */
@@ -28,14 +29,28 @@ public class AccountService {
     private final EmailVerificationService verification;
     private final int cooldownDays;
     private final UsernamePolicy usernames;
+    private final PushSubscriptionRepository subs;
 
     public AccountService(UserRepository userRepo, PasswordEncoder encoder,
-                          EmailVerificationService verification, Environment env, UsernamePolicy usernames) {
+                          EmailVerificationService verification, Environment env, UsernamePolicy usernames,
+                          PushSubscriptionRepository subs) {
         this.userRepo = userRepo;
+        this.subs = subs;
         this.usernames = usernames;
         this.encoder = encoder;
         this.verification = verification;
         this.cooldownDays = Integer.parseInt(env.getProperty("USERNAME_COOLDOWN_DAYS", "30"));
+    }
+
+    /** Idioma de la interfaz (es | en): se guarda en la cuenta y en sus dispositivos con avisos. */
+    @Transactional
+    public String setUiLang(Integer userId, String lang) {
+        User u = get(userId);
+        u.setUiLang(lang);
+        userRepo.save(u);
+        if (subs != null) subs.updateLang(userId, u.getUiLang());
+        log.info("[cuenta] idioma de la app de userId={}: {}", userId, u.getUiLang());
+        return u.getUiLang();
     }
 
     public User get(Integer userId) {

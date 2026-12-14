@@ -1,3 +1,5 @@
+// Primero el idioma: los módulos que arman textos al cargar ya lo leen
+import { i18n } from './i18n/index.js'
 import { createApp, watch } from 'vue'
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
@@ -13,6 +15,7 @@ import { setupUiPrefs, setupKeyboardInset } from './data/account/uiPrefs.js'
 import { setupFeedback } from './data/app/feedback.js'
 import { setupAnalytics } from './data/app/analytics.js'
 import { startNotice, stopNotice } from './data/social/socialNotice.js'
+import { tellServiceWorker } from './i18n/accountLang.js'
 
 // Despertar el backend antes de que el usuario haga login
 warmUpBackend()
@@ -26,6 +29,7 @@ setupAnalytics(router)
 const app = createApp(App)
 
 app
+    .use(i18n)
     .use(pinia)
     .use(palettePlugin)
     .use(router)
@@ -58,6 +62,8 @@ setupKeyboardInset()
 
 // Service worker: la app abre al instante, funciona instalada y avisa cuando hay versión nueva
 setupPWA()
+// El recordatorio diario sale en el idioma de la app
+tellServiceWorker()
 
 // Al tocar un aviso de seguidores con la app abierta: lleva a Amigos, salvo a media lección
 const BUSY_ROUTES = ['Leccion', 'NivelRapido', 'Bienvenida']

@@ -15,7 +15,7 @@
             <div ref="slot" class="absolute inset-0 flex justify-center items-center transition-opacity duration-200"
                 :class="ready ? 'opacity-100' : 'opacity-0 pointer-events-none'" style="color-scheme: light"></div>
         </div>
-        <p v-if="loadError" class="mt-2 text-xs text-error text-center">No se pudo cargar el botón de Google. Revisa tu conexión o desactiva el bloqueador de anuncios.</p>
+        <p v-if="loadError" class="mt-2 text-xs text-error text-center">{{ $t('GoogleButton.noSePudoCargarEl') }}</p>
     </div>
 </template>
 

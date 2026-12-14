@@ -12,7 +12,7 @@
 
 <script>
 export default {
-    name: "ProgressBar",
+    name: 'ProgressBar',
     props: {
         current: {
             type: Number,

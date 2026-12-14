@@ -6,13 +6,12 @@
     <PublicShell>
         <main class="px-4 py-8 md:py-8">
             <div class="container mx-auto md:px-16 max-w-5xl">
-                <p class="text-sm font-semibold tracking-widest text-turquesa uppercase mb-2">Tlahtolcalli</p>
-                <h1 class="text-3xl md:text-4xl font-bold mb-2">Cómo se usa</h1>
-                <p class="text-gray-400 mb-6 md:mb-8 max-w-2xl">Funciona igual en el teléfono y en la computadora. Entra desde
-                    cualquier navegador; no hay que instalar nada.</p>
+                <p class="text-sm font-semibold tracking-widest text-turquesa uppercase mb-2">{{ $t('GuideView.tlahtolcalli') }}</p>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">{{ $t('GuideView.comoSeUsa') }}</h1>
+                <p class="text-gray-400 mb-6 md:mb-8 max-w-2xl">{{ $t('GuideView.funcionaIgualEnElTelefono') }}</p>
 
                 <section class="grid md:grid-cols-[auto_minmax(0,1fr)] gap-4 md:gap-12 items-center max-w-sm md:max-w-none mx-auto"
-                    aria-roledescription="carrusel" aria-label="Pasos de uso"
+                    aria-roledescription="carrusel" :aria-label="$t('GuideView.pasosDeUso')"
                     @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd">
                     <figure class="mx-auto">
                         <div class="guia-tel">
@@ -26,7 +25,7 @@
                     <div>
                         <ol class="guia-textos bg-surface-2 border border-line rounded-xl p-4 md:p-6" aria-live="polite">
                             <li v-for="(g, i) in GUIDE" :key="g.img" :class="{ hidden: step !== i }">
-                                <p class="text-xs md:text-sm font-semibold tracking-widest text-turquesa uppercase mb-1 md:mb-2">Paso {{ i + 1 }} de {{ GUIDE.length }}</p>
+                                <p class="text-xs md:text-sm font-semibold tracking-widest text-turquesa uppercase mb-1 md:mb-2">{{ $t('GuideView.paso0De1', [i + 1, GUIDE.length]) }}</p>
                                 <h2 class="text-lg md:text-2xl font-bold mb-1 md:mb-3">{{ g.title }}</h2>
                                 <p class="text-gray-400 text-[15px] md:text-lg leading-snug md:leading-relaxed" v-html="g.text"></p>
                             </li>
@@ -34,22 +33,22 @@
 
                         <div class="flex items-center justify-between gap-2 mt-3 md:mt-4">
                             <button type="button" @click="go(-1)" :disabled="step === 0"
-                                class="shrink-0 border-2 border-line text-gray-100 font-semibold py-2 px-3 sm:px-4 md:px-6 rounded-lg disabled:opacity-40">Anterior</button>
+                                class="shrink-0 border-2 border-line text-gray-100 font-semibold py-2 px-3 sm:px-4 md:px-6 rounded-lg disabled:opacity-40">{{ $t('GuideView.anterior') }}</button>
                             <div class="flex flex-nowrap justify-center min-w-0 md:hidden">
                                 <button v-for="(g, i) in GUIDE" :key="g.img" type="button" @click="step = i"
-                                    :aria-label="`Paso ${i + 1}: ${g.title}`" :aria-current="step === i ? 'step' : undefined" class="tl-flat p-[3px] sm:p-1">
+                                    :aria-label="$t('GuideView.paso01', [i + 1, g.title])" :aria-current="step === i ? 'step' : undefined" class="tl-flat p-[3px] sm:p-1">
                                     <span class="block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-colors" :class="step === i ? 'bg-turquesa' : 'bg-line'"></span>
                                 </button>
                             </div>
                             <button v-if="step < GUIDE.length - 1" type="button" @click="go(1)"
-                                class="shrink-0 bg-turquesa-deep hover:bg-turquesa-deeper text-white font-semibold py-2 px-3 sm:px-4 md:px-6 rounded-lg">Siguiente</button>
+                                class="shrink-0 bg-turquesa-deep hover:bg-turquesa-deeper text-white font-semibold py-2 px-3 sm:px-4 md:px-6 rounded-lg">{{ $t('GuideView.siguiente') }}</button>
                             <router-link v-else :to="authStore.user ? '/app' : { query: { auth: 'register' } }"
                                 class="shrink-0 bg-turquesa-deep hover:bg-turquesa-deeper text-white font-semibold py-2 px-3 sm:px-4 md:px-6 rounded-lg">
-                                {{ authStore.user ? 'Ir a la app' : 'Empezar' }}</router-link>
+                                {{ authStore.user ? $t('GuideView.irALaApp') : $t('GuideView.empezar') }}</router-link>
                         </div>
 
                         <!-- Computadora: índice de pasos (solo títulos) para saltar -->
-                        <nav class="hidden md:grid grid-cols-2 gap-x-4 mt-5" aria-label="Ir a un paso">
+                        <nav class="hidden md:grid grid-cols-2 gap-x-4 mt-5" :aria-label="$t('GuideView.irAUnPaso')">
                             <button v-for="(g, i) in GUIDE" :key="g.img" type="button" @click="step = i"
                                 :aria-current="step === i ? 'step' : undefined"
                                 class="tl-flat flex items-center gap-3 text-left rounded-lg px-2 py-1 transition-colors"
@@ -70,6 +69,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import PublicShell from '../../components/public/PublicShell.vue'
 import { useAuthStore } from '../../stores/auth'
+import { t as tr } from '../../i18n/index.js'
 
 const authStore = useAuthStore()
 
@@ -98,22 +98,22 @@ const onKey = (e) => {
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 const GUIDE = [
-    { img: 'registro', alt: 'Formulario para crear cuenta', title: 'Crea tu cuenta',
-      text: 'Toca <b>Empezar gratis</b>, llena tus datos y toca <b>Crear cuenta</b>; te llega un correo para verificarla. También puedes entrar con <b>Continuar con Google</b>.' },
-    { img: 'idioma', alt: 'Lista para elegir idioma', title: 'Elige tu idioma',
-      text: 'Abre la familia de lenguas, marca el idioma y toca <b>Continuar</b>. El náhuatl central está en uto-aztec y el tének en maya.' },
-    { img: 'nhn-inicio', alt: 'Niveles del curso', title: 'Avanza por niveles',
-      text: 'Cada curso tiene 6 niveles. El primero está abierto y cada uno se abre al terminar el anterior. El rayo de arriba es tu energía.' },
-    { img: 'nhn-nivel', alt: 'Unidades de un nivel', title: 'Entra a una unidad',
-      text: 'Cada nivel tiene 6 unidades con su objetivo y una nota de gramática. Toca <b>Empezar lección</b>; las terminadas se pueden repasar.' },
-    { img: 'nhn-leccion-correcta', alt: 'Ejercicio respondido correctamente', title: 'Haz la lección',
-      text: 'Elige la traducción, arma la frase con las fichas, une los pares o escribe la palabra que falta y toca <b>Verificar</b>. Toca una palabra subrayada para ver su pronunciación y de qué partes se forma. Si fallas, pierdes 1 punto de energía y el ejercicio vuelve al final.' },
-    { img: 'nhn-glosario', alt: 'Glosario con el alfabeto', title: 'Gana EXP y repasa',
-      text: 'Al terminar ganas EXP y tomīn, y se abre la siguiente unidad. Con tus tomīn compras chimalli (cuidan tu racha) o energía en el <b>Tianquiz</b>. En <b>Glosario</b> está el alfabeto del idioma; en <b>Estadísticas</b> y <b>Perfil</b>, tu avance y tus logros.' },
-    { img: 'hus-inicio', alt: 'Inicio con el botón de idioma', title: 'Cambia de idioma',
-      text: 'En el inicio, toca el círculo con el ícono del idioma, arriba a la izquierda, y elige otro. Tu avance de cada idioma se guarda.' },
-    { img: 'editar', alt: 'Pantalla Editar perfil', title: 'Edita tu perfil',
-      text: 'En <b>Perfil → Ajustes → Editar perfil</b> cambias tu nombre, usuario, correo o contraseña, o eliminas tu cuenta.' },
+    { img: 'registro', alt: tr('js.GuideView.formularioParaCrearCuenta'), title: tr('js.GuideView.creaTuCuenta'),
+      text: tr('js.GuideView.tocaBEmpezarGratisB') },
+    { img: 'idioma', alt: tr('js.GuideView.listaParaElegirIdioma'), title: tr('js.GuideView.eligeTuIdioma'),
+      text: tr('js.GuideView.abreLaFamiliaDeLenguas') },
+    { img: 'nhn-inicio', alt: tr('js.GuideView.nivelesDelCurso'), title: tr('js.GuideView.avanzaPorNiveles'),
+      text: tr('js.GuideView.cadaCursoTiene6Niveles') },
+    { img: 'nhn-nivel', alt: tr('js.GuideView.unidadesDeUnNivel'), title: tr('js.GuideView.entraAUnaUnidad'),
+      text: tr('js.GuideView.cadaNivelTiene6Unidades') },
+    { img: 'nhn-leccion-correcta', alt: 'Ejercicio respondido correctamente', title: tr('js.GuideView.hazLaLeccion'),
+      text: tr('js.GuideView.eligeLaTraduccionArmaLa') },
+    { img: 'nhn-glosario', alt: tr('js.GuideView.glosarioConElAlfabeto'), title: tr('js.GuideView.ganaExpYRepasa'),
+      text: tr('js.GuideView.alTerminarGanasExpY') },
+    { img: 'hus-inicio', alt: tr('js.GuideView.inicioConElBotonDe'), title: tr('js.GuideView.cambiaDeIdioma'),
+      text: tr('js.GuideView.enElInicioTocaEl') },
+    { img: 'editar', alt: 'Pantalla Editar perfil', title: tr('js.GuideView.editaTuPerfil'),
+      text: tr('js.GuideView.enBPerfilAjustesEditar') },
 ]
 </script>
 

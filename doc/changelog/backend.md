@@ -2,6 +2,23 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.15.0] - 2026-12-13 - La app en inglés
+
+### Added
+- Idioma de la app por cuenta: `ta_users.ui_lang` (es | en, por defecto es) y `PUT /api/account/lang {lang}`.
+  `UserResponse` trae `uiLang`; `POST /api/users` acepta `uiLang` al registrarse. `util/UiLang` normaliza.
+- Avisos push en el idioma de cada dispositivo: `ta_push_subs.lang` (se copia de la cuenta al suscribirse y se
+  actualiza en todos sus dispositivos al cambiar el idioma). `SocialNotifier` y `FollowNotifier` arman el texto por
+  dispositivo. El recordatorio diario lo escribe el service worker (`public/sw-push.js`) con el idioma que le manda la app.
+- Correos (`EmailTemplates`) en inglés para cuentas con la app en inglés: verificación, cambio de correo,
+  restablecer y cambio de contraseña.
+- Tests: `UiLangTest`, `EmailTemplatesLangTest`, textos en inglés en `SocialNotifierTest` y `FollowNotifierTest`.
+
+### Front
+- vue-i18n con `src/i18n/locales/{es,en}.json` (~1,000 textos). Selector ES / EN al iniciar sesión o registrarse y en
+  Ajustes › Preferencias. Los errores del back se traducen en el front (`src/i18n/backErrors.js`).
+- Las lecciones, el aviso de privacidad, los términos y las notas de versión siguen en español (con aviso en inglés).
+
 ## [4.14.1] - 2026-12-13 - Sonidos del alfabeto
 
 ### Changed

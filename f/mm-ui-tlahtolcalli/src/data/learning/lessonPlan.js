@@ -11,6 +11,7 @@
 // No necesita contenido nuevo: si la unidad no tiene vocabulario, la lección queda como antes
 // (solo los ejercicios de la base). Los ejercicios generados no dan XP propia: la XP de la lección sigue
 // siendo la de los ejercicios de la base (ver LessonView.calculateEarnedPoints).
+import { t as tr } from '../../i18n/index.js'
 
 export const BADGE = {
     NEW: 'new',          // Palabra nueva
@@ -308,7 +309,7 @@ function introExercise(v, all, ctx) {
         type: 'word-bank',
         generated: true,
         badge: BADGE.NEW,
-        question: 'Traduce esta frase',
+        question: tr('lesson.traduceEstaFrase'),
         answer: v.word,                       // se muestra en la burbuja (con pista al tocarla)
         tiles: shuffle([...answer, ...distractorTiles(answer, others, LIMITS.distractors, ctx.rnd)
             .map(t => t.toLocaleLowerCase('es'))], ctx.rnd),
@@ -337,7 +338,7 @@ function choiceExercise(v, all, ctx, direction, badge) {
         type: 'multiple-choice',
         generated: true,
         badge,
-        question: toTarget ? 'Selecciona la traducción correcta' : '¿Qué significa?',
+        question: toTarget ? tr('lesson.seleccionaLaTraduccion') : tr('lesson.queSignifica'),
         answer: prompt,
         note: toTarget ? splitNote(v.translation).note : '',
         options,
@@ -356,7 +357,7 @@ function buildExercise(v, all, ctx) {
         type: 'word-bank',
         generated: true,
         badge: null,
-        question: `Arma la frase`,
+        question: tr('lesson.armaLaFrase'),
         answer: mainTranslation(v.translation, ctx.rnd),
         note: splitNote(v.translation).note,       // p. ej. "forma común": dice cuál de las formas se pide
         tiles: shuffle([...answer, ...distractorTiles(answer, others, LIMITS.distractors, ctx.rnd)], ctx.rnd),
@@ -458,7 +459,7 @@ export function matchExercise(seen, rnd = Math.random) {
     return {
         type: 'match',
         generated: true,
-        question: 'Selecciona los pares',
+        question: tr('lesson.seleccionaLosPares'),
         pairs: picked.map(({ word, meaning }) => ({ word, meaning })),
         left: shuffle(idx, rnd),
         right: shuffle(idx, rnd),

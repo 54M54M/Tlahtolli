@@ -19,6 +19,7 @@ import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.push.WebPushService;
 import com.tlahtolli.api.repository.PushSubscriptionRepository;
 import com.tlahtolli.api.security.CurrentUser;
+import com.tlahtolli.api.util.UiLang;
 
 /** Recordatorio diario. Siempre usa el usuario del token. */
 @RestController
@@ -80,6 +81,7 @@ public class PushController {
         s.setRemindAt(time(body.remindAt()));
         s.setTimeZone(zone(body.timeZone()));
         if (isNew) s.setLastSent(null);
+        s.setLang(users.findById(userId).map(User::getUiLang).orElse(UiLang.ES));
         subs.save(s);
         return Map.of("remindAt", s.getRemindAt().toString(), "timeZone", s.getTimeZone());
     }

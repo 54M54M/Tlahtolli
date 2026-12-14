@@ -109,6 +109,11 @@ public class User {
     @Column(name = "REMIND_HOUR")
     private Short remindHour;
 
+    /** Idioma de la interfaz: es | en (correos y avisos salen en este idioma). */
+    @Column(name = "UI_LANG", nullable = false, length = 2)
+    @Builder.Default
+    private String uiLang = "es";
+
 	public Integer getId() {
 		return id;
 	}
@@ -228,6 +233,9 @@ public class User {
 	public void setNotifyReminder(Boolean v) { this.notifyReminder = v; }
 	public boolean isNotifyFollows() { return !Boolean.FALSE.equals(notifyFollows); }
 	public void setNotifyFollows(Boolean v) { this.notifyFollows = v; }
+	public String getUiLang() { return com.tlahtolli.api.util.UiLang.of(uiLang); }
+	public void setUiLang(String v) { this.uiLang = com.tlahtolli.api.util.UiLang.of(v); }
+	public boolean isEnglish() { return com.tlahtolli.api.util.UiLang.isEn(uiLang); }
 	public Short getRemindHour() { return remindHour; }
 	public void setRemindHour(Short v) { this.remindHour = v; }
 	public LocalDate getLastStudyDate() { return lastStudyDate; }

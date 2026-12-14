@@ -12,7 +12,7 @@
         </router-link>
         <FollowButton v-if="person.relation !== 'accepted'" compact :username="person.username" :relation="person.relation"
             :follows-me="person.followsMe" :is-public="person.isPublic !== false" @change="(v) => (person.relation = v)" />
-        <span v-else class="text-xs text-gray-400 px-2">Siguiendo</span>
+        <span v-else class="text-xs text-gray-400 px-2">{{ $t('PersonRow.siguiendo') }}</span>
     </li>
 </template>
 
@@ -20,6 +20,7 @@
 import { computed } from 'vue'
 import UserAvatar from '../ui/UserAvatar.vue'
 import FollowButton from './FollowButton.vue'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
     /** { username, level, flag, relation, followsMe, isPublic, mutual? } */
@@ -30,9 +31,9 @@ const props = defineProps({
 
 const reason = computed(() => {
     const p = props.person
-    if (p.followsMe) return 'Te sigue'
-    if (props.suggestion && p.mutual > 0) return p.mutual === 1 ? 'Lo sigue 1 de tus amigos' : `Lo siguen ${p.mutual} de tus amigos`
-    if (props.suggestion) return 'Estudia tu mismo idioma'
+    if (p.followsMe) return tr('js.PersonRow.teSigue')
+    if (props.suggestion && p.mutual > 0) return p.mutual === 1 ? tr('js.PersonRow.loSigue1DeTus') : tr('js.PersonRow.loSiguen0DeTus', [p.mutual])
+    if (props.suggestion) return tr('js.PersonRow.estudiaTuMismoIdioma')
     return `Nivel ${p.level}`
 })
 </script>

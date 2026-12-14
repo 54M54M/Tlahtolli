@@ -3,19 +3,19 @@
         <!-- Loading inicial -->
         <div v-if="loadingLanguages" class="text-center">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p>Cargando idiomas...</p>
+            <p>{{ $t('VariantSelection.cargandoIdiomas') }}</p>
         </div>
 
         <!-- Loader al confirmar selección -->
         <div v-else-if="isConfirming" class="text-center">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p>Configurando tu idioma...</p>
+            <p>{{ $t('VariantSelection.configurandoTuIdioma') }}</p>
         </div>
 
         <!-- Auto-redirect cuando hay 1 solo idioma -->
         <div v-else-if="isAutoRedirecting" class="text-center">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p>Configurando tu idioma...</p>
+            <p>{{ $t('VariantSelection.configurandoTuIdioma') }}</p>
         </div>
 
         <!-- Selector -->
@@ -34,7 +34,7 @@
                     </button>
 
                     <h1 class="text-2xl font-bold flex-1 text-center md:text-left md:flex-none">
-                        ¿Qué te gustaría aprender?
+                        {{ $t('VariantSelection.queTeGustariaAprender') }}
                     </h1>
 
                     <button @click="goBack"
@@ -57,7 +57,7 @@
             <div class="flex-shrink-0 px-4 md:px-8 py-4 border-t border-gray-700">
                 <button @click="confirmSelection" :disabled="!selectedLanguage || isSameLanguage || isConfirming"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white font-bold py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                    CONTINUAR
+                    {{ $t('VariantSelection.continuar') }}
                 </button>
             </div>
         </div>

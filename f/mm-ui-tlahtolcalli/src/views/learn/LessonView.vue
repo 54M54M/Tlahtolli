@@ -2,7 +2,7 @@
     <div class="text-white pt-[10%] flex flex-col -mx-2  md:mx-[-50%]" :class="containerClasses">
         <!-- Header con título dinámico - SOLO se muestra durante la lección -->
         <Header v-if="currentQuestion <= currentExercises.length" variant="lesson" :title="currentUnit.title || ''"
-            :subtitle="`Nivel ${currentLevel.levelNum ?? currentLevel.id}, Unidad ${currentUnit.unitNum ?? currentUnit.id}`" :progressCurrent="currentQuestion - 1"
+            :subtitle="$t('LessonView.nivel0Unidad1', [currentLevel.levelNum ?? currentLevel.id, currentUnit.unitNum ?? currentUnit.id])" :progressCurrent="currentQuestion - 1"
             :progressTotal="currentExercises.length" :backRoute="`/app/nivel/${currentLevel.id}`"
             @exit-lesson="showExitConfirmModal" @energy-click="handleEnergyClick"/>
 
@@ -60,7 +60,7 @@
 
                                 <ExerciseImage :characterName="currentExercise.character"
                                     :imageState="!showResult || isAnswerCorrect" :showAnswer="!!currentExercise.answer"
-                                    :altText="`Personaje ${currentExercise.character}`" />
+                                    :altText="$t('LessonView.personaje0', [currentExercise.character])" />
 
                                 <!-- ANSWER MOBILE -->
                                 <div v-if="currentExercise.answer" class="sm:hidden block mx-3 mt-10 flex-1 min-w-0">
@@ -77,7 +77,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentUnitVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -104,7 +104,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentUnitVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -133,7 +133,7 @@
                                 <!-- Tipo: Completar espacio -->
                                 <div v-else-if="currentExercise.type === 'fill-blank'" class="md:-ml-7">
                                     <textarea v-model="textAnswer" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" translate="no"
-                                        :placeholder="currentExercise.translation || currentExercise.placeholder || 'Escribe tu respuesta...'"
+                                        :placeholder="currentExercise.translation || currentExercise.placeholder || $t('LessonView.escribeTuRespuesta')"
                                         :readonly="showResult" :class="{
                                             'border-green-500 bg-green-900/20': showResult && isAnswerCorrect,
                                             'border-error bg-error-soft/20': showResult && !isAnswerCorrect,
@@ -146,7 +146,7 @@
                                          Va debajo del cuadro (no en la barra fija de Verificar) para que con el teclado abierto no se encime. -->
                                     <button v-if="!showResult" type="button" @click="skipTyping"
                                         class="tl-flat w-full mt-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
-                                        No puedo escribir ahora
+                                        {{ $t('LessonView.noPuedoEscribirAhora') }}
                                     </button>
                                 </div>
                             </div>
@@ -160,7 +160,7 @@
                                 (currentExercise.type === 'fill-blank' && !textAnswer) ||
                                 (currentExercise.type === 'word-bank' && !wordBankSel.length)"
                                 class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                                {{ showResult ? 'Continuar' : 'Verificar' }}
+                                {{ showResult ? $t('LessonView.continuar') : $t('LessonView.verificar') }}
                             </button>
                         </div>
 
@@ -172,7 +172,7 @@
         </div>
 
       <!-- Mensaje de finalización -->
-      <CompletionMessage v-if="!dataLoading && currentQuestion > currentExercises.length" title="¡Lección completada!"
+      <CompletionMessage v-if="!dataLoading && currentQuestion > currentExercises.length" :title="$t('LessonView.leccionCompletada')"
              :back-route="`/app/nivel/${currentLevel.id}`"
              :performance="gradedCount > 0 ? correctAnswersCount / gradedCount : 1"
              :lesson-time="lessonTime" :earned-exp="earnedExp" :pending-sync="pendingSync" class="md:mt-[-10%]"/>
@@ -213,16 +213,18 @@ import TipStep from '../../components/lesson/TipStep.vue';
 import { answerText, insertTips } from '../../data/learning/tip.js';
 import { nextMissStreak, keepGoingStep, pendingRetries, startCorrectionRound } from '../../data/learning/keepGoing.js';
 import { buildLessonPlan, mistakeRetry, checkWordBank, BADGE, splitNote } from '../../data/learning/lessonPlan.js';
+import { answerOf } from '../../data/learning/promptHints.js';
 
 import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import { loadLessonData, completeLesson } from '../../api/lessonApi.js';
+import { t as tr } from '../../i18n/index.js'
 
 /** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
 const RESULT_LOCK_MS = 450;
 
 export default {
-    name: "Lesson",
+    name: 'Lesson',
     components: {
         Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
         ProcessedText, PronunciationTooltip, ExerciseImage, CompletionMessage, NoEnergyModal, WordBank, MatchPairs, KeepGoing, TipStep
@@ -295,6 +297,10 @@ export default {
     },
     computed: {
         // Globo: la aclaración entre paréntesis va en letra chica debajo (splitNote)
+        // Respuesta en el idioma: con varias formas («¿cómo estás?»), la pista enseña la que se pide
+        bubbleAnswer() {
+            return answerOf(this.currentExercise);
+        },
         bubble() {
             const ex = this.currentExercise || {};
             return ex.note ? { text: ex.answer, note: ex.note } : splitNote(ex.answer);
@@ -327,11 +333,11 @@ export default {
             return this.currentExercises.filter(e => e.type !== 'tip').length;
         },
         badgeInfo() {
-            if (this.currentExercise.freeRound) return { label: 'Corrección · sin gastar energía', icon: '⟲', cls: 'text-azul-maya' };
+            if (this.currentExercise.freeRound) return { label: tr('js.LessonView.correccionSinGastarEnergia'), icon: '⟲', cls: 'text-azul-maya' };
             switch (this.currentExercise.badge) {
-                case BADGE.NEW: return { label: 'Palabra nueva', icon: '✦', cls: 'text-fuchsia-300' };
-                case BADGE.REVIEW: return { label: 'Repaso', icon: '↻', cls: 'text-turquesa' };
-                case BADGE.MISTAKE: return { label: 'Error anterior', icon: '⟲', cls: 'text-amber-400' };
+                case BADGE.NEW: return { label: tr('js.LessonView.palabraNueva'), icon: '✦', cls: 'text-fuchsia-300' };
+                case BADGE.REVIEW: return { label: tr('js.LessonView.repaso'), icon: '↻', cls: 'text-turquesa' };
+                case BADGE.MISTAKE: return { label: tr('js.LessonView.errorAnterior'), icon: '⟲', cls: 'text-amber-400' };
                 default: return null;
             }
         },
@@ -393,7 +399,7 @@ export default {
                     vocabulary: data.vocabulary,
                     review: data.reviewVocabulary || [],
                     extra: data.extraVocabulary || [],
-                    languageName: this.authStore.selectedLangObj?.langName || 'la lengua',
+                    languageName: this.authStore.selectedLangObj?.langName || tr('js.LessonView.laLengua'),
                 });
                 this.plannedCount = this.currentExercises.length;
             } catch (err) {
@@ -413,7 +419,7 @@ export default {
         /** «No puedo escribir ahora»: no cuenta como error ni gasta energía; sale del desempeño de la lección. */
         skipTyping() {
             pauseTyping();
-            this.typingNotice = `Listo: saltaremos los ejercicios de escribir durante ${TYPING_PAUSE_MIN} minutos.`;
+            this.typingNotice = tr('js.LessonView.listoSaltaremosLosEjerciciosDe', [TYPING_PAUSE_MIN]);
             clearTimeout(this.typingNoticeTimer);
             this.typingNoticeTimer = setTimeout(() => { this.typingNotice = ''; }, 5000);
             this.dropCurrentExercise();
@@ -500,7 +506,7 @@ export default {
                     this.energyCheckInterval = null;
                 }
                 this.showFeedback(
-                    this.isAnswerCorrect ? '¡Buen trabajo!' : 'Inténtalo de nuevo',
+                    this.isAnswerCorrect ? tr('js.LessonView.buenTrabajo') : tr('js.LessonView.intentaloDeNuevo'),
                     this.currentExercise.explanation || ''
                 );
                 setTimeout(() => this.handleEnergyDepleted(), 100);
@@ -516,21 +522,21 @@ export default {
                     // Mensajes de motivación apagados (Preferencias): solo el resultado
                     this.showFeedback(n === 0 ? 'Correcto' : 'Pares completos', n === 0 ? '' : `Errores: ${n}`);
                 } else if (n === 0) {
-                    const titles = ['¡Buen trabajo!', '¡Excelente!', '¡Muy bien!', '¡Lo hiciste perfecto!'];
-                    this.showFeedback(titles[Math.floor(Math.random() * titles.length)], '¡Que buen ojo!');
+                    const titles = [tr('js.LessonView.buenTrabajo'), tr('js.LessonView.excelente'), tr('js.LessonView.muyBien'), tr('js.LessonView.loHicistePerfecto')];
+                    this.showFeedback(titles[Math.floor(Math.random() * titles.length)], tr('js.LessonView.queBuenOjo'));
                 } else {
-                    this.showFeedback('¡Lo lograste!',
-                        `Equivocarse también es parte de aprender. ¡Sigue así!`);
+                    this.showFeedback(tr('js.LessonView.loLograste'),
+                        tr('js.LessonView.equivocarseTambienEsParteDe'));
                 }
             } else if (this.isAnswerCorrect) {
-                this.showFeedback('¡Buen trabajo!',
+                this.showFeedback(tr('js.LessonView.buenTrabajo'),
                     (this.currentExercise.explanation || 'Respuesta correcta.') + streakBonus);
             } else {
                 const accepted = this.currentExercise.type === 'word-bank' ? this.currentExercise.accepted?.[0] : null;
-                this.showFeedback('Inténtalo de nuevo',
+                this.showFeedback(tr('js.LessonView.intentaloDeNuevo'),
                     accepted
                         ? `Respuesta correcta: ${accepted}`
-                        : (this.currentExercise.explanation || 'La respuesta no es correcta.'));
+                        : (this.currentExercise.explanation || tr('js.LessonView.laRespuestaNoEsCorrecta')));
             }
 
             this.isVerifying = false;
@@ -636,11 +642,11 @@ export default {
                 this.pendingSync = result.offline === true;
 
                 if (result.offline) {
-                    this.showFeedback('¡Lección completada!', 'Sin conexión: tu avance se guardará cuando vuelva el internet.');
+                    this.showFeedback(tr('js.LessonView.leccionCompletada'), tr('js.LessonView.sinConexionTuAvanceSe'));
                 } else if (result.wasAlreadyCompleted) {
-                    this.showFeedback('¡Lección repasada!', motivationOn.value ? '¡Fresco como una lechuga!' : '');
+                    this.showFeedback(tr('js.LessonView.leccionRepasada'), motivationOn.value ? tr('js.LessonView.frescoComoUnaLechuga') : '');
                 } else {
-                    this.showFeedback('¡Lección completada!', 'Has desbloqueado nuevas unidades.');
+                    this.showFeedback(tr('js.LessonView.leccionCompletada'), 'Has desbloqueado nuevas unidades.');
                 }
             } catch (err) {
                 console.error('[LessonView] completeCurrentUnit:', err);
@@ -748,7 +754,7 @@ export default {
         preventUnload(e) {
             if (this.lessonInProgress) {
                 e.preventDefault();
-                e.returnValue = '¿Estás seguro de que quieres recargar? Perderás tu progreso.';
+                e.returnValue = tr('js.LessonView.estasSeguroDeQueQuieres');
                 return e.returnValue;
             }
         },

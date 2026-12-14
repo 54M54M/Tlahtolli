@@ -1,6 +1,7 @@
 // Pistas (tooltip) del texto de la burbuja en lecciones y nivel rápido (components/lesson/ProcessedText.vue).
 //  1. Si la frase completa es una entrada del vocabulario (en el idioma o en español), la pista es esa entrada.
 //     Cuando hay varias formas («¿cómo estás?» conservada, común, otra), se usa la de la nota de la burbuja.
+//     Si el ejercicio dice cuál es la respuesta (la forma en el idioma), manda esa: la pista nunca enseña otra forma.
 //  2. Si no, palabra por palabra, solo con coincidencias exactas.
 // Antes se buscaba «contenido en»: «¿cómo» encontraba la primera frase con «cómo» y mostraba otra respuesta.
 import { normalize, splitNote, translationsOf } from './lessonPlan.js'
@@ -22,12 +23,25 @@ function pickByNote(items, note) {
     return items.find((i) => normalize(noteOf(i)) === n) ?? items.find((i) => !noteOf(i)) ?? items[0]
 }
 
-/** Entrada de la frase completa o null. */
-export function wholeMatch(text, vocabulary = [], note = '') {
+const bare = (s) => normalize(String(s ?? '').replace(/[¿?¡!.,;:]/g, ''))
+
+/** Entrada de la frase completa o null. answer: la respuesta del ejercicio en el idioma (elige la forma). */
+export function wholeMatch(text, vocabulary = [], note = '', answer = '') {
     const list = asArray(vocabulary)
     const native = list.filter((i) => same(i.word, text))
     if (native.length) return pickByNote(native, note)
-    return pickByNote(list.filter((i) => meansExactly(i, text)), note)
+    const meaning = list.filter((i) => meansExactly(i, text))
+    const byAnswer = answer ? meaning.find((i) => bare(i.word) !== '' && bare(i.word) === bare(answer)) : null
+    return byAnswer ?? pickByNote(meaning, note)
+}
+
+/** La respuesta del ejercicio en el idioma, si la tiene (opción correcta, fichas aceptadas o respuesta escrita). */
+export function answerOf(ex) {
+    if (!ex) return ''
+    if (Array.isArray(ex.options) && Number.isInteger(ex.correctAnswer)) return ex.options[ex.correctAnswer] ?? ''
+    if (Array.isArray(ex.accepted) && ex.accepted.length) return ex.accepted[0]
+    if (Array.isArray(ex.correctAnswer) && ex.correctAnswer.length) return ex.correctAnswer[ex.correctAnswer.length - 1]
+    return typeof ex.correctAnswer === 'string' ? ex.correctAnswer : ''
 }
 
 /** Entrada de una palabra suelta (exacta) o null. */
@@ -40,9 +54,9 @@ export function wordMatch(word, vocabulary = []) {
  * Segmentos para pintar: [{ text, isWord, item }]. Espacios y signos van como texto normal.
  * Con la frase completa encontrada: un solo segmento con toda la frase.
  */
-export function segmentPrompt(text, vocabulary = [], note = '') {
+export function segmentPrompt(text, vocabulary = [], note = '', answer = '') {
     if (!text) return []
-    const whole = wholeMatch(text, vocabulary, note)
+    const whole = wholeMatch(text, vocabulary, note, answer)
     if (whole) return [{ text, isWord: true, item: whole }]
     return String(text).split(/(\s+|[.,!?;:¿¡])/).filter((w) => w !== '').map((w) => {
         if (w.trim() === '' || /^[.,!?;:¿¡]$/.test(w)) return { text: w, isWord: false, item: null }

@@ -1,6 +1,6 @@
 <template>
     <Card class="bg-gray-800 rounded-lg p-4 shadow-md">
-        <h3 class="font-bold mb-3">Estadísticas de aprendizaje</h3>
+        <h3 class="font-bold mb-3">{{ $t('LearningStats.estadisticasDeAprendizaje') }}</h3>
         <div class="grid grid-cols-2 gap-3">
             <Card v-for="stat in stats" :key="stat.label" class="bg-gray-700 rounded-lg p-3">
                 <div class="flex items-center justify-center space-x-1">
@@ -14,7 +14,7 @@
                         {{ getStreakEmoji(stat.label, getStatValue(stat.value)) }}
                     </span>
                 </div>
-                <p class="text-gray-400 text-[10px] text-center">{{ stat.label }}</p>
+                <p class="text-gray-400 text-[10px] text-center">{{ statLabel(stat.label) }}</p>
                 <p v-if="stat.hint" class="text-gray-500 text-[9px] text-center leading-tight">{{ stat.hint }}</p>
             </Card>
         </div>
@@ -25,9 +25,14 @@
 import Card from '../ui/Card.vue';
 import StreakFlame from '../streak/StreakFlame.vue';
 import { streakTier } from '../../data/learning/streak.js';
+import { t as tr } from '../../i18n/index.js';
 
 const STREAK_LABELS = ['Dia(s) de racha'];
 const isStreak = (label) => STREAK_LABELS.includes(label);
+
+// Las etiquetas llegan en español (también sirven de clave para colores y emojis); se traducen al mostrarlas
+const STAT_KEYS = { 'Palabras aprendidas': 'palabras', 'Lecciones completadas': 'completadas', 'Lecciones perfectas': 'perfectas', 'Días estudiados': 'dias', 'Dia(s) de racha': 'racha', 'Mejor racha': 'mejor' };
+const statLabel = (label) => (STAT_KEYS[label] ? tr('stats.' + STAT_KEYS[label]) : label);
 
 defineProps({
     stats: {

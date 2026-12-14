@@ -5,7 +5,7 @@
     <div class="md:max-w-xl mx-auto flex justify-center items-center relative">
       <!-- Botón de regreso opcional (p. ej. Editar perfil → Perfil) -->
       <router-link v-if="showBack" :to="backRoute" custom v-slot="{ href, navigate }">
-        <a :href="href" aria-label="Volver" @click="goBack($event, navigate)"
+        <a :href="href" :aria-label="$t('vHeader.volver')" @click="goBack($event, navigate)"
            class="absolute left-0 text-gray-400 hover:text-white transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -80,7 +80,7 @@
         <router-link :to="backRoute"
                      class="text-white text-sm flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-300 hover:scale-105">
                     <span class="font-bold">
-                        <span v-if="!isMobile">← Volver</span>
+                        <span v-if="!isMobile">{{ $t('vHeader.volver2') }}</span>
                         <span v-else>
                             <svg fill="#a3ada9" height="20px" width="20px" version="1.1" id="Capa_1"
                                  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -148,7 +148,7 @@
           <button @click="$emit('exit-lesson')"
                   class="text-white text-sm flex items-center gap-2 px-3 pt-2 rounded-full transition-all duration-300 hover:scale-105">
                         <span class="font-bold">
-                            <span v-if="!isMobile">← Volver</span>
+                            <span v-if="!isMobile">{{ $t('vHeader.volver2') }}</span>
                             <span v-else>
                                 <svg fill="#a3ada9" height="20px" width="20px" version="1.1" id="Capa_1"
                                      xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -231,6 +231,7 @@ import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import VariantSelection from '../../views/home/VariantSelection.vue';
 import EnergySheet from '../tianquiz/EnergySheet.vue';
+import { t as tr } from '../../i18n/index.js'
 
 export default {
   name: 'Header',
@@ -306,7 +307,7 @@ export default {
   computed: {
     currentLanguageData() {
       if (!this.authStore.selectedLanguage) {
-        return { color: languageColor(null), colorSoft: languageColor(null, 0.25), name: 'Selecciona idioma', flag: '🌐' };
+        return { color: languageColor(null), colorSoft: languageColor(null, 0.25), name: tr('js.vHeader.seleccionaIdioma'), flag: '🌐' };
       }
 
       // Idioma desde la BD (guardado en el store al elegirlo)

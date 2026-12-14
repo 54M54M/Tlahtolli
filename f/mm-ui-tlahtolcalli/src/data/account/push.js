@@ -3,6 +3,7 @@
 // El texto lo pone el service worker (public/sw-push.js). Se activa por dispositivo (cada navegador o teléfono).
 import { ref } from 'vue'
 import { pushApi } from '../../api/apiClient.js'
+import { t as tr } from '../../i18n/index.js'
 
 const KEY = 'tl:reminder'   // { on } de este dispositivo; la verdad la tiene la suscripción (syncReminder)
 
@@ -94,8 +95,8 @@ async function subscribe(reg) {
     }
     console.warn('[push] subscribe', last)
     const err = new Error(
-        'El servicio de notificaciones del teléfono no respondió. Intenta en unos minutos; si sigue, revisa que '
-        + 'Chrome tenga permiso de notificaciones y que Servicios de Google Play esté actualizado.',
+        tr('js.push.elServicioDeNotificacionesDel')
+        + tr('js.push.chromeTengaPermisoDeNotificaciones'),
     )
     // Detalle técnico del navegador (p. ej. «AbortError: Registration failed - push service error»), para diagnosticar
     err.detail = [last?.name, last?.message].filter(Boolean).join(': ')
@@ -104,11 +105,11 @@ async function subscribe(reg) {
 
 /** Activa el recordatorio en este dispositivo. Pide permiso si hace falta. Lanza Error con mensaje para la interfaz. */
 export async function enable() {
-    if (!(await serverEnabled())) throw new Error('Los recordatorios no están disponibles por ahora.')
+    if (!(await serverEnabled())) throw new Error(tr('js.push.noDisponibles'))
     const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission()
-    if (perm !== 'granted') throw new Error('Necesitamos tu permiso para mandarte notificaciones. Revísalo en los ajustes del navegador.')
+    if (perm !== 'granted') throw new Error(tr('js.push.necesitamosPermiso'))
     let reg
-    try { reg = await registration() } catch { throw new Error('Recarga la app e intenta de nuevo.') }
+    try { reg = await registration() } catch { throw new Error(tr('js.push.recarga')) }
     const sub = await subscribe(reg)
     const json = sub.toJSON()
     await pushApi.subscribe({ endpoint: json.endpoint, keys: json.keys, timeZone: zone() })
@@ -130,9 +131,9 @@ export async function disable() {
 export async function sendTest() {
     const reg = await registration()
     const sub = await reg.pushManager.getSubscription()
-    if (!sub) throw new Error('Activa el recordatorio primero.')
+    if (!sub) throw new Error(tr('js.push.activaPrimero'))
     const r = await pushApi.test(sub.endpoint)
-    if (!r?.sent) throw new Error('No se pudo enviar. Intenta desactivar y activar el recordatorio.')
+    if (!r?.sent) throw new Error(tr('js.push.noSePudoEnviar'))
 }
 
 /** Al cerrar sesión: este dispositivo deja de recibir avisos de esa cuenta (el servidor la borra al primer 410). */

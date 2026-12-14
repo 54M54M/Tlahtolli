@@ -1,5 +1,7 @@
 <template>
     <DocPage title="Aviso de privacidad" updated="4 de diciembre de 2026">
+        <!-- Documento legal: solo en español -->
+        <p v-if="$i18n.locale !== 'es'" class="not-prose mb-6 rounded-lg bg-gray-800 px-3 py-2 text-sm text-gray-300">{{ $t('lang.soloEspanol') }}</p>
         <template #intro>
             <p><strong>En corto:</strong> guardamos lo mínimo para que tengas una cuenta y no pierdas tu avance.
                 No vendemos tus datos, no mostramos publicidad y no usamos cookies ni rastreadores que te identifiquen.

@@ -17,7 +17,7 @@
                 <!-- Encabezado -->
                 <div class="text-center mb-6">
                     <h2 class="text-xl font-semibold text-cyan-400 mb-2">
-                        Notas sobre el {{ writingSystemInfo.name }}
+                        {{ $t('SyllabaryContent.notasSobreEl0', [writingSystemInfo.name]) }}
                     </h2>
                     <p class="text-slate-400 text-sm">
                         {{ writingSystemInfo.description }}
@@ -47,6 +47,7 @@ import { useAuthStore } from '../../stores/auth';
 import { SyllabaryRepository } from '../../data/repositories/SyllabaryRepository.js';
 import WritingSystem from '../../components/language/WritingSystem.vue';
 import LetterSheet from '../../components/language/LetterSheet.vue';
+import { t as tr } from '../../i18n/index.js'
 
 const authStore = useAuthStore();
 const syllabaryRepo = new SyllabaryRepository();
@@ -62,7 +63,7 @@ const longVowels = ref(null);
 const basicConsonants = ref([]);
 const specialCombinations = ref([]);
 const alphabetByType = ref({ vowels: [], consonants: [], ejectives: [], longVowels: [], groups: [] });
-const writingSystemInfo = ref({ name: 'Sistema de Escritura', description: '', notes: [] });
+const writingSystemInfo = ref({ name: tr('js.SyllabaryContent.sistemaDeEscritura'), description: '', notes: [] });
 
 // Carga async de todos los datos
 async function loadData() {
@@ -117,7 +118,7 @@ async function loadData() {
     try {
         writingSystemInfo.value = await syllabaryRepo.getCurrentWritingSystemInfo(langId);
     } catch (e) {
-        writingSystemInfo.value = { name: 'Sistema de Escritura', description: '', notes: [] };
+        writingSystemInfo.value = { name: tr('js.SyllabaryContent.sistemaDeEscritura'), description: '', notes: [] };
     }
 }
 

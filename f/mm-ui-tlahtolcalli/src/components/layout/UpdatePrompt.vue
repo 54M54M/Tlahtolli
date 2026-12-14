@@ -5,13 +5,13 @@
             class="fixed z-[90] left-4 right-4 bottom-24 md:bottom-6 md:left-auto md:right-6 md:w-96
                    bg-surface-2 border border-turquesa/50 rounded-xl shadow-2xl p-4 flex items-center gap-3">
             <div class="flex-1 text-sm">
-                <p class="font-bold text-white">Hay una versión nueva</p>
-                <p class="text-gray-400">Actualiza para tener las últimas mejoras.</p>
+                <p class="font-bold text-white">{{ $t('UpdatePrompt.hayUnaVersionNueva') }}</p>
+                <p class="text-gray-400">{{ $t('UpdatePrompt.actualizaParaTenerLasUltimas') }}</p>
             </div>
-            <button @click="later" class="text-sm font-semibold text-gray-400 hover:text-white px-2 py-2">Después</button>
+            <button @click="later" class="text-sm font-semibold text-gray-400 hover:text-white px-2 py-2">{{ $t('UpdatePrompt.despues') }}</button>
             <button @click="update" :disabled="updating"
                 class="text-sm font-bold bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-60 text-white px-4 py-2 rounded-lg">
-                {{ updating ? 'Actualizando…' : 'Actualizar' }}
+                {{ updating ? $t('UpdatePrompt.actualizando') : $t('UpdatePrompt.actualizar') }}
             </button>
         </div>
     </Transition>

@@ -13,10 +13,10 @@
                         </div>
 
                         <h3 id="vem-title" class="text-lg md:text-2xl font-semibold text-yellow-400 md:text-center mb-2">
-                            Verifica tu correo
+                            {{ $t('VerifyEmailModal.verificaTuCorreo') }}
                         </h3>
                         <p class="text-gray-300 mb-1 md:text-center">
-                            {{ pending ? 'Confirma tu nuevo correo con el enlace que enviamos a' : 'Confirma tu cuenta con el enlace que enviamos a' }}
+                            {{ pending ? $t('VerifyEmailModal.confirmaTuNuevoCorreoCon') : $t('VerifyEmailModal.confirmaTuCuentaConEl') }}
                         </p>
                         <p class="font-semibold text-white mb-4 md:text-center [overflow-wrap:anywhere]">{{ email }}</p>
 
@@ -25,15 +25,15 @@
                         <div class="grid grid-cols-2 gap-3">
                             <button @click="resend" :disabled="sending || cooldown > 0"
                                 class="bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-60 text-white py-4 md:py-3 px-3 rounded-lg font-semibold transition-colors">
-                                {{ sending ? 'Enviando…' : cooldown > 0 ? `Reenviar (${cooldown})` : 'Reenviar correo' }}
+                                {{ sending ? $t('VerifyEmailModal.enviando') : cooldown > 0 ? $t('VerifyEmailModal.reenviar0', [cooldown]) : $t('VerifyEmailModal.reenviarCorreo') }}
                             </button>
                             <button @click="changeEmail"
                                 class="border border-turquesa-deep hover:border-turquesa text-turquesa py-4 md:py-3 px-3 rounded-lg font-semibold transition-colors">
-                                Cambiar correo
+                                {{ $t('VerifyEmailModal.cambiarCorreo') }}
                             </button>
                             <button @click="later"
                                 class="col-span-2 bg-gray-700 hover:bg-gray-600 text-white py-4 md:py-3 px-4 rounded-lg font-semibold transition-colors">
-                                Verificar más tarde
+                                {{ $t('VerifyEmailModal.verificarMasTarde') }}
                             </button>
                         </div>
                     </div>
@@ -49,6 +49,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { pushPrompt } from '../../data/account/push.js'
 import { useAuthStore } from '../../stores/auth'
 import { accountApi } from '../../api/apiClient'
+import { t as tr } from '../../i18n/index.js'
 
 // Rutas donde no debe interrumpir
 const HIDDEN_ON = ['LanguageSelection', 'Bienvenida', 'Leccion', 'NivelRapido', 'EditarPerfil', 'VerificarCorreo']
@@ -119,11 +120,11 @@ async function resend() {
     try {
         await accountApi.resendVerification()
         ok.value = true
-        msg.value = 'Listo. Revisa tu bandeja de entrada y la carpeta de spam.'
+        msg.value = tr('js.VerifyEmailModal.listoRevisaTuBandejaDe')
         startCooldown()
     } catch (e) {
         ok.value = false
-        msg.value = e.message || 'No se pudo enviar. Intenta de nuevo.'
+        msg.value = e.message || tr('js.VerifyEmailModal.noSePudoEnviarIntenta')
         if (/minuto/i.test(msg.value)) startCooldown()
     } finally {
         sending.value = false

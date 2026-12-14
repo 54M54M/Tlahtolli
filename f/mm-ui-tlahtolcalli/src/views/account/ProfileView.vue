@@ -1,6 +1,6 @@
 <template>
   <div class="bg-surface-0 text-white md:pt-4">
-    <Header variant="simple" title="Perfil" class="md:hidden pt-6 md:pt-5" />
+    <Header variant="simple" :title="$t('ProfileView.perfil')" class="md:hidden pt-6 md:pt-5" />
 
     <EditProfileModal v-if="showEditModal" @close="showEditModal = false" @updated="onProfileUpdated" />
 
@@ -9,7 +9,7 @@
         <!-- ✅ CORRECCIÓN: Mostrar solo si userData existe -->
         <div v-if="userData" class="relative bg-gray-800 rounded-lg p-3 pb-[1px] md:p-4 md:pb-[2px] mb-4">
           <!-- Ajustes (SettingsView): preferencias, créditos, cuenta, actualizaciones y cerrar sesión -->
-          <router-link to="/app/perfil/ajustes" aria-label="Ajustes" title="Ajustes"
+          <router-link to="/app/perfil/ajustes" :aria-label="$t('ProfileView.ajustes')" :title="$t('ProfileView.ajustes')"
                        class="absolute top-2 right-2 md:top-3 md:right-3 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700/60 transition-colors">
             <SettingsIcon class="w-5 h-5" aria-hidden="true" />
           </router-link>
@@ -24,12 +24,12 @@
 
         <!-- ✅ Mostrar loading mientras se carga -->
         <div v-else class="bg-gray-800 rounded-lg p-4 mb-4 text-center">
-          <div class="animate-pulse">Cargando perfil...</div>
+          <div class="animate-pulse">{{ $t('ProfileView.cargandoPerfil') }}</div>
         </div>
 
         <Tab :tabs="[
-                    { value: 'achievements', label: 'Logros' },
-                    { value: 'friends', label: social?.pendingRequests ? `Amigos (${social.pendingRequests})` : 'Amigos' }
+                    { value: 'achievements', label: $t('ProfileView.logros') },
+                    { value: 'friends', label: social?.pendingRequests ? $t('ProfileView.amigos0', [social.pendingRequests]) : $t('ProfileView.amigos') }
                 ]" v-model="currentTab" />
 
         <!-- logros con progreso (1%-99%) -->
@@ -38,7 +38,7 @@
           <Card class="bg-gray-800 rounded-lg p-3 md:p-4 mb-4">
             <h3 class="font-bold mb-2 md:mb-3 flex items-center gap-2">
               <span>🏆</span>
-              Mis logros
+              {{ $t('ProfileView.misLogros') }}
             </h3>
 
             <!-- Loading state -->
@@ -76,8 +76,8 @@
             <!-- Mensaje si no hay logros con progreso -->
             <div v-else-if="!loading" class="text-center py-8 text-gray-500">
               <div class="text-4xl mb-2">⏳</div>
-              <p class="text-sm">Completa más lecciones para ver el progreso de logros</p>
-              <p class="text-xs mt-1">Los logros aparecerán aquí cuando empieces a progresar</p>
+              <p class="text-sm">{{ $t('ProfileView.completaMasLeccionesParaVer') }}</p>
+              <p class="text-xs mt-1">{{ $t('ProfileView.losLogrosApareceranAquiCuando') }}</p>
             </div>
           </Card>
 

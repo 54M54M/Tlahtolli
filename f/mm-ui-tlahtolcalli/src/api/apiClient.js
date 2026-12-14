@@ -4,6 +4,8 @@
 // src/api/apiClient.js
 
 import { canCopy, readCopy, saveCopy } from '../offline/copies.js'
+import { t as tr } from '../i18n/index.js'
+import { backError } from '../i18n/backErrors.js'
 
 const BASE_URL = import.meta.env.VITE_API_URL
 
@@ -64,7 +66,7 @@ async function request(path, options = {}) {
                 window.dispatchEvent(new CustomEvent('tl:data-missing', { detail: path }))
             }
         }
-        const offlineErr = new Error('Sin conexión')
+        const offlineErr = new Error(tr('js.apiClient.sinConexion'))
         offlineErr.offline = true
         offlineErr.cause = err
         throw offlineErr
@@ -82,7 +84,7 @@ async function request(path, options = {}) {
     const data = text ? JSON.parse(text) : null
 
     if (!res.ok) {
-        const message = data?.error ?? data?.message ?? `HTTP ${res.status}`
+        const message = backError(data?.error ?? data?.message ?? `HTTP ${res.status}`)
         const httpErr = new Error(message)
         httpErr.status = res.status
         throw httpErr
@@ -143,6 +145,8 @@ export const accountApi = {
     cancelEmailChange: safe('account.cancelEmailChange', () => api.delete('/account/email')),
     resendVerification: safe('account.resendVerification', () => api.post('/account/email/resend', {})),
     remove: safe('account.remove', (password) => api.post('/account/delete', { password })),
+    /** Idioma de la app (es | en): correos y avisos de todos sus dispositivos */
+    setLang: safe('account.setLang', (lang) => api.put('/account/lang', { lang })),
     /** «Descargar mis datos»: todo lo que guarda la app de la cuenta (JSON). No se guarda copia sin conexión. */
     exportData: safe('account.exportData', () => api.get('/account/export', { optional: true })),
     /** Mis cursos: [{ id, code, name, nativeName, flag, color, current, unitsCompleted }] */

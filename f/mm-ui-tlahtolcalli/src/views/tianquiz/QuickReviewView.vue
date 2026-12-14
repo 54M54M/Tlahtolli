@@ -2,7 +2,7 @@
     <!-- Repaso rápido (Tianquiz / hoja de energía): unos ejercicios con palabras ya vistas. No gasta energía;
          al terminar el servidor regala energía (hasta 3 veces al día). -->
     <div class="text-white pt-[10%] flex flex-col -mx-2 md:mx-[-50%] md:pt-[12%]">
-        <Header v-if="step === 'play'" variant="lesson" title="Repaso rápido" subtitle="Gratis · no gasta energía"
+        <Header v-if="step === 'play'" variant="lesson" :title="$t('QuickReviewView.repasoRapido')" :subtitle="$t('QuickReviewView.gratisNoGastaEnergia')"
             :progress-current="index" :progress-total="exercises.length" back-route="/app" />
 
         <div v-if="step === 'loading'" class="flex items-center justify-center h-64">
@@ -11,11 +11,11 @@
 
         <!-- Aún no hay palabras vistas -->
         <Card v-else-if="step === 'empty'" class="text-center max-w-md mx-auto mt-10">
-            <img :src="tochImg" alt="Toch" class="mx-auto mb-4 h-40 object-contain" />
-            <h2 class="text-xl font-bold mb-2">Todavía no hay qué repasar</h2>
+            <img :src="tochImg" :alt="$t('QuickReviewView.toch')" class="mx-auto mb-4 h-40 object-contain" />
+            <h2 class="text-xl font-bold mb-2">{{ $t('QuickReviewView.todaviaNoHayQueRepasar') }}</h2>
             <p class="text-gray-300 text-sm mb-6">{{ emptyMsg }}</p>
             <button type="button" class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase"
-                @click="leave">Volver</button>
+                @click="leave">{{ $t('QuickReviewView.volver') }}</button>
         </Card>
 
         <!-- Ejercicio -->
@@ -23,7 +23,7 @@
             <div class="w-full max-w-2xl">
                 <Card>
                     <p class="text-xs font-bold tracking-widest uppercase mb-1 flex items-center gap-1 text-turquesa">
-                        <span aria-hidden="true">↻</span>Repaso
+                        <span aria-hidden="true">↻</span>{{ $t('QuickReviewView.repaso') }}
                     </p>
                     <h2 class="text-xl font-semibold mb-4">{{ current.question }}</h2>
 
@@ -35,7 +35,7 @@
                     <template v-else>
                         <div class="flex items-center gap-3 mb-4">
                             <ExerciseImage :characterName="current.character" :imageState="!showResult || isCorrect"
-                                :showAnswer="!!current.answer" :altText="`Personaje ${current.character}`" />
+                                :showAnswer="!!current.answer" :altText="$t('QuickReviewView.personaje0', [current.character])" />
                             <div v-if="current.answer" class="relative flex-1 min-w-0">
                                 <div class="relative text-white bg-surface-0 border border-line py-3 px-4 text-center rounded-lg shadow-lg inline-block max-w-full break-words">
                                     <p class="text-lg font-medium">{{ current.answer }}</p>
@@ -53,7 +53,7 @@
                         <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto" :class="{ hidden: showFeedback }">
                             <button type="button" :disabled="selected === null" @click="verify"
                                 class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                                Verificar
+                                {{ $t('QuickReviewView.verificar') }}
                             </button>
                         </div>
                     </template>
@@ -71,17 +71,17 @@
                 <BoltIcon :size="96" class="relative" />
             </div>
             <template v-if="rewardError">
-                <h2 class="text-xl font-bold mt-2">¡Buen repaso!</h2>
+                <h2 class="text-xl font-bold mt-2">{{ $t('QuickReviewView.buenRepaso') }}</h2>
                 <p class="text-gray-300 text-sm mt-2 mb-6">{{ rewardError }}</p>
             </template>
             <template v-else>
                 <p class="text-6xl font-extrabold font-display leading-none text-cempasuchil">+{{ gained }}</p>
-                <p class="text-lg font-bold text-cempasuchil">de energía</p>
-                <p class="text-gray-300 text-sm mt-2 mb-6">Acertaste {{ correct }} de {{ exercises.length }}. ¡A seguir aprendiendo!</p>
+                <p class="text-lg font-bold text-cempasuchil">{{ $t('QuickReviewView.deEnergia') }}</p>
+                <p class="text-gray-300 text-sm mt-2 mb-6">{{ $t('QuickReviewView.acertaste0De1A', [correct, exercises.length]) }}</p>
             </template>
             <button type="button" data-tl-sound="tap" @click="leave"
                 class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase">
-                Continuar
+                {{ $t('QuickReviewView.continuar') }}
             </button>
         </Card>
     </div>
@@ -103,6 +103,7 @@ import { leaveTo } from '../../router/leave.js'
 import { tochRandom } from '../../data/app/toch.js'
 import { motivationOn } from '../../data/account/uiPrefs.js'
 import { feedback } from '../../data/app/feedback.js'
+import { t as tr } from '../../i18n/index.js'
 
 const router = useRouter()
 const step = ref('loading')       // loading · empty · play · done
@@ -117,7 +118,7 @@ const fbMessage = ref('')
 const correct = ref(0)
 const gained = ref(0)
 const rewardError = ref('')
-const emptyMsg = ref('Termina tu primera lección y aquí repasarás sus palabras.')
+const emptyMsg = ref(tr('js.QuickReviewView.terminaTuPrimeraLeccionY'))
 const tochImg = tochRandom()
 
 const current = computed(() => exercises.value[index.value] || {})
@@ -127,7 +128,7 @@ onMounted(async () => {
         const seen = await loadSeenVocabulary()
         exercises.value = buildQuickReview({ seen, count: 4 })
     } catch (e) {
-        if (e?.offline) emptyMsg.value = 'Sin conexión. El repaso rápido necesita internet.'
+        if (e?.offline) emptyMsg.value = tr('js.QuickReviewView.sinConexionElRepasoRapido')
     }
     step.value = exercises.value.length >= 2 ? 'play' : 'empty'
 })
@@ -143,7 +144,7 @@ function verify() {
     showResult.value = true
     isCorrect.value = selected.value === current.value.correctAnswer
     if (isCorrect.value) correct.value++
-    fbTitle.value = isCorrect.value ? '¡Buen trabajo!' : 'Casi'
+    fbTitle.value = isCorrect.value ? tr('js.QuickReviewView.buenTrabajo') : 'Casi'
     fbMessage.value = current.value.explanation || ''
     showFeedback.value = true
 }
@@ -151,8 +152,8 @@ function verify() {
 function onMatchDone(mistakes) {
     isCorrect.value = mistakes === 0
     if (isCorrect.value) correct.value++
-    fbTitle.value = isCorrect.value ? '¡Que buen ojo!' : '¡Lo lograste!'
-    fbMessage.value = !isCorrect.value && motivationOn.value ? 'Equivocarse también es parte de aprender.' : ''
+    fbTitle.value = isCorrect.value ? tr('js.QuickReviewView.queBuenOjo') : tr('js.QuickReviewView.loLograste')
+    fbMessage.value = !isCorrect.value && motivationOn.value ? tr('js.QuickReviewView.equivocarseTambienEsParteDe') : ''
     showFeedback.value = true
 }
 
@@ -170,7 +171,7 @@ async function next() {
         gained.value = tianquiz.value?.repasoEnergy ?? 2
         feedback('complete')
     } catch (e) {
-        rewardError.value = e?.offline ? 'Sin conexión: esta vez no se pudo sumar la energía.' : (e?.message || 'No se pudo sumar la energía.')
+        rewardError.value = e?.offline ? tr('js.QuickReviewView.sinConexionEstaVezNo') : (e?.message || tr('js.QuickReviewView.noSePudoSumarLa'))
     }
     step.value = 'done'
 }

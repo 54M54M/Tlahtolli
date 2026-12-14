@@ -6,7 +6,7 @@
         <div class="flex flex-col items-center justify-center text-center">
           <!-- Título -->
           <div class="bg-surface-2 border border-line rounded-lg mb-4 mt-0">
-            <h3 class="text-xs font-bold text-neutral-400 py-2 px-4">¿QUÉ SIGUE DESPUÉS?</h3>
+            <h3 class="text-xs font-bold text-neutral-400 py-2 px-4">{{ $t('NextStage.queSigueDespues') }}</h3>
           </div>
 
           <!-- Contenedor de 3 elementos en grid -->
@@ -32,7 +32,7 @@
             </div>
 
             <!-- Etiqueta "Nivel" -->
-            <div class="text-xl font-bold text-white flex items-center justify-center">Nivel</div>
+            <div class="text-xl font-bold text-white flex items-center justify-center">{{ $t('NextStage.nivel') }}</div>
 
             <!-- Número del nivel -->
             <div class="flex items-center justify-center">

@@ -22,6 +22,7 @@ public class AccountController {
     public record PasswordRequest(String currentPassword, String newPassword) {}
     public record EmailRequest(String email, String password) {}
     public record DeleteRequest(String password) {}
+    public record LangRequest(String lang) {}
 
     private final AccountService account;
     private final EmailVerificationService verification;
@@ -71,6 +72,12 @@ public class AccountController {
     public Map<String, Object> usernameAvailable(@RequestParam String username) {
         String problem = account.usernameProblem(username == null ? null : username.trim(), me());
         return problem == null ? Map.of("available", true) : Map.of("available", false, "reason", problem);
+    }
+
+    /** Idioma de la interfaz (es | en): lo usan los correos y los avisos de todos sus dispositivos. */
+    @PutMapping("/lang")
+    public Map<String, Object> lang(@RequestBody LangRequest body) {
+        return Map.of("uiLang", account.setUiLang(me(), body == null ? null : body.lang()));
     }
 
     @PutMapping("/profile")

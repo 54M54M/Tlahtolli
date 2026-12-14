@@ -5,7 +5,7 @@
             <div class="container mx-auto px-4 py-4 flex justify-between items-center gap-4">
                 <router-link to="/" class="flex items-center gap-2 shrink-0">
                     <img src="/android-chrome-192x192.png" alt="" class="w-9 h-9">
-                    <span class="text-xl font-bold font-display">Tlahtolcalli</span>
+                    <span class="text-xl font-bold font-display">{{ $t('PublicShell.tlahtolcalli') }}</span>
                 </router-link>
 
                 <nav class="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 text-gray-400 whitespace-nowrap">
@@ -29,10 +29,10 @@
             <div class="container mx-auto">
                 <router-link to="/" class="flex items-center gap-2 justify-center md:justify-start">
                     <img src="/android-chrome-192x192.png" alt="" class="w-8 h-8">
-                    <span class="text-lg font-bold font-display">Tlahtolcalli</span>
+                    <span class="text-lg font-bold font-display">{{ $t('PublicShell.tlahtolcalli') }}</span>
                 </router-link>
                 <p class="mt-2 text-sm text-gray-400 text-center md:text-left">
-                    Lenguas originarias de México, palabra por palabra
+                    {{ $t('PublicShell.lenguasOriginariasDeMexicoPalabra') }}
                 </p>
 
                 <div class="mt-8 grid grid-cols-1 md:grid-cols-5 gap-x-6 gap-y-6">
@@ -52,16 +52,16 @@
 
                 <div class="mt-10 pt-6 border-t border-line flex flex-col-reverse md:flex-row gap-4 items-center justify-between">
                     <p class="text-sm text-gray-400 text-center md:text-left">
-                        © {{ year }} Tlahtolcalli. Proyecto independiente.
+                        {{ $t('PublicShell.n0TlahtolcalliProyectoIndependiente', [year]) }}
                     </p>
                     <div class="flex items-center gap-5 text-gray-400">
-                        <a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" aria-label="Tlahtolcalli en X"
+                        <a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" :aria-label="$t('PublicShell.tlahtolcalliEnX')"
                             class="hover:text-gray-100">
                             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                             </svg>
                         </a>
-                        <a :href="`mailto:${MAIL}`" aria-label="Escríbenos por correo" class="hover:text-gray-100">
+                        <a :href="`mailto:${MAIL}`" :aria-label="$t('PublicShell.escribenosPorCorreo')" class="hover:text-gray-100">
                             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -69,7 +69,7 @@
                             </svg>
                         </a>
                         <a href="https://stats.uptimerobot.com/iG8x8aeb43" target="_blank" rel="noopener"
-                            aria-label="Estado del servicio" class="hover:text-gray-100">
+                            :aria-label="$t('PublicShell.estadoDelServicio')" class="hover:text-gray-100">
                             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M3 12h4l3-8 4 16 3-8h4" />
@@ -94,7 +94,7 @@
                 </template>
                 <router-link :to="authStore.user ? '/app' : { query: { auth: 'register' } }"
                     class="mnav text-turquesa font-semibold">
-                    <Rocket class="w-5 h-5" aria-hidden="true" />{{ authStore.user ? 'Continuar' : 'Empezar' }}
+                    <Rocket class="w-5 h-5" aria-hidden="true" />{{ authStore.user ? $t('PublicShell.continuar') : $t('PublicShell.empezar') }}
                 </router-link>
             </div>
         </nav>
@@ -110,16 +110,17 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
 import UserAvatar from '../ui/UserAvatar.vue'
+import { t as tr } from '../../i18n/index.js'
 
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
-    { id: 'caracteristicas', label: 'Características', icon: Sparkles },
+    { id: 'caracteristicas', label: tr('js.PublicShell.caracteristicas'), icon: Sparkles },
     // Móvil: Créditos en lugar de Método (Método sigue en escritorio y en el pie)
-    { id: 'metodo', label: 'Método', desktopOnly: true, from: 'hidden lg:inline' },
-    { id: 'guia', label: 'Cómo se usa', to: '/como-se-usa', desktopOnly: true, from: 'hidden xl:inline' },
-    { id: 'idiomas', label: 'Idiomas', icon: Languages },
-    { id: 'colabora', label: 'Colabora', from: 'hidden xl:inline' },
-    { id: 'creditos', label: 'Créditos', to: '/creditos', icon: HeartHandshake },
+    { id: 'metodo', label: tr('js.PublicShell.metodo'), desktopOnly: true, from: 'hidden lg:inline' },
+    { id: 'guia', label: tr('js.PublicShell.comoSeUsa'), to: '/como-se-usa', desktopOnly: true, from: 'hidden xl:inline' },
+    { id: 'idiomas', label: tr('js.PublicShell.idiomas'), icon: Languages },
+    { id: 'colabora', label: tr('js.PublicShell.colabora'), from: 'hidden xl:inline' },
+    { id: 'creditos', label: tr('js.PublicShell.creditos'), to: '/creditos', icon: HeartHandshake },
 ]
 
 // Barra inferior del teléfono: Características · Créditos · Idiomas (+ Empezar)
@@ -130,34 +131,34 @@ const mail = (subject) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}
 
 // Columnas del pie (asuntos con etiqueta para los filtros de Gmail: doc/gmail)
 const FOOTER = [
-    { title: 'App', links: [
-        { label: 'Inicio', to: '/' },
-        { label: 'Características', section: 'caracteristicas' },
-        { label: 'Método', section: 'metodo' },
-        { label: 'Cómo se usa', to: '/como-se-usa' },
-        { label: 'Crear cuenta', to: { path: '/', query: { auth: 'register' } } },
-        { label: 'Iniciar sesión', to: { path: '/', query: { auth: 'login' } } },
+    { title: tr('js.PublicShell.app'), links: [
+        { label: tr('js.PublicShell.inicio'), to: '/' },
+        { label: tr('js.PublicShell.caracteristicas'), section: 'caracteristicas' },
+        { label: tr('js.PublicShell.metodo'), section: 'metodo' },
+        { label: tr('js.PublicShell.comoSeUsa'), to: '/como-se-usa' },
+        { label: tr('js.PublicShell.crearCuenta'), to: { path: '/', query: { auth: 'register' } } },
+        { label: tr('js.PublicShell.iniciarSesion'), to: { path: '/', query: { auth: 'login' } } },
     ] },
-    { title: 'Idiomas', links: [
-        { label: 'Náhuatl central', section: 'idiomas' },
-        { label: 'Tének', section: 'idiomas' },
-        { label: 'Próximamente: maya y zapoteco', section: 'idiomas' },
+    { title: tr('js.PublicShell.idiomas'), links: [
+        { label: tr('js.PublicShell.nahuatlCentral'), section: 'idiomas' },
+        { label: tr('js.PublicShell.tenek'), section: 'idiomas' },
+        { label: tr('js.PublicShell.proximamenteMayaYZapoteco'), section: 'idiomas' },
     ] },
-    { title: 'Colabora', links: [
-        { label: 'Corrige una palabra', href: mail('[Revisar] Corrección de contenido') },
-        { label: 'Suma tu lengua o variante', href: mail('[Proponer] Propuesta de idioma') },
-        { label: 'Reporta un error', href: mail('[Reportar] Reporte de error') },
-        { label: 'Contacto', href: `mailto:${MAIL}` },
+    { title: tr('js.PublicShell.colabora'), links: [
+        { label: tr('js.PublicShell.corrigeUnaPalabra'), href: mail('[Revisar] Corrección de contenido') },
+        { label: tr('js.PublicShell.sumaTuLenguaOVariante'), href: mail('[Proponer] Propuesta de idioma') },
+        { label: tr('js.PublicShell.reportaUnError'), href: mail('[Reportar] Reporte de error') },
+        { label: tr('js.PublicShell.contacto'), href: `mailto:${MAIL}` },
     ] },
-    { title: 'Recursos', links: [
-        { label: 'Novedades', to: '/novedades' },
-        { label: 'Créditos', to: '/creditos' },
-        { label: 'Estado del servicio', href: 'https://stats.uptimerobot.com/iG8x8aeb43' },
+    { title: tr('js.PublicShell.recursos'), links: [
+        { label: tr('js.PublicShell.novedades'), to: '/novedades' },
+        { label: tr('js.PublicShell.creditos'), to: '/creditos' },
+        { label: tr('js.PublicShell.estadoDelServicio'), href: 'https://stats.uptimerobot.com/iG8x8aeb43' },
         { label: 'X · @tlahtolcalli', href: 'https://x.com/tlahtolcalli', rel: 'noopener me' },
     ] },
-    { title: 'Legal', links: [
-        { label: 'Aviso de privacidad', to: '/privacidad' },
-        { label: 'Términos de uso', to: '/terminos' },
+    { title: tr('js.PublicShell.legal'), links: [
+        { label: tr('js.PublicShell.avisoDePrivacidad'), to: '/privacidad' },
+        { label: tr('js.PublicShell.terminosDeUso'), to: '/terminos' },
     ] },
 ]
 
@@ -184,7 +185,7 @@ const AccountButtons = (props) => {
     }
     return h('div', { class: `flex items-center ${compact ? 'gap-3' : 'gap-6'}` }, [
         h(RouterLink, { to: { query: { auth: 'login' } }, class: `text-gray-100 hover:text-turquesa font-semibold ${compact ? 'text-sm' : ''}` },
-            () => (compact ? 'Entrar' : 'Iniciar sesión')),
+            () => (compact ? 'Entrar' : tr('js.PublicShell.iniciarSesion'))),
         h(RouterLink, { to: { query: { auth: 'register' } }, class: `${btn} ${compact ? 'py-2 px-3 text-sm' : 'py-2 px-4'}` },
             () => (compact ? 'Empezar' : 'Empezar gratis')),
     ])

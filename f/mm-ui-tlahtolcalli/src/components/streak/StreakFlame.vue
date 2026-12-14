@@ -13,6 +13,7 @@
 <script setup>
 import { computed } from 'vue'
 import { streakTier } from '../../data/learning/streak.js'
+import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
     /** Días de racha */
@@ -25,6 +26,6 @@ const props = defineProps({
 
 const tier = computed(() => streakTier(props.muted ? 0 : props.days))
 const label = computed(() => props.days > 0
-    ? `${props.muted ? 'Racha pendiente de hoy' : tier.value.name}: ${props.days} ${props.days === 1 ? 'día' : 'días'}`
-    : 'Sin racha')
+    ? tr('js.StreakFlame.etiqueta', { name: props.muted ? tr('js.StreakFlame.pendienteHoy') : tier.value.name, n: props.days }, props.days)
+    : tr('js.StreakFlame.sinRacha'))
 </script>

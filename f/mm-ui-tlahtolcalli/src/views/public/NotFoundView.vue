@@ -4,25 +4,24 @@
         flex items-center justify-center">
         <div class="max-w-4xl w-full flex flex-col md:flex-row items-center gap-8 md:gap-14">
             <!-- Toch, el conejo de la app, molesto porque la página no existe -->
-            <img :src="toch" alt="Toch, el conejo de Tlahtolcalli, enojado" width="347" height="361"
+            <img :src="toch" :alt="$t('NotFoundView.tochElConejoDeTlahtolcalli')" width="347" height="361"
                 class="w-44 md:w-64 shrink-0 select-none" draggable="false">
             <div class="text-center md:text-left">
-                <p class="text-sm font-semibold tracking-widest text-turquesa uppercase mb-3">Error 404</p>
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">Esta página no existe</h1>
+                <p class="text-sm font-semibold tracking-widest text-turquesa uppercase mb-3">{{ $t('NotFoundView.error404') }}</p>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ $t('NotFoundView.estaPaginaNoExiste') }}</h1>
                 <p class="text-gray-300 text-lg leading-relaxed mb-8">
-                    Puede que el enlace esté mal escrito o que la página se haya movido.
-                    Prueba a visitar <router-link :to="home" class="lnk">Tlahtolcalli</router-link>
-                    o síguenos en <a :href="X_URL" target="_blank" rel="noopener me" class="lnk">X (Twitter)</a>
-                    para conocer las novedades.
+                    {{ $t('NotFoundView.puedeQueElEnlaceEste') }} <router-link :to="home" class="lnk">{{ $t('NotFoundView.tlahtolcalli') }}</router-link>
+                    {{ $t('NotFoundView.oSiguenosEn') }} <a :href="X_URL" target="_blank" rel="noopener me" class="lnk">{{ $t('NotFoundView.xTwitter') }}</a>
+                    {{ $t('NotFoundView.paraConocerLasNovedades') }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
                     <router-link :to="home"
                         class="px-6 py-3 rounded-xl bg-turquesa-deep hover:bg-turquesa-deeper font-semibold text-center">
-                        {{ authStore.user ? 'Volver a la app' : 'Ir al inicio' }}
+                        {{ authStore.user ? $t('NotFoundView.volverALaApp') : $t('NotFoundView.irAlInicio') }}
                     </router-link>
                     <router-link to="/como-se-usa"
                         class="px-6 py-3 rounded-xl border border-line hover:bg-surface-2 font-semibold text-center">
-                        Cómo se usa
+                        {{ $t('NotFoundView.comoSeUsa') }}
                     </router-link>
                 </div>
             </div>

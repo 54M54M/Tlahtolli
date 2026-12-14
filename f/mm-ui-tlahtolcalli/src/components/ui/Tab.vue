@@ -10,7 +10,7 @@
                 <!-- tab.dot: aviso (p. ej. solicitudes o seguidores nuevos en Amigos) -->
                 <span v-if="tab.dot" class="absolute top-0 -right-2 w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
             </span>
-            <span v-if="tab.dot" class="sr-only">(novedades)</span>
+            <span v-if="tab.dot" class="sr-only">{{ $t('Tab.novedades') }}</span>
         </button>
     </div>
 </template>

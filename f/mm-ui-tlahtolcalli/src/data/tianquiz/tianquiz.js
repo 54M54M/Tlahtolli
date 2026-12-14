@@ -6,6 +6,7 @@
 import { ref } from 'vue'
 import { tianquizApi } from '../../api/apiClient.js'
 import { useEnergyStore } from '../../stores/energy.js'
+import { dateLocale } from '../../i18n/index.js'
 
 export const TOMIN = 'tomīn'
 
@@ -60,5 +61,5 @@ export function resetTianquiz() {
 export function nextFreeLabel(iso) {
     if (!iso) return ''
     const [y, m, d] = String(iso).split('-').map(Number)
-    return new Date(y, m - 1, d).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'short' })
+    return new Date(y, m - 1, d).toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'short' })
 }

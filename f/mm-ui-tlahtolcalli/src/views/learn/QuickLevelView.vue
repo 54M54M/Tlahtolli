@@ -1,8 +1,8 @@
 <template>
     <div class="text-white pt-[10%] flex flex-col -mx-2  md:mx-[-50%]" :class="containerClasses">
         <!-- Header con título dinámico - SOLO se muestra durante la lección -->
-        <Header v-if="currentQuestion <= quickExercises.length" variant="lesson" :title="levelNum ? `Nivel Rápido ${levelNum}` : 'Nivel Rápido'"
-            :subtitle="`${completedExercises} de ${totalExercises} ejercicios completados`"
+        <Header v-if="currentQuestion <= quickExercises.length" variant="lesson" :title="levelNum ? $t('QuickLevelView.nivelRapido0', [levelNum]) : $t('QuickLevelView.nivelRapido')"
+            :subtitle="$t('QuickLevelView.n0De1EjerciciosCompletados', [completedExercises, totalExercises])"
             :progressCurrent="completedExercises" :progressTotal="totalExercises" :backRoute="`/app/nivel/${levelId}`"
             @exit-lesson="showExitConfirmModal" @energy-click="handleEnergyClick" />
 
@@ -33,7 +33,7 @@
 
                                 <ExerciseImage :characterName="currentExercise.character"
                                     :imageState="!showResult || isAnswerCorrect" :showAnswer="!!currentExercise.answer"
-                                    :altText="`Personaje ${currentExercise.character}`" />
+                                    :altText="$t('QuickLevelView.personaje0', [currentExercise.character])" />
 
                                 <!-- ANSWER MOBILE -->
                                 <div v-if="currentExercise.answer" class="sm:hidden block mx-3 mt-10 flex-1 min-w-0">
@@ -50,7 +50,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -75,7 +75,7 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
@@ -104,7 +104,7 @@
                                 <!-- Tipo: Completar espacio -->
                                 <div v-else-if="currentExercise.type === 'fill-blank'" class="md:-ml-7">
                                     <textarea v-model="textAnswer" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" translate="no"
-                                        :placeholder="currentExercise.placeholder || 'Escribe tu respuesta...'"
+                                        :placeholder="currentExercise.placeholder || $t('QuickLevelView.escribeTuRespuesta')"
                                         :readonly="showResult" :class="{
                                             'border-green-500 bg-green-900/20': showResult && isAnswerCorrect,
                                             'border-error bg-error-soft/20': showResult && !isAnswerCorrect,
@@ -117,7 +117,7 @@
                                          Va debajo del cuadro (no en la barra fija de Verificar) para que con el teclado abierto no se encime. -->
                                     <button v-if="!showResult" type="button" @click="skipTyping"
                                         class="tl-flat w-full mt-3 py-2 text-sm font-bold uppercase tracking-wide text-gray-400 hover:text-white bg-transparent">
-                                        No puedo escribir ahora
+                                        {{ $t('QuickLevelView.noPuedoEscribirAhora') }}
                                     </button>
                                 </div>
                             </div>
@@ -131,7 +131,7 @@
                                 (currentExercise.type === 'fill-blank' && !textAnswer) ||
                                 (currentExercise.type === 'word-bank' && !wordBankSel.length)"
                                 class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                                {{ showResult ? 'Continuar' : 'Verificar' }}
+                                {{ showResult ? $t('QuickLevelView.continuar') : $t('QuickLevelView.verificar') }}
                             </button>
                         </div>
 
@@ -140,7 +140,7 @@
                     </Card>
 
                     <!-- Mensaje de finalización - DISEÑO QUICKLEVEL -->
-                    <CompletionMessage v-if="currentQuestion > quickExercises.length" title="¡Nivel Rápido Completado!"
+                    <CompletionMessage v-if="currentQuestion > quickExercises.length" :title="$t('QuickLevelView.nivelRapidoCompletado')"
                         :back-route="afterQuickRoute" :show-stats="true"
                         :correct-answers-count="correctAnswersCount" :total-exercises="totalExercises"
                         :performance="performance" :lesson-time="lessonTime" :show-unlock-section="true"
@@ -177,17 +177,19 @@ import { leaveTo } from '../../router/leave.js';
 import { pauseTyping, typingPaused, isTypingExercise, TYPING_PAUSE_MIN } from '../../data/learning/typingPause.js';
 import WordBank from '../../components/lesson/WordBank.vue';
 import { checkWordBank, completeChoices, vocabList, splitNote } from '../../data/learning/lessonPlan.js';
+import { answerOf } from '../../data/learning/promptHints.js';
 
 import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import { getLevels, getUnits, getQuickExercises, getVocabulary } from '../../data/learning/learning.js';
 import { completeQuickLevel } from '../../api/lessonApi.js';
+import { t as tr } from '../../i18n/index.js'
 
 /** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
 const RESULT_LOCK_MS = 450;
 
 export default {
-    name: "QuickLevel",
+    name: 'QuickLevel',
     components: {
         Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
         NoEnergyModal, ProcessedText, ExerciseImage, CompletionMessage, WordBank
@@ -243,6 +245,10 @@ export default {
     },
     computed: {
         // Globo: la aclaración entre paréntesis va en letra chica debajo (splitNote)
+        // Respuesta en el idioma: con varias formas («¿cómo estás?»), la pista enseña la que se pide
+        bubbleAnswer() {
+            return answerOf(this.currentExercise);
+        },
         bubble() {
             const ex = this.currentExercise || {};
             return ex.note ? { text: ex.answer, note: ex.note } : splitNote(ex.answer);
@@ -385,7 +391,7 @@ export default {
                 this.lessonInProgress = false;
                 if (this.energyCheckInterval) { clearInterval(this.energyCheckInterval); this.energyCheckInterval = null; }
                 this.showFeedback(
-                    this.isAnswerCorrect ? '¡Correcto!' : 'Incorrecto',
+                    this.isAnswerCorrect ? tr('js.QuickLevelView.correcto') : 'Incorrecto',
                     this.currentExercise.explanation || ''
                 );
                 setTimeout(() => this.handleEnergyDepleted(), 100);
@@ -394,7 +400,7 @@ export default {
 
             const streakBonus = energyResult.streak >= 3 ? '' : '';
             if (this.isAnswerCorrect) {
-                this.showFeedback('¡Correcto!', (this.currentExercise.explanation || 'Buen trabajo.') + streakBonus);
+                this.showFeedback(tr('js.QuickLevelView.correcto'), (this.currentExercise.explanation || 'Buen trabajo.') + streakBonus);
             } else {
                 this.showFeedback('Incorrecto', this.currentExercise.explanation || 'Sigue practicando.');
             }
@@ -425,7 +431,7 @@ export default {
         /** «No puedo escribir ahora»: no cuenta como error ni gasta energía; sale del total del nivel. */
         skipTyping() {
             pauseTyping();
-            this.typingNotice = `Listo: saltaremos los ejercicios de escribir durante ${TYPING_PAUSE_MIN} minutos.`;
+            this.typingNotice = tr('js.QuickLevelView.listoSaltaremosLosEjerciciosDe', [TYPING_PAUSE_MIN]);
             clearTimeout(this.typingNoticeTimer);
             this.typingNoticeTimer = setTimeout(() => { this.typingNotice = ''; }, 5000);
             this.dropCurrentExercise();
@@ -572,7 +578,7 @@ export default {
         preventUnload(e) {
             if (this.lessonInProgress) {
                 e.preventDefault();
-                e.returnValue = '¿Estás seguro de que quieres recargar? Perderás tu progreso.';
+                e.returnValue = tr('js.QuickLevelView.estasSeguroDeQueQuieres');
                 return e.returnValue;
             }
         },

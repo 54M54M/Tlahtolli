@@ -4,6 +4,7 @@ import { publicRoutes } from './publicRoutes'
 import { rememberDestination, takeDestination, hasDestination } from '../data/account/afterLogin.js'
 import { isWelcomePending } from '../data/learning/welcome.js'
 import { dataMissing } from '../offline/status.js'
+import { t as tr } from '../i18n/index.js'
 
 // Niveles y lecciones bloqueados (o de otro idioma) no se abren escribiendo la URL: vuelven al inicio.
 // Si la API falla, se deja pasar y la vista muestra su propio error; el backend valida al completar.
@@ -257,22 +258,22 @@ const router = createRouter({
 // Título de la pestaña por ruta (lo leen Google y el historial del navegador)
 const APP_NAME = 'Tlahtolcalli'
 const ROUTE_TITLES = {
-    LanguageSelection: 'Elige tu idioma',
+    LanguageSelection: 'LanguageSelection',
     Inicio: 'Inicio',
     Nivel: 'Nivel',
-    Leccion: 'Lección',
-    NivelRapido: 'Nivel rápido',
+    Leccion: 'Leccion',
+    NivelRapido: 'NivelRapido',
     Glosario: 'Glosario',
-    'Estadísticas': 'Estadísticas',
-    EditarPerfil: 'Editar perfil',
+    'Estadísticas': 'Estadsticas',
+    EditarPerfil: 'EditarPerfil',
     Preferencias: 'Preferencias',
-    MisCursos: 'Mis cursos',
-    PerfilUsuario: 'Perfil',
-    BuscarAmigos: 'Agregar amigos',
-    VerificarCorreo: 'Verificar correo',
-    RestablecerContrasena: 'Nueva contraseña',
+    MisCursos: 'MisCursos',
+    PerfilUsuario: 'PerfilUsuario',
+    BuscarAmigos: 'BuscarAmigos',
+    VerificarCorreo: 'VerificarCorreo',
+    RestablecerContrasena: 'RestablecerContrasena',
     Bienvenida: 'Bienvenida',
-    ElegirUsuario: 'Elige tu usuario',
+    ElegirUsuario: 'ElegirUsuario',
     Perfil: 'Perfil',
 }
 // Cada navegación empieza sin la pantalla de "Sin conexión": la vuelve a pedir
@@ -294,13 +295,13 @@ router.afterEach((to, from, failure) => {
 
 router.afterEach((to) => {
     if (to.meta.title) {
-        document.title = to.query.auth === 'login' ? `Iniciar sesión · ${APP_NAME}`
-            : to.query.auth === 'register' ? `Crear cuenta · ${APP_NAME}`
+        document.title = to.query.auth === 'login' ? `${tr('routes.iniciarSesion')} · ${APP_NAME}`
+            : to.query.auth === 'register' ? `${tr('routes.crearCuenta')} · ${APP_NAME}`
             : to.meta.title
         return
     }
-    const title = ROUTE_TITLES[to.name]
-    document.title = title ? `${title} · ${APP_NAME}` : `${APP_NAME} · Aprende lenguas originarias de México`
+    const title = ROUTE_TITLES[to.name] ? tr('routes.' + ROUTE_TITLES[to.name]) : ''
+    document.title = title ? `${title} · ${APP_NAME}` : `${APP_NAME} · ${tr('routes.lema')}`
 })
 
 const LOGIN = { path: '/', query: { auth: 'login' } }

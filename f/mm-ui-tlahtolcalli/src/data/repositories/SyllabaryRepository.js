@@ -1,13 +1,14 @@
 // src/data/repositories/SyllabaryRepository.js
 import { writingApi } from '../../api/apiClient.js'
+import { t as tr } from '../../i18n/index.js'
 
 /** Tipos con sección propia en WritingSystem.vue; los demás salen como grupos (alphabetGroups). */
 const BASE_TYPES = ['vowel', 'consonant', 'ejective', 'longVowel', 'digraph']
 
 /** Título y nota de los tipos de letra conocidos; cada letra puede traer los suyos (groupTitle, groupNote). */
 export const GROUP_TITLES = {
-    cutVowel: ['Vocales cortadas', 'Se escriben con apóstrofo después de la vocal'],
-    brokenVowel: ['Vocales quebradas', 'Se escriben con dos vocales iguales'],
+    cutVowel: [tr('glossary.vocalesCortadas'), tr('glossary.vocalesCortadasNota')],
+    brokenVowel: [tr('glossary.vocalesQuebradas'), tr('glossary.vocalesQuebradasNota')],
 }
 
 /**
@@ -130,6 +131,6 @@ export class SyllabaryRepository {
     }
 
     _defaultInfo() {
-        return { name: 'Sistema de escritura', description: '', notes: [] };
+        return { name: tr('glossary.sistemaDeEscritura'), description: '', notes: [] };
     }
 }

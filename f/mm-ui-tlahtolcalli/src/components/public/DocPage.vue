@@ -3,9 +3,9 @@
     <PublicShell>
         <main class="px-4 py-12 md:py-16">
             <article class="doc container mx-auto max-w-3xl">
-                <p class="text-sm font-semibold tracking-widest text-turquesa uppercase mb-3">Tlahtolcalli</p>
+                <p class="text-sm font-semibold tracking-widest text-turquesa uppercase mb-3">{{ $t('DocPage.tlahtolcalli') }}</p>
                 <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ title }}</h1>
-                <p v-if="updated" class="text-sm text-gray-400 mb-8">Última actualización: {{ updated }}</p>
+                <p v-if="updated" class="text-sm text-gray-400 mb-8">{{ $t('DocPage.ultimaActualizacion0', [updated]) }}</p>
                 <div v-if="$slots.intro" class="bg-surface-2 border border-line rounded-xl p-5 md:p-6 mb-4">
                     <slot name="intro" />
                 </div>
