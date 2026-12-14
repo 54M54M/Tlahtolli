@@ -14,10 +14,9 @@
                 </span>
                 <template v-else-if="d.state === 'done' || d.state === 'pending' || d.state === 'off'">
                     <span :class="{ 'streak-week-ignite': ignite && d.isToday && d.state === 'done' }" class="relative flex">
-                        <StreakFlame :days="d.state === 'done' ? s.streak : 0" :muted="d.state !== 'done'" size="1.75em" />
-                        <span v-if="d.n" class="absolute inset-x-0 bottom-[2px] text-center text-[10px] font-extrabold text-white drop-shadow">
-                            {{ d.n > 99 ? '99+' : d.n }}
-                        </span>
+
+                      <StreakFlame :days="d.state === 'done' ? s.streak : 0" :muted="d.state !== 'done'" size="1.75em" />
+
                     </span>
                 </template>
             </span>

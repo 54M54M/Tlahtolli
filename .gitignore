@@ -66,3 +66,6 @@ f/mm-ui-tlahtolcalli/twa/*
 # Pruebas: reportes de cobertura del front (Vitest)
 coverage/
 .scannerwork/
+
+# Respaldos de la base (datos reales)
+*.dump

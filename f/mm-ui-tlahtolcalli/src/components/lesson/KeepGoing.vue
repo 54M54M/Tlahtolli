@@ -5,16 +5,16 @@
         <section v-if="mode" class="fixed inset-0 z-[60] bg-surface-0 text-white flex flex-col" role="dialog" aria-modal="true"
             aria-labelledby="kg-title">
             <div class="flex-1 flex flex-col items-center justify-center text-center px-6 max-w-md mx-auto w-full">
-                <div class="relative mb-6">
+
+              <div class="relative mb-6">
                     <span class="absolute inset-4 rounded-full blur-2xl" :class="mode === 'correct' ? 'bg-azul-maya/25' : 'bg-turquesa/25'"></span>
                     <img :src="img" :alt="$t('KeepGoing.toch')" class="relative h-48 md:h-56 object-contain" />
-                </div>
-                <h2 id="kg-title" class="text-2xl md:text-3xl font-extrabold font-display mb-3"
+              </div>
+
+              <h2 id="kg-title" class="text-2xl md:text-3xl font-extrabold font-display mb-3"
                     :class="mode === 'correct' ? 'text-azul-maya' : 'text-turquesa'">{{ title }}</h2>
                 <p class="text-gray-300 text-base md:text-lg mb-6">{{ message }}</p>
-                <p v-if="mode === 'correct'" class="inline-flex items-center gap-1.5 text-sm font-semibold px-3 py-1.5 rounded-full bg-cempasuchil/15 text-cempasuchil">
-                    <BoltIcon :size="16" />{{ $t('KeepGoing.estaRondaNoGastaEnergia') }}
-                </p>
+
             </div>
             <div class="p-5 max-w-md mx-auto w-full">
                 <button type="button" data-tl-sound="tap" @click="$emit('continue')"

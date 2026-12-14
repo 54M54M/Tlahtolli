@@ -6,6 +6,8 @@
 #   make sonar-up                   levanta SonarQube local (Docker) en http://localhost:9000
 #   make sonar                      pruebas con cobertura + análisis de front y back en el SonarQube local
 #   make sonar-down                 apaga SonarQube
+#   make backup                     respaldo de Neon + copia en la base local (tlahtolcalli)
+#   make backup-solo                solo el respaldo .dump, sin tocar la base local
 #
 # En Windows corre con PowerShell (doc/scripts/*.ps1); en Linux/Mac con bash (doc/scripts/*.sh).
 
@@ -28,7 +30,7 @@ ifeq (deploy,$(firstword $(MAKECMDGOALS)))
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help deploy test test-front test-back sonar sonar-up sonar-down
+.PHONY: help deploy test test-front test-back sonar sonar-up sonar-down backup backup-solo
 
 help:
 	@echo make deploy "mensaje"   pruebas, git status, add y commit - el push es manual
@@ -38,6 +40,8 @@ help:
 	@echo make sonar-up           levanta SonarQube local en http://localhost:9000
 	@echo make sonar              analiza front y back en el SonarQube local
 	@echo make sonar-down         apaga SonarQube
+	@echo make backup             respaldo de Neon y copia en la base local
+	@echo make backup-solo        solo el respaldo .dump
 
 deploy:
 	$(if $(strip $(m)),,$(error Falta el mensaje: make deploy "Se añade ..."))
@@ -59,3 +63,9 @@ sonar-up:
 
 sonar-down:
 	$(RUN) doc/scripts/sonar-docker.$(EXT) down
+
+backup:
+	$(RUN) doc/scripts/backup.$(EXT)
+
+backup-solo:
+	$(RUN) doc/scripts/backup.$(EXT) solo

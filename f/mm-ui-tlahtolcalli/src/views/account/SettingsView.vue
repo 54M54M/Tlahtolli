@@ -102,7 +102,6 @@ const accountRows = computed(() => [
     { to: '/app/perfil/preferencias', icon: SlidersHorizontal, title: tr('js.SettingsView.preferencias'), sub: tr('js.SettingsView.sonidoVibracionAnimacionesYRelieve') },
     { to: '/app/perfil/editar', icon: User, title: tr('js.SettingsView.perfil'), sub: tr('js.SettingsView.nombreUsuarioCorreoYContrasena') },
     { to: '/app/perfil/notificaciones', icon: Bell, title: tr('js.SettingsView.notificaciones'), sub: tr('js.SettingsView.recordatorioDiarioYSeguidores') },
-    { to: '/app/perfil/cursos', icon: BookOpen, title: tr('js.SettingsView.cursos'), sub: currentLanguageName.value },
     { to: '/app/perfil/privacidad', icon: Lock, title: tr('js.SettingsView.privacidad'), sub: tr('js.SettingsView.perfilPublicoBloqueadosYTus') },
 ])
 
