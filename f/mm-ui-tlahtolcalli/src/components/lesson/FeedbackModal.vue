@@ -17,7 +17,7 @@
             <div class="flex justify-end p-[4px]">
                 <button @click="handleContinue"
                     :class="[isCorrect ? 'bg-turquesa-deep hover:bg-turquesa-deeper' : 'bg-error-deep hover:bg-error-deep/90']"
-                    class="w-full md:w-auto md:float-right py-5 md:py-3 px-8 rounded-lg text-lg font-medium">
+                    class="w-full md:w-48 py-5 md:py-3 px-8 rounded-lg text-lg font-medium">
                     {{ $t('FeedbackModal.entendido') }}
                 </button>
             </div>

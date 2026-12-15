@@ -1,8 +1,8 @@
 <template>
     <nav v-if="!$route.meta.hideNav" class="md:hidden bg-gray-800 text-white fixed bottom-0 left-0 right-0">
-        <div class="fixed bottom-0 inset-x-0 bg-surface-0 border-t border-gray-700 py-3">
-            <div class="container mx-auto flex justify-around items-center">
-                <router-link to="/app" class="flex flex-col items-center group" active-class="text-blue-400"
+        <div ref="bar" class="fixed bottom-0 inset-x-0 bg-surface-0 border-t border-gray-700 py-3">
+            <div class="container mx-auto flex items-center">
+                <router-link to="/app" class="flex-1 min-w-0 flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
                         class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
@@ -14,7 +14,7 @@
                     <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.inicio') }}</span>
                 </router-link>
 
-                <router-link to="/app/glosario" class="flex flex-col items-center group" active-class="text-blue-400"
+                <router-link to="/app/glosario" class="flex-1 min-w-0 flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
                         class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
@@ -26,29 +26,16 @@
                     <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.glosario') }}</span>
                 </router-link>
 
-                <!-- <router-link to="/app/mapa" class="flex flex-col items-center group" active-class="text-blue-400"
-                    exact-active-class="text-blue-500">
-                    <div
-                        class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                        </svg>
-                    </div>
-                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">Mapa</span>
-                </router-link> -->
-
-                <router-link to="/app/novedades" class="flex flex-col items-center group" active-class="text-blue-400"
-                    exact-active-class="text-blue-500">
-                    <div
-                        class="relative w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
+                <!-- «Más»: hoja con Novedades y Centro de práctica (MoreSheet) -->
+                <button type="button" class="flex-1 min-w-0 flex flex-col items-center group" :class="{ 'text-blue-400': inMore }" @click="toggleMore">
+                    <div class="relative w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
                         <NoticeDot :show="navDot" position="top-0.5 right-0.5" />
-                        <NovedadesIcon />
+                        <Ellipsis class="w-5 h-5" />
                     </div>
-                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.novedades') }}</span>
-                </router-link>
+                    <span class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MoreSheet.mas') }}</span>
+                </button>
 
-                <router-link to="/app/estadisticas" class="flex flex-col items-center group" active-class="text-blue-400"
+                <router-link to="/app/estadisticas" class="flex-1 min-w-0 flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
                         class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
@@ -61,7 +48,7 @@
                         class="text-xs mt-1 transition-colors duration-200 group-hover:text-blue-400">{{ $t('MobileNav.estadisticas') }}</span>
                 </router-link>
 
-                <router-link to="/app/perfil" class="flex flex-col items-center group" active-class="text-blue-400"
+                <router-link to="/app/perfil" class="flex-1 min-w-0 flex flex-col items-center group" active-class="text-blue-400"
                     exact-active-class="text-blue-500">
                     <div
                         class="w-8 h-8 flex items-center justify-center transition-colors duration-200 group-hover:text-amber-500">
@@ -88,26 +75,41 @@
 
             </div>
         </div>
+        <MoreSheet :show="moreOpen" :dot="navDot" :offset="barHeight" @close="moreOpen = false" />
     </nav>
 </template>
 
 <script>
 import { useAuthStore } from '../../stores/auth'
 import { useRoute, useRouter } from 'vue-router'
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { Ellipsis } from 'lucide-vue-next'
+import MoreSheet from './MoreSheet.vue'
 import NoticeDot from '../social/NoticeDot.vue'
-import NovedadesIcon from '../social/NovedadesIcon.vue'
 import { hasNotice } from '../../data/social/socialNotice.js'
 
 export default {
     name: 'MobileNav',
-    components: { NoticeDot, NovedadesIcon },
+    components: { NoticeDot, Ellipsis, MoreSheet },
     setup() {
         const authStore = useAuthStore()
         const router = useRouter()
         const route = useRoute()
         // Puntito rojo en Novedades (solicitudes, seguidores, invitaciones a racha, choques); dentro de la vista ya no
         const navDot = computed(() => hasNotice.value && !route.path.startsWith('/app/novedades'))
+
+        const moreOpen = ref(false)
+        const bar = ref(null)
+        const barHeight = ref(0)
+        // El botón abre y cierra la hoja; se mide la barra al abrir (cambia con el área segura del teléfono)
+        const toggleMore = () => {
+            barHeight.value = bar.value?.offsetHeight ?? 0
+            moreOpen.value = !moreOpen.value
+        }
+        // Al cambiar de vista desde la barra, la hoja se cierra
+        watch(() => route.path, () => { moreOpen.value = false })
+        // «Más» se marca activo en las vistas a las que lleva
+        const inMore = computed(() => route.path.startsWith('/app/novedades') || route.path.startsWith('/app/practica'))
 
         const logout = () => {
             authStore.logout()
@@ -116,7 +118,12 @@ export default {
 
         return {
             logout,
-            navDot
+            navDot,
+            moreOpen,
+            inMore,
+            bar,
+            barHeight,
+            toggleMore
         }
     }
 }

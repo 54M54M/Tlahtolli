@@ -2,7 +2,7 @@
     <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" :title="$t('CoursesView.misCursos')" show-back history-back back-route="/app/perfil" class="pt-6 md:pt-5" />
 
-        <main class="pt-0 md:py-2 pb-20 md:pb-8 w-full md:max-w-md mx-auto space-y-4">
+        <main class="pt-0 md:py-2 pb-20 md:pb-8 w-full md:max-w-xl mx-auto space-y-4">
             <p v-if="state === 'loading'" class="py-10 text-center text-sm text-gray-400" role="status">{{ $t('CoursesView.cargando') }}</p>
             <section v-else-if="state === 'error'" class="bg-gray-800 rounded-lg p-6 text-center">
                 <p class="text-sm text-gray-300">{{ $t('CoursesView.noSePudieronCargarTus') }}</p>

@@ -7,7 +7,7 @@
                 <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-white"></div>
             </div>
 
-            <div v-else class="w-full md:max-w-md mx-auto space-y-4">
+            <div v-else class="w-full md:max-w-xl mx-auto space-y-4">
                 <!-- Avatar -->
                 <div class="flex flex-col items-center">
                     <UserAvatar :name="info.username || profile.username" :size="96" />

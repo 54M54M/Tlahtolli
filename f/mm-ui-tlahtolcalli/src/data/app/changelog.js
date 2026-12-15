@@ -13,6 +13,8 @@ export const CHANGELOG = [
         items: [
             { type: 'nuevo', text: 'Marcos para tu perfil: se ven alrededor de tu avatar en tu perfil, la tabla de la semana y Novedades. Unos se ganan con logros y rachas, otros con eventos: Cempasúchil en octubre y noviembre, Navidad en diciembre. Toca tu avatar en el perfil para elegirlo.' },
             { type: 'nuevo', text: 'Repaso de errores en el Tianquiz: unos ejercicios con las palabras que más fallas. Al terminarlo ganas tomīn una vez al día.' },
+            { type: 'nuevo', text: 'Centro de práctica: en el botón «Más» de la barra están Novedades y el Centro de práctica, con el memorama (voltea cartas y une cada palabra con su traducción) y el repaso de errores.' },
+            { type: 'mejora', text: 'Los repasos tienen el mismo diseño que las lecciones y, al salir, te preguntan antes de perder lo que llevas.' },
             { type: 'nuevo', text: 'Puedes apoyar el proyecto en Ko-fi. Support (un aporte): tu energía se recupera más rápido y recibes el marco Corazón. Plus (membresía mensual): energía ilimitada, tomīn diarios y el marco Tonatiuh. Las lecciones siguen siendo gratis e iguales para todos.' },
             { type: 'mejora', text: 'Al terminar una lección la EXP sube poco a poco y aparece un mensaje según tus aciertos, tu tiempo y tu EXP.' },
             { type: 'mejora', text: '«No puedo escribir ahora» ahora pide confirmación antes de saltar los ejercicios de escribir.' },

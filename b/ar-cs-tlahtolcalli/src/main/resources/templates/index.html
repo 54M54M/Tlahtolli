@@ -71,6 +71,7 @@
       <button class="nav-btn" data-label="Reportes" onclick="showTab('reports')"><span class="icon">🚩</span><span class="nav-text">Reportes <span id="reports-badge" class="chip chip-red" style="display:none;margin-left:4px"></span></span></button>
       <button class="nav-btn" data-label="Límites" onclick="showTab('limits')"><span class="icon">⏱️</span><span class="nav-text">Límites</span></button>
       <button class="nav-btn" data-label="Tomīn" onclick="showTab('tomin')"><span class="icon">🫘</span><span class="nav-text">Tomīn</span></button>
+      <button class="nav-btn" data-label="Ko-fi" onclick="showTab('kofi')"><span class="icon">☕</span><span class="nav-text">Ko-fi <span id="kofi-badge" class="chip chip-red" style="display:none;margin-left:4px"></span></span></button>
       <button class="nav-btn" data-label="Recordatorios" onclick="showTab('push')"><span class="icon">🔔</span><span class="nav-text">Recordatorios</span></button>
       <button class="nav-btn" data-label="Métricas" onclick="showTab('metrics')"><span class="icon">📡</span><span class="nav-text">Métricas</span></button>
       <button class="nav-btn" data-label="Configuración" onclick="showTab('config')"><span class="icon">⚙️</span><span class="nav-text">Configuración</span></button>
@@ -335,6 +336,24 @@
           <div id="tomin-accounts"></div>
           <div id="tomin-account"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- KO-FI: avisos del webhook (ta_kofi_events); ligar a una cuenta los que llegaron con otro correo -->
+    <div class="tab-pane" id="tab-kofi">
+      <div class="filter-bar">
+        <select class="form-sel" id="kofi-status" style="max-width:180px" onchange="loadKofi()">
+          <option value="pending">Sin asignar</option>
+          <option value="all">Todos</option>
+        </select>
+        <input class="input-search" type="text" placeholder="Buscar correo o nombre…" oninput="filterTable('kofi-table',this.value)" />
+      </div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Avisos de Ko-fi</h3>
+          <span style="color:var(--muted);font-size:.72rem">Sin asignar: el correo de Ko-fi no coincide con ninguna cuenta · escribe el usuario y «Asignar» da el plan</span>
+        </div>
+        <div id="kofi-body"><div class="loading"><span class="spinner"></span>Cargando…</div></div>
       </div>
     </div>
 
@@ -970,6 +989,7 @@
 <script src="/monitor/assets/js/comunidad.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/limites.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/tomin.js?v=4.14.0"></script>
+<script src="/monitor/assets/js/kofi.js?v=4.16.0"></script>
 <script src="/monitor/assets/js/contenido.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/app.js?v=4.14.0"></script>
 </body>

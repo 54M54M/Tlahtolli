@@ -3,7 +3,7 @@
     <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" :title="$t('TianquizView.tianquiz')" show-back history-back back-route="/app" class="pt-6 md:pt-5" />
 
-        <main class="pt-2 pb-24 md:pb-8 w-full md:max-w-md mx-auto space-y-5">
+        <main class="pt-2 pb-24 md:pb-8 w-full md:max-w-xl mx-auto space-y-5">
             <!-- Saldo -->
             <div class="flex items-center justify-center gap-2">
                 <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-barro/20 text-barro font-semibold text-sm">
@@ -78,19 +78,6 @@
                     <p v-else-if="energyFull" class="text-xs text-gray-400 mt-2 px-1">{{ $t('TianquizView.tuEnergiaEstaLlena') }}</p>
                 </section>
 
-                <!-- Repaso de errores: las palabras que más falla (views/tianquiz/MistakesReviewView.vue) -->
-                <section>
-                    <router-link to="/app/repaso-errores" class="bg-gray-800 rounded-lg flex items-center gap-3 p-4"
-                        :class="{ 'pointer-events-none opacity-50': !mistakesCount }" data-tl-sound="card">
-                        <div class="w-11 h-11 rounded-xl bg-error/15 flex items-center justify-center font-extrabold text-error" aria-hidden="true">↻</div>
-                        <div class="flex-1">
-                            <p class="font-semibold">{{ $t('TianquizView.repasaTusErrores') }}</p>
-                            <p class="text-xs text-gray-400">{{ mistakesCount ? $t('TianquizView.palabrasQueMasFallas0', [mistakesCount, shop.errorsReward ?? 3]) : $t('TianquizView.sinErroresPorRepasar') }}</p>
-                        </div>
-                        <span class="text-turquesa text-xl leading-none" aria-hidden="true">›</span>
-                    </router-link>
-                </section>
-
                 <!-- Marcos del perfil -->
                 <section>
                     <h3 class="text-sm text-gray-400 mb-2 px-1">{{ $t('TianquizView.paraTuPerfil') }}</h3>
@@ -148,6 +135,7 @@ import UserAvatar from '../../components/ui/UserAvatar.vue'
 import FramePicker from '../../components/account/FramePicker.vue'
 import SupportPlans from '../../components/tianquiz/SupportPlans.vue'
 import { mistakesApi } from '../../api/apiClient.js'
+import MistakesCard from '../../components/tianquiz/MistakesCard.vue'
 
 const energy = useEnergyStore()
 const shop = computed(() => tianquiz.value)

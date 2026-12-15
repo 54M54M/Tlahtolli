@@ -133,6 +133,19 @@ const appRoutes = [
         meta: { hideNav: true, requiresAuth: true },
     },
     {
+        // Centro de práctica (botón «Más» de la barra)
+        path: '/app/practica',
+        name: 'Practica',
+        component: () => import('../views/practice/PracticeView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
+        path: '/app/practica/memorama',
+        name: 'Memorama',
+        component: () => import('../views/practice/MemoryGameView.vue'),
+        meta: { hideNav: true, requiresAuth: true },
+    },
+    {
         // Repaso de errores: las palabras que más falla (da tomīn una vez al día)
         path: '/app/repaso-errores',
         name: 'RepasoErrores',

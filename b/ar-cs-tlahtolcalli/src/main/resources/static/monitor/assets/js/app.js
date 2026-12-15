@@ -12,14 +12,14 @@ const TAB_TITLES = {
   achievements: 'Logros', levels: 'Niveles', units: 'Unidades', lessons: 'Lecciones', exercises: 'Ejercicios',
   lesson_history: 'Historial', user_stats: 'Estadísticas', user_progress: 'Progreso de Usuario',
   user_energy: 'Energía', user_achievements: 'Logros de Usuario', writing_systems: 'Sistemas de Escritura', metrics: 'Métricas', config: 'Configuración',
-  credits: 'Créditos', push: 'Recordatorios', words: 'Palabras bloqueadas', reports: 'Reportes', limits: 'Límites', tomin: 'Tomīn'
+  credits: 'Créditos', push: 'Recordatorios', words: 'Palabras bloqueadas', reports: 'Reportes', limits: 'Límites', tomin: 'Tomīn', kofi: 'Ko-fi'
 };
 const TAB_LOADERS = {
   overview: loadOverview, languages: loadLanguages, users: loadUsers, vocabulary: loadVocabulary,
   achievements: loadAchievements, levels: loadLevels, units: loadUnits, lessons: loadLessons, exercises: loadExercises,
   lesson_history: loadHistory, user_stats: loadStats, user_progress: loadUserProgress,
   user_energy: loadUserEnergy, user_achievements: loadUserAchievements, writing_systems: loadWritingSystems, metrics: loadMetrics, config: loadConfig,
-  credits: loadCredits, push: loadPush, words: loadWords, reports: loadReports, limits: loadLimits, tomin: loadTomin
+  credits: loadCredits, push: loadPush, words: loadWords, reports: loadReports, limits: loadLimits, tomin: loadTomin, kofi: loadKofi
 };
 
 function showTab(name) {
@@ -124,4 +124,6 @@ async function startPanel() {
   loadOverview();
   // Reportes pendientes en el menú (sin bloquear el arranque)
   apiFetch('/admin/reports?status=pending', { quiet: true }).then(r => paintReportsBadge(r?.pending ?? 0)).catch(() => { });
+  // Avisos de Ko-fi sin asignar
+  apiFetch('/admin/kofi', { quiet: true }).then(r => paintKofiBadge((r || []).filter(k => k.pending).length)).catch(() => { });
 }

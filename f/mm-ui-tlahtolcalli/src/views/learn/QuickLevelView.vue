@@ -124,15 +124,16 @@
                         </div>
 
                         <!-- Botón de verificación -->
-                        <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto
-                            md:float-right md:left-[38%] md:p-5 md:mt-8 md:max-w-[190px]"
+                        <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto md:max-w-none md:z-40 md:p-4 md:pointer-events-none"  
                             :class="{ 'md:hidden': showFeedbackModal }">
-                            <button @click="verifyAnswer" :disabled="isVerifying || (currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
-                                (currentExercise.type === 'fill-blank' && !textAnswer) ||
-                                (currentExercise.type === 'word-bank' && !wordBankSel.length)"
-                                class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                                {{ showResult ? $t('QuickLevelView.continuar') : $t('QuickLevelView.verificar') }}
-                            </button>
+                            <div class="md:max-w-2xl md:mx-auto md:p-[4px] md:flex md:justify-end">  <!-- mismo lugar y ancho que «Entendido» (FeedbackModal) -->
+                                <button @click="verifyAnswer" :disabled="isVerifying || (currentExercise.type === 'multiple-choice' && selectedAnswer === null) ||
+                                    (currentExercise.type === 'fill-blank' && !textAnswer) ||
+                                    (currentExercise.type === 'word-bank' && !wordBankSel.length)"
+                                    class="w-full md:w-48 md:pointer-events-auto bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
+                                    {{ showResult ? $t('QuickLevelView.continuar') : $t('QuickLevelView.verificar') }}
+                                </button>
+                            </div>
                         </div>
 
                         <FeedbackModal :show="showFeedbackModal" :title="feedbackTitle" :message="feedbackMessage"

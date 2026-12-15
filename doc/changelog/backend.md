@@ -19,6 +19,8 @@
   más falladas; `tomin.repaso_errores` una vez al día.
 - Tablas `ta_supporters`, `ta_kofi_events`, `ta_user_frames`, `ta_word_mistakes`; columna `ta_users.frame` (36 tablas).
 - Ajustes nuevos en el monitor (grupo «Apoyo (Ko-fi) y marcos»).
+- Monitor: pestaña «Ko-fi» con los avisos del webhook (los sin asignar primero, con contador en el menú) y
+  «Asignar» para ligar a una cuenta los que llegaron con otro correo. `GET /api/admin/kofi` ahora trae `plan` y `pending`.
 - Sentry (`sentry-spring-boot-starter-jakarta` + `sentry-logback`), apagado sin `SENTRY_DSN`; solo errores, sin PII.
 - Tests: `PlanServiceTest`, `FrameServiceTest`, plus/support en `EnergyServiceTest`.
 

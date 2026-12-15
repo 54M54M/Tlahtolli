@@ -1,68 +1,40 @@
 <template>
     <!-- Repaso de errores (Tianquiz): las palabras que más falla el usuario (ta_word_mistakes). No gasta energía;
          al terminar da tomīn una vez al día y lo acertado baja en la lista. -->
-    <div class="text-white pt-[10%] flex flex-col -mx-2 md:mx-[-50%] md:pt-[12%]">
+    <!-- La portada usa el ancho normal de la app; el juego/ejercicios, el de las lecciones -->
+    <div class="text-white flex flex-col" :class="step === 'intro' ? '' : 'pt-[10%] -mx-2 md:mx-[-50%] md:pt-[12%]'">
         <Header v-if="step === 'play'" variant="lesson" :title="$t('MistakesReviewView.repasoDeErrores')" :subtitle="$t('QuickReviewView.gratisNoGastaEnergia')"
-            :progress-current="index" :progress-total="exercises.length" back-route="/app" />
+            :progress-current="index" :progress-total="exercises.length" back-route="/app" @exit-lesson="exitOpen = true" />
 
         <div v-if="step === 'loading'" class="flex items-center justify-center h-64">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
         </div>
+
+        <!-- Portada: las palabras que más falla (primero las de más errores) -->
+        <PracticeIntro v-else-if="step === 'intro'" :title="$t('MistakesReviewView.repasaTusErrores')"
+            :count-label="$t('MistakesReviewView.errores0', [failed.length])" :words="failed" box-class="bg-error/15 text-error"
+            :back-route="backTo" @start="step = 'play'">
+            <template #icon><span class="text-3xl font-extrabold">↻</span></template>
+        </PracticeIntro>
 
         <!-- Aún no hay palabras vistas -->
         <Card v-else-if="step === 'empty'" class="text-center max-w-md mx-auto mt-10">
             <img :src="tochImg" :alt="$t('QuickReviewView.toch')" class="mx-auto mb-4 h-40 object-contain" />
             <h2 class="text-xl font-bold mb-2">{{ $t('MistakesReviewView.sinErrores') }}</h2>
             <p class="text-gray-300 text-sm mb-6">{{ emptyMsg }}</p>
-            <button type="button" class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase"
-                @click="leave">{{ $t('QuickReviewView.volver') }}</button>
+            <div class="md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0 md:border-t md:border-gray-700">
+                <div class="md:max-w-2xl md:mx-auto md:p-[4px]">
+                    <button type="button" class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase"
+                        @click="leave">{{ $t('QuickReviewView.volver') }}</button>
+                </div>
+            </div>
         </Card>
 
-        <!-- Ejercicio -->
-        <div v-else-if="step === 'play'" class="flex-1 flex items-center justify-center md:mt-[4%]">
-            <div class="w-full max-w-2xl">
-                <Card>
-                    <p class="text-xs font-bold tracking-widest uppercase mb-1 flex items-center gap-1 text-turquesa">
-                        <span aria-hidden="true">↻</span>{{ $t('MistakesReviewView.errorAnterior') }}
-                    </p>
-                    <h2 class="text-xl font-semibold mb-4">{{ current.question }}</h2>
-
-                    <div v-if="current.type === 'match'" class="mt-4">
-                        <MatchPairs :key="`qr-${index}`" :pairs="current.pairs" :left="current.left" :right="current.right"
-                            @done="onMatchDone" />
-                    </div>
-
-                    <template v-else>
-                        <div class="flex items-center gap-3 mb-4">
-                            <ExerciseImage :characterName="current.character" :imageState="!showResult || isCorrect"
-                                :showAnswer="!!current.answer" :altText="$t('QuickReviewView.personaje0', [current.character])" />
-                            <div v-if="current.answer" class="relative flex-1 min-w-0">
-                                <div class="relative text-white bg-surface-0 border border-line py-3 px-4 text-center rounded-lg shadow-lg inline-block max-w-full break-words">
-                                    <p class="text-lg font-medium">{{ current.answer }}</p>
-                                    <span v-if="current.note" class="block mt-1 text-xs font-normal text-gray-400">{{ current.note }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <button v-for="(option, i) in current.options" :key="i" type="button" :disabled="showResult"
-                                :class="choiceState(i)" @click="selected = i"
-                                class="tl-choice h-[65px] md:h-[58px] p-3 tracking-wider flex items-center justify-center text-center break-words w-full">
-                                <span class="text-sm md:text-base">{{ option }}</span>
-                            </button>
-                        </div>
-                        <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto" :class="{ hidden: showFeedback }">
-                            <button type="button" :disabled="selected === null" @click="verify"
-                                class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                                {{ $t('QuickReviewView.verificar') }}
-                            </button>
-                        </div>
-                    </template>
-
-                    <FeedbackModal :show="showFeedback" :title="fbTitle" :message="fbMessage" :is-correct="isCorrect"
-                        @continue="next" />
-                </Card>
-            </div>
-        </div>
+        <!-- Ejercicio (mismo diseño que LessonView) -->
+        <ReviewExercise v-else-if="step === 'play'" :exercise="current" :index="index" kind="mistake"
+            :selected="selected" :show-result="showResult" :is-correct="isCorrect" :show-feedback="showFeedback"
+            :feedback-title="fbTitle" :feedback-message="fbMessage"
+            @select="selected = $event" @verify="verify" @continue="next" @match-done="onMatchDone" />
 
         <!-- Final: tomīn (una vez al día) y cuántas quedan por repasar -->
         <Card v-else-if="step === 'done'" class="text-center max-w-md mx-auto mt-6">
@@ -81,24 +53,32 @@
                 <p class="text-gray-300 text-sm mt-2">{{ $t('MistakesReviewView.acertaste0De1', [correct, exercises.length]) }}</p>
                 <p class="text-gray-400 text-xs mt-1 mb-6">{{ left > 0 ? $t('MistakesReviewView.quedan0', [left]) : $t('MistakesReviewView.yaNoQuedan') }}</p>
             </template>
-            <button type="button" data-tl-sound="tap" @click="leave"
-                class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase">
-                {{ $t('QuickReviewView.continuar') }}
-            </button>
+            <div class="md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0 md:border-t md:border-gray-700">
+                <div class="md:max-w-2xl md:mx-auto md:p-[4px]">
+                    <button type="button" data-tl-sound="tap" @click="leave"
+                        class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase">
+                        {{ $t('QuickReviewView.continuar') }}
+                    </button>
+                </div>
+            </div>
         </Card>
+
+        <ExitConfirmModal :show="exitOpen" :title="$t('ExitConfirmModal.salirDelRepaso')" :message="$t('ExitConfirmModal.siSalesAhoraPerderasRepaso')"
+            :stay-label="$t('ExitConfirmModal.continuarRepaso')" @close="exitOpen = false" @confirm="leave" />
     </div>
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref, onUnmounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import Header from '../../components/layout/vHeader.vue'
 import Card from '../../components/ui/Card.vue'
-import FeedbackModal from '../../components/lesson/FeedbackModal.vue'
-import MatchPairs from '../../components/lesson/MatchPairs.vue'
-import ExerciseImage from '../../components/lesson/ExerciseImage.vue'
+import ReviewExercise from '../../components/lesson/ReviewExercise.vue'
+import PracticeIntro from '../../components/practice/PracticeIntro.vue'
+import { lessonMode } from '../../data/app/layoutMode.js'
+import ExitConfirmModal from '../../components/lesson/ExitConfirmModal.vue'
 import TominIcon from '../../components/tianquiz/TominIcon.vue'
-import { buildMistakesReview, normalize } from '../../data/learning/lessonPlan.js'
+import { buildMistakesReview, normalize, vocabList } from '../../data/learning/lessonPlan.js'
 import { loadSeenVocabulary } from '../../data/tianquiz/quickReview.js'
 import { mistakesApi } from '../../api/apiClient.js'
 import { mistakeLog } from '../../data/learning/mistakes.js'
@@ -109,7 +89,12 @@ import { feedback } from '../../data/app/feedback.js'
 import { t as tr } from '../../i18n/index.js'
 
 const router = useRouter()
-const step = ref('loading')       // loading · empty · play · done
+const route = useRoute()
+const step = ref('loading')       // loading · empty · intro · play · done
+// Portada con menús; juego/ejercicios en pantalla completa como las lecciones
+watch(step, (v) => { lessonMode.value = v === 'play' || v === 'done' })
+onUnmounted(() => { lessonMode.value = false })
+const failed = ref([])            // palabras falladas (portada)
 const exercises = ref([])
 const index = ref(0)
 const selected = ref(null)
@@ -127,6 +112,7 @@ const emptyMsg = ref(tr('js.MistakesReviewView.cuandoFallesUnaPalabra'))
 const tochImg = tochRandom()
 
 const current = computed(() => exercises.value[index.value] || {})
+const exitOpen = ref(false)
 
 onMounted(async () => {
     try {
@@ -136,18 +122,17 @@ onMounted(async () => {
             const wanted = new Set(list.map((m) => normalize(m.word)))
             const focus = seen.filter((v) => wanted.has(normalize(v.word)))
             exercises.value = buildMistakesReview({ focus, seen, count: 6 })
+            // Mismo orden que la lista del back (más errores primero)
+            const byWord = new Map(vocabList(focus).map((v) => [normalize(v.word), v]))
+            failed.value = list.map((m) => byWord.get(normalize(m.word))).filter(Boolean)
+                .map((v) => ({ word: v.word, translation: v.translation }))
         }
     } catch (e) {
         if (e?.offline) emptyMsg.value = tr('js.MistakesReviewView.sinConexion')
     }
-    step.value = exercises.value.length >= 2 ? 'play' : 'empty'
+    step.value = exercises.value.length >= 2 ? 'intro' : 'empty'
 })
 
-function choiceState(i) {
-    if (showResult.value && i === current.value.correctAnswer) return 'is-correct'
-    if (showResult.value && i === selected.value) return 'is-wrong'
-    return selected.value === i ? 'is-selected' : ''
-}
 
 function verify() {
     if (showResult.value || selected.value === null) return
@@ -188,7 +173,10 @@ async function next() {
     step.value = 'done'
 }
 
+// Se vuelve a donde se entró: Centro de práctica (?desde=practica) o Tianquiz
+const backTo = route.query.desde === 'practica' ? '/app/practica' : '/app/tianquiz'
+
 function leave() {
-    leaveTo(router, '/app/tianquiz')
+    leaveTo(router, backTo)
 }
 </script>

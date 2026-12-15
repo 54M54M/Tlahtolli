@@ -2,7 +2,7 @@
   <!-- Titulo views -->
   <header v-if="variant === 'simple'"
           class="pt-3 pb-2 md:pb-3 px-4 text-white w-full fixed top-0 left-0 md:left-[-70px] right-20 z-20 bg-surface-0">
-    <div class="md:max-w-xl mx-auto flex justify-center items-center relative">
+    <div class="md:max-w-xl mx-auto flex justify-center items-center relative min-h-[28px]">  <!-- alto fijo: sin título la flecha no se sube -->
       <!-- Botón de regreso opcional (p. ej. Editar perfil → Perfil) -->
       <router-link v-if="showBack" :to="backRoute" custom v-slot="{ href, navigate }">
         <a :href="href" :aria-label="$t('vHeader.volver')" @click="goBack($event, navigate)"
@@ -80,8 +80,7 @@
         <router-link :to="backRoute"
                      class="text-white text-sm flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-300 hover:scale-105">
                     <span class="font-bold">
-                        <span v-if="!isMobile">{{ $t('vHeader.volver2') }}</span>
-                        <span v-else>
+                        <span :aria-label="$t('vHeader.volver2')">
                             <svg fill="#a3ada9" height="20px" width="20px" version="1.1" id="Capa_1"
                                  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                  viewBox="0 0 460.775 460.775" xml:space="preserve">
@@ -148,8 +147,7 @@
           <button @click="$emit('exit-lesson')"
                   class="text-white text-sm flex items-center gap-2 px-3 pt-2 rounded-full transition-all duration-300 hover:scale-105">
                         <span class="font-bold">
-                            <span v-if="!isMobile">{{ $t('vHeader.volver2') }}</span>
-                            <span v-else>
+                            <span :aria-label="$t('vHeader.volver2')">
                                 <svg fill="#a3ada9" height="20px" width="20px" version="1.1" id="Capa_1"
                                      xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                      viewBox="0 0 460.775 460.775" xml:space="preserve">

@@ -162,15 +162,25 @@ public class PlanService {
         LOGGER.warn("[kofi] aviso {} asignado a mano a userId={}", messageId, userId);
     }
 
-    /** Monitor: avisos de Ko-fi recientes (los pendientes primero). */
+    /**
+     * Monitor: avisos de Ko-fi recientes (los pendientes primero). plan = el que da el aviso (null si no da
+     * beneficios, p. ej. una compra en la tienda); pending = da beneficios y todavía no se liga a una cuenta.
+     */
     public List<Map<String, Object>> recentKofi() {
-        return jdbc.queryForList("""
+        List<Map<String, Object>> rows = jdbc.queryForList("""
                 select k.message_id, k.kind, k.email, k.from_name, k.tier_name, k.amount, k.currency, k.is_sub,
                        k.applied, k.received_at, u.username
                   from ta_kofi_events k left join ta_users u on u.id = k.user_id
                  order by k.applied, k.received_at desc
                  limit 100
                 """);
+        for (Map<String, Object> r : rows) {
+            String kind = String.valueOf(r.get("kind"));
+            boolean benefits = "Donation".equalsIgnoreCase(kind) || "Subscription".equalsIgnoreCase(kind);
+            r.put("plan", benefits ? planFor(kind, Boolean.TRUE.equals(r.get("is_sub")), (String) r.get("tier_name")) : null);
+            r.put("pending", benefits && !Boolean.TRUE.equals(r.get("applied")));
+        }
+        return rows;
     }
 
     static String planFor(String kind, boolean isSub, String tier) {

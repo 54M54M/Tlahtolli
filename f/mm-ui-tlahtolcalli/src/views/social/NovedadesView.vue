@@ -3,7 +3,7 @@
     <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" :title="$t('NovedadesView.novedades')" class="pt-6 md:pt-5" />
 
-        <main class="pt-2 pb-24 md:pb-8 w-full md:max-w-md mx-auto space-y-5">
+        <main class="pt-2 pb-24 md:pb-8 w-full md:max-w-xl mx-auto space-y-5">
             <p v-if="state === 'loading'" class="py-10 text-center text-sm text-gray-400" role="status">{{ $t('NovedadesView.cargando') }}</p>
             <p v-else-if="state === 'error'" class="py-10 text-center text-sm text-gray-400" role="status">
                 {{ $t('NovedadesView.noSePudieronCargarLas') }} <button type="button" class="text-turquesa font-semibold hover:underline" @click="load">{{ $t('NovedadesView.reintentar') }}</button>

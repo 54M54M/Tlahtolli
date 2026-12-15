@@ -58,6 +58,7 @@
 
 <script>
 import DesktopAside from '../components/layout/DesktopAside.vue'
+import { lessonMode } from '../data/app/layoutMode.js'
 import DesktopProgressAside from '../components/progress/ProgressAside.vue'
 import MobileNav from '../components/layout/MobileNav.vue'
 import VerifyEmailModal from '../components/account/VerifyEmailModal.vue'
@@ -89,9 +90,13 @@ export default {
 
         // Computed property para verificar si estamos en una lección o nivel rápido
         const isLessonRoute = computed(() => {
-            return route.name === 'Leccion' ||
+            return lessonMode.value ||
+                route.name === 'Leccion' ||
                 route.name === 'NivelRapido' ||
                 route.name === 'Bienvenida' ||
+                // Repaso rápido: pantalla completa como las lecciones; memorama y repaso de errores lo piden con lessonMode
+                route.name === 'RepasoRapido' ||
+
                 route.path.includes('/leccion/') ||
                 route.path.includes('/nivel-rapido/')
         })

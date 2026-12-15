@@ -177,7 +177,10 @@
     "continuarLeccion": "Continuar lección",
     "salir": "Salir",
     "salirDeLaLeccion": "¿Salir de la lección?",
-    "siSalesAhoraPerderasEl": "Si sales ahora, perderás el progreso de esta lección. ¿Estás seguro?"
+    "siSalesAhoraPerderasEl": "Si sales ahora, perderás el progreso de esta lección. ¿Estás seguro?",
+    "salirDelRepaso": "¿Salir del repaso?",
+    "siSalesAhoraPerderasRepaso": "Si sales ahora, perderás el progreso de este repaso. ¿Estás seguro?",
+    "continuarRepaso": "Continuar repaso"
   },
   "FeedbackModal": {
     "entendido": "Entendido",
@@ -414,7 +417,9 @@
     "quedan0": "Te quedan {0} palabras por reforzar.",
     "repasoDeErrores": "Repaso de errores",
     "sinErrores": "No hay errores por repasar",
-    "yaNoQuedan": "¡Ya no te quedan errores por repasar!"
+    "yaNoQuedan": "¡Ya no te quedan errores por repasar!",
+    "repasaTusErrores": "Repasa tus errores",
+    "errores0": "{0} errores"
   },
   "MobileNav": {
     "estadisticas": "Estadísticas",
@@ -1550,6 +1555,9 @@
     },
     "vHeader": {
       "seleccionaIdioma": "Selecciona idioma"
+    },
+    "MemoryGameView": {
+      "sinConexion": "Sin conexión: el memorama necesita internet para traer tus palabras."
     }
   },
   "lang": {
@@ -1605,5 +1613,34 @@
   "vHeader": {
     "volver": "Volver",
     "volver2": "← Volver"
+  },
+  "MoreSheet": {
+    "mas": "Más",
+    "centroDePractica": "Centro de práctica"
+  },
+  "PracticeView": {
+    "practicaFueraDeLasLecciones": "Practica fuera de las lecciones con las palabras que ya viste.",
+    "memorama": "Memorama",
+    "volteaCartasYUne": "Voltea cartas y une cada palabra con su traducción",
+    "cuentos": "Cuentos",
+    "cuentosDesc": "Lee historias cortas en tu idioma",
+    "sonidos": "Comprensión de sonidos",
+    "sonidosDesc": "Escucha y elige lo que oíste",
+    "proximamente": "Próximamente"
+  },
+  "MemoryGameView": {
+    "encuentraLosPares": "Encuentra los pares",
+    "cartaBocaAbajo": "Carta boca abajo",
+    "memoramaCompleto": "¡Memorama completo!",
+    "lo0ParesEn1Intentos": "Encontraste {0} pares en {1} intentos.",
+    "jugarOtraVez": "Jugar otra vez",
+    "salirDelMemorama": "¿Salir del memorama?",
+    "siSalesAhoraSePierde": "Si sales ahora, se pierde esta partida. ¿Estás seguro?",
+    "seguirJugando": "Seguir jugando",
+    "practicaLasPalabrasQueYa": "Practica las palabras que ya conoces",
+    "palabras0": "{0} palabras"
+  },
+  "PracticeIntro": {
+    "empezar": "Empezar"
   }
 }

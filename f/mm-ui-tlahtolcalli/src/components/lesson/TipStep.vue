@@ -45,11 +45,13 @@
 
         <!-- Espacio para el botón fijo (móvil); en escritorio el botón va debajo -->
         <div class="h-24 md:hidden"></div>
-        <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto md:static md:p-0 md:mt-5" :class="{ hidden: answered }">
-            <button type="button" :disabled="selected === null" @click="check"
-                class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
-                {{ $t('TipStep.verificar') }}
-            </button>
+        <div class="tl-kb fixed bottom-0 left-0 right-0 p-5 max-w-2xl mx-auto md:max-w-none md:z-40 md:p-4 md:pointer-events-none"   :class="{ hidden: answered }">
+            <div class="md:max-w-2xl md:mx-auto md:p-[4px] md:flex md:justify-end">  <!-- mismo lugar y ancho que «Entendido» (FeedbackModal) -->
+                <button type="button" :disabled="selected === null" @click="check"
+                    class="w-full md:w-48 md:pointer-events-auto bg-turquesa-deep hover:bg-turquesa-deeper text-white py-5 md:py-3 px-8 rounded-lg disabled:bg-line disabled:text-stone-500 text-lg font-medium">
+                    {{ $t('TipStep.verificar') }}
+                </button>
+            </div>
         </div>
 
         <FeedbackModal :show="answered" :title="ok ? $t('TipStep.esoEs') : $t('TipStep.eraLaOtra')"

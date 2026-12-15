@@ -177,7 +177,10 @@
     "continuarLeccion": "Continue lesson",
     "salir": "Exit",
     "salirDeLaLeccion": "Leave the lesson?",
-    "siSalesAhoraPerderasEl": "If you leave now, you'll lose this lesson's progress. Are you sure?"
+    "siSalesAhoraPerderasEl": "If you leave now, you'll lose this lesson's progress. Are you sure?",
+    "salirDelRepaso": "Leave the review?",
+    "siSalesAhoraPerderasRepaso": "If you leave now, you will lose this review's progress. Are you sure?",
+    "continuarRepaso": "Continue review"
   },
   "FeedbackModal": {
     "entendido": "Got it",
@@ -414,7 +417,9 @@
     "quedan0": "You have {0} words left to strengthen.",
     "repasoDeErrores": "Mistakes review",
     "sinErrores": "No mistakes to review",
-    "yaNoQuedan": "No mistakes left to review!"
+    "yaNoQuedan": "No mistakes left to review!",
+    "repasaTusErrores": "Review your mistakes",
+    "errores0": "{0} mistakes"
   },
   "MobileNav": {
     "estadisticas": "Stats",
@@ -1550,6 +1555,9 @@
     },
     "vHeader": {
       "seleccionaIdioma": "Select language"
+    },
+    "MemoryGameView": {
+      "sinConexion": "Offline: the memory game needs internet to load your words."
     }
   },
   "lang": {
@@ -1605,5 +1613,34 @@
   "vHeader": {
     "volver": "Back",
     "volver2": "← Back"
+  },
+  "MoreSheet": {
+    "mas": "More",
+    "centroDePractica": "Practice center"
+  },
+  "PracticeView": {
+    "practicaFueraDeLasLecciones": "Practice outside the lessons with the words you have already seen.",
+    "memorama": "Memory game",
+    "volteaCartasYUne": "Flip cards and match each word with its translation",
+    "cuentos": "Stories",
+    "cuentosDesc": "Read short stories in your language",
+    "sonidos": "Listening",
+    "sonidosDesc": "Listen and choose what you heard",
+    "proximamente": "Coming soon"
+  },
+  "MemoryGameView": {
+    "encuentraLosPares": "Find the pairs",
+    "cartaBocaAbajo": "Face-down card",
+    "memoramaCompleto": "Memory game complete!",
+    "lo0ParesEn1Intentos": "You found {0} pairs in {1} tries.",
+    "jugarOtraVez": "Play again",
+    "salirDelMemorama": "Leave the memory game?",
+    "siSalesAhoraSePierde": "If you leave now, this game is lost. Are you sure?",
+    "seguirJugando": "Keep playing",
+    "practicaLasPalabrasQueYa": "Practice the words you already know",
+    "palabras0": "{0} words"
+  },
+  "PracticeIntro": {
+    "empezar": "Start"
   }
 }
