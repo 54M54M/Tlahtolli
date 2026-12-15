@@ -56,13 +56,35 @@ export function normalize(text) {
     return tokenize(text).join(' ').toLocaleLowerCase('es')
 }
 
-// Pronombres que se escriben en pareja ("él / ella"): no son dos traducciones distintas sino la misma frase
-// en masculino y femenino, así que se vuelven dos versiones completas de la frase.
-const PRONOUN = '(?:él|ella|ellos|ellas|nosotros|nosotras|ustedes|usted|tú|yo)' // i18n-ok
+// Pronombres que se escriben en pareja ("él / ella", "lo / la veré", "su / tu casa"): no son dos traducciones
+// distintas sino la misma frase en dos formas, así que se vuelven dos versiones completas de la frase.
+// Lista completa en español (personales, de objeto, reflexivos, posesivos y demostrativos) y en inglés, para
+// cualquier lección o idioma. Las formas largas van antes que las cortas (nosotros antes que nos, las antes que la).
+const PRONOUN_LIST = [
+    // personales de sujeto y con preposición
+    'nosotros', 'nosotras', 'vosotros', 'vosotras', 'ustedes', 'usted', 'ellos', 'ellas', 'ella', 'él', 'tú', 'yo', // i18n-ok
+    'conmigo', 'contigo', 'consigo', 'mí', 'ti', 'sí', // i18n-ok
+    // de objeto y reflexivos
+    'los', 'las', 'les', 'lo', 'la', 'le', 'nos', 'os', 'me', 'te', 'se', // i18n-ok
+    // posesivos
+    'nuestros', 'nuestras', 'nuestro', 'nuestra', 'vuestros', 'vuestras', 'vuestro', 'vuestra', // i18n-ok
+    'míos', 'mías', 'mío', 'mía', 'tuyos', 'tuyas', 'tuyo', 'tuya', 'suyos', 'suyas', 'suyo', 'suya', // i18n-ok
+    'mis', 'tus', 'sus', 'mi', 'tu', 'su', // i18n-ok
+    // demostrativos
+    'aquellos', 'aquellas', 'aquello', 'aquella', 'aquel', 'estos', 'estas', 'esto', 'esta', 'este', // i18n-ok
+    'esos', 'esas', 'eso', 'esa', 'ese', // i18n-ok
+    // inglés
+    'themselves', 'himself', 'herself', 'itself', 'myself', 'yourself', 'ourselves', 'yourselves', // i18n-ok
+    'theirs', 'their', 'them', 'they', 'hers', 'her', 'his', 'him', 'she', 'he', 'it', 'its', // i18n-ok
+    'ours', 'our', 'us', 'we', 'yours', 'your', 'you', 'mine', 'my', 'me', 'i', // i18n-ok
+    'these', 'those', 'this', 'that', // i18n-ok
+]
+const PRONOUN = `(?:${[...new Set(PRONOUN_LIST)].join('|')})` // i18n-ok
 const PRONOUN_PAIR = new RegExp(`(^|[\\s¿¡(])(${PRONOUN})\\s*/\\s*(${PRONOUN})(?=$|[\\s?!.,)])`, 'giu') // i18n-ok
 const PAIR_IN_TEXT = new RegExp(`(^|[\\s¿¡])(${PRONOUN})/(${PRONOUN})(?=$|[\\s?!.,])`, 'iu') // i18n-ok
-const FEMININE = /^(ella|ellas|nosotras)$/i
-const MASCULINE = /^(él|ellos|nosotros)$/i
+// Concordancia de "cansado(a)": con la forma femenina va en femenino; con la masculina, en masculino
+const FEMININE = /^(ella|ellas|nosotras|vosotras|la|las|nuestra|nuestras|vuestra|vuestras|mía|mías|tuya|tuyas|suya|suyas|aquella|aquellas|esta|estas|esa|esas|she|her|hers|herself)$/i // i18n-ok
+const MASCULINE = /^(él|ellos|nosotros|vosotros|lo|los|nuestro|nuestros|vuestro|vuestros|mío|míos|tuyo|tuyos|suyo|suyos|aquel|aquellos|este|estos|ese|esos|he|him|his|himself)$/i // i18n-ok
 
 /** "él / ella se llama Juan" → "él/ella se llama Juan" (si no, el "/" la partía en "él" y "ella se llama Juan"). */
 export function joinPronouns(text) {

@@ -144,6 +144,18 @@ describe('parejas de pronombres (él / ella)', () => {
         ['él / ella', ['él', 'ella']],
         ['su nombre (de él o ella)', ['el nombre de él', 'el nombre de ella']],
         ['pase / bienvenido(a)', ['pase', 'bienvenido(a)']],
+        ['lo / la veré', ['lo veré', 'la veré']],
+        ['lo / la vi', ['lo vi', 'la vi']],
+        ['los / las veo', ['los veo', 'las veo']],
+        ['le / les doy agua', ['le doy agua', 'les doy agua']],
+        ['me / te llamo', ['me llamo', 'te llamo']],
+        ['su / tu casa', ['su casa', 'tu casa']],
+        ['nosotros / nosotras estamos cansados(as)', ['nosotros estamos cansados', 'nosotras estamos cansadas']],
+        ['este / esta es mi hijo(a)', ['este es mi hijo', 'esta es mi hija']],
+        ['es mío / mía', ['es mío', 'es mía']],
+        ['con él / ella', ['con él', 'con ella']],
+        ['he / she is tired', ['he is tired', 'she is tired']],
+        ['hola / buenos días', ['hola', 'buenos días']],
     ])('%s', (text, expected) => {
         expect(translationsOf(text)).toEqual(expected)
     })
@@ -152,5 +164,7 @@ describe('parejas de pronombres (él / ella)', () => {
         expect(mainTranslation('él / ella está cansado(a)', () => 0)).toBe('él está cansado')
         expect(mainTranslation('él / ella está cansado(a)', () => 0.99)).toBe('ella está cansada')
         expect(mainTranslation('pase / bienvenido(a)', () => 0.99)).toBe('pase')
+        expect(mainTranslation('lo / la veré', () => 0)).toBe('lo veré')
+        expect(mainTranslation('lo / la veré', () => 0.99)).toBe('la veré')
     })
 })
