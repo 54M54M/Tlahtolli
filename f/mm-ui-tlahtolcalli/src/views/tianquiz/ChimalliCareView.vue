@@ -15,7 +15,7 @@
                 {{ $t('ChimalliCareView.teQuedan', { n: left, max }, left) }}<template v-if="next">&nbsp;{{ $t('ChimalliCareView.otroEl0', [next]) }}</template>
             </div>
         </div>
-        <div class="p-5 w-full pb-[max(1.25rem,env(safe-area-inset-bottom))] md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0 md:border-t md:border-gray-700">
+        <div class="p-5 w-full pb-[max(1.25rem,env(safe-area-inset-bottom))] md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0">
             <div class="w-full flex flex-col gap-3 md:flex-row md:max-w-2xl md:mx-auto md:p-[4px]">
                 <button type="button" class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-4 md:py-3 rounded-lg uppercase"
                     @click="close">{{ $t('ChimalliCareView.continuar') }}</button>

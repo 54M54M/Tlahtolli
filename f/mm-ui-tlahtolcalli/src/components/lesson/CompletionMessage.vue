@@ -1,5 +1,7 @@
 <template>
-    <Card class="text-center md:px-6 w-full md:max-w-lg md:mx-auto">  <!-- mismo ancho que KeepGoing en escritorio -->
+    <!-- Escritorio: ocupa la pantalla arriba de la barra del botón y centra el contenido, sin scroll de la página -->
+    <div class="md:fixed md:inset-x-0 md:top-0 md:bottom-[90px] md:!mt-0 md:z-30 md:bg-surface-0 md:flex md:overflow-y-auto">
+    <Card class="text-center md:px-6 w-full md:max-w-lg md:m-auto">  <!-- mismo ancho que KeepGoing en escritorio -->
         <!-- Paso 2: racha (fuego que se enciende + días), con frase al azar en el botón -->
         <StreakCelebration v-if="step === 'streak'" :result="streak" @continue="afterStreak" />
         <!-- Paso 3: tomīn que cayeron al costal (solo si se ganaron; sin conexión se pagan al sincronizar) -->
@@ -60,7 +62,7 @@
         </div>
 
         <!-- Botón de acción -->
-        <div class="flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0 md:border-t md:border-gray-700">
+        <div class="flex flex-col fixed bottom-0 left-0 right-0 p-4 bg-surface-0 md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0">
             <div class="w-full flex flex-col gap-3 md:flex-row md:max-w-2xl md:mx-auto md:p-[4px]">
                 <button type="button" @click="next" data-tl-sound="claim"
                     class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg transition-colors w-full uppercase">
@@ -71,6 +73,7 @@
         </template>
 
     </Card>
+    </div>
 </template>
 
 <script>
