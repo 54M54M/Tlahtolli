@@ -334,7 +334,7 @@ router.beforeEach((to) => {
     const authStore = useAuthStore()
 
     // 0. Sesión guardada sin token o con token vencido → cerrarla
-    if (authStore.user && !authStore.isAuthenticated) authStore.logout()
+    if (authStore.user && !authStore.isAuthenticated) authStore.logout({ keepReminder: true })   // el recordatorio sigue
 
     const user = authStore.user
     const home = authStore.selectedLanguage ? '/app' : '/app/idioma'

@@ -29,4 +29,17 @@ class PlanServiceTest {
         assertThat(PlanService.planFor("Subscription", true, null)).isEqualTo(PlanService.PLUS);
         assertThat(PlanService.planFor("Subscription", true, "Tlahtolcalli Support")).isEqualTo(PlanService.SUPPORT);
     }
+
+    @Test
+    void badges() {
+        Instant now = Instant.now();
+        assertThat(PlanService.badges(now.plusSeconds(60), now.plusSeconds(60), now)).containsExactly(PlanService.SUPPORT, PlanService.PLUS);
+        // la insignia de support se queda aunque ya vencieron sus días
+        assertThat(PlanService.badges(now.minusSeconds(60), now.plusSeconds(60), now)).containsExactly(PlanService.SUPPORT, PlanService.PLUS);
+        assertThat(PlanService.badges(now.minusSeconds(60), null, now)).containsExactly(PlanService.SUPPORT);
+        // solo plus (nunca dio support): solo la de plus; plus vencido ya no se muestra
+        assertThat(PlanService.badges(null, now.plusSeconds(60), now)).containsExactly(PlanService.PLUS);
+        assertThat(PlanService.badges(null, now.minusSeconds(60), now)).isEmpty();
+        assertThat(PlanService.badges(null, null, now)).isEmpty();
+    }
 }

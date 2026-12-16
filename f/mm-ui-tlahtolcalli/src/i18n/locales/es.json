@@ -312,6 +312,9 @@
     "verIdiomasDisponibles": "Ver idiomas disponibles",
     "yaTengoCuenta": "Ya tengo cuenta"
   },
+  "LanguageLoader": {
+    "tardaUnPocoMas": "Tarda un poco más de lo normal, ya casi está"
+  },
   "LanguageGroupSelector": {
     "enPruebas": "En pruebas"
   },
@@ -827,7 +830,7 @@
   },
   "VariantSelection": {
     "cargandoIdiomas": "Cargando idiomas...",
-    "configurandoTuIdioma": "Configurando tu idioma...",
+    "configurandoTuIdioma": "Configurando tu idioma",
     "continuar": "CONTINUAR",
     "queTeGustariaAprender": "¿Qué te gustaría aprender?"
   },
@@ -1123,7 +1126,12 @@
       "xpRachasEnergiaYLogros": "XP, rachas, energía y logros que premian la práctica constante."
     },
     "LanguageGroupSelector": {
-      "idiomas0": "Idiomas {0}"
+      "idiomas0": "Idiomas {0}",
+      "familia": {
+        "yutoNahua": "Yuto-nahua",
+        "maya": "Maya",
+        "otoMangue": "Oto-mangue"
+      }
     },
     "LearningPrefsPanel": {
       "elNavegadorNoDejoVibrar": "El navegador no dejó vibrar. Toca otra vez.",

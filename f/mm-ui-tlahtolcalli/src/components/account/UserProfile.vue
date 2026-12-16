@@ -14,7 +14,7 @@
             <h2 class="text-xl font-bold truncate">{{ user.name }}</h2>
             <p class="text-gray-400 text-sm truncate flex items-center gap-2">
                 <span class="truncate">@{{ user.username }}</span>
-                <PlanBadge :plan="frameOf(user.username)?.plan" />
+                <PlanBadge :plan="frameOf(user.username)?.plan" :badges="frameOf(user.username)?.badges" />
             </p>
             <FramePicker :open="picker" :username="user.username" @close="picker = false" />
 

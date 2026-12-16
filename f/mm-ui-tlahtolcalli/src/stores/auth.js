@@ -126,7 +126,11 @@ export const useAuthStore = defineStore('auth', {
             this.isInitialized = true
         },
 
-        logout() {
+        /**
+         * Cierra la sesión. keepReminder: cuando se cierra sola (sesión vencida o 401) el recordatorio de este
+         * dispositivo se queda activo; solo «Cerrar sesión» (y borrar la cuenta) lo apaga.
+         */
+        logout({ keepReminder = false } = {}) {
             this.user = null
             this.token = null
             this.tokenExp = null
@@ -140,21 +144,25 @@ export const useAuthStore = defineStore('auth', {
             forgetFrames()
             // Las copias para usar sin conexión son de esta cuenta (lo pendiente por enviar se conserva: se envía al volver a entrar)
             clearCopies()
-            // El recordatorio de este dispositivo era de esta cuenta
-            forgetDevice()
+            // El recordatorio de este dispositivo era de esta cuenta (se conserva si la sesión solo venció)
+            if (!keepReminder) forgetDevice()
             // Tomīn y chimalli eran de esta cuenta
             import('../data/tianquiz/tianquiz.js').then(m => m.resetTianquiz()).catch(() => {})
             import('../data/tianquiz/chimalliCare.js').then(m => m.resetCare()).catch(() => {})
         },
 
         // ── Cambio de idioma (recibe código string: 'nhn'…) ──────────
-        async setLanguage(languageCode) {
+        // onProgress (opcional): avance de 0 a 1 para el cargador del selector de idioma
+        async setLanguage(languageCode, { onProgress } = {}) {
+            const step = (p) => { try { onProgress?.(p) } catch { /* solo es visual */ } }
             try {
                 const langs = await languagesApi.getAll()
+                step(0.3)
                 const lang = langs.find(l => l.code.toLowerCase() === languageCode.toLowerCase())
                 if (!lang) throw new Error(`Idioma no encontrado: ${languageCode}`)
 
                 const updatedUser = await usersApi.switchLanguage(this.user.id, lang.id)
+                step(0.6)
                 this.user = updatedUser
                 this.selectedLanguage = languageCode
                 this.selectedLangId = lang.id
@@ -163,6 +171,7 @@ export const useAuthStore = defineStore('auth', {
 
                 localStorage.setItem('selectedLanguage', languageCode)
                 await this._initProgress(lang.id)
+                step(0.85)
 
                 console.log('[auth] Idioma establecido:', languageCode, '→ ID', lang.id)
             } catch (err) {

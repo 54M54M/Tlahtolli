@@ -119,6 +119,8 @@ function apply(data) {
     frames.value = data?.frames || []
     selected.value = data?.selected || 'none'
     tomin.value = data?.tomin ?? 0
+    // La insignia del perfil se guarda en memoria: aquí se actualiza si el plan cambió (p. ej. de Support a Plus)
+    if (data?.plan) rememberFrame(props.username, { plan: data.plan, badges: data.badges || [] })
 }
 
 async function load() {

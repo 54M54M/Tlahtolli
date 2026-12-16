@@ -6,17 +6,9 @@
             <p>{{ $t('VariantSelection.cargandoIdiomas') }}</p>
         </div>
 
-        <!-- Loader al confirmar selección -->
-        <div v-else-if="isConfirming" class="text-center">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p>{{ $t('VariantSelection.configurandoTuIdioma') }}</p>
-        </div>
-
-        <!-- Auto-redirect cuando hay 1 solo idioma -->
-        <div v-else-if="isAutoRedirecting" class="text-center">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p>{{ $t('VariantSelection.configurandoTuIdioma') }}</p>
-        </div>
+        <!-- Loader al confirmar selección o al entrar solo cuando hay 1 idioma -->
+        <LanguageLoader v-else-if="isConfirming || isAutoRedirecting"
+            :text="$t('VariantSelection.configurandoTuIdioma')" :progress="progress" />
 
         <!-- Selector -->
         <div v-else
@@ -65,6 +57,7 @@
 </template>
 
 <script setup>
+import LanguageLoader from '../../components/language/LanguageLoader.vue'
 import { shouldShowWelcome } from '../../data/learning/welcome.js'
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
@@ -96,6 +89,9 @@ const isSameLanguage = computed(() =>
 )
 const isAutoRedirecting = ref(false)
 const isConfirming = ref(false)
+// Avance del cargador (0 a 1): sube con cada paso real de setLanguage
+const progress = ref(0)
+const onProgress = (p) => { progress.value = Math.max(progress.value, p) }
 const loadingLanguages = ref(true)
 const apiLanguages = ref([])
 
@@ -116,16 +112,17 @@ const handleLanguageSelected = (languageCode) => {
 
 const handleSingleLanguage = async () => {
     if (apiLanguages.value.length === 1) {
+        progress.value = 0.1
         isAutoRedirecting.value = true
         await new Promise(resolve => setTimeout(resolve, 100))
 
         const singleLanguage = apiLanguages.value[0]
         selectedLanguage.value = singleLanguage.code.toLowerCase()
-        await authStore.setLanguage(singleLanguage.code.toLowerCase())
-
-        await new Promise(resolve => setTimeout(resolve, 200))
+        await authStore.setLanguage(singleLanguage.code.toLowerCase(), { onProgress })
 
         const next = (await shouldShowWelcome()) ? '/app/bienvenida' : '/app'
+        progress.value = 1
+        await new Promise(resolve => setTimeout(resolve, 250))   // se alcanza a ver la barra llena
         if (props.isModal) {
             emit('language-selected', singleLanguage)
             emit('close')
@@ -174,6 +171,7 @@ onMounted(async () => {
 const confirmSelection = async () => {
     if (!selectedLanguage.value || isSameLanguage.value) return
 
+    progress.value = 0.1
     isConfirming.value = true
     try {
         // Obtener el objeto completo del idioma para pasarlo al padre (con icon/emoji de la BD)
@@ -181,9 +179,11 @@ const confirmSelection = async () => {
             l => l.code.toLowerCase() === selectedLanguage.value.toLowerCase()
         )
 
-        await authStore.setLanguage(selectedLanguage.value)
+        await authStore.setLanguage(selectedLanguage.value, { onProgress })
         // Idioma sin avance → lección de bienvenida antes de la primera lección
         const next = (await shouldShowWelcome()) ? '/app/bienvenida' : '/app'
+        progress.value = 1
+        await new Promise(resolve => setTimeout(resolve, 250))   // se alcanza a ver la barra llena
 
         if (props.isModal) {
             // Notifica al padre con el objeto completo; el padre actualiza la UI

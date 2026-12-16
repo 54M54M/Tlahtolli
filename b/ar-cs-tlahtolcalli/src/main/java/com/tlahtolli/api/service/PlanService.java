@@ -5,6 +5,7 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -67,6 +68,24 @@ public class PlanService {
         if (plusUntil != null && plusUntil.isAfter(now)) return new Plan(PLUS, plusUntil, true);
         if (supportUntil != null && supportUntil.isAfter(now)) return new Plan(SUPPORT, supportUntil, true);
         return new Plan(FREE, null, true);
+    }
+
+    /**
+     * Insignias del perfil: support para siempre a quien dio Support alguna vez (support_until con fecha, aunque ya
+     * venció); plus mientras la membresía esté activa. Si tiene las dos, van juntas.
+     */
+    static List<String> badges(Instant supportUntil, Instant plusUntil, Instant now) {
+        List<String> out = new ArrayList<>();
+        if (supportUntil != null) out.add(SUPPORT);
+        if (plusUntil != null && plusUntil.isAfter(now)) out.add(PLUS);
+        return out;
+    }
+
+    public List<String> badges(Integer userId) {
+        if (userId == null) return List.of();
+        List<List<String>> rows = jdbc.query("select support_until, plus_until from ta_supporters where user_id = ?",
+                (rs, i) -> badges(instant(rs.getTimestamp(1)), instant(rs.getTimestamp(2)), Instant.now()), userId);
+        return rows.isEmpty() ? List.of() : rows.get(0);
     }
 
     private static Instant instant(Timestamp t) {

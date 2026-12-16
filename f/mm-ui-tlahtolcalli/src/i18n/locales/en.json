@@ -312,6 +312,9 @@
     "verIdiomasDisponibles": "See available languages",
     "yaTengoCuenta": "I already have an account"
   },
+  "LanguageLoader": {
+    "tardaUnPocoMas": "This is taking a bit longer than usual, almost there"
+  },
   "LanguageGroupSelector": {
     "enPruebas": "In testing"
   },
@@ -827,7 +830,7 @@
   },
   "VariantSelection": {
     "cargandoIdiomas": "Loading languages...",
-    "configurandoTuIdioma": "Setting up your language...",
+    "configurandoTuIdioma": "Setting up your language",
     "continuar": "CONTINUE",
     "queTeGustariaAprender": "What would you like to learn?"
   },
@@ -1123,7 +1126,12 @@
       "xpRachasEnergiaYLogros": "XP, streaks, energy and achievements that reward steady practice."
     },
     "LanguageGroupSelector": {
-      "idiomas0": "{0} languages"
+      "idiomas0": "{0} languages",
+      "familia": {
+        "yutoNahua": "Uto-Aztecan",
+        "maya": "Mayan",
+        "otoMangue": "Oto-Manguean"
+      }
     },
     "LearningPrefsPanel": {
       "elNavegadorNoDejoVibrar": "The browser didn't allow vibration. Tap again.",

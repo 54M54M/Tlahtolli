@@ -3,7 +3,7 @@
 import { reactive } from 'vue'
 import { framesApi, hasSession } from '../../api/apiClient.js'
 
-const cache = reactive({})        // nombre en minúsculas → { frame, plan }
+const cache = reactive({})        // nombre en minúsculas → { frame, plan, badges }
 const asked = new Set()
 let pending = new Set()
 let timer = null
@@ -12,7 +12,7 @@ const CHUNK = 60
 
 const key = (name) => String(name || '').trim().toLowerCase()
 
-/** { frame, plan } del usuario (reactivo); la primera vez lo pide al servidor. null mientras no llega. */
+/** { frame, plan, badges } del usuario (reactivo); la primera vez lo pide al servidor. null mientras no llega. */
 export function frameOf(name) {
     const k = key(name)
     if (!k) return null
@@ -32,7 +32,7 @@ async function flush() {
         const part = names.slice(i, i + CHUNK)
         try {
             const res = (await framesApi.of(part)) || {}
-            part.forEach((n) => { cache[n] = res[n] || { frame: null, plan: 'free' } })
+            part.forEach((n) => { cache[n] = res[n] || { frame: null, plan: 'free', badges: [] } })
         } catch {
             part.forEach((n) => asked.delete(n))   // sin conexión: se vuelve a intentar la próxima vez
         }

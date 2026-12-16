@@ -94,6 +94,8 @@ public class FrameService {
         m.put("selected", effective(selected(userId), f.plus()));
         m.put("tomin", tomin.wallet(userId).tomin());
         m.put("frames", frames);
+        m.put("plan", plans.of(userId).id());   // plan vigente (Plus gana sobre Support)
+        m.put("badges", plans.badges(userId));  // insignias del perfil: las dos si las dos siguen activas
         return m;
     }
 
@@ -159,7 +161,7 @@ public class FrameService {
     }
 
     /**
-     * Marco e insignia de varias personas a la vez (avatares de listas): { username: { frame, plan } }.
+     * Marco e insignias de varias personas a la vez (avatares de listas): { username: { frame, plan, badges } }.
      * Solo cuentas activas; hasta 60 nombres por llamada.
      */
     public Map<String, Map<String, Object>> lookup(List<String> usernames) {
@@ -181,6 +183,9 @@ public class FrameService {
             Map<String, Object> m = new HashMap<>();
             m.put("frame", effective(rs.getString("frame"), p.plus()));
             m.put("plan", p.id());
+            m.put("badges", rs.getBoolean("supporter")
+                    ? PlanService.badges(instant(rs.getTimestamp("support_until")), instant(rs.getTimestamp("plus_until")), now)
+                    : List.of());
             out.put(rs.getString("username").toLowerCase(Locale.ROOT), m);
         }, names.toArray());
         return out;

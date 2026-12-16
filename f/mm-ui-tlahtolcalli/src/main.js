@@ -41,7 +41,7 @@ configureAuth({
     token: () => authStore.token,
     unauthorized: () => {
         if (!authStore.user) return
-        authStore.logout()
+        authStore.logout({ keepReminder: true })   // se cerró sola: el recordatorio sigue
         router.push('/login')
     },
 })

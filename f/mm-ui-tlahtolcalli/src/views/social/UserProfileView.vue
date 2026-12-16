@@ -46,7 +46,7 @@
                                 <Lock class="w-3 h-3" aria-hidden="true" />{{ $t('UserProfileView.privado') }}
                             </span>
                         </p>
-                        <PlanBadge :plan="frameOf(profile.username)?.plan" />
+                        <PlanBadge :plan="frameOf(profile.username)?.plan" :badges="frameOf(profile.username)?.badges" />
                         <CollaboratorBadge :items="profile.collaborator" />
                         <SocialCounts :courses="profile.courses" :following="profile.following" :followers="profile.followers"
                             @open="openList" />

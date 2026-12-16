@@ -10,6 +10,7 @@
 | 4 | `4.-curso_hus.sql` | Curso de tének, con sistema de escritura |
 | — | `pruebas/curso_yua.sql` | Maya yucateco en pruebas (`status = 'draft'`), opcional |
 | — | `pruebas/curso_zai.sql` | Zapoteco del Istmo en pruebas: niveles 1 y 2 revisados por un hablante. Conserva el glosario al volver a ejecutarse |
+| — | `pruebas/curso_nci.sql` | Náhuatl clásico en pruebas (`status = 'draft'`): 6 niveles armados con fuentes históricas (Molina, Carochi, GDN), pendiente de revisar con especialistas |
 
 Todos se pueden volver a ejecutar: el esquema solo crea lo que falta y cada curso borra y vuelve a cargar lo suyo.
 

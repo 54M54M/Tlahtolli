@@ -107,6 +107,10 @@ const transformLanguages = (langs) => {
 // Idiomas de la API (ct_languages), recibidos por prop
 const getLanguages = () => transformLanguages(props.languages)
 
+// Nombre de la familia (INALI) a partir de la clave de ct_languages.family
+const FAMILY_KEYS = { 'uto-aztec': 'yutoNahua', maya: 'maya', otomangue: 'otoMangue' }
+const familyName = (key) => FAMILY_KEYS[key] ? tr(`js.LanguageGroupSelector.familia.${FAMILY_KEYS[key]}`) : key
+
 // Agrupar idiomas por familia
 const groupedLanguages = computed(() => {
   const languages = getLanguages()
@@ -118,8 +122,8 @@ const groupedLanguages = computed(() => {
     if (!groupsMap.has(familyKey)) {
       groupsMap.set(familyKey, {
         id: familyKey,
-        name: familyKey,
-        description: tr('js.LanguageGroupSelector.idiomas0', [familyKey]),
+        name: familyName(familyKey),
+        description: tr('js.LanguageGroupSelector.idiomas0', [familyName(familyKey)]),
         color: languageColor(lang),
         languages: []
       })
