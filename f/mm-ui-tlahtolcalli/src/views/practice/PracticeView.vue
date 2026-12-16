@@ -7,7 +7,7 @@
             <p class="text-sm text-gray-400 px-1 mb-2">{{ $t('PracticeView.practicaFueraDeLasLecciones') }}</p>
 
             <router-link to="/app/practica/memorama" class="bg-gray-800 rounded-lg flex items-center gap-3 p-4" data-tl-sound="card">
-                <div class="w-11 h-11 rounded-xl bg-turquesa/15 flex items-center justify-center text-turquesa" aria-hidden="true"><Layers class="w-6 h-6" /></div>
+              <div class="w-11 h-11 rounded-xl bg-turquesa/15 flex items-center justify-center text-turquesa" aria-hidden="true"><Brain class="w-6 h-6" /></div>
                 <div class="flex-1">
                     <p class="font-semibold">{{ $t('PracticeView.memorama') }}</p>
                     <p class="text-xs text-gray-400">{{ $t('PracticeView.volteaCartasYUne') }}</p>
@@ -32,7 +32,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import { Layers, BookOpen, Ear } from 'lucide-vue-next'
+import { Brain, BookOpen, Ear } from 'lucide-vue-next'
 import Header from '../../components/layout/vHeader.vue'
 import MistakesCard from '../../components/tianquiz/MistakesCard.vue'
 import { mistakesApi } from '../../api/apiClient.js'
