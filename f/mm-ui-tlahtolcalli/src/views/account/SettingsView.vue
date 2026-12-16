@@ -36,11 +36,11 @@
                 </div>
             </section>
 
-            <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
+            <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace)
             <section v-if="hasSupport()">
                 <h2 class="text-sm text-gray-400 mb-2 px-1">{{ $t('SettingsView.apoyaElProyecto') }}</h2>
                 <SupportCard />
-            </section>
+            </section>-->
 
             <!-- Soporte -->
             <section>

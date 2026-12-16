@@ -114,7 +114,8 @@
                     </div>
                 </section>
 
-                <SupportPlans :plan="shop.plan" :username="username" :email="email" :support-minutes="10" />
+                <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace)
+                <SupportPlans :plan="shop.plan" :username="username" :email="email" :support-minutes="10" /> -->
             </template>
         </main>
     </div>

@@ -166,8 +166,8 @@
                 </div>
                 <p class="text-center text-gray-400">{{ $t('LandingView.escribenosA') }}
                     <a :href="`mailto:${MAIL}`" class="text-turquesa font-semibold hover:underline break-all">{{ MAIL }}</a></p>
-                <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace) -->
-                <SupportCard class="max-w-md mx-auto mt-10" />
+                <!-- Apoya el proyecto (Ko-fi; no se muestra mientras no haya enlace)
+                <SupportCard class="max-w-md mx-auto mt-10" />-->
             </div>
         </section>
 
