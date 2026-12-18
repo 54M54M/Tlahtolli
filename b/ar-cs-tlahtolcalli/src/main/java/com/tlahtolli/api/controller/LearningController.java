@@ -68,11 +68,11 @@ public class LearningController {
 
 	/**
 	 * Ejercicios aleatorios de un nivel completo (para QuickLevel). GET
-	 * /api/learning/levels/{levelId}/quick?count=6
+	 * /api/learning/levels/{levelId}/quick?count=8
 	 */
 	@GetMapping("/levels/{levelId}/quick")
 	public ResponseEntity<List<Map<String, Object>>> getQuickExercises(@PathVariable Integer levelId,
-			@RequestParam(defaultValue = "6") int count) {
+			@RequestParam(defaultValue = "8") int count) {
 		courses.requireLevel(levelId);
 		return ResponseEntity.ok(learningService.getRandomExercisesForLevel(levelId, count));
 	}

@@ -2,6 +2,25 @@
 
 ----- CTUALIXAR CHANGELOG -----
 
+## [4.17.0] - 2026-12-18 - Nivel rápido con vidas
+
+### Added
+- Intentos del nivel rápido (`QuickAttemptService`, `QuickLevelController`): `GET` y `POST
+  /api/learning/levels/{levelId}/quick/intentos` → `{ remaining, max, exercises, lives }`. El `POST` cuenta el intento
+  (máximo 3 por nivel al día, hora de México); sin intentos → 429. Tabla `ta_quick_attempts` (37 tablas).
+- Memorama con recompensa (`MemoramaService`, `MemoramaController`): `POST /api/practica/memorama/terminado` →
+  `{ tominEarned, tomin, attemptEarned, tominLeft }`. Tomīn (`tomin.memorama`, 2) en los primeros
+  `tomin.memorama_por_dia` (3) del día; el primero del día da un intento extra de nivel rápido (cualquier nivel).
+  Tabla `ta_practice_days` (38 tablas). Los intentos (`/quick/intentos`) suman el extra y traen `bonusEarned`.
+- Tests: `QuickAttemptServiceTest`, `badges` en `PlanServiceTest`.
+
+### Changed
+- Nivel rápido: 8 ejercicios (`count` por defecto). Aprobado lo decide el back con aciertos y total: menos de 3 errores y
+  al menos 4 aciertos (antes `performance >= 0.8` enviado por el front). Lecciones y palabras solo suman si aprueba.
+- EXP del nivel rápido limitada a 100 (`QuickAttemptService.MAX_EXP`).
+- Insignias del perfil: `badges` en `/api/marcos` y `/api/marcos/de` (support para siempre a quien dio Support; plus
+  mientras esté activa).
+
 ## [4.16.0] - 2026-12-14 - Marcos, repaso de errores y apoyo en Ko-fi
 
 ### Added

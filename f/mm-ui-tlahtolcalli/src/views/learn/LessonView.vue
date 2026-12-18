@@ -77,11 +77,12 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentUnitVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" :hint="firstLessonOfCourse && !showResult" @hint="wordHintVisible = $event" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
                                     </div>
+                                    <WordHint :show="wordHintVisible" />
                                 </div>
 
                             </div>
@@ -104,11 +105,12 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentUnitVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" :hint="firstLessonOfCourse && !showResult" @hint="wordHintVisible = $event" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
                                     </div>
+                                    <WordHint :show="wordHintVisible" />
                                 </div>
 
                                 <!-- Tipo: Selección múltiple -->
@@ -205,6 +207,8 @@ import ExitConfirmModal from '../../components/lesson/ExitConfirmModal.vue';
 import NoEnergyModal from '../../components/lesson/NoEnergyModal.vue';
 import SkipTypingSheet from '../../components/lesson/SkipTypingSheet.vue';
 import ProcessedText from '../../components/lesson/ProcessedText.vue';
+import WordHint from '../../components/lesson/WordHint.vue';
+import { resetWordHint } from '../../data/learning/wordHint.js';
 import PronunciationTooltip from '../../components/lesson/PronunciationTooltip.vue';
 import ExerciseImage from '../../components/lesson/ExerciseImage.vue';
 import CompletionMessage from '../../components/lesson/CompletionMessage.vue';
@@ -232,7 +236,7 @@ export default {
     name: 'Lesson',
     components: {
         SkipTypingSheet, Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
-        ProcessedText, PronunciationTooltip, ExerciseImage, CompletionMessage, NoEnergyModal, WordBank, MatchPairs, KeepGoing, TipStep
+        ProcessedText, WordHint, PronunciationTooltip, ExerciseImage, CompletionMessage, NoEnergyModal, WordBank, MatchPairs, KeepGoing, TipStep
     },
     props: {
         unitId: {
@@ -295,6 +299,7 @@ export default {
             typingPauseMin: TYPING_PAUSE_MIN,
             firstTryCorrect: 0,
             authoredPoints: 0,
+            wordHintVisible: false,   // mensaje «Toca las palabras subrayadas…» (lo decide ProcessedText)
 
             // keepGoing (src/data/learning/keepGoing.js)
             missStreak: 0,      // errores seguidos
@@ -302,6 +307,10 @@ export default {
         };
     },
     computed: {
+        /** Primera lección del curso (nivel 1, unidad 1): ahí sale el mensaje «Toca las palabras subrayadas…». */
+        firstLessonOfCourse() {
+            return Number(this.currentLevel?.levelNum) === 1 && Number(this.currentUnit?.unitNum) === 1;
+        },
         // Globo: la aclaración entre paréntesis va en letra chica debajo (splitNote)
         // Respuesta en el idioma: con varias formas («¿cómo estás?»), la pista enseña la que se pide
         bubbleAnswer() {
@@ -354,6 +363,7 @@ export default {
     },
 
     async created() {
+        resetWordHint();
         await this.fetchLessonData();
         await this.energyStore.initializeEnergy(this.authStore.user?.id || 1);
         this.setupPageReloadPrevention();

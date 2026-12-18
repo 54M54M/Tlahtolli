@@ -167,7 +167,13 @@
             </h2>
           </div>
 
-          <div class="flex items-center px-3 py-1 mt-2 rounded-full transition-all duration-300 hover:scale-105 relative bg-cempasuchil/25"
+          <!-- Nivel rápido: vidas en lugar de energía -->
+          <div v-if="lives !== null" class="flex items-center gap-1 px-3 py-1 mt-2 rounded-full bg-grana/20"
+               role="img" :aria-label="$t('vHeader.vidas0', [lives])">
+            <Heart class="w-4 h-4 text-grana" fill="currentColor" aria-hidden="true" />
+            <span class="text-xs font-semibold text-grana tabular-nums">{{ lives }}</span>
+          </div>
+          <div v-else class="flex items-center px-3 py-1 mt-2 rounded-full transition-all duration-300 hover:scale-105 relative bg-cempasuchil/25"
                @click="$emit('energy-click')">
             <div class="h-6 rounded-full flex items-center justify-center text-white text-xs font-bold">
               <svg width="16px" height="16px" viewBox="0 0 32 32" enable-background="new 0 0 32 32"
@@ -229,6 +235,7 @@ import { useAuthStore } from '../../stores/auth';
 import { useEnergyStore } from '../../stores/energy';
 import VariantSelection from '../../views/home/VariantSelection.vue';
 import EnergySheet from '../tianquiz/EnergySheet.vue';
+import { Heart } from 'lucide-vue-next';
 import { t as tr } from '../../i18n/index.js'
 
 export default {
@@ -238,6 +245,7 @@ export default {
     ProgressBar,
     VariantSelection,
     EnergySheet,
+    Heart,
   },
   setup() {
     const energyStore = useEnergyStore();
@@ -286,6 +294,11 @@ export default {
     showEnergy: {
       type: Boolean,
       default: true
+    },
+    /** Solo en variant 'lesson': vidas del nivel rápido; con número se muestran en lugar de la energía. */
+    lives: {
+      type: Number,
+      default: null
     }
   },
   emits: ['show-all', 'exit-lesson', 'energy-click', 'language-changed'],

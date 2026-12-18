@@ -177,11 +177,15 @@ public class ProgressService {
 	@Transactional
 	public Map<String, Object> completeQuickLevelPublic(Integer userId, Integer levelId, Integer languageId, double performance,
 			int earnedExp, int correctAns, int totalExerc, int timeSeconds, LocalDate day) {
-		log.info("Completing quick level for userId={}, levelId={}, performance={}", userId, levelId, performance);
+		log.info("Completing quick level for userId={}, levelId={}, correct={}/{}", userId, levelId, correctAns, totalExerc);
+		// la EXP del nivel rápido nunca pasa de 100 (como una lección)
+		earnedExp = Math.max(0, Math.min(QuickAttemptService.MAX_EXP, earnedExp));
 
 		boolean nextLevelUnlocked = false;
+		// regla del nivel rápido: menos de 3 errores (vidas), calculada aquí con aciertos y total
+		boolean passed = QuickAttemptService.passed(correctAns, totalExerc);
 
-		if (levelId != null && performance >= 0.8) {
+		if (levelId != null && passed) {
 			// Marcar todas las unidades del nivel actual como completadas y desbloqueadas
 			List<Unit> currentUnits = unitRepo.findByLevelIdOrderByUnitNum(levelId);
 			for (Unit unit : currentUnits) {
@@ -236,7 +240,7 @@ public class ProgressService {
 
 		if (languageId != null) {
 			UserStats stats = getOrCreateStats(userId, languageId);
-			if (levelId != null) {
+			if (levelId != null && passed) {
 				List<Unit> units = unitRepo.findByLevelIdOrderByUnitNum(levelId);
 				stats.setLessonsDone(stats.getLessonsDone() + units.size());
 				int totalVocab = units.stream().mapToInt(u -> unitVocabRepo.findByUnitId(u.getId()).size()).sum();

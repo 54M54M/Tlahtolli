@@ -1,18 +1,23 @@
 <template>
     <div class="text-white pt-[10%] flex flex-col -mx-2  md:mx-[-50%]" :class="containerClasses">
         <!-- Header con título dinámico - SOLO se muestra durante la lección -->
-        <Header v-if="currentQuestion <= quickExercises.length" variant="lesson" :title="levelNum ? $t('QuickLevelView.nivelRapido0', [levelNum]) : $t('QuickLevelView.nivelRapido')"
-            :subtitle="$t('QuickLevelView.n0De1EjerciciosCompletados', [completedExercises, totalExercises])"
-            :progressCurrent="completedExercises" :progressTotal="totalExercises" :backRoute="`/app/nivel/${levelId}`"
-            @exit-lesson="showExitConfirmModal" @energy-click="handleEnergyClick" />
+        <!-- Confirmación antes de empezar y pantalla al perder las 3 vidas -->
+        <QuickLevelGate v-if="stage === 'intro' || stage === 'lost'" :mode="stage" :next-level-num="nextLevelNumForGate"
+            :remaining="attempts.remaining" :max="attempts.max" :exercises="attempts.exercises" :lives="attempts.lives"
+            :busy="startBusy" :error="startError" :bonus-earned="attempts.bonusEarned ?? null" @start="startAttempt" @leave="leaveToLevel" />
 
-        <!-- Loading inicial -->
-        <div v-if="dataLoading" class="flex items-center justify-center h-64">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+        <!-- Cargando la prueba -->
+        <div v-else-if="stage === 'loading'" class="fixed inset-0 z-40 bg-surface-0 text-white flex items-center justify-center">
+            <LanguageLoader :text="$t('QuickLevelView.preparandoTuPrueba')" :progress="loadProgress" />
         </div>
 
+        <Header v-if="stage === 'playing' && currentQuestion <= quickExercises.length" variant="lesson" :title="levelNum ? $t('QuickLevelView.nivelRapido0', [levelNum]) : $t('QuickLevelView.nivelRapido')"
+            :subtitle="$t('QuickLevelView.n0De1EjerciciosCompletados', [completedExercises, totalExercises])"
+            :progressCurrent="completedExercises" :progressTotal="totalExercises" :backRoute="`/app/nivel/${levelId}`"
+            :lives="lives" @exit-lesson="showExitConfirmModal" />
+
         <!-- Contenido -->
-        <div v-else class="flex-1 flex items-center justify-center md:mt-[9%] overflow-hidden">
+        <div v-if="stage === 'playing'" class="flex-1 flex items-center justify-center md:mt-[9%] overflow-hidden">
 
             <!-- contenedor flex columna -->
             <div class="flex flex-col w-full items-center">
@@ -50,11 +55,12 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" :hint="hintAllowed && !showResult" @hint="wordHintVisible = $event" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
                                     </div>
+                                    <WordHint :show="wordHintVisible" />
                                 </div>
                             </div>
 
@@ -75,11 +81,12 @@
                                                 <ProcessedText :text="bubble.text"
                                                     :language="authStore.selectedLanguage"
                                                     :vocabulary="currentLevelVocabulary"
-                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" />
+                                                    :exercise-type="currentExercise.type" :note="bubble.note" :answer="bubbleAnswer" :hint="hintAllowed && !showResult" @hint="wordHintVisible = $event" />
                                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                                             </p>
                                         </div>
                                     </div>
+                                    <WordHint :show="wordHintVisible" />
                                 </div>
 
                                 <!-- Tipo: Selección múltiple -->
@@ -146,7 +153,7 @@
                         :correct-answers-count="correctAnswersCount" :total-exercises="totalExercises"
                         :performance="performance" :lesson-time="lessonTime" :show-unlock-section="true"
                         :unlocked-next-level-unit="unlockedNextLevelUnit" :next-level-id="nextLevelId" :next-level-num="nextLevelNum"
-                        :pending-sync="pendingSync" />
+                        :earned-exp="earnedExp" :pending-sync="pendingSync" />
                 </div>
             </div>
         </div>
@@ -157,11 +164,6 @@
             @confirm="confirmExitLesson" />
         <SkipTypingSheet :show="showSkipSheet" :minutes="typingPauseMin" @undo="showSkipSheet = false" @confirm="confirmSkipTyping" />
 
-        <NoEnergyModal :show="showNoEnergyModal" :modal-type="noEnergyModalType"
-            :current-energy="energyStore.currentEnergy" :max-energy="energyStore.maxEnergy"
-            :required-energy="requiredEnergyForLesson"
-            :recovery-time="energyStore.getRecoveryTime(requiredEnergyForLesson)" :redirect-to="`/app/nivel/${levelId}`"
-            @return="handleEnergyModalReturn" @practice="handlePracticeForEnergy" @close="closeNoEnergyModal" />
     </div>
 </template>
 
@@ -172,9 +174,12 @@ import FeedbackModal from '../../components/lesson/FeedbackModal.vue';
 import { exerciseReport } from '../../data/app/report.js';
 import WarningModal from '../../components/ui/WarningModal.vue';
 import ExitConfirmModal from '../../components/lesson/ExitConfirmModal.vue';
-import NoEnergyModal from '../../components/lesson/NoEnergyModal.vue';
+import QuickLevelGate from '../../components/learn/QuickLevelGate.vue';
+import LanguageLoader from '../../components/language/LanguageLoader.vue';
 import SkipTypingSheet from '../../components/lesson/SkipTypingSheet.vue';
 import ProcessedText from '../../components/lesson/ProcessedText.vue';
+import WordHint from '../../components/lesson/WordHint.vue';
+import { resetWordHint, isFirstQuickLevel, markFirstQuickLevelDone } from '../../data/learning/wordHint.js';
 import ExerciseImage from '../../components/lesson/ExerciseImage.vue';
 import CompletionMessage from '../../components/lesson/CompletionMessage.vue';
 import { leaveTo } from '../../router/leave.js';
@@ -184,20 +189,25 @@ import { checkWordBank, completeChoices, vocabList, splitNote } from '../../data
 import { answerOf } from '../../data/learning/promptHints.js';
 
 import { useAuthStore } from '../../stores/auth';
-import { useEnergyStore } from '../../stores/energy';
-import { getLevels, getUnits, getQuickExercises, getVocabulary } from '../../data/learning/learning.js';
+import { getLevels, getUnits, getQuickExercises, getVocabulary, getQuickAttempts, startQuickAttempt } from '../../data/learning/learning.js';
 import { completeQuickLevel } from '../../api/lessonApi.js';
 import { t as tr } from '../../i18n/index.js'
 import { mistakeLog, mistakeWord } from '../../data/learning/mistakes.js';
 
 /** Después de mostrar el resultado, los toques de este lapso no avanzan (doble toque en Verificar). */
 const RESULT_LOCK_MS = 450;
+/** Nivel rápido: 8 ejercicios, 3 vidas, 3 intentos por nivel al día (el back cuenta los intentos y decide si aprobó). */
+const QUICK_EXERCISES = 8;
+const QUICK_LIVES = 3;
+const QUICK_MAX_ATTEMPTS = 3;
+/** EXP máxima del nivel rápido (como una lección): 100 con todo bien, proporcional a los aciertos. */
+const QUICK_MAX_EXP = 100;
 
 export default {
     name: 'QuickLevel',
     components: {
         SkipTypingSheet, Card, Header, FeedbackModal, WarningModal, ExitConfirmModal,
-        NoEnergyModal, ProcessedText, ExerciseImage, CompletionMessage, WordBank
+        QuickLevelGate, LanguageLoader, ProcessedText, WordHint, ExerciseImage, CompletionMessage, WordBank
     },
     props: {
         levelId: {
@@ -205,12 +215,17 @@ export default {
             required: true
         }
     },
-    setup() {
-        const energyStore = useEnergyStore();
-        return { energyStore };
-    },
     data() {
         return {
+            wordHintVisible: false,
+            hintAllowed: false,       // solo en el primer nivel rápido (en este dispositivo)   // mensaje «Toca las palabras subrayadas…» (lo decide ProcessedText)
+            earnedExp: null,        // EXP de este intento (lo que muestra el resultado)
+            stage: 'intro',         // intro → loading → playing → (lost | resultado) ; lost → intro de nuevo con «Intentar de nuevo»
+            attempts: { remaining: null, max: QUICK_MAX_ATTEMPTS, exercises: QUICK_EXERCISES, lives: QUICK_LIVES },
+            lives: QUICK_LIVES,
+            startBusy: false,
+            startError: '',
+            loadProgress: 0,
             resultShownAt: 0,       // cuándo apareció el resultado (contra doble toque)
             isVerifying: false,
             dataLoading: true,
@@ -243,10 +258,6 @@ export default {
             screenHeight: 0,
             lessonStartTime: null,
             lessonTime: 0,
-            showNoEnergyModal: false,
-            noEnergyModalType: 'depleted',
-            requiredEnergyForLesson: 10,
-            energyCheckInterval: null,
         };
     },
     computed: {
@@ -274,6 +285,10 @@ export default {
         afterQuickRoute() {
             return this.nextLevelOpen && this.nextLevelId ? `/app/nivel/${this.nextLevelId}` : `/app/nivel/${this.levelId}`;
         },
+        /** Nivel que se abre al aprobar (el siguiente al de esta prueba). */
+        nextLevelNumForGate() {
+            return this.levelNum ? this.levelNum + 1 : null;
+        },
         currentLevelVocabulary() {
             return this.levelVocabulary;
         },
@@ -284,26 +299,103 @@ export default {
     },
 
     async created() {
-        await this.loadQuickLevelData();
-        await this.energyStore.initializeEnergy(this.authStore.user?.id || 1);
-        if (!this.checkEnergyBeforeLesson()) return;
-        this.setupPageReloadPrevention();
-        this.lessonStartTime = Date.now();
-        this.lessonInProgress = true;
-        this.startEnergyMonitoring();
-        this.skipPausedTyping();
+        resetWordHint();
+        // Confirmación primero: número del nivel e intentos de hoy (no gasta intento)
+        const levelId = Number(this.levelId);
+        getLevels().then(levels => {
+            this.levelNum = levels.find(l => l.id === levelId)?.levelNum || null;
+        }).catch(() => {});
+        try {
+            this.attempts = { ...this.attempts, ...(await getQuickAttempts(levelId)) };
+        } catch (err) {
+            console.warn('[QuickLevelView] intentos:', err?.message);   // sin conexión: se intenta al empezar
+        }
     },
 
     beforeUnmount() {
         this.cleanupPageReloadPrevention();
-        if (this.energyCheckInterval) {
-            clearInterval(this.energyCheckInterval);
-            this.energyCheckInterval = null;
-        }
         this.lessonInProgress = false;
     },
 
     methods: {
+        /** «Empezar ahora» / «Intentar de nuevo»: cuenta el intento en el back, carga la prueba y empieza con 3 vidas. */
+        async startAttempt() {
+            if (this.startBusy) return;
+            this.startBusy = true;
+            this.startError = '';
+            try {
+                const res = await startQuickAttempt(Number(this.levelId));
+                this.attempts = { ...this.attempts, ...res };
+            } catch (err) {
+                if (err?.status === 429) {
+                    this.attempts = { ...this.attempts, remaining: 0 };
+                    this.stage = 'intro';
+                    return;
+                }
+                // Sin conexión: se juega igual (el intento no se puede contar); otro error: se avisa y no empieza
+                if (!err?.offline) {
+                    this.startError = err?.message || '';
+                    return;
+                }
+            } finally {
+                this.startBusy = false;
+            }
+
+            this._mistakes?.send();
+            this._mistakes = mistakeLog();
+            this.resetAttemptState();
+            // Mensaje «Toca las palabras subrayadas…»: solo en el primer intento del primer nivel rápido
+            this.hintAllowed = isFirstQuickLevel();
+            if (this.hintAllowed) markFirstQuickLevelDone();
+            resetWordHint();
+            this.loadProgress = 0.1;
+            this.stage = 'loading';
+            await this.loadQuickLevelData();
+            this.loadProgress = 1;
+            await new Promise(resolve => setTimeout(resolve, 250));   // se alcanza a ver la barra llena
+            if (!this.quickExercises.length) {
+                this.startError = tr('js.QuickLevelView.noSePudoCargarLaPrueba');
+                this.stage = 'intro';
+                return;
+            }
+            this.stage = 'playing';
+            this.setupPageReloadPrevention();
+            this.lessonStartTime = Date.now();
+            this.lessonInProgress = true;
+            this.skipPausedTyping();
+        },
+
+        resetAttemptState() {
+            this.lives = QUICK_LIVES;
+            this.earnedExp = null;
+            this.currentQuestion = 1;
+            this.completedExercises = 0;
+            this.correctAnswersCount = 0;
+            this.selectedAnswer = null;
+            this.textAnswer = '';
+            this.wordBankSel = [];
+            this.showResult = false;
+            this.isAnswerCorrect = false;
+            this.showFeedbackModal = false;
+            this.unlockedNextLevelUnit = false;
+            this.nextLevelOpen = false;
+            this.pendingSync = false;
+            this.quickExercises = [];
+        },
+
+        /** Sin vidas: termina el intento sin guardar avance. */
+        loseAttempt() {
+            this.lessonInProgress = false;
+            this.closeFeedbackModal();
+            this._mistakes?.send();
+            this.cleanupPageReloadPrevention();
+            this.stage = 'lost';
+        },
+
+        leaveToLevel() {
+            leaveTo(this.$router, `/app/nivel/${this.levelId}`);
+        },
+
         // Estado visual de una opción (estilos .tl-choice en src/style.css)
         choiceState(index) {
             const ex = this.currentExercise;
@@ -328,16 +420,16 @@ export default {
             this.dataLoading = true;
             try {
                 const levelId = Number(this.levelId);
-                getLevels().then(levels => {
-                    this.levelNum = levels.find(l => l.id === levelId)?.levelNum || null;
-                }).catch(() => {});
-                const exercises = await getQuickExercises(levelId, 6);
+                const exercises = await getQuickExercises(levelId, QUICK_EXERCISES);
                 this.quickExercises = this.shuffleExerciseOptions(exercises);
+                this.loadProgress = 0.4;
                 const units = await getUnits(levelId);
+                this.loadProgress = 0.6;
                 const vocabRequests = units.map(u => getVocabulary(u.id).catch(() => ({})));
                 const vocabResults = await Promise.all(vocabRequests);
                 const combined = {};
                 vocabResults.forEach(obj => Object.assign(combined, obj));
+                this.loadProgress = 0.85;
                 this.levelVocabulary = Object.keys(combined).map(key => ({
                     word: key,
                     translation: combined[key].translation || '',
@@ -391,23 +483,12 @@ export default {
             }
 
             this._mistakes?.note(mistakeWord(this.currentExercise, this.currentLevelVocabulary), this.isAnswerCorrect);
-            const energyResult = await this.energyStore.consumeForExercise(this.isAnswerCorrect);
+            // Sin energía: cada error quita una vida
             if (this.isAnswerCorrect) this.correctAnswersCount++;
+            else this.lives = Math.max(0, this.lives - 1);
 
-            if (this.energyStore.currentEnergy <= 0 && this.lessonInProgress) {
-                this.lessonInProgress = false;
-                if (this.energyCheckInterval) { clearInterval(this.energyCheckInterval); this.energyCheckInterval = null; }
-                this.showFeedback(
-                    this.isAnswerCorrect ? tr('js.QuickLevelView.correcto') : 'Incorrecto',
-                    this.currentExercise.explanation || ''
-                );
-                setTimeout(() => this.handleEnergyDepleted(), 100);
-                return;
-            }
-
-            const streakBonus = energyResult.streak >= 3 ? '' : '';
             if (this.isAnswerCorrect) {
-                this.showFeedback(tr('js.QuickLevelView.correcto'), (this.currentExercise.explanation || 'Buen trabajo.') + streakBonus);
+                this.showFeedback(tr('js.QuickLevelView.correcto'), this.currentExercise.explanation || 'Buen trabajo.');
             } else {
                 this.showFeedback('Incorrecto', this.currentExercise.explanation || 'Sigue practicando.');
             }
@@ -418,6 +499,7 @@ export default {
             // no debe saltarse el resultado recién mostrado
             if (this.lessonInProgress && Date.now() - this.resultShownAt < RESULT_LOCK_MS) return;
             if (!this.lessonInProgress) { this.closeFeedbackModal(); return; }
+            if (this.lives <= 0) { this.loseAttempt(); return; }
             this.closeFeedbackModal();
             this.completedExercises++;
             this.currentQuestion++;
@@ -470,9 +552,8 @@ export default {
                 ? this.correctAnswersCount / this.totalExercises
                 : 0;
 
-            const earnedPoints = this.quickExercises
-                .slice(0, this.correctAnswersCount)
-                .reduce((sum, ex) => sum + (ex.points || 15), 0);
+            const earnedPoints = Math.round(QUICK_MAX_EXP * this.performance);
+            this.earnedExp = earnedPoints;
 
             try {
                 // Usar endpoint dedicado para completar nivel completo vía QuickLevel
@@ -485,6 +566,7 @@ export default {
                     timeSeconds: this.lessonTime,
                 });
 
+                if (Number.isFinite(result?.xpEarned)) this.earnedExp = result.xpEarned;
                 // Sin conexión: se guardó para enviarse después; el siguiente nivel se abre al sincronizar
                 if (result?.offline) {
                     this.pendingSync = true;
@@ -504,56 +586,6 @@ export default {
                 this.nextLevelOpen = !!nextLevel && !nextLevel.locked;
             } catch (err) {
                 console.error('[QuickLevelView] completeQuickLevel:', err);
-            }
-        },
-
-        checkEnergyBeforeLesson() {
-            const current = this.energyStore.currentEnergy;
-            if (current >= this.requiredEnergyForLesson) return true;
-            this.noEnergyModalType = current === 0 ? 'depleted' : 'insufficient';
-            this.showNoEnergyModal = true;
-            return false;
-        },
-
-        startEnergyMonitoring() {
-            if (this.energyCheckInterval) clearInterval(this.energyCheckInterval);
-            this.energyCheckInterval = setInterval(() => {
-                if (this.energyStore.currentEnergy <= 0 && this.lessonInProgress && !this.showNoEnergyModal) {
-                    this.handleEnergyDepleted();
-                }
-            }, 2000);
-        },
-
-        handleEnergyDepleted() {
-            if (this.showNoEnergyModal) return;
-            this.lessonInProgress = false;
-            if (this.energyCheckInterval) { clearInterval(this.energyCheckInterval); this.energyCheckInterval = null; }
-            this.closeFeedbackModal();
-            this.noEnergyModalType = 'depleted';
-            this.showNoEnergyModal = true;
-        },
-
-        handleEnergyClick() {
-            const e = this.energyStore.energyForHeader;
-            // alert(`Energía: ${e.current}/${e.max}⚡\nRacha: ${e.streak}`);
-        },
-
-        handleEnergyModalReturn() {
-            this.showNoEnergyModal = false;
-            this.lessonInProgress = false;
-            if (this.energyCheckInterval) { clearInterval(this.energyCheckInterval); this.energyCheckInterval = null; }
-            leaveTo(this.$router, `/app/nivel/${this.levelId}`);
-        },
-
-        handlePracticeForEnergy() {
-            this.showNoEnergyModal = false;
-            leaveTo(this.$router, '/app');
-        },
-
-        closeNoEnergyModal() {
-            this.showNoEnergyModal = false;
-            if (this.energyStore.currentEnergy <= 0) {
-                leaveTo(this.$router, `/app/nivel/${this.levelId}`);
             }
         },
 
@@ -577,7 +609,6 @@ export default {
             window.removeEventListener('keydown', this.preventReloadKeys);
             window.removeEventListener('beforeunload', this.preventUnload);
             window.removeEventListener('resize', this.updateHeight);
-            if (this.energyCheckInterval) clearInterval(this.energyCheckInterval);
         },
         preventReloadKeys(e) {
             if ((e.key === 'F5' || (e.ctrlKey && e.key === 'r')) && this.lessonInProgress) {
@@ -595,7 +626,6 @@ export default {
         updateHeight() { this.screenHeight = window.innerHeight; },
     },
     mounted() {
-        this._mistakes = mistakeLog();
         this.updateHeight();
     }
 };

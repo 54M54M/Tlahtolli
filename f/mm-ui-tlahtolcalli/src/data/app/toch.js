@@ -1,7 +1,7 @@
 // src/data/app/toch.js
-// Imágenes de Toch. Se toman solas de src/assets/exercises/toch/: para agregar una nueva,
+// Imágenes de Toch. Se toman solas de src/assets/pet/: para agregar una nueva,
 // solo sube el archivo (.webp o .png) a esa carpeta. El nombre del archivo, sin extensión, es su clave.
-const files = import.meta.glob('../../assets/exercises/toch/*.{webp,png}', { eager: true, import: 'default' })
+const files = import.meta.glob('../../assets/pet/*.{webp,png}', { eager: true, import: 'default' })
 
 const BY_NAME = Object.fromEntries(
     Object.entries(files).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url])
@@ -13,6 +13,7 @@ export const TOCH_BIENVENIDA = '5'   // inicio de la lección de bienvenida
 export const TOCH_FINAL = '8'        // final de la lección de bienvenida
 export const TOCH_SIN_CONEXION = '10' // pantalla "Sin conexión"; no entra al azar
 export const TOCH_CARGANDO = '11'     // cargador al elegir idioma; no entra al azar
+export const TOCH_SIN_VIDAS = '10'    // nivel rápido: sin vidas o sin intentos de hoy (la misma de "Sin conexión")
 
 // Estas solo salen en su lugar, nunca al azar
 const NO_RANDOM = [TOCH_PREMIO, TOCH_SIN_CONEXION, TOCH_CARGANDO]

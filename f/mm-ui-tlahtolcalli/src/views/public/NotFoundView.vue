@@ -33,7 +33,7 @@
 import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
-import toch from '../../assets/exercises/toch/10.webp'
+import toch from '../../assets/pet/10.webp'
 
 const X_URL = 'https://x.com/tlahtolcalli'
 const route = useRoute()

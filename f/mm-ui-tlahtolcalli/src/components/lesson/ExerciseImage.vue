@@ -7,7 +7,9 @@
 </template>
 
 <script>
-import placeholder from '../../assets/300x300.png';
+// Sin imagen del personaje se usa una de Toch (antes era assets/300x300.png, que ya no existe)
+import { toch, TOCH_BIENVENIDA } from '../../data/app/toch.js';
+const placeholder = toch(TOCH_BIENVENIDA);
 
 // Importar todas las imágenes disponibles
 const imageContext = import.meta.glob('../../assets/exercises/*.webp', { eager: true });

@@ -202,7 +202,10 @@ export const learningApi = {
     getUnits: safe('learning.getUnits', (levelId, userId) => api.get(`/learning/levels/${levelId}/units?userId=${userId}`)),
     getExercises: safe('learning.getExercises', (unitId) => api.get(`/learning/units/${unitId}/exercises`)),
     getVocabulary: safe('learning.getVocabulary', (unitId, opts) => api.get(`/learning/units/${unitId}/vocabulary`, opts)),
-    getQuick: safe('learning.getQuick', (levelId, count = 6) => api.get(`/learning/levels/${levelId}/quick?count=${count}`)),
+    getQuick: safe('learning.getQuick', (levelId, count = 8) => api.get(`/learning/levels/${levelId}/quick?count=${count}`)),
+    // Nivel rápido: intentos de hoy (GET) y empezar uno (POST, lo cuenta; sin intentos → 429)
+    quickAttempts: safe('learning.quickAttempts', (levelId) => api.get(`/learning/levels/${levelId}/quick/intentos`)),
+    startQuick: safe('learning.startQuick', (levelId) => api.post(`/learning/levels/${levelId}/quick/intentos`)),
 }
 
 export const progressApi = {
@@ -262,6 +265,12 @@ export const mistakesApi = {
     record: safe('mistakes.record', (misses, hits) => api.post('/repaso/errores', { misses, hits })),
     /** { earned, tomin, left } */
     finish: safe('mistakes.finish', (misses, hits) => api.post('/repaso/errores/terminado', { misses, hits })),
+}
+
+// Memorama del Centro de práctica (views/practice/MemoryGameView.vue)
+export const memoramaApi = {
+    /** { tominEarned, tomin, attemptEarned, tominLeft } */
+    finish: safe('memorama.finish', () => api.post('/practica/memorama/terminado')),
 }
 
 // Novedades: tabla de la semana, rachas con amigos y choques de mano (views/social/NovedadesView.vue)

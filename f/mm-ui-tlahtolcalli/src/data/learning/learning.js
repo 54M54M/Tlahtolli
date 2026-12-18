@@ -43,8 +43,18 @@ export async function getVocabulary(unitId, opts) {
     return learningApi.getVocabulary(unitId, opts)
 }
 
-export async function getQuickExercises(levelId, count = 6) {
+export async function getQuickExercises(levelId, count = 8) {
     return learningApi.getQuick(levelId, count)
+}
+
+/** Nivel rápido: { remaining, max, exercises, lives } de hoy, sin gastar intento. */
+export async function getQuickAttempts(levelId) {
+    return learningApi.quickAttempts(levelId)
+}
+
+/** Nivel rápido: cuenta un intento. Sin intentos de hoy → error con status 429. */
+export async function startQuickAttempt(levelId) {
+    return learningApi.startQuick(levelId)
 }
 
 /**

@@ -1,7 +1,7 @@
 <template>
     <!-- Los espacios entre palabras son segmentos normales (" "): ahí el texto puede saltar de línea dentro de
          la burbuja. Antes además se agregaba un &nbsp; por palabra: doble espacio y saltos raros. -->
-    <span class="processed-text">
+    <span class="processed-text" @click="showHint && markWordHintSeen()">
         <template v-for="(segment, index) in processedSegments" :key="index">
             <template v-if="segment.isWord && segment.hasPronunciation && exerciseType !== 'fill-blank'">
                 <!-- DEBUG: Agrega un estilo temporal para ver quÃ© palabras tienen tooltip -->
@@ -49,6 +49,7 @@
 <script>
 import PronunciationTooltip from './PronunciationTooltip.vue';
 import { segmentPrompt } from '../../data/learning/promptHints.js';
+import { wordHintSeen, markWordHintSeen } from '../../data/learning/wordHint.js';
 
 export default {
     name: 'ProcessedText',
@@ -80,6 +81,11 @@ export default {
             type: String,
             default: 'multiple-choice' // Valor por defecto
         },
+        // Mostrar el mensaje de ayuda «Toca las palabras subrayadas…» (solo antes de responder)
+        hint: {
+            type: Boolean,
+            default: false
+        },
         // Aclaración de la burbuja («forma común», «otra forma»): elige cuál de las formas es la pista
         note: {
             type: String,
@@ -97,6 +103,11 @@ export default {
         };
     },
     watch: {
+        // Avisa a la vista si debe mostrar el mensaje de ayuda (WordHint) bajo la burbuja
+        showHint: {
+            immediate: true,
+            handler(v) { this.$emit('hint', v); }
+        },
         text: {
             immediate: true,
             handler(newText) {
@@ -121,7 +132,16 @@ export default {
             this.processText(this.text);
         }
     },
+    emits: ['hint'],
+    computed: {
+        /** El mensaje de ayuda solo cuando hay palabras con pista y aún no se ha tocado ninguna. */
+        showHint() {
+            return this.hint && !wordHintSeen.value && this.exerciseType !== 'fill-blank'
+                && this.processedSegments.some(s => s.isWord && s.hasPronunciation);
+        }
+    },
     methods: {
+        markWordHintSeen,
         processText(text) {
             // Frase completa (eligiendo la forma de la nota) o palabra por palabra, solo coincidencias exactas
             this.processedSegments = segmentPrompt(text, this.vocabulary, this.note, this.answer).map((seg) => ({

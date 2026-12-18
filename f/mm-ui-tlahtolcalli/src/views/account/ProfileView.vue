@@ -2,7 +2,6 @@
   <div class="bg-surface-0 text-white md:pt-4">
     <Header variant="simple" :title="$t('ProfileView.perfil')" class="md:hidden pt-6 md:pt-5" />
 
-    <EditProfileModal v-if="showEditModal" @close="showEditModal = false" @updated="onProfileUpdated" />
 
     <main class="mx-auto pt-0 md:py-2 pb-16 md:pb-20">
       <div class="md:w-full">

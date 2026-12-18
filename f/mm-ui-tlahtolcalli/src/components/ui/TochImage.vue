@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-// Las imágenes salen solas de src/assets/exercises/toch/ (ver src/data/app/toch.js)
+// Las imágenes salen solas de src/assets/pet/ (ver src/data/app/toch.js)
 import { computed } from 'vue';
 import { toch, tochRandom, TOCH_PREMIO } from '../../data/app/toch.js';
 

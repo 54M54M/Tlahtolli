@@ -1,8 +1,8 @@
 <template>
-    <!-- Cargador al elegir idioma: Toch leyendo, puntos animados y barra de avance (pasos reales).
+    <!-- Cargador (elegir idioma, nivel rápido): Toch leyendo, puntos animados y barra de avance (pasos reales).
          Si tarda más de lo normal (p. ej. el servidor despertando) aparece un aviso. -->
     <div class="w-full max-w-xs px-6 flex flex-col items-center text-center" role="status" aria-live="polite">
-        <img :src="toch(TOCH_CARGANDO)" alt="" class="w-32 h-auto mb-5 select-none" draggable="false">
+        <img :src="toch(TOCH_CARGANDO)" alt="" class="mx-auto h-[26dvh] max-h-56 object-contain mb-5 select-none" draggable="false">
         <p class="text-base font-semibold text-white">
             {{ text }}<span class="inline-block w-6 text-left" aria-hidden="true">{{ '.'.repeat(dots) }}</span>
         </p>

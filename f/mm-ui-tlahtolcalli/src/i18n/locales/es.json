@@ -600,7 +600,23 @@
     "nivelRapidoCompletado": "¡Nivel Rápido Completado!",
     "noPuedoEscribirAhora": "No puedo escribir ahora",
     "personaje0": "Personaje {0}",
-    "verificar": "Verificar"
+    "verificar": "Verificar",
+    "preparandoTuPrueba": "Preparando tu prueba"
+  },
+  "QuickLevelGate": {
+    "ahoraNo": "Ahora no",
+    "empezarAhora": "Empezar ahora",
+    "explicacion": "Termina la prueba con menos de {1} errores para saltar al siguiente nivel.",
+    "intentarDeNuevo": "Intentar de nuevo",
+    "nivelRapido": "Nivel rápido",
+    "seAcabaronTusVidas": "Se acabaron tus vidas",
+    "sinIntentos": "Ya usaste tus {0} intentos de hoy para este nivel. Mañana puedes intentarlo de nuevo.",
+    "superaEstaPruebaParaSaltar": "¡Supera esta prueba para saltar al Nivel {0}!",
+    "superaLaPrueba": "¡Supera esta prueba!",
+    "teQuedanIntentos": "Te quedan {0} de {1} intentos hoy.",
+    "volverAlNivel": "Volver al nivel",
+    "vuelveManana": "Vuelve mañana",
+    "pistaMemorama": "Pista: termina un memorama en el Centro de práctica y ganas un intento más de nivel rápido."
   },
   "QuickReviewView": {
     "acertaste0De1A": "Acertaste {0} de {1}. ¡A seguir aprendiendo!",
@@ -1264,7 +1280,8 @@
     },
     "QuickLevelView": {
       "correcto": "¡Correcto!",
-      "estasSeguroDeQueQuieres": "¿Estás seguro de que quieres recargar? Perderás tu progreso."
+      "estasSeguroDeQueQuieres": "¿Estás seguro de que quieres recargar? Perderás tu progreso.",
+      "noSePudoCargarLaPrueba": "No se pudo cargar la prueba. Inténtalo de nuevo."
     },
     "QuickReviewView": {
       "buenTrabajo": "¡Buen trabajo!",
@@ -1565,7 +1582,15 @@
       "seleccionaIdioma": "Selecciona idioma"
     },
     "MemoryGameView": {
-      "sinConexion": "Sin conexión: el memorama necesita internet para traer tus palabras."
+      "sinConexion": "Sin conexión: el memorama necesita internet para traer tus palabras.",
+      "memoramaCompleto": "Memorama completo",
+      "teQuedanMemoramasConTomin": "Hoy te quedan {0} memoramas con tomīn.",
+      "yaGanasteLosTominDeHoy": "Ya ganaste los tomīn del memorama de hoy."
+    },
+    "DictionaryView": {
+      "elIdioma": "el idioma",
+      "sinConexion": "Sin conexión: el diccionario necesita internet para traer tus palabras.",
+      "noSePudoCargar": "No se pudo cargar el diccionario. Inténtalo de nuevo."
     }
   },
   "lang": {
@@ -1620,7 +1645,8 @@
   },
   "vHeader": {
     "volver": "Volver",
-    "volver2": "← Volver"
+    "volver2": "← Volver",
+    "vidas0": "{0} vidas"
   },
   "MoreSheet": {
     "mas": "Más",
@@ -1634,7 +1660,9 @@
     "cuentosDesc": "Lee historias cortas en tu idioma",
     "sonidos": "Comprensión de sonidos",
     "sonidosDesc": "Escucha y elige lo que oíste",
-    "proximamente": "Próximamente"
+    "proximamente": "Próximamente",
+    "diccionario": "Diccionario",
+    "diccionarioDesc": "Busca las palabras que ya viste, con su pronunciación"
   },
   "MemoryGameView": {
     "encuentraLosPares": "Encuentra los pares",
@@ -1646,9 +1674,29 @@
     "siSalesAhoraSePierde": "Si sales ahora, se pierde esta partida. ¿Estás seguro?",
     "seguirJugando": "Seguir jugando",
     "practicaLasPalabrasQueYa": "Practica las palabras que ya conoces",
-    "palabras0": "{0} palabras"
+    "palabras0": "{0} palabras",
+    "buenaMemoria": "¡Buena memoria!",
+    "intentosDeNivelRapido": "Intentos de nivel rápido"
   },
   "PracticeIntro": {
     "empezar": "Empezar"
+  },
+  "ProcessedText": {
+    "pistaPalabras": "Toca las palabras subrayadas para ver lo que significan."
+  },
+  "QuickAttemptReward": {
+    "intentoDeNivelRapido": "intento de nivel rápido",
+    "ganasteOtraOportunidad": "¡Ganaste otra oportunidad! Úsala hoy en cualquier nivel rápido.",
+    "intentosExtraDeHoy": "Intentos extra de hoy"
+  },
+  "DictionaryView": {
+    "buscar": "Buscar",
+    "buscaEnElIdioma": "Busca en {0} o en español",
+    "filtrarPorNivel": "Filtrar por nivel",
+    "todas": "Todas",
+    "nivel0": "Nivel {0}",
+    "palabras0": "Palabras: {0}",
+    "aunNoHayPalabras": "Aún no hay palabras: abre tu primera unidad para empezar tu diccionario.",
+    "sinResultados": "No encontramos «{0}» en las palabras que ya viste."
   }
 }

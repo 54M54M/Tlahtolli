@@ -140,6 +140,13 @@ const appRoutes = [
         meta: { requiresAuth: true },
     },
     {
+        // Diccionario: palabras de las unidades abiertas (Centro de práctica)
+        path: '/app/practica/diccionario',
+        name: 'Diccionario',
+        component: () => import('../views/practice/DictionaryView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/app/practica/memorama',
         name: 'Memorama',
         component: () => import('../views/practice/MemoryGameView.vue'),

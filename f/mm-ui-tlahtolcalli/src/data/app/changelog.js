@@ -7,6 +7,22 @@
 //   type: 'nuevo' | 'mejora' | 'correccion'
 export const CHANGELOG = [
     {
+        version: '4.17.0',
+        date: '2026-12-18',
+        title: 'Nivel rápido con vidas',
+        items: [
+            { type: 'nuevo', text: 'Nivel rápido renovado: antes de empezar te explica la prueba, son 8 ejercicios y tienes 3 vidas en lugar de gastar energía. Termina con menos de 3 errores y se abre el siguiente nivel.' },
+            { type: 'mejora', text: 'Si se te acaban las vidas puedes intentarlo de nuevo, hasta 3 veces al día por nivel.' },
+            { type: 'correccion', text: 'Al terminar un nivel rápido, la EXP que ves es la que ganas: como en una lección, hasta 100.' },
+            { type: 'nuevo', text: 'En tus primeros ejercicios te recordamos que puedes tocar las palabras subrayadas para ver lo que significan.' },
+            { type: 'nuevo', text: 'Diccionario en el Centro de práctica: busca las palabras que ya viste (en el idioma o en español), filtra por nivel y toca una para ver su desglose.' },
+            { type: 'nuevo', text: 'El memorama ahora da premio: tomīn en tus primeros memoramas del día y, una vez al día, un intento más de nivel rápido que sirve en cualquier nivel.' },
+            { type: 'mejora', text: 'Al elegir un idioma ves a Toch y una barra con el avance; si tarda más de lo normal, te avisamos.' },
+            { type: 'mejora', text: 'Las familias de lenguas aparecen con su nombre: Yuto-nahua, Maya y Oto-mangue.' },
+            { type: 'correccion', text: 'Tus recordatorios ya no se apagan cuando tu sesión vence; solo al cerrar sesión.' },
+        ],
+    },
+    {
         version: '4.16.0',
         date: '2026-12-14',
         title: 'Marcos, repaso de errores y apoyo en Ko-fi',

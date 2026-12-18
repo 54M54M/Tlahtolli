@@ -600,7 +600,23 @@
     "nivelRapidoCompletado": "Quick Level completed!",
     "noPuedoEscribirAhora": "I can't write now",
     "personaje0": "Character {0}",
-    "verificar": "Check"
+    "verificar": "Check",
+    "preparandoTuPrueba": "Getting your test ready"
+  },
+  "QuickLevelGate": {
+    "ahoraNo": "Not now",
+    "empezarAhora": "Start now",
+    "explicacion": "Finish the test with fewer than {1} errors to advance to the next level.",
+    "intentarDeNuevo": "Try again",
+    "nivelRapido": "Quick level",
+    "seAcabaronTusVidas": "You're out of lives",
+    "sinIntentos": "You've used your {0} tries for this level today. You can try again tomorrow.",
+    "superaEstaPruebaParaSaltar": "Pass this test to jump to Level {0}!",
+    "superaLaPrueba": "Pass this test!",
+    "teQuedanIntentos": "{0} of {1} tries left today.",
+    "volverAlNivel": "Back to the level",
+    "vuelveManana": "Come back tomorrow",
+    "pistaMemorama": "Tip: finish a memory game in the Practice center to earn one more quick level try."
   },
   "QuickReviewView": {
     "acertaste0De1A": "You got {0} of {1} right. Keep learning!",
@@ -1264,7 +1280,8 @@
     },
     "QuickLevelView": {
       "correcto": "Correct!",
-      "estasSeguroDeQueQuieres": "Are you sure you want to reload? You'll lose your progress."
+      "estasSeguroDeQueQuieres": "Are you sure you want to reload? You'll lose your progress.",
+      "noSePudoCargarLaPrueba": "The test couldn't load. Try again."
     },
     "QuickReviewView": {
       "buenTrabajo": "Good job!",
@@ -1565,7 +1582,15 @@
       "seleccionaIdioma": "Select language"
     },
     "MemoryGameView": {
-      "sinConexion": "Offline: the memory game needs internet to load your words."
+      "sinConexion": "Offline: the memory game needs internet to load your words.",
+      "memoramaCompleto": "Memory game complete",
+      "teQuedanMemoramasConTomin": "{0} more memory games with tomīn today.",
+      "yaGanasteLosTominDeHoy": "You've earned today's memory game tomīn."
+    },
+    "DictionaryView": {
+      "elIdioma": "the language",
+      "sinConexion": "You're offline: the dictionary needs internet to load your words.",
+      "noSePudoCargar": "The dictionary couldn't load. Try again."
     }
   },
   "lang": {
@@ -1620,7 +1645,8 @@
   },
   "vHeader": {
     "volver": "Back",
-    "volver2": "← Back"
+    "volver2": "← Back",
+    "vidas0": "{0} lives"
   },
   "MoreSheet": {
     "mas": "More",
@@ -1634,7 +1660,9 @@
     "cuentosDesc": "Read short stories in your language",
     "sonidos": "Listening",
     "sonidosDesc": "Listen and choose what you heard",
-    "proximamente": "Coming soon"
+    "proximamente": "Coming soon",
+    "diccionario": "Dictionary",
+    "diccionarioDesc": "Look up the words you've seen, with their pronunciation"
   },
   "MemoryGameView": {
     "encuentraLosPares": "Find the pairs",
@@ -1646,9 +1674,29 @@
     "siSalesAhoraSePierde": "If you leave now, this game is lost. Are you sure?",
     "seguirJugando": "Keep playing",
     "practicaLasPalabrasQueYa": "Practice the words you already know",
-    "palabras0": "{0} words"
+    "palabras0": "{0} words",
+    "buenaMemoria": "Great memory!",
+    "intentosDeNivelRapido": "Quick level tries"
   },
   "PracticeIntro": {
     "empezar": "Start"
+  },
+  "ProcessedText": {
+    "pistaPalabras": "Tap the underlined words to see what they mean."
+  },
+  "QuickAttemptReward": {
+    "intentoDeNivelRapido": "quick level try",
+    "ganasteOtraOportunidad": "You earned another chance! Use it today on any quick level.",
+    "intentosExtraDeHoy": "Extra tries today"
+  },
+  "DictionaryView": {
+    "buscar": "Search",
+    "buscaEnElIdioma": "Search in {0} or in Spanish",
+    "filtrarPorNivel": "Filter by level",
+    "todas": "All",
+    "nivel0": "Level {0}",
+    "palabras0": "Words: {0}",
+    "aunNoHayPalabras": "No words yet: open your first unit to start your dictionary.",
+    "sinResultados": "We couldn't find «{0}» in the words you've seen."
   }
 }

@@ -44,7 +44,8 @@
                 <div class="flex items-start gap-3 mb-8">
                     <ExerciseImage :characterName="current.character" :imageState="!checked || correct"
                         :showAnswer="!!current.answer" :altText="$t('WelcomeLessonView.personaje0', [current.character])" />
-                    <div v-if="current.answer" class="relative mt-6 md:mt-10 flex-1 min-w-0">
+                    <div v-if="current.answer" class="mt-6 md:mt-10 flex-1 min-w-0">
+                      <div class="relative">
                         <!-- Pico (igual que en LessonView) -->
                         <div class="absolute top-1/2 -translate-y-1/2 -left-3 w-0 h-0
                             border-t-[15px] border-t-transparent
@@ -53,10 +54,13 @@
                         <div class="relative z-20 bg-surface-0 border border-line py-3 px-4 rounded-lg shadow-lg inline-block max-w-full break-words">
                             <p class="text-lg md:text-xl font-medium">
                                 <ProcessedText :text="bubble.text" :language="authStore.selectedLanguage"
-                                    :vocabulary="vocabulary" :exercise-type="current.type" :note="bubble.note" :answer="answerOf(current)" />
+                                    :vocabulary="vocabulary" :exercise-type="current.type" :note="bubble.note" :answer="answerOf(current)"
+                                    :hint="!checked" @hint="wordHintVisible = $event" />
                                 <span v-if="bubble.note" class="block mt-1 text-xs md:text-[13px] font-normal text-gray-400">{{ bubble.note }}</span>
                             </p>
                         </div>
+                      </div>
+                      <WordHint :show="wordHintVisible" />
                     </div>
                 </div>
 
@@ -114,6 +118,8 @@ import { useAuthStore } from '../../stores/auth'
 import { loadWelcome, markWelcomeDone } from '../../data/learning/welcome.js'
 import ExerciseImage from '../../components/lesson/ExerciseImage.vue'
 import ProcessedText from '../../components/lesson/ProcessedText.vue'
+import WordHint from '../../components/lesson/WordHint.vue'
+import { resetWordHint } from '../../data/learning/wordHint.js'
 import FeedbackModal from '../../components/lesson/FeedbackModal.vue'
 import { exerciseReport } from '../../data/app/report.js'
 import { splitNote } from '../../data/learning/lessonPlan.js'
@@ -137,6 +143,7 @@ const level = ref(null)
 const index = ref(0)
 const selected = ref(null)
 const checked = ref(false)
+const wordHintVisible = ref(false)   // mensaje «Toca las palabras subrayadas…» (lo decide ProcessedText)
 const correct = ref(false)
 const score = ref(0)
 
@@ -186,6 +193,7 @@ function finish(path) {
 const startCourse = () => finish(level.value ? `/app/nivel/${level.value.id}` : '/app')
 
 onMounted(async () => {
+    resetWordHint()
     try {
         const data = await loadWelcome()
         level.value = data.level

@@ -41,6 +41,8 @@ public final class TominSettings {
             new Setting("tianquiz.repaso_diario", REPASO, "Repasos rápidos al día", 3, 0, 20),
             new Setting("tianquiz.repaso_energia", REPASO, "Energía por repaso rápido", 2, 1, 15),
             new Setting("tomin.repaso_errores", REPASO, "Repaso de errores (una vez al día)", 3, 0, 1000),
+            new Setting("tomin.memorama", REPASO, "Memorama terminado", 2, 0, 1000),
+            new Setting("tomin.memorama_por_dia", REPASO, "Memoramas al día que dan tomīn", 3, 0, 20),
             new Setting("plan.support_dias", PLANES, "Support: días de beneficios por aporte", 30, 1, 365),
             new Setting("plan.support_energia_min", PLANES, "Support: minutos por punto de energía", 10, 1, 20),
             new Setting("plan.plus_dias", PLANES, "Plus: días por pago de membresía", 35, 1, 400),
