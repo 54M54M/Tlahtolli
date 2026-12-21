@@ -465,24 +465,31 @@ export const CHANGELOG = [
         ],
     },
     {
-        version: '3.6.0',
+        version: '3.6.2',
         date: '2026-11',
-        title: 'Náhuatl central y tének',
+        title: 'Tének',
         items: [
-            { type: 'nuevo', text: 'Curso completo de náhuatl central (nhn) con ortografía moderna y macrones para las vocales largas. Reemplaza al curso de náhuatl del inicio (nhce).' },
             { type: 'nuevo', text: 'Curso completo de tének de San Luis Potosí (hus), con la norma de escritura del INALI. Reemplaza al curso de téenek del inicio (tkoc).' },
-            { type: 'nuevo', text: 'Sistema de escritura de cada lengua en el glosario, con ejemplos del curso.' },
-            { type: 'mejora', text: 'Ya no hay idioma por defecto: al crear tu cuenta eliges qué lengua aprender.' },
-            { type: 'correccion', text: 'Los logros muestran su nombre e ícono correctos.' },
         ],
     },
     {
-        version: null,
+        version: '3.6.1',
+        date: '2026-11',
+        title: 'Náhuatl central',
+        items: [
+            { type: 'nuevo', text: 'Curso completo de náhuatl central (nhn) con ortografía moderna y macrones para las vocales largas. Reemplaza al curso de náhuatl del inicio (nhce).' },
+            { type: 'nuevo', text: 'Sistema de escritura de cada lengua en el glosario, con ejemplos del curso.' },
+        ],
+    },
+    {
+        version: '3.6.0',
         date: '2026-04',
         title: 'Tu avance, guardado en el servidor',
         items: [
             { type: 'nuevo', text: 'Tu cuenta, tu progreso y tus logros se guardan en el servidor, no solo en tu navegador.' },
             { type: 'mejora', text: 'Cambia de idioma desde el encabezado sin recargar la página.' },
+            { type: 'mejora', text: 'Ya no hay idioma por defecto: al crear tu cuenta eliges qué lengua aprender.' },
+            { type: 'correccion', text: 'Los logros muestran su nombre e ícono correctos.' },
         ],
     },
     {
