@@ -113,6 +113,16 @@ make sonar                    # análisis de front y back
 
 Requiere `make` (`winget install ezwinports.make`) y, para SonarQube, Docker Desktop. Detalles en [`doc/pruebas/calidad.md`](doc/pruebas/calidad.md).
 
+### Ambientes
+
+| | Base | Back | Front |
+|---|---|---|---|
+| Local | PostgreSQL de la PC (`tlahtolcalli`) | `localhost:7575` | `localhost:5173` |
+| Dev | Neon `dev-tlahtolcalli` | Render `ar-cs-dev-tlahtolcalli` | Netlify `dev-tlahtolcalli` |
+| Prod | Neon `tlahtolcalli` | Render `ar-cs-tlahtolcalli` | Netlify `tlahtolcalli` |
+
+Cada cambio va **local → dev → prod**, con despliegue manual en dev y en prod ([`doc/checklist-deploy.md`](doc/checklist-deploy.md)).
+
 Despliegue, variables de entorno y base de datos: [`doc/despliegue.md`](doc/despliegue.md). Documentación general: [`doc/README.md`](doc/README.md).
 
 ## 🧩 Próximamente

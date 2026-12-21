@@ -52,22 +52,17 @@ Este proyecto usa el prefijo `ar` porque su responsabilidad es exclusivamente ex
 
 ## Configuración de Base de Datos
 
-Las credenciales están centralizadas en `Constants.java` y son inyectadas programáticamente por `SQLConfig.java`. **No se configuran en `application.properties`**.
+`SQLConfig.java` lee la conexión de variables de entorno (nunca del código): `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`.
+Cada ambiente usa su propia base:
 
-```
-src/main/java/com/tlahtolli/api/config/
-├── Constants.java   ← credenciales hardcodeadas aquí
-└── SQLConfig.java   ← construye el DataSource usando Constants
-```
+| Ambiente | Dónde se ponen | `DB_URL` |
+|---|---|---|
+| Local | variables del sistema o configuración de ejecución del IDE | `jdbc:postgresql://localhost:5432/tlahtolcalli` |
+| Dev | Render, servicio `ar-cs-dev-tlahtolcalli` → Environment | Neon `dev-tlahtolcalli` |
+| Prod | Render, servicio `ar-cs-tlahtolcalli` → Environment | Neon `tlahtolcalli` |
 
-Para cambiar la base de datos, edita únicamente `Constants.java`:
-
-```java
-public static final String DB_URL      = "jdbc:postgresql://localhost:5432/postgres";
-public static final String DB_USERNAME = "postgres";
-public static final String DB_PASSWORD = "12345";
-public static final String DB_DRIVER   = "org.postgresql.Driver";
-```
+La base local es una copia de prod (`doc/respaldo-neon.md`). El resto de las variables de cada ambiente está en
+`doc/despliegue.md`, sección 5.
 
 ---
 

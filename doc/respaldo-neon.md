@@ -1,21 +1,14 @@
-# Respaldo de la base de Neon y copia en local (DBeaver)
+# Respaldo de la base de Neon, copia en local y en dev (DBeaver)
 
 Cómo sacar un respaldo completo de la base de producción en Neon (tablas, funciones, procedimientos, índices,
-llaves, secuencias y datos), cargarlo en un PostgreSQL local y conectar ambas bases en DBeaver sin riesgo.
+llaves, secuencias y datos), cargarlo en un PostgreSQL local y en Neon dev, y conectar las bases en DBeaver sin riesgo.
 
-La copia local es **solo respaldo**: la base real de la app sigue siendo Neon.
+Cada ambiente tiene su base (`despliegue.md`, sección 5): **local** (PostgreSQL de la PC, base `tlahtolcalli`),
+**dev** (Neon `dev-tlahtolcalli`) y **prod** (Neon `tlahtolcalli`, la única con datos que cuentan).
+Local y dev se refrescan con una copia de prod: prod → local (secciones 2 y 3) → dev (sección 6).
 
 > El respaldo trae datos reales (correos de usuarios y hashes de contraseñas). **Nunca lo subas al repo**
-> (es público). Guárdalo fuera de la carpeta del proyecto.
-
-## Rutas por equipo
-
-| Equipo | Repo | Carpeta de respaldos |
-|---|---|---|
-| PC | `D:\source\omakase\tlahtolcalli` | `D:\source\omakase\db\respaldos` |
-| Laptop | `D:\dev\source\tlahtolcalli` | `D:\dev\db\respaldos` |
-
-En los comandos de abajo, `$dir` es la carpeta de respaldos del equipo donde estés.
+> (es público). Guárdalo fuera de la carpeta del proyecto, por ejemplo en `D:\dev\db\respaldos`.
 
 ---
 
@@ -25,7 +18,7 @@ En los comandos de abajo, `$dir` es la carpeta de respaldos del equipo donde est
   clientes `pg_dump`, `pg_restore` y `psql`. Hoy está la versión **18** en `C:\Program Files\PostgreSQL\18\bin`.
   - La versión de `pg_dump` debe ser **igual o mayor** que la de Neon. En el SQL Editor de Neon:
     `select version();`
-- **Datos de conexión de Neon**: panel de Neon → **Connect** con **«Connection pooling» desactivado**.
+- **Datos de conexión de Neon**: panel de Neon → proyecto **tlahtolcalli** (prod) → **Connect** con **«Connection pooling» desactivado**.
   El host debe ser el directo, **sin `-pooler`** (con el pooler `pg_dump` falla).
   - Host: `ep-xxxx.c-5.us-east-2.aws.neon.tech`
   - Usuario: `neondb_owner` · Base: `neondb` · Puerto: `5432`
@@ -51,37 +44,15 @@ Para dejarlo fijo: Variables de entorno → `Path` → agregar `C:\Program Files
 
 ## 2. Sacar el respaldo de Neon
 
-Todo se corre en **PowerShell** en la PC o la laptop (no en el SQL Editor de Neon: ahí solo va SQL).
-
-### Con `make` (recomendado)
-
-Desde la raíz del repo:
-
-```
-make backup        # respaldo de Neon + carga en la base local tlahtolcalli
-make backup-solo   # solo el respaldo (.dump), sin tocar la base local
-```
-
-El script pide el host de Neon y las contraseñas al correr. Por defecto guarda en `D:\dev\db\respaldos`
-(la de la laptop). **En la PC** define una vez la carpeta de respaldos y abre una terminal nueva:
+Todo se corre en **PowerShell en la PC** (no en el SQL Editor de Neon: ahí solo va SQL).
 
 ```powershell
-setx BACKUP_DIR "D:\source\omakase\db\respaldos"
-```
-
-Opcional, en los dos equipos, para que no pida el host cada vez:
-`setx NEON_HOST "ep-xxxx.c-5.us-east-2.aws.neon.tech"`.
-
-### A mano
-
-```powershell
-$dir = "D:\source\omakase\db\respaldos"   # PC · en la laptop: D:\dev\db\respaldos
-mkdir $dir -ErrorAction SilentlyContinue
+mkdir D:\dev\db\respaldos -ErrorAction SilentlyContinue
 $env:PGPASSWORD = "contraseña_de_neon"
 $env:PGSSLMODE = "require"
 pg_dump -h ep-xxxx.c-5.us-east-2.aws.neon.tech -U neondb_owner -d neondb -p 5432 `
   --format=custom --no-owner --no-acl --verbose `
-  --file "$dir\tlahtolcalli_AAAA-MM-DD.dump"
+  --file D:\dev\db\respaldos\tlahtolcalli_AAAA-MM-DD.dump
 Remove-Item Env:PGPASSWORD
 Remove-Item Env:PGSSLMODE
 ```
@@ -112,12 +83,10 @@ La solución: pasar el respaldo a SQL, quitar esas líneas y cargarlo con `psql`
 
 ### Pasos
 
-`make backup` ya hace todo esto. A mano:
-
 ```powershell
 $env:PGPASSWORD = "contraseña_del_postgres_local"
 $env:PGCLIENTENCODING = "UTF8"
-$dir = "D:\source\omakase\db\respaldos"   # PC · en la laptop: D:\dev\db\respaldos
+$dir = "D:\dev\db\respaldos"
 $dump = "tlahtolcalli_AAAA-MM-DD.dump"
 
 # 1. Respaldo → SQL
@@ -165,8 +134,11 @@ La conexión `localhost` muestra por defecto solo la base `postgres` (vacía). L
 
 ## 5. DBeaver: conectar Neon marcada como producción
 
-Esa conexión apunta a la base que usan **prod y dev al mismo tiempo**: un `update` o `delete` ahí afecta a
-usuarios reales. Para pruebas usa la copia local.
+Esa conexión apunta a la base de **prod** (Neon `tlahtolcalli`): un `update` o `delete` ahí afecta a
+usuarios reales. Para pruebas usa la copia local o Neon dev.
+
+Para Neon dev (`dev-tlahtolcalli`) se crea otra conexión igual, con su propio host, nombre `NEON · DEV` y
+tipo de conexión **Test**, para no confundirlas.
 
 ### Crear la conexión
 
@@ -207,12 +179,39 @@ Al terminar de usarla: clic derecho → **Desconectar**.
 
 ---
 
+## 6. Cargar el respaldo en Neon dev
+
+Dev (`dev-tlahtolcalli`) trabaja con una copia de prod. Para refrescarla se carga el mismo `.dump` del paso 2
+directo en Neon dev. A diferencia del PostgreSQL local, Neon sí entiende `pg_attver`, así que basta `pg_restore`.
+
+Datos de conexión: Neon → proyecto **dev-tlahtolcalli** → **Connect** con «Connection pooling» desactivado.
+
+```powershell
+$env:PGPASSWORD = "contraseña_de_neon_dev"
+$env:PGSSLMODE = "require"
+pg_restore -h ep-xxxx.c-11.us-east-2.aws.neon.tech -U neondb_owner -d neondb -p 5432 `
+  --no-owner --no-acl --clean --if-exists --verbose `
+  D:\dev\db\respaldos\tlahtolcalli_AAAA-MM-DD.dump
+Remove-Item Env:PGPASSWORD
+Remove-Item Env:PGSSLMODE
+```
+
+- **Revisa que el host sea el de dev.** El de prod es otro `ep-…`: cargar ahí con `--clean` borraría prod.
+- `--clean --if-exists` borra antes lo que ya había en dev; en una base vacía se puede quitar.
+- Después, en el editor SQL de Neon dev:
+  1. `delete from ta_push_subs;` — las suscripciones son de teléfonos reales; sin borrarlas, el back de dev les
+     mandaría recordatorios.
+  2. Si el respaldo es más viejo que el último cambio de estructura, correr `1.-esquema.sql` y los SQL pendientes.
+- Dev usa `EMAIL_PROVIDER=console`: con usuarios reales en la copia, ningún correo sale de dev.
+
+---
+
 ## Resumen rápido
 
-0. `make backup` hace los pasos 1 a 4 (en la PC, con `BACKUP_DIR` definido)
-1. `pg_dump` desde Neon → `$dir\tlahtolcalli_AAAA-MM-DD.dump` (PC: `D:\source\omakase\db\respaldos` · laptop: `D:\dev\db\respaldos`)
+1. `pg_dump` desde Neon → `D:\dev\db\respaldos\tlahtolcalli_AAAA-MM-DD.dump`
 2. `pg_restore -f` → `.sql` → quitar líneas `SET (pg_attver=…)` → `tlahtolcalli_local.sql`
 3. `drop` / `create database tlahtolcalli` → `psql -v ON_ERROR_STOP=1 -f tlahtolcalli_local.sql`
 4. Verificar tablas y usuarios
-5. DBeaver: local con «Mostrar todas las bases de datos»; Neon como **Production**, sin pooler, keep-alive 0,
-   cierre por inactividad 300 s y desconectar al terminar
+5. DBeaver: local con «Mostrar todas las bases de datos»; Neon prod como **Production** y Neon dev como **Test**,
+   sin pooler, keep-alive 0, cierre por inactividad 300 s y desconectar al terminar
+6. Neon dev: `pg_restore --clean --if-exists` del mismo `.dump` (host de **dev**) → `delete from ta_push_subs;`

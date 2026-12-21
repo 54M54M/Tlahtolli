@@ -15,23 +15,28 @@ Diagramas hechos a mano a partir del código (versión 4.1). GitHub los dibuja d
 
 ## 1. Despliegue
 
+Tres ambientes separados, cada uno con su base, su back y su front. Los cambios van **local → dev → prod**
+(detalle en `despliegue.md`, sección 5). Local es igual que dev, pero en la PC: PostgreSQL local, back `localhost:7575`
+y front `localhost:5173`.
+
 ```mermaid
 flowchart LR
     U([Usuario])
     T([Tester / admin])
 
-    subgraph Netlify
-        P["tlahtolcalli.netlify.app<br/>front prod · rama v4<br/>publicación bloqueada"]
-        D["dev-tlahtolcalli.netlify.app<br/>front dev · rama dev<br/>VITE_APP_ENV=dev · noindex"]
-        O["totlahtol.netlify.app<br/>301 → tlahtolcalli"]
+    subgraph Prod
+        P["Netlify tlahtolcalli<br/>tlahtolcalli.netlify.app<br/>rama v4 · publicación bloqueada"]
+        A["Render ar-cs-tlahtolcalli<br/>workspace tlahtolcalli<br/>Spring Boot 3.5 · Java 21 · Docker<br/>despliegue manual"]
+        N[("Neon tlahtolcalli<br/>PostgreSQL")]
     end
 
-    subgraph Render
-        A["ar-cs-tlahtolcalli<br/>Spring Boot 3.5 · Java 21 · Docker<br/>despliegue manual"]
-        M["/monitor<br/>panel de administración"]
+    subgraph Dev
+        D["Netlify dev-tlahtolcalli<br/>rama v4 · publicación bloqueada<br/>VITE_APP_ENV=dev · noindex"]
+        AD["Render ar-cs-dev-tlahtolcalli<br/>workspace dev-tlahtolcalli<br/>despliegue manual · se duerme"]
+        ND[("Neon dev-tlahtolcalli<br/>copia de prod")]
     end
 
-    N[("Neon<br/>PostgreSQL")]
+    O["totlahtol.netlify.app<br/>301 → tlahtolcalli"]
     B["Brevo<br/>correos"]
     G["Google<br/>Identity Services"]
     UR["UptimeRobot"]
@@ -39,23 +44,22 @@ flowchart LR
     U --> P
     T --> D
     U -. enlaces viejos .-> O --> P
-    P -- "/api (JWT)" --> A
-    D -- "/api (JWT) + X-Tlahtolcalli-Env: dev" --> A
-    A --- M
-    A --> N
-    A -- "verificación de correo" --> B
+    P -- "/api (JWT)" --> A --> N
+    D -- "/api (JWT) + X-Tlahtolcalli-Env: dev" --> AD --> ND
+    A -- "correos" --> B
     P & D -- "botón de Google" --> G
-    A -- "valida el ID token (JWKS)" --> G
-    UR -- "/api/health" --> A
+    A & AD -- "valida el ID token (JWKS)" --> G
+    UR -- "/api/health (solo prod)" --> A
 ```
 
-| Pieza | Dónde | Variables clave |
-|---|---|---|
-| Front prod | Netlify `tlahtolcalli` | `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID` |
-| Front dev | Netlify `dev-tlahtolcalli` | las mismas + `VITE_APP_ENV=dev` |
-| API | Render `ar-cs-tlahtolcalli` | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `BREVO_API_KEY`, `EMAIL_FROM`, `APP_URL`, `REPORT_EMAIL`, `CORS_ORIGINS` |
-| Monitor | Render (mismo servicio) | `NEON_API_KEY`, `RENDER_API_KEY`, `UPTIMEROBOT_API_KEY` |
-| Base de datos | Neon | scripts en `b/.../static/sql_postgres` |
+Cada back tiene su propio `/monitor`, que muestra los datos de su ambiente.
+
+| Pieza | Prod | Dev | Variables clave |
+|---|---|---|---|
+| Front | Netlify `tlahtolcalli` | Netlify `dev-tlahtolcalli` | `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID` (dev: + `VITE_APP_ENV=dev`) |
+| API | Render `ar-cs-tlahtolcalli` | Render `ar-cs-dev-tlahtolcalli` | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `BREVO_API_KEY`, `EMAIL_FROM`, `APP_URL`, `REPORT_EMAIL`, `CORS_ORIGINS` |
+| Monitor | mismo servicio | mismo servicio | `NEON_API_KEY` + `NEON_PROJECT_ID`, `RENDER_API_KEY` + `RENDER_SERVICE_ID`, `NETLIFY_TOKEN` + `NETLIFY_SITE_ID`, `UPTIMEROBOT_API_KEY` (solo prod) |
+| Base de datos | Neon `tlahtolcalli` | Neon `dev-tlahtolcalli` | scripts en `b/.../static/sql_postgres` |
 
 ---
 

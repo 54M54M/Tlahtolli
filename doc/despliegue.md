@@ -2,6 +2,9 @@
 
 Asume que ya tienes el repo en GitHub con `/f` (front), `/b` (back) y `/db` (scripts SQL).
 
+Hay tres ambientes separados (local, dev y prod), cada uno con su base, su back y su front: ver la
+[sección 5](#5-ambientes-local-dev-y-prod). Las secciones 1 a 3 sirven para montar cualquiera de los dos en la nube.
+
 ---
 
 ## 1. Base de datos — Neon (PostgreSQL)
@@ -111,40 +114,95 @@ const BASE_URL = import.meta.env.VITE_API_URL ?? 'https://<tu-backend>.onrender.
 
 ---
 
-## 5. Front de desarrollo (cursos en pruebas)
+## 5. Ambientes: local, dev y prod
+
+Cada ambiente tiene su propia base, su propio back y su propio front. Nada se comparte.
+Los cambios siempre van en orden **local → dev → prod**.
 
 ```
-                                         ┌──> front prod (tlahtolcalli.netlify.app)
-                                         │      solo cursos published
-neondb <──> render ──[filtro por curso]──┤
-  ct_languages.status                    │
-  ('draft' | 'published')                └──> front dev (dev-tlahtolcalli.netlify.app)
-                                                manda X-Tlahtolcalli-Env: dev
-                                                + cuenta con rol tester/admin
-                                                → published + draft
+local   PostgreSQL local (tlahtolcalli) ──> back localhost:7575 ──────────────> front localhost:5173
+dev     Neon dev-tlahtolcalli ──────────> Render ar-cs-dev-tlahtolcalli ─────> Netlify dev-tlahtolcalli
+prod    Neon tlahtolcalli ──────────────> Render ar-cs-tlahtolcalli ─────────> Netlify tlahtolcalli
 ```
 
-Un curso con `status = 'draft'` solo existe para el front de desarrollo **y** una cuenta con rol `tester` o `admin`.
+| | Local | Dev | Prod |
+|---|---|---|---|
+| Base | PostgreSQL en `localhost:5432`, base `tlahtolcalli` | Neon, proyecto `dev-tlahtolcalli` | Neon, proyecto `tlahtolcalli` |
+| Back | `localhost:7575` | Render, workspace `dev-tlahtolcalli`, servicio `ar-cs-dev-tlahtolcalli` (`https://ar-cs-dev-tlahtolcalli.onrender.com`) | Render, workspace `tlahtolcalli`, servicio `ar-cs-tlahtolcalli` (`https://ar-cs-tlahtolcalli.onrender.com`) |
+| Front | `localhost:5173` | Netlify `dev-tlahtolcalli` | Netlify `tlahtolcalli` |
+| Rama | la de trabajo | `v4` | `v4` |
+| Deploy | — | manual (back y front) | manual (back y front) |
+| Datos | copia de prod (ver `respaldo-neon.md`) | copia de prod, sin suscripciones push | reales |
+| UptimeRobot | no | no: se duerme a los 15 min y tarda 3–4 min en arrancar | sí |
+
+Cuotas: Neon da 100 CU-h al mes **por proyecto** y Render 750 h al mes **por workspace**, así que dev no gasta lo de prod.
+Prod está despierto todo el mes por UptimeRobot (~744 h): por eso dev vive en otro workspace de Render.
+
+### Variables que cambian entre dev y prod
+
+| Variable | Dev | Prod |
+|---|---|---|
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Neon `dev-tlahtolcalli` | Neon `tlahtolcalli` |
+| `JWT_SECRET` | propio (nunca el de prod) | propio |
+| `APP_URL` | `https://dev-tlahtolcalli.netlify.app` | `https://tlahtolcalli.netlify.app` |
+| `CORS_ORIGINS` | `https://dev-tlahtolcalli.netlify.app` | `https://tlahtolcalli.netlify.app` |
+| `EMAIL_PROVIDER` | `console` (los datos son copia de prod: no mandar correos a usuarios reales) | `brevo` |
+| `EMAIL_FROM_NAME` | `Tlahtolcalli Dev` | `Tlahtolcalli` |
+| `NEON_PROJECT_ID` | el de `dev-tlahtolcalli` | el de `tlahtolcalli` |
+| `RENDER_API_KEY`, `RENDER_SERVICE_ID` | del workspace y servicio dev | del workspace y servicio prod |
+| `NETLIFY_SITE_ID` | el de `dev-tlahtolcalli` | el de `tlahtolcalli` |
+| `UPTIMEROBOT_API_KEY`, `KOFI_VERIFICATION_TOKEN` | sin poner | los de prod |
+| `VITE_API_URL` (Netlify) | `https://ar-cs-dev-tlahtolcalli.onrender.com/api` | `https://ar-cs-tlahtolcalli.onrender.com/api` |
+| `VITE_APP_ENV` (Netlify) | `dev` (`noindex`, robots sin acceso, etiqueta **Desarrollo**, PWA «Tlahtolcalli Dev») | sin poner |
+| `VITE_GOATCOUNTER_URL`, `VITE_SENTRY_DSN`, `TWA_SHA256_FINGERPRINTS` (Netlify) | sin poner | los de prod |
+
+`GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `BREVO_API_KEY`, `EMAIL_FROM` y las llaves `VAPID_*` pueden ser las mismas.
+En local las variables van en las del sistema o en la configuración de ejecución del IDE, con la base local.
+
+### Flujo de un cambio
+
+1. **Local**: el SQL nuevo se corre en la base local, se prueba con front y back locales y se hace
+   `make deploy "mensaje"` + `git push` a `v4`.
+2. **Dev**:
+   1. SQL en el editor de Neon `dev-tlahtolcalli`.
+   2. Render dev → **Manual Deploy → Deploy latest commit**. Espera *Live* (el arranque tarda ~3–4 min).
+   3. Netlify dev → **Trigger deploy → Deploy site** y **Publish deploy** (la publicación está bloqueada).
+   4. Probar en `dev-tlahtolcalli.netlify.app`.
+3. **Prod**: `checklist-deploy.md`.
+
+### Refrescar los datos de dev
+
+Respaldo de prod → base local → Neon dev (`respaldo-neon.md`, secciones 2, 3 y 6). Después, en Neon dev:
+`delete from ta_push_subs;` para que el back de dev no mande recordatorios a teléfonos reales.
+
+### Cursos en pruebas (draft)
+
+```
+                           ┌──> front prod: solo cursos published
+back ──[filtro por curso]──┤
+  ct_languages.status      └──> front dev (X-Tlahtolcalli-Env: dev) + cuenta tester/admin: published + draft
+```
+
+Un curso con `status = 'draft'` solo aparece en el front de dev **y** con una cuenta con rol `tester` o `admin`.
 Para los demás no aparece en `/api/languages`, y sus niveles, unidades, ejercicios y vocabulario responden 404
-(también al guardar progreso o al elegirlo como idioma).
+(también al guardar progreso o al elegirlo como idioma). Cada base tiene sus propios roles: el rol se da en la
+base del ambiente (`update ta_users set role = 'tester' where username = 'tu_usuario';`) y el rol va dentro del
+token, así que hay que cerrar sesión y volver a entrar.
 
-**Una vez**
-1. Neon: ejecutar `1.-esquema.sql` (columna `status`; los cursos actuales quedan `published`). Publicar o dar rol tester: `mantenimiento/publicar_curso.sql`.
-2. Neon: `update ta_users set role = 'tester' where username = 'tu_usuario';` (o usar tu cuenta `admin`).
-   El rol va dentro del token: cierra sesión y vuelve a entrar.
-3. Netlify → **Add new site → Import from Git** → mismo repo, nombre `dev-tlahtolcalli`:
-   - Branch to deploy: `dev` (base `f/mm-ui-tlahtolcalli`, build y publish los toma de `netlify.toml`).
-   - Variables: `VITE_API_URL` (la misma de prod), `VITE_GOOGLE_CLIENT_ID` (la misma), `VITE_APP_ENV=dev`.
-   - Con `VITE_APP_ENV=dev` el build sale con `noindex`, `robots.txt` sin acceso y la etiqueta **Desarrollo** en pantalla.
-4. Render: si el sitio de desarrollo no se llama `dev-tlahtolcalli`, agregar `CORS_ORIGINS`
-   (`https://tlahtolcalli.netlify.app,https://<tu-sitio-dev>.netlify.app`).
-5. Google Cloud → credencial OAuth → **Orígenes de JavaScript autorizados**: agregar el dominio de desarrollo.
-
-**Día a día**
-- Curso nuevo: insertarlo con `status = 'draft'` (ejemplos en `mantenimiento/publicar_curso.sql`) y probarlo en el front de desarrollo.
-- Publicarlo: **Monitor → Idiomas → Publicar** (o **A pruebas** para regresarlo). Se ve al instante en los fronts.
+- Curso nuevo: insertarlo con `status = 'draft'` (ejemplos en `mantenimiento/publicar_curso.sql`), primero en local y en dev.
+- Publicarlo: **Monitor → Idiomas → Publicar** (o **A pruebas** para regresarlo), en el monitor de cada ambiente.
   Por SQL también funciona (`update ct_languages set status = 'published' where code = 'xxx';`), pero la API guarda
   el catálogo en caché: aparece en máximo 30 min, o al instante reiniciando el servicio en Render.
+
+### Crear un ambiente desde cero
+
+1. Neon: proyecto nuevo (Ohio) y cargar un respaldo (`respaldo-neon.md`, sección 6) o los scripts (sección 1).
+2. Render: workspace nuevo (Hobby) → **New → Web Service** con el mismo repo, rama `v4`, Docker, Root Directory
+   `b/ar-cs-tlahtolcalli`, Dockerfile `Docker/Dockerfile`, Ohio, Free, **Auto-Deploy off**. El nombre del servicio
+   decide la URL (`<nombre>.onrender.com`) y **no se puede cambiar después**: cambiar el nombre no cambia la URL.
+3. Variables de entorno según la tabla de arriba.
+4. Netlify: **Add new site → Import from Git**, mismo repo, rama `v4`, base `f/mm-ui-tlahtolcalli`, con su `VITE_API_URL`.
+5. Google Cloud → credencial OAuth → **Orígenes de JavaScript autorizados**: agregar el dominio del front.
 
 ---
 
@@ -209,7 +267,9 @@ Para los demás no aparece en `/api/languages`, y sus niveles, unidades, ejercic
 
 ---
 
-## 9. Consumo de Neon (plan gratis: 100 CU-h al mes)
+## 9. Consumo de Neon (plan gratis: 100 CU-h al mes por proyecto)
+
+- Dev y prod son proyectos distintos: cada uno tiene sus 100 CU-h. El monitor de cada ambiente muestra las de su proyecto.
 
 - La base se apaga sola tras 5 min sin conexiones y solo cuenta el tiempo encendida. El pool del back no deja conexiones
   abiertas (`DB_MIN_IDLE=0`, `DB_IDLE_TIMEOUT_MS=60000`), así que el back puede seguir despierto (UptimeRobot) sin gastar.
@@ -313,3 +373,6 @@ Render (Dockerfile → variables de entorno con datos de Neon → deploy)
    ↓
 Netlify (VITE_API_URL apuntando a Render/api → production branch correcta → deploy)
 ```
+
+Se hace una vez por ambiente (dev y prod), cada uno con sus propias cuentas o workspaces. Para cada cambio: local → dev → prod
+(sección 5 y `checklist-deploy.md`).

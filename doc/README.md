@@ -7,9 +7,9 @@ Archivos de apoyo que no son código de la app. Nada de esta carpeta se publica 
 | `changelog/frontend.md` | Changelog técnico del frontend (hasta la v3.5.2, enero 2026) |
 | `changelog/backend.md` | Changelog técnico del backend (hasta la v0.0.4) |
 | `changelog/anotaciones.txt` | Notas y changelogs sueltos de abril 2026 (migración a la API) |
-| `despliegue.md` | Manual de despliegue desde cero (Netlify, Render, Neon) |
-| `checklist-deploy.md` | Checklist de cada deploy a prod: orden base → back → front, variables y prueba rápida |
-| `respaldo-neon.md` | Respaldo de la base de Neon, copia en PostgreSQL local y conexión segura en DBeaver |
+| `despliegue.md` | Manual de despliegue desde cero (Netlify, Render, Neon) y los tres ambientes: local, dev y prod |
+| `checklist-deploy.md` | Checklist de cada versión: local → dev → prod, en cada uno base → back → front, variables y prueba rápida |
+| `respaldo-neon.md` | Respaldo de la base de prod, copia en PostgreSQL local y en Neon dev, y conexiones seguras en DBeaver |
 | `frontend/integracion.md` | Guía de integración frontend ↔ backend |
 | `frontend/de-spa-a-pwa.md` | Pendientes para convertir la app en PWA instalable |
 | `frontend/pendientes.md` | Ideas y bugs pendientes |
