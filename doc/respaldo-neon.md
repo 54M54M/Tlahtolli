@@ -6,7 +6,16 @@ llaves, secuencias y datos), cargarlo en un PostgreSQL local y conectar ambas ba
 La copia local es **solo respaldo**: la base real de la app sigue siendo Neon.
 
 > El respaldo trae datos reales (correos de usuarios y hashes de contraseñas). **Nunca lo subas al repo**
-> (es público). Guárdalo fuera de la carpeta del proyecto, por ejemplo en `D:\dev\db\respaldos`.
+> (es público). Guárdalo fuera de la carpeta del proyecto.
+
+## Rutas por equipo
+
+| Equipo | Repo | Carpeta de respaldos |
+|---|---|---|
+| PC | `D:\source\omakase\tlahtolcalli` | `D:\source\omakase\db\respaldos` |
+| Laptop | `D:\dev\source\tlahtolcalli` | `D:\dev\db\respaldos` |
+
+En los comandos de abajo, `$dir` es la carpeta de respaldos del equipo donde estés.
 
 ---
 
@@ -42,15 +51,37 @@ Para dejarlo fijo: Variables de entorno → `Path` → agregar `C:\Program Files
 
 ## 2. Sacar el respaldo de Neon
 
-Todo se corre en **PowerShell en la PC** (no en el SQL Editor de Neon: ahí solo va SQL).
+Todo se corre en **PowerShell** en la PC o la laptop (no en el SQL Editor de Neon: ahí solo va SQL).
+
+### Con `make` (recomendado)
+
+Desde la raíz del repo:
+
+```
+make backup        # respaldo de Neon + carga en la base local tlahtolcalli
+make backup-solo   # solo el respaldo (.dump), sin tocar la base local
+```
+
+El script pide el host de Neon y las contraseñas al correr. Por defecto guarda en `D:\dev\db\respaldos`
+(la de la laptop). **En la PC** define una vez la carpeta de respaldos y abre una terminal nueva:
 
 ```powershell
-mkdir D:\dev\db\respaldos -ErrorAction SilentlyContinue
+setx BACKUP_DIR "D:\source\omakase\db\respaldos"
+```
+
+Opcional, en los dos equipos, para que no pida el host cada vez:
+`setx NEON_HOST "ep-xxxx.c-5.us-east-2.aws.neon.tech"`.
+
+### A mano
+
+```powershell
+$dir = "D:\source\omakase\db\respaldos"   # PC · en la laptop: D:\dev\db\respaldos
+mkdir $dir -ErrorAction SilentlyContinue
 $env:PGPASSWORD = "contraseña_de_neon"
 $env:PGSSLMODE = "require"
 pg_dump -h ep-xxxx.c-5.us-east-2.aws.neon.tech -U neondb_owner -d neondb -p 5432 `
   --format=custom --no-owner --no-acl --verbose `
-  --file D:\dev\db\respaldos\tlahtolcalli_AAAA-MM-DD.dump
+  --file "$dir\tlahtolcalli_AAAA-MM-DD.dump"
 Remove-Item Env:PGPASSWORD
 Remove-Item Env:PGSSLMODE
 ```
@@ -81,10 +112,12 @@ La solución: pasar el respaldo a SQL, quitar esas líneas y cargarlo con `psql`
 
 ### Pasos
 
+`make backup` ya hace todo esto. A mano:
+
 ```powershell
 $env:PGPASSWORD = "contraseña_del_postgres_local"
 $env:PGCLIENTENCODING = "UTF8"
-$dir = "D:\dev\db\respaldos"
+$dir = "D:\source\omakase\db\respaldos"   # PC · en la laptop: D:\dev\db\respaldos
 $dump = "tlahtolcalli_AAAA-MM-DD.dump"
 
 # 1. Respaldo → SQL
@@ -176,7 +209,8 @@ Al terminar de usarla: clic derecho → **Desconectar**.
 
 ## Resumen rápido
 
-1. `pg_dump` desde Neon → `D:\dev\db\respaldos\tlahtolcalli_AAAA-MM-DD.dump`
+0. `make backup` hace los pasos 1 a 4 (en la PC, con `BACKUP_DIR` definido)
+1. `pg_dump` desde Neon → `$dir\tlahtolcalli_AAAA-MM-DD.dump` (PC: `D:\source\omakase\db\respaldos` · laptop: `D:\dev\db\respaldos`)
 2. `pg_restore -f` → `.sql` → quitar líneas `SET (pg_attver=…)` → `tlahtolcalli_local.sql`
 3. `drop` / `create database tlahtolcalli` → `psql -v ON_ERROR_STOP=1 -f tlahtolcalli_local.sql`
 4. Verificar tablas y usuarios

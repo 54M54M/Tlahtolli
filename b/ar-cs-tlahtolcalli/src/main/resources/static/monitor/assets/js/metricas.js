@@ -1,9 +1,20 @@
 // Monitor · Métricas del servicio (pestaña Métricas)
 // Script clásico (sin módulos): comparte variables y funciones con los demás archivos de /monitor/assets/js.
 
+// Con la ventana oculta (pestaña del navegador en segundo plano, PWA minimizada) no se consulta:
+// cada lectura toca Postgres y mantendría encendida a Neon. Se retoma al volver a la ventana.
+let metricsWaiting = false;
+
 async function loadMetrics() {
   clearTimeout(metricsTimer);
   if (!document.getElementById('tab-metrics').classList.contains('active')) return;
+  if (document.visibilityState !== 'visible') {
+    if (!metricsWaiting) {
+      metricsWaiting = true;
+      document.addEventListener('visibilitychange', () => { metricsWaiting = false; loadMetrics(); }, { once: true });
+    }
+    return;
+  }
   let m;
   try { m = await apiFetch('/admin/metrics'); }
   catch { ['mx-server', 'mx-requests', 'mx-db', 'mx-uptime', 'mx-render', 'mx-netlify', 'mx-neon'].forEach(id => document.getElementById(id).innerHTML = errorHTML()); return; }
