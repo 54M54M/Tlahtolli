@@ -12,7 +12,7 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
-        version: null,
+        version: '4.17.1',
         date: '2026-12-20',
         title: { es: "Me'phaa", en: "Me'phaa", pt: "Me'phaa" },
         items: [
@@ -81,7 +81,7 @@ export const CHANGELOG = [
         ],
     },
     {
-        version: null,
+        version: '4.16.2',
         date: '2026-12-16',
         title: { es: 'Maya yucateco', en: 'Yucatec Maya' },
         items: [
@@ -96,7 +96,7 @@ export const CHANGELOG = [
         ],
     },
     {
-        version: null,
+        version: '4.16.1',
         date: '2026-12-15',
         title: { es: 'Náhuatl clásico', en: 'Classical Nahuatl' },
         items: [
