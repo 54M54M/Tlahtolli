@@ -19,7 +19,7 @@
   <link
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap"
           rel="stylesheet" />
-  <link rel="stylesheet" href="/monitor/assets/monitor.css?v=4.14.0" />
+  <link rel="stylesheet" href="/monitor/assets/monitor.css?v=4.17.0" />
 </head>
 
 <body>
@@ -90,13 +90,14 @@
   <header>
     <h2 id="page-title">Overview</h2>
     <div class="svc-bar">
+      <span class="chip env-chip" id="env-chip" title="Ambiente del backend al que se conecta este panel" hidden></span>
       <div class="badge-db" title="Backend al que se conecta este panel">
         API · <span id="db-host">—</span>
       </div>
       <span class="svc-pill" id="svc-pill" onclick="checkHealth(true)" title="GET /api/health · clic para revisar">
           <span class="dot"></span><span id="svc-pill-text">Revisando…</span>
         </span>
-      <a class="uptime-badge" href="https://stats.uptimerobot.com/iG8x8aeb43?utm_source=status_badge&utm_medium=referral"
+      <a class="uptime-badge only-prod" href="https://stats.uptimerobot.com/iG8x8aeb43?utm_source=status_badge&utm_medium=referral"
          target="_blank" rel="noopener" title="Página de estado (UptimeRobot)">
         <img src="https://badge.uptimerobot.com/psp/637355e694476be4e90904f07614a3f3.svg?style=logo&theme=dark"
              alt="ar-cs-tlahtolcalli">
@@ -160,10 +161,17 @@
           <p class="sub">Lecciones completadas</p>
         </div>
       </div>
+      <!-- Ambiente: a qué base, back y front está conectado este back (GET /api/admin/environment) -->
+      <div class="table-wrap">
+        <div class="table-header"><h3>Ambiente <span class="chip env-chip" id="env-card-chip" style="margin-left:6px" hidden></span></h3></div>
+        <div id="env-body">
+          <div class="loading"><span class="spinner"></span>Cargando…</div>
+        </div>
+      </div>
       <div class="table-wrap">
         <div class="table-header">
           <h3>Estado del servicio</h3>
-          <a class="btn btn-ghost btn-sm" href="https://stats.uptimerobot.com/iG8x8aeb43" target="_blank" rel="noopener">Página de estado →</a>
+          <a class="btn btn-ghost btn-sm only-prod" href="https://stats.uptimerobot.com/iG8x8aeb43" target="_blank" rel="noopener">Página de estado →</a>
         </div>
         <div class="svc-grid">
           <div><p class="k">Health check</p><p class="v" id="svc-status">—</p></div>
@@ -171,14 +179,14 @@
           <div><p class="k">Hora del servidor</p><p class="v" id="svc-time">—</p></div>
           <div><p class="k">Última revisión</p><p class="v" id="svc-checked">—</p></div>
           <!--div><p class="k">Endpoint</p><p class="v" id="svc-endpoint">—</p></div-->
-          <div><p class="k">Monitor externo</p>
+          <div class="only-prod"><p class="k">Monitor externo</p>
             <a class="uptime-badge" style="display:inline-flex" href="https://stats.uptimerobot.com/iG8x8aeb43?utm_source=status_badge&utm_medium=referral" target="_blank" rel="noopener">
               <img src="https://badge.uptimerobot.com/psp/637355e694476be4e90904f07614a3f3.svg?style=logo&theme=dark" alt="Estado en UptimeRobot"></a></div>
         </div>
       </div>
       <div class="table-wrap" id="neon-card">
         <div class="table-header">
-          <h3>Consumo de Neon (mes)</h3>
+          <h3>Consumo de Neon (mes) <span id="neon-project" style="color:var(--muted);font-weight:400;font-size:.8rem"></span></h3>
           <button class="btn btn-ghost btn-sm" onclick="loadNeonUsage(true)">Actualizar</button>
         </div>
         <div id="neon-body" style="padding:1rem 1.25rem">
@@ -984,14 +992,14 @@
 <!-- ══ JS ══ (en /monitor/assets/js; app.js al final porque usa las funciones de los demás) -->
 <script src="/monitor/assets/js/base.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/metricas.js?v=4.14.0"></script>
-<script src="/monitor/assets/js/resumen.js?v=4.14.0"></script>
+<script src="/monitor/assets/js/resumen.js?v=4.17.0"></script>
 <script src="/monitor/assets/js/usuarios.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/comunidad.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/limites.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/tomin.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/kofi.js?v=4.16.0"></script>
 <script src="/monitor/assets/js/contenido.js?v=4.14.0"></script>
-<script src="/monitor/assets/js/app.js?v=4.14.0"></script>
+<script src="/monitor/assets/js/app.js?v=4.17.0"></script>
 </body>
 
 </html>

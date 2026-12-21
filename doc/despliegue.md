@@ -142,6 +142,7 @@ Prod está despierto todo el mes por UptimeRobot (~744 h): por eso dev vive en o
 
 | Variable | Dev | Prod |
 |---|---|---|
+| `APP_ENV` | `dev` | `prod` |
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Neon `dev-tlahtolcalli` | Neon `tlahtolcalli` |
 | `JWT_SECRET` | propio (nunca el de prod) | propio |
 | `APP_URL` | `https://dev-tlahtolcalli.netlify.app` | `https://tlahtolcalli.netlify.app` |
@@ -157,7 +158,13 @@ Prod está despierto todo el mes por UptimeRobot (~744 h): por eso dev vive en o
 | `VITE_GOATCOUNTER_URL`, `VITE_SENTRY_DSN`, `TWA_SHA256_FINGERPRINTS` (Netlify) | sin poner | los de prod |
 
 `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `BREVO_API_KEY`, `EMAIL_FROM` y las llaves `VAPID_*` pueden ser las mismas.
-En local las variables van en las del sistema o en la configuración de ejecución del IDE, con la base local.
+En local las variables van en las del sistema o en la configuración de ejecución del IDE, con la base local,
+`APP_ENV=local` y `APP_URL=http://localhost:5173`.
+
+El monitor de cada back muestra su ambiente (etiqueta arriba y tarjeta **Ambiente** en Overview): la base (sale de
+`DB_URL`), el back y el front (sale de `APP_URL`). Avisa si el back no está con la base de su ambiente, por ejemplo un
+back local conectado a Neon o una base que no es del proyecto de `NEON_PROJECT_ID`. Sin `APP_ENV`, fuera de Render es
+local y en Render es dev si el nombre del servicio lleva «dev». Las insignias de UptimeRobot solo se ven en prod.
 
 ### Flujo de un cambio
 

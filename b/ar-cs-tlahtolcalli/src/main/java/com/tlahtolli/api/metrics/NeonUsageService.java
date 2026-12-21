@@ -88,6 +88,7 @@ public class NeonUsageService {
 
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("configured", true);
+        m.put("project", p.path("name").asText(null));
         m.put("cuHours", round(cuHours));
         m.put("limitHours", limitHours);
         m.put("percent", round(cuHours / limitHours * 100));

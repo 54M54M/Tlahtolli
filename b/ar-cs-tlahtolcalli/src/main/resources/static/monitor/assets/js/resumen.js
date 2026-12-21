@@ -16,6 +16,7 @@ async function loadNeonUsage(refresh = false) {
       return;
     }
     if (u.error) { body.innerHTML = `<p style="color:var(--coral);font-size:.85rem">${u.error}</p>`; return; }
+    document.getElementById('neon-project').textContent = u.project ? '· ' + u.project : '';
     const pct = Math.min(100, u.percent ?? 0);
     const color = pct >= 90 ? 'var(--coral)' : pct >= 70 ? 'var(--amber)' : 'var(--jade)';
     const exhaust = u.exhaustAt
@@ -43,7 +44,29 @@ async function loadNeonUsage(refresh = false) {
   }
 }
 
+// ── Ambiente: local, dev o prod, y a qué base, back y front está conectado (GET /api/admin/environment) ──
+const ENV_CHIP = { local: 'chip-amber', dev: 'chip-blue', prod: 'chip-green' };
+async function loadEnvironment() {
+  const body = document.getElementById('env-body');
+  try {
+    const e = await apiFetch('/admin/environment', { quiet: true });
+    ['env-chip', 'env-card-chip'].forEach(id => {
+      const chip = document.getElementById(id);
+      chip.className = 'chip env-chip ' + (ENV_CHIP[e.env] || 'chip-purple');
+      chip.textContent = String(e.env || '?').toUpperCase();
+      chip.hidden = false;
+    });
+    document.body.classList.toggle('env-noprod', e.env !== 'prod');
+    const col = (k, x) => `<div><p class="k">${k}</p><p class="v">${esc(x?.label ?? '—')}</p><p class="env-sub">${esc(x?.detail ?? '')}</p></div>`;
+    body.innerHTML = `<div class="svc-grid">${col('Base de datos', e.db)}${col('Back', e.back)}${col('Front', e.front)}</div>`
+      + (e.warning ? `<p class="env-warn">⚠ ${esc(e.warning)}</p>` : '');
+  } catch {
+    body.innerHTML = `<p style="color:var(--muted);font-size:.85rem;padding:1rem 1.25rem">No se pudo leer el ambiente.</p>`;
+  }
+}
+
 async function loadOverview() {
+  loadEnvironment();
   loadNeonUsage();
   try {
     const [users, langs, exercises, vocab, ach, lessons, history] = await Promise.all([

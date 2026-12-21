@@ -760,3 +760,11 @@ select.form-sel {
   .modal-footer { flex-direction: column-reverse; }
   .modal-footer .btn { width: 100%; text-align: center; }
 }
+
+/* Ambiente del back (local, dev, prod): etiqueta arriba y tarjeta en Overview */
+.env-chip { font-family: 'IBM Plex Mono', monospace; letter-spacing: .06em; }
+.env-chip[hidden] { display: none; }
+.env-sub { font-size: .68rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; margin-top: 2px; word-break: break-all; }
+.env-warn { padding: 0 18px 14px; color: var(--coral); font-size: .85rem; }
+/* UptimeRobot vigila prod: en local y dev sus insignias mostrarían el estado de prod */
+body.env-noprod .only-prod { display: none !important; }

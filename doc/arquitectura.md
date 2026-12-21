@@ -58,7 +58,7 @@ Cada back tiene su propio `/monitor`, que muestra los datos de su ambiente.
 |---|---|---|---|
 | Front | Netlify `tlahtolcalli` | Netlify `dev-tlahtolcalli` | `VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID` (dev: + `VITE_APP_ENV=dev`) |
 | API | Render `ar-cs-tlahtolcalli` | Render `ar-cs-dev-tlahtolcalli` | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `BREVO_API_KEY`, `EMAIL_FROM`, `APP_URL`, `REPORT_EMAIL`, `CORS_ORIGINS` |
-| Monitor | mismo servicio | mismo servicio | `NEON_API_KEY` + `NEON_PROJECT_ID`, `RENDER_API_KEY` + `RENDER_SERVICE_ID`, `NETLIFY_TOKEN` + `NETLIFY_SITE_ID`, `UPTIMEROBOT_API_KEY` (solo prod) |
+| Monitor | mismo servicio | mismo servicio | `APP_ENV`, `NEON_API_KEY` + `NEON_PROJECT_ID`, `RENDER_API_KEY` + `RENDER_SERVICE_ID`, `NETLIFY_TOKEN` + `NETLIFY_SITE_ID`, `UPTIMEROBOT_API_KEY` (solo prod) |
 | Base de datos | Neon `tlahtolcalli` | Neon `dev-tlahtolcalli` | scripts en `b/.../static/sql_postgres` |
 
 ---
