@@ -14,6 +14,7 @@
                         <a v-else :href="`/#${s.id}`" @click="goSection($event, s.id)" class="nav-item hover:text-gray-100" :class="s.from">{{ s.label }}</a>
                     </template>
                     <AccountButtons />
+                    <LangMenu to-landing />
                 </nav>
 
                 <div class="md:hidden">
@@ -89,7 +90,9 @@
         <!-- Navegación inferior (móvil) -->
         <nav class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-surface-3 border-t border-line">
             <div class="flex justify-between py-2 px-2">
-                <template v-for="s in MOBILE.map((id) => SECTIONS.find((x) => x.id === id))" :key="s.id">
+                <template v-for="(s, i) in MOBILE.map((id) => SECTIONS.find((x) => x.id === id))" :key="s.id">
+                    <!-- Idioma al centro de la barra -->
+                    <div v-if="i === 2" class="flex-1 flex items-center justify-center"><LangMenu bar to-landing /></div>
                     <router-link v-if="s.to" :to="s.to" class="mnav text-gray-400 hover:text-gray-100"
                         active-class="!text-gray-100">
                         <component :is="s.icon" class="w-5 h-5" aria-hidden="true" />{{ s.label }}
@@ -115,6 +118,7 @@ import { HeartHandshake, Languages, Rocket, Sparkles } from 'lucide-vue-next'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
+import LangMenu from '../app/LangMenu.vue'
 import UserAvatar from '../ui/UserAvatar.vue'
 import { t as tr, setLang, lang as i18nLocale, LANGS, landingPath } from '../../i18n/index.js'
 

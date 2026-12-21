@@ -4,7 +4,7 @@
 // src/api/apiClient.js
 
 import { canCopy, readCopy, saveCopy } from '../offline/copies.js'
-import { t as tr } from '../i18n/index.js'
+import { t as tr, lang } from '../i18n/index.js'
 import { backError } from '../i18n/backErrors.js'
 
 const BASE_URL = import.meta.env.VITE_API_URL
@@ -42,6 +42,8 @@ async function request(path, options = {}) {
         ...fetchOptions,
         headers: {
             'Content-Type': 'application/json',
+            // Idioma de la app: el back responde logros y glosario en ese idioma
+            'X-Tlahtolcalli-Lang': lang(),
             ...ENV_HEADERS,
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...options.headers,

@@ -44,6 +44,7 @@ export const publicRoutes = [
         meta: {
             public: true,
             title: 'Cómo se usa · Tlahtolcalli',
+            i18nTitle: 'GuideView.comoSeUsa',   // título de la pestaña en inglés o portugués (el de arriba es el del prerender en español)
             description: 'Guía paso a paso de Tlahtolcalli: crea tu cuenta, elige idioma, avanza por niveles y haz tus lecciones desde el navegador.',
         },
     },
@@ -54,6 +55,7 @@ export const publicRoutes = [
         meta: {
             public: true,
             title: 'Novedades · Tlahtolcalli',
+            i18nTitle: 'ChangelogView.novedades',   // título de la pestaña en inglés o portugués (el de arriba es el del prerender en español)
             description: 'Lo nuevo en Tlahtolcalli: cursos, funciones y mejoras de la app para aprender lenguas originarias de México.',
         },
     },
@@ -64,6 +66,7 @@ export const publicRoutes = [
         meta: {
             public: true,
             title: 'Créditos · Tlahtolcalli',
+            i18nTitle: 'CreditsView.creditos',   // título de la pestaña en inglés o portugués (el de arriba es el del prerender en español)
             description: 'Las personas hablantes que dieron y revisaron el material de cada curso de Tlahtolcalli.',
         },
     },

@@ -5,7 +5,7 @@ import { rememberDestination, takeDestination, hasDestination } from '../data/ac
 import { isWelcomePending } from '../data/learning/welcome.js'
 import { hasPendingCourse } from '../data/app/pendingCourse.js'
 import { dataMissing } from '../offline/status.js'
-import { t as tr } from '../i18n/index.js'
+import { t as tr, lang } from '../i18n/index.js'
 
 // Niveles y lecciones bloqueados (o de otro idioma) no se abren escribiendo la URL: vuelven al inicio.
 // Si la API falla, se deja pasar y la vista muestra su propio error; el backend valida al completar.
@@ -329,6 +329,7 @@ router.afterEach((to) => {
     if (to.meta.title) {
         document.title = to.query.auth === 'login' ? `${tr('routes.iniciarSesion')} · ${APP_NAME}`
             : to.query.auth === 'register' ? `${tr('routes.crearCuenta')} · ${APP_NAME}`
+            : to.meta.i18nTitle && lang() !== 'es' ? `${tr(to.meta.i18nTitle)} · ${APP_NAME}`
             : to.meta.title
         return
     }

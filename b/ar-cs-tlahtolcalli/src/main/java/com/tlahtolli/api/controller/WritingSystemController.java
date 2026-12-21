@@ -5,6 +5,8 @@ import com.tlahtolli.api.config.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
 import com.tlahtolli.api.entity.WritingSystem;
 import com.tlahtolli.api.repository.WritingSystemRepository;
+import com.tlahtolli.api.service.CatalogTexts;
+import com.tlahtolli.api.util.RequestLang;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,29 +19,32 @@ import java.util.Map;
 public class WritingSystemController {
 
 	private final WritingSystemRepository repo;
+	private final CatalogTexts texts;
 
-	public WritingSystemController(WritingSystemRepository repo) {
+	public WritingSystemController(WritingSystemRepository repo, CatalogTexts texts) {
 		this.repo = repo;
+		this.texts = texts;
 	}
 
 	/**
 	 * GET /api/writing-systems → todos GET /api/writing-systems?languageId=1 → por
 	 * idioma GET /api/writing-systems?languageId=1&type=syllabary → específico
 	 * Usado por SyllabaryRepository del frontend (GlossaryView / SyllabaryContent).
+	 * Nombre, descripción, notas y explicación de cada letra en el idioma de la app (encabezado X-Tlahtolcalli-Lang).
 	 */
 	@GetMapping
-	@Cacheable(cacheNames = CacheConfig.CATALOGO, key = "'escritura:' + #p0 + ':' + #p1")
+	@Cacheable(cacheNames = CacheConfig.CATALOGO, key = "'escritura:' + #p0 + ':' + #p1 + ':' + T(com.tlahtolli.api.util.RequestLang).current()")
 	public ResponseEntity<?> getAll(@RequestParam(required = false) Long languageId,
 			@RequestParam(required = false) String type) {
-
+		String lang = RequestLang.current();
 		if (languageId != null && type != null) {
-			return repo.findByLanguageIdAndSystemType(languageId, type).map(ResponseEntity::ok)
+			return repo.findByLanguageIdAndSystemType(languageId, type).map(w -> texts.localize(w, lang)).map(ResponseEntity::ok)
 					.orElse(ResponseEntity.notFound().build());
 		}
 		if (languageId != null) {
-			return ResponseEntity.ok(repo.findByLanguageId(languageId));
+			return ResponseEntity.ok(repo.findByLanguageId(languageId).stream().map(w -> texts.localize(w, lang)).toList());
 		}
-		return ResponseEntity.ok(repo.findAll());
+		return ResponseEntity.ok(repo.findAll().stream().map(w -> texts.localize(w, lang)).toList());
 	}
 
 	@GetMapping("/{id}")

@@ -161,6 +161,22 @@ create table if not exists ct_writing_systems (
     constraint fk_writing_sys_lang  foreign key (language_id) references ct_languages (id) on delete cascade
 );
 
+-- texto del glosario en otros idiomas de la app (en | pt): nombre, descripción, notas (json) y explicación de cada letra
+-- (hints: json {letra: texto}). sin fila para un idioma se usa el texto de ct_writing_systems (español)
+create table if not exists ct_writing_system_desc (
+    id                 serial,
+    writing_system_id  integer       not null,
+    locale             varchar(2)    not null,
+    system_name        varchar(200),
+    description        varchar(1000),
+    notes              text,
+    hints              text,
+    constraint pk_writing_sys_desc        primary key (id),
+    constraint uq_writing_sys_desc        unique (writing_system_id, locale),
+    constraint chk_writing_sys_desc_locale check (locale in ('es', 'en', 'pt')),
+    constraint fk_writing_sys_desc_ws     foreign key (writing_system_id) references ct_writing_systems (id) on delete cascade
+);
+
 create table if not exists ct_achievements (
     id            serial,
     title         varchar(200)  not null,
@@ -172,6 +188,20 @@ create table if not exists ct_achievements (
     rarity        varchar(50),
     language_tag  text,          -- null = global; '["nhn","hus"]' = solo esos idiomas
     constraint pk_achievements primary key (id)
+);
+
+-- título, descripción y requisito de cada logro en otros idiomas de la app (en | pt); sin fila se usa el español
+create table if not exists ct_achievement_desc (
+    id              serial,
+    achievement_id  integer       not null,
+    locale          varchar(2)    not null,
+    title           varchar(200)  not null,
+    description     varchar(1000),
+    requirement     varchar(500),
+    constraint pk_achievement_desc        primary key (id),
+    constraint uq_achievement_desc        unique (achievement_id, locale),
+    constraint chk_achievement_desc_locale check (locale in ('es', 'en', 'pt')),
+    constraint fk_achievement_desc_ach    foreign key (achievement_id) references ct_achievements (id) on delete cascade
 );
 
 -- ─────────────────────────────────────────────
@@ -712,5 +742,5 @@ begin
     end if;
 end $$;
 
--- verificación: deben salir 40 tablas
+-- verificación: deben salir 42 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

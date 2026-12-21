@@ -1,3 +1,5 @@
+import { lang, dateLocale } from '../../i18n/index.js'
+
 // Novedades para las personas que usan la app (/novedades).
 // Escrito para usuarios, no para desarrolladores: qué cambió y qué significa para ellos.
 // El detalle técnico de cada versión está en /doc/changelog.
@@ -5,47 +7,122 @@
 // Para agregar una versión: ponla AL INICIO del arreglo.
 //   version: '4.1.0' (o null si no tuvo número) · date: 'AAAA-MM-DD' o 'AAAA-MM'
 //   type: 'nuevo' | 'mejora' | 'correccion'
+//   title y text: texto en español, o { es, en, pt } para que salga en el idioma de la app.
+//   Cada idioma va en todas las versiones desde que se agregó: inglés desde la 4.15.0, portugués desde la 4.17.0.
+//   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
         version: '4.17.0',
         date: '2026-12-18',
-        title: 'Nivel rápido con vidas',
+        title: { es: 'Nivel rápido con vidas', en: 'Quick level with lives', pt: 'Nível rápido com vidas' },
         items: [
-            { type: 'nuevo', text: 'Nivel rápido renovado: antes de empezar te explica la prueba, son 8 ejercicios y tienes 3 vidas en lugar de gastar energía. Termina con menos de 3 errores y se abre el siguiente nivel.' },
-            { type: 'mejora', text: 'Si se te acaban las vidas puedes intentarlo de nuevo, hasta 3 veces al día por nivel.' },
-            { type: 'correccion', text: 'Al terminar un nivel rápido, la EXP que ves es la que ganas: como en una lección, hasta 100.' },
-            { type: 'nuevo', text: 'En tus primeros ejercicios te recordamos que puedes tocar las palabras subrayadas para ver lo que significan.' },
-            { type: 'nuevo', text: 'Diccionario en el Centro de práctica: busca las palabras que ya viste (en el idioma o en español), filtra por nivel y toca una para ver su desglose.' },
-            { type: 'nuevo', text: 'El memorama ahora da premio: tomīn en tus primeros memoramas del día y, una vez al día, un intento más de nivel rápido que sirve en cualquier nivel.' },
-            { type: 'mejora', text: 'Al elegir un idioma ves a Toch y una barra con el avance; si tarda más de lo normal, te avisamos.' },
-            { type: 'mejora', text: 'Las familias de lenguas aparecen con su nombre: Yuto-nahua, Maya y Oto-mangue.' },
-            { type: 'correccion', text: 'Tus recordatorios ya no se apagan cuando tu sesión vence; solo al cerrar sesión.' },
+            { type: 'nuevo', text: {
+                es: 'Nivel rápido renovado: antes de empezar te explica la prueba, son 8 ejercicios y tienes 3 vidas en lugar de gastar energía. Termina con menos de 3 errores y se abre el siguiente nivel.',
+                en: 'Quick level renewed: before starting it explains the test, there are 8 exercises and you have 3 lives instead of spending energy. Finish with fewer than 3 mistakes and the next level opens.',
+                pt: 'Nível rápido renovado: antes de começar ele explica o teste, são 8 exercícios e você tem 3 vidas em vez de gastar energia. Termine com menos de 3 erros e o próximo nível é aberto.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Si se te acaban las vidas puedes intentarlo de nuevo, hasta 3 veces al día por nivel.',
+                en: 'If you run out of lives you can try again, up to 3 times a day per level.',
+                pt: 'Se suas vidas acabarem, você pode tentar de novo, até 3 vezes por dia por nível.',
+            } },
+            { type: 'correccion', text: {
+                es: 'Al terminar un nivel rápido, la EXP que ves es la que ganas: como en una lección, hasta 100.',
+                en: 'When you finish a quick level, the EXP you see is the EXP you earn: like a lesson, up to 100.',
+                pt: 'Ao terminar um nível rápido, a EXP que você vê é a que ganha: como numa lição, até 100.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'En tus primeros ejercicios te recordamos que puedes tocar las palabras subrayadas para ver lo que significan.',
+                en: 'In your first exercises we remind you that you can tap the underlined words to see what they mean.',
+                pt: 'Nos seus primeiros exercícios lembramos que você pode tocar nas palavras sublinhadas para ver o que significam.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Diccionario en el Centro de práctica: busca las palabras que ya viste (en el idioma o en español), filtra por nivel y toca una para ver su desglose.',
+                en: 'Dictionary in the Practice center: search the words you have already seen (in the language or in Spanish), filter by level and tap one to see its breakdown.',
+                pt: 'Dicionário no Centro de prática: busque as palavras que você já viu (no idioma ou em espanhol), filtre por nível e toque numa para ver sua decomposição.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'El memorama ahora da premio: tomīn en tus primeros memoramas del día y, una vez al día, un intento más de nivel rápido que sirve en cualquier nivel.',
+                en: 'The memory game now gives rewards: tomīn in your first memory games of the day and, once a day, one more quick level attempt that works on any level.',
+                pt: 'O jogo da memória agora dá prêmios: tomīn nos seus primeiros jogos do dia e, uma vez por dia, mais uma tentativa de nível rápido que vale em qualquer nível.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Al elegir un idioma ves a Toch y una barra con el avance; si tarda más de lo normal, te avisamos.',
+                en: 'When you choose a language you see Toch and a progress bar; if it takes longer than usual, we let you know.',
+                pt: 'Ao escolher um idioma você vê o Toch e uma barra com o progresso; se demorar mais que o normal, avisamos.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Las familias de lenguas aparecen con su nombre: Yuto-nahua, Maya y Oto-mangue.',
+                en: 'Language families appear with their name: Uto-Aztecan, Mayan and Oto-Manguean.',
+                pt: 'As famílias de línguas aparecem com seu nome: Uto-asteca, Maia e Oto-mangue.',
+            } },
+            { type: 'correccion', text: {
+                es: 'Tus recordatorios ya no se apagan cuando tu sesión vence; solo al cerrar sesión.',
+                en: 'Your reminders no longer turn off when your session expires; only when you sign out.',
+                pt: 'Seus lembretes não se desligam mais quando sua sessão expira; só ao sair da conta.',
+            } },
         ],
     },
     {
         version: '4.16.0',
         date: '2026-12-14',
-        title: 'Marcos, repaso de errores y apoyo en Ko-fi',
+        title: { es: 'Marcos, repaso de errores y apoyo en Ko-fi', en: 'Frames, mistakes review and support on Ko-fi' },
         items: [
-            { type: 'nuevo', text: 'Marcos para tu perfil: se ven alrededor de tu avatar en tu perfil, la tabla de la semana y Novedades. Unos se ganan con logros y rachas, otros con eventos: Cempasúchil en octubre y noviembre, Navidad en diciembre. Toca tu avatar en el perfil para elegirlo.' },
-            { type: 'nuevo', text: 'Repaso de errores en el Tianquiz: unos ejercicios con las palabras que más fallas. Al terminarlo ganas tomīn una vez al día.' },
-            { type: 'nuevo', text: 'Centro de práctica: en el botón «Más» de la barra están Novedades y el Centro de práctica, con el memorama (voltea cartas y une cada palabra con su traducción) y el repaso de errores.' },
-            { type: 'mejora', text: 'Los repasos tienen el mismo diseño que las lecciones y, al salir, te preguntan antes de perder lo que llevas.' },
-            { type: 'nuevo', text: 'Puedes apoyar el proyecto en Ko-fi. Support (un aporte): tu energía se recupera más rápido y recibes el marco Corazón. Plus (membresía mensual): energía ilimitada, tomīn diarios y el marco Tonatiuh. Las lecciones siguen siendo gratis e iguales para todos.' },
-            { type: 'mejora', text: 'Al terminar una lección la EXP sube poco a poco y aparece un mensaje según tus aciertos, tu tiempo y tu EXP.' },
-            { type: 'mejora', text: '«No puedo escribir ahora» ahora pide confirmación antes de saltar los ejercicios de escribir.' },
-            { type: 'mejora', text: 'Al inicio de cada curso ves quién ayudó a hacerlo posible.' },
-            { type: 'mejora', text: 'La racha tiene más frases de ánimo y la portada ya está en inglés.' },
+            { type: 'nuevo', text: {
+                es: 'Marcos para tu perfil: se ven alrededor de tu avatar en tu perfil, la tabla de la semana y Novedades. Unos se ganan con logros y rachas, otros con eventos: Cempasúchil en octubre y noviembre, Navidad en diciembre. Toca tu avatar en el perfil para elegirlo.',
+                en: 'Frames for your profile: they show around your avatar on your profile, the weekly table and News. Some are earned with achievements and streaks, others with events: Cempasúchil in October and November, Christmas in December. Tap your avatar on your profile to choose one.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Repaso de errores en el Tianquiz: unos ejercicios con las palabras que más fallas. Al terminarlo ganas tomīn una vez al día.',
+                en: 'Mistakes review in the Tianquiz: a few exercises with the words you miss the most. When you finish it you earn tomīn once a day.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Centro de práctica: en el botón «Más» de la barra están Novedades y el Centro de práctica, con el memorama (voltea cartas y une cada palabra con su traducción) y el repaso de errores.',
+                en: 'Practice center: the «More» button in the bar has News and the Practice center, with the memory game (flip cards and match each word with its translation) and the mistakes review.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Los repasos tienen el mismo diseño que las lecciones y, al salir, te preguntan antes de perder lo que llevas.',
+                en: 'Reviews have the same design as lessons and, when you leave, they ask before you lose your progress.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Puedes apoyar el proyecto en Ko-fi. Support (un aporte): tu energía se recupera más rápido y recibes el marco Corazón. Plus (membresía mensual): energía ilimitada, tomīn diarios y el marco Tonatiuh. Las lecciones siguen siendo gratis e iguales para todos.',
+                en: 'You can support the project on Ko-fi. Support (a one-time contribution): your energy recovers faster and you get the Heart frame. Plus (monthly membership): unlimited energy, daily tomīn and the Tonatiuh frame. Lessons are still free and the same for everyone.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Al terminar una lección la EXP sube poco a poco y aparece un mensaje según tus aciertos, tu tiempo y tu EXP.',
+                en: 'When you finish a lesson your EXP goes up little by little and a message appears based on your correct answers, your time and your EXP.',
+            } },
+            { type: 'mejora', text: {
+                es: '«No puedo escribir ahora» ahora pide confirmación antes de saltar los ejercicios de escribir.',
+                en: "«I can't type right now» now asks for confirmation before skipping the writing exercises.",
+            } },
+            { type: 'mejora', text: {
+                es: 'Al inicio de cada curso ves quién ayudó a hacerlo posible.',
+                en: 'At the start of each course you see who helped make it possible.',
+            } },
+            { type: 'mejora', text: {
+                es: 'La racha tiene más frases de ánimo y la portada ya está en inglés.',
+                en: 'The streak has more words of encouragement and the home page is now in English.',
+            } },
         ],
     },
     {
         version: '4.15.0',
         date: '2026-12-13',
-        title: 'La app en inglés',
+        title: { es: 'La app en inglés', en: 'The app in English' },
         items: [
-            { type: 'nuevo', text: 'Ya puedes usar la app en inglés: menús, botones, avisos y correos. Cámbialo en Ajustes › Preferencias › Idioma de la app, o con el botón ES / EN al iniciar sesión o crear tu cuenta.' },
-            { type: 'nuevo', text: 'El idioma se guarda en tu cuenta: se usa en todos tus dispositivos, en los correos y en los avisos.' },
-            { type: 'mejora', text: 'Por ahora las lecciones de cada curso se enseñan desde el español; la traducción al inglés llegará curso por curso.' },
+            { type: 'nuevo', text: {
+                es: 'Ya puedes usar la app en inglés: menús, botones, avisos y correos. Cámbialo en Ajustes › Preferencias › Idioma de la app, o con el botón ES / EN al iniciar sesión o crear tu cuenta.',
+                en: 'You can now use the app in English: menus, buttons, notices and emails. Change it in Settings › Preferences › App language, or with the ES / EN button when you sign in or create your account.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'El idioma se guarda en tu cuenta: se usa en todos tus dispositivos, en los correos y en los avisos.',
+                en: 'The language is saved in your account: it is used on all your devices, in emails and in notices.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Por ahora las lecciones de cada curso se enseñan desde el español; la traducción al inglés llegará curso por curso.',
+                en: "For now each course's lessons are taught from Spanish; the English translation will come course by course.",
+            } },
         ],
     },
     {
@@ -440,8 +517,24 @@ export const CHANGELOG = [
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
-/** '2026-11-18' → '18 de noviembre de 2026' · '2026-11' → 'noviembre de 2026' */
+/** '2026-11-18' → '18 de noviembre de 2026' · '2026-11' → 'noviembre de 2026' (en inglés y portugués, con su formato) */
 export function formatChangelogDate(d) {
     const [y, m, day] = d.split('-').map(Number)
+    if (lang() !== 'es') {
+        const opts = day ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' }
+        return new Intl.DateTimeFormat(dateLocale(), opts).format(new Date(y, m - 1, day || 1))
+    }
     return day ? `${day} de ${MONTHS[m - 1]} de ${y}` : `${MONTHS[m - 1]} de ${y}`
+}
+
+/** Texto de una versión en el idioma de la app: un texto suelto (español) o { es, en, pt }; si falta, el español. */
+export function changelogText(v) {
+    return v && typeof v === 'object' ? (v[lang()] ?? v.es) : v
+}
+
+/** ¿Esta versión tiene todos sus textos en el idioma de la app? */
+export function isTranslated(release, l = lang()) {
+    if (l === 'es') return true
+    const ok = (v) => v && typeof v === 'object' && !!v[l]
+    return ok(release.title) && release.items.every((it) => ok(it.text))
 }

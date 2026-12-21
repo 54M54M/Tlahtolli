@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tlahtolli.api.security.CurrentUser;
+import com.tlahtolli.api.service.CatalogTexts;
 import com.tlahtolli.api.service.FriendsService;
+import com.tlahtolli.api.util.RequestLang;
 
 /** Vista Novedades: tabla de la semana, rachas con amigos y choques de mano. Siempre con el usuario del token. */
 @RestController
@@ -23,9 +25,11 @@ public class NovedadesController {
     public record InviteRequest(String username) {}
 
     private final FriendsService friends;
+    private final CatalogTexts texts;
 
-    public NovedadesController(FriendsService friends) {
+    public NovedadesController(FriendsService friends, CatalogTexts texts) {
         this.friends = friends;
+        this.texts = texts;
     }
 
     private Integer me() { return CurrentUser.get().userId(); }
@@ -33,7 +37,19 @@ public class NovedadesController {
     /** { requests, invites, streaks, week, feed, friends } */
     @GetMapping
     public Map<String, Object> overview() {
-        return friends.overview(me());
+        Map<String, Object> out = friends.overview(me());
+        // logros de los amigos con el nombre en el idioma de la app
+        String lang = RequestLang.current();
+        if (out.get("feed") instanceof List<?> feed) {
+            for (Object o : feed) {
+                if (o instanceof Map<?, ?> raw && "achievement".equals(raw.get("kind")) && raw.get("value") instanceof Number id) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> m = (Map<String, Object>) raw;
+                    m.put("label", texts.achievementLabel(id.intValue(), (String) m.get("label"), lang));
+                }
+            }
+        }
+        return out;
     }
 
     /** Amigos mutuos sin racha conmigo: [{ username }] */

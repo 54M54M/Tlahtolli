@@ -3957,6 +3957,22 @@ select id, 'alphabet', 'alfabeto clásico',
 ]',
        '["Ortografía tradicional de Molina y Carochi, con macrón para la vocal larga y h para el saltillo", "C antes de a y o, y qu antes de e e i, suenan k: calli, quēmah", "C antes de e e i, y la z, suenan s: cenca, mōztla", "Cu y uc suenan kw: cualli, yancuic; hu y uh suenan w: huēyi, nocnīuh", "Ch, tl, tz, cu y hu representan un solo sonido y no se separan al silabear", "El macrón marca la vocal larga: ā, ē, ī, ō (ātl agua, nāhui cuatro, ōme dos)", "La h marca el saltillo (corte de voz): quēmah, ahmō, tehhuātl", "La x suena como sh: xōchitl", "No se usan acentos del español"]'
 from ct_languages where code = 'nci';
+-- glosario en otros idiomas de la app (en | pt): nombre, descripción, notas y explicación de cada letra
+insert into ct_writing_system_desc (writing_system_id, locale, system_name, description, notes, hints)
+select w.id, x.locale, x.system_name, x.description, x.notes, x.hints
+  from ct_writing_systems w
+  join ct_languages l on l.id = w.language_id and l.code = 'nci'
+  cross join (values
+       ('en', 'classical alphabet', 'Traditional spelling of Classical Nahuatl (Molina, Carochi) with a macron for long vowels and h for the saltillo. Draft pending review by specialists.',
+        '["Traditional spelling of Molina and Carochi, with a macron for long vowels and h for the saltillo", "C before a and o, and qu before e and i, sound like k: calli, quēmah", "C before e and i, and z, sound like s: cenca, mōztla", "Cu and uc sound like kw: cualli, yancuic; hu and uh sound like w: huēyi, nocnīuh", "Ch, tl, tz, cu and hu are single sounds and are not split when dividing syllables", "The macron marks a long vowel: ā, ē, ī, ō (ātl water, nāhui four, ōme two)", "The h marks the saltillo (a glottal stop): quēmah, ahmō, tehhuātl", "The x sounds like sh: xōchitl", "Spanish accent marks are not used"]',
+        null),
+       ('pt', 'alfabeto clássico', 'Ortografia tradicional do náhuatl clássico (Molina, Carochi) com mácron para a vogal longa e h para o saltillo. Rascunho pendente de revisão por especialistas.',
+        '["Ortografia tradicional de Molina e Carochi, com mácron para a vogal longa e h para o saltillo", "C antes de a e o, e qu antes de e e i, soam como k: calli, quēmah", "C antes de e e i, e o z, soam como s: cenca, mōztla", "Cu e uc soam como kw: cualli, yancuic; hu e uh soam como w: huēyi, nocnīuh", "Ch, tl, tz, cu e hu representam um único som e não se separam na divisão silábica", "O mácron marca a vogal longa: ā, ē, ī, ō (ātl água, nāhui quatro, ōme dois)", "O h marca o saltillo (corte de voz): quēmah, ahmō, tehhuātl", "O x soa como o x de «xícara»: xōchitl", "Não se usam os acentos do espanhol"]',
+        null)
+       ) as x (locale, system_name, description, notes, hints)
+on conflict (writing_system_id, locale) do update
+   set system_name = excluded.system_name, description = excluded.description, notes = excluded.notes, hints = excluded.hints;
+
 
 -- ─────────────────────────────────────────────
 --  8. ta_user_progress — unidad 1 desbloqueada para el usuario demo

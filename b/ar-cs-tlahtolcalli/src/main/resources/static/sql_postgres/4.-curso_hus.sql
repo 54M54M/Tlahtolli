@@ -4020,6 +4020,22 @@ select id, 'alphabet', 'alfabeto tének',
          "Silabeo: una consonante entre vocales abre la sílaba siguiente (u-tsun, ba-t\u0027aw, ko-xol)",
          "Plural en San Luis Potosí con -chik: tatá\u0027chik, jajáchik, inikchik"]'
 from ct_languages where code = 'hus';
+-- glosario en otros idiomas de la app (en | pt): nombre, descripción, notas y explicación de cada letra
+insert into ct_writing_system_desc (writing_system_id, locale, system_name, description, notes, hints)
+select w.id, x.locale, x.system_name, x.description, x.notes, x.hints
+  from ct_writing_systems w
+  join ct_languages l on l.id = w.language_id and l.code = 'hus'
+  cross join (values
+       ('en', 'Tének alphabet', 'Tének writing standard (INALI). Base variant: San Luis Potosí. Draft pending validation with speakers.',
+        '["Vowels: a, e, i, o, u; with an accent they are long: á, é, í, ó, ú (atáj, búk)", "The single quote is the saltillo (a glottal stop): ja'', bó'', kó''ol", "Ch, dh, kw, ts and tx are single sounds and are not split when dividing syllables", "Glottalized: b'', ch'', k'', k''w, t'', ts'', y'' (k''ubak, t''ojlab)", "Syllables: a consonant between vowels starts the next syllable (u-tsun, ba-t''aw, ko-xol)", "Plural in San Luis Potosí with -chik: tatá''chik, jajáchik, inikchik"]',
+        '{"dh": "Like the th in «think»", "''": "A short catch of the voice in the throat", "b''": "Said with a burst of air from the throat", "ch''": "Said with a burst of air from the throat", "k''": "Said with a burst of air from the throat", "k''w": "Said with a burst of air from the throat", "t''": "Said with a burst of air from the throat", "ts''": "Said with a burst of air from the throat", "y''": "Said with a burst of air from the throat", "á": "The a is longer: aa", "é": "The e is longer: ee", "í": "The i is longer: ii", "ó": "The o is longer: oo", "ú": "The u is longer: uu"}'),
+       ('pt', 'alfabeto tének', 'Norma de escrita do tének (INALI). Variante base: San Luis Potosí. Rascunho pendente de validação com falantes.',
+        '["Vogais: a, e, i, o, u; com acento são longas: á, é, í, ó, ú (atáj, búk)", "O apóstrofo sozinho é o saltillo (corte de voz): ja'', bó'', kó''ol", "Ch, dh, kw, ts e tx são um único som e não se separam na divisão silábica", "Glotalizadas: b'', ch'', k'', k''w, t'', ts'', y'' (k''ubak, t''ojlab)", "Divisão silábica: uma consoante entre vogais abre a sílaba seguinte (u-tsun, ba-t''aw, ko-xol)", "Plural em San Luis Potosí com -chik: tatá''chik, jajáchik, inikchik"]',
+        '{"dh": "Como o th do inglês em «think»", "''": "Um corte breve da voz na garganta", "b''": "Diz-se com um golpe de ar na garganta", "ch''": "Diz-se com um golpe de ar na garganta", "k''": "Diz-se com um golpe de ar na garganta", "k''w": "Diz-se com um golpe de ar na garganta", "t''": "Diz-se com um golpe de ar na garganta", "ts''": "Diz-se com um golpe de ar na garganta", "y''": "Diz-se com um golpe de ar na garganta", "á": "O a se alonga: aa", "é": "O e se alonga: ee", "í": "O i se alonga: ii", "ó": "O o se alonga: oo", "ú": "O u se alonga: uu"}')
+       ) as x (locale, system_name, description, notes, hints)
+on conflict (writing_system_id, locale) do update
+   set system_name = excluded.system_name, description = excluded.description, notes = excluded.notes, hints = excluded.hints;
+
 
 -- ─────────────────────────────────────────────
 --  8. ta_user_progress — unidad 1 desbloqueada para el usuario demo

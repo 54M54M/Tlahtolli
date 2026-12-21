@@ -51,9 +51,37 @@ select x.title, x.description, x.icon, x.xp_reward, x.requirement, x.category, x
        ) as x(title, description, icon, xp_reward, requirement, category, rarity)
  where not exists (select 1 from ct_achievements a where a.title = x.title);
 
+-- logros en otros idiomas de la app (en | pt), por el título en español
+insert into ct_achievement_desc (achievement_id, locale, title, description, requirement)
+select a.id, x.locale, x.title, x.description, x.requirement
+  from ct_achievements a
+  join (values
+       ('Primer Día', 'en', 'First Day', 'You completed your first lesson', 'complete 1 lesson'),
+       ('Primer Día', 'pt', 'Primeiro dia', 'Você concluiu sua primeira lição', 'concluir 1 lição'),
+       ('Racha de 7 días', 'en', '7-Day Streak', 'You studied 7 days in a row', 'keep a 7-day streak'),
+       ('Racha de 7 días', 'pt', 'Sequência de 7 dias', 'Você estudou 7 dias seguidos', 'manter uma sequência de 7 dias'),
+       ('Vocabulario Básico', 'en', 'Basic Vocabulary', 'You learned 50 new words', 'learn 50 words'),
+       ('Vocabulario Básico', 'pt', 'Vocabulário básico', 'Você aprendeu 50 palavras novas', 'aprender 50 palavras'),
+       ('Racha de 30 días', 'en', '30-Day Streak', 'You studied 30 days in a row', 'keep a 30-day streak'),
+       ('Racha de 30 días', 'pt', 'Sequência de 30 dias', 'Você estudou 30 dias seguidos', 'manter uma sequência de 30 dias'),
+       ('Perfeccionista', 'en', 'Perfectionist', 'You completed 10 perfect lessons', '10 perfect lessons'),
+       ('Perfeccionista', 'pt', 'Perfeccionista', 'Você concluiu 10 lições perfeitas', '10 lições perfeitas'),
+       ('Estudiante Comprometido', 'en', 'Committed Learner', 'You studied for 1000 minutes', '1000 minutes of study'),
+       ('Estudiante Comprometido', 'pt', 'Estudante dedicado', 'Você estudou 1000 minutos', '1000 minutos de estudo'),
+       ('Racha salvada', 'en', 'Streak Saved', 'A chimalli protected your streak', 'a chimalli protects your streak'),
+       ('Racha salvada', 'pt', 'Sequência salva', 'Um chimalli protegeu sua sequência', 'um chimalli protege sua sequência'),
+       ('Primera compra', 'en', 'First Purchase', 'You bought something at the Tianquiz', 'first purchase at the tianquiz'),
+       ('Primera compra', 'pt', 'Primeira compra', 'Você comprou algo no Tianquiz', 'primeira compra no tianquiz'),
+       ('Costal lleno', 'en', 'Full Sack', 'You collected 500 earned tomīn', 'collect 500 tomīn'),
+       ('Costal lleno', 'pt', 'Saco cheio', 'Você juntou 500 tomīn ganhos', 'juntar 500 tomīn')
+       ) as x (es_title, locale, title, description, requirement) on x.es_title = a.title
+on conflict (achievement_id, locale) do update
+   set title = excluded.title, description = excluded.description, requirement = excluded.requirement;
+
 commit;
 
 -- verificación
 select 'ta_users' as tabla, count(1) as registros from ta_users
 union all select 'ta_user_energy', count(1) from ta_user_energy
-union all select 'ct_achievements', count(1) from ct_achievements;
+union all select 'ct_achievements', count(1) from ct_achievements
+union all select 'ct_achievement_desc', count(1) from ct_achievement_desc;

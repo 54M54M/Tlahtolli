@@ -3889,6 +3889,22 @@ select id, 'syllabary', 'alfabeto moderno',
          "La doble l se pronuncia como dos l: kwal-li",
          "No se usan acentos del español"]'
 from ct_languages where code = 'nhn';
+-- glosario en otros idiomas de la app (en | pt): nombre, descripción, notas y explicación de cada letra
+insert into ct_writing_system_desc (writing_system_id, locale, system_name, description, notes, hints)
+select w.id, x.locale, x.system_name, x.description, x.notes, x.hints
+  from ct_writing_systems w
+  join ct_languages l on l.id = w.language_id and l.code = 'nhn'
+  cross join (values
+       ('en', 'modern alphabet', 'Modern spelling with macrons for long vowels. Draft pending validation with speakers of the variant.',
+        '["Ch, tl, ts and kw are single sounds and are not split when dividing syllables", "A final tl stays in the previous syllable: xō-chitl, ne-wātl", "The macron marks a long vowel: ā, ē, ī, ō (ātl water, nāwi four, ōme two)", "The j marks the saltillo (a glottal stop): tlasojkāmati, kēmaj, ajmo", "The x sounds like sh: ximopanōlti", "A double l is pronounced as two l sounds: kwal-li", "Spanish accent marks are not used"]',
+        '{"j": "At the end of a syllable it is a catch in the voice or a soft h: tlajtoli", "tl": "A single sound, like the tl in «atlas» said quickly", "ā": "The a is longer: aa", "ē": "The e is longer: ee", "ī": "The i is longer: ii", "ō": "The o is longer: oo"}'),
+       ('pt', 'alfabeto moderno', 'Ortografia moderna com mácron para a vogal longa. Rascunho pendente de validação com falantes da variante.',
+        '["Ch, tl, ts e kw representam um único som e não se separam na divisão silábica", "O tl final fica na sílaba anterior: xō-chitl, ne-wātl", "O mácron marca a vogal longa: ā, ē, ī, ō (ātl água, nāwi quatro, ōme dois)", "O j marca o saltillo (corte de voz): tlasojkāmati, kēmaj, ajmo", "O x soa como o x de «xícara»: ximopanōlti", "O l duplo se pronuncia como dois l: kwal-li", "Não se usam os acentos do espanhol"]',
+        '{"j": "No fim de sílaba é um corte de voz ou um h suave: tlajtoli", "tl": "Um único som, como o tl de «atlas» dito rápido", "ā": "O a se alonga: aa", "ē": "O e se alonga: ee", "ī": "O i se alonga: ii", "ō": "O o se alonga: oo"}')
+       ) as x (locale, system_name, description, notes, hints)
+on conflict (writing_system_id, locale) do update
+   set system_name = excluded.system_name, description = excluded.description, notes = excluded.notes, hints = excluded.hints;
+
 
 -- ─────────────────────────────────────────────
 --  8. ta_user_progress — unidad 1 desbloqueada para el usuario demo

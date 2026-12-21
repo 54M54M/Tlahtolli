@@ -4043,6 +4043,22 @@ select id, 'alphabet', 'alfabeto maya',
 ]',
        '["Vocal doble = vocal larga: k''aaba'', naj / taata", "Acento agudo = tono alto en vocal larga: áak''ab, óox", "La comilla sola es el corte glotal: ja'', na'', ma''alob", "Glotalizadas: ch'', k'', p'', t'', ts'' (k''iin, ts''íib)", "x suena como sh (ixi''im); j como j suave (jun, ja'')"]'
 from ct_languages where code = 'yua';
+-- glosario en otros idiomas de la app (en | pt): nombre, descripción, notas y explicación de cada letra
+insert into ct_writing_system_desc (writing_system_id, locale, system_name, description, notes, hints)
+select w.id, x.locale, x.system_name, x.description, x.notes, x.hints
+  from ct_writing_systems w
+  join ct_languages l on l.id = w.language_id and l.code = 'yua'
+  cross join (values
+       ('en', 'Maya alphabet', '1984 Maya alphabet. Base variant: Peninsular Maya. Test draft, pending validation with speakers.',
+        '["Double vowel = long vowel: k''aaba'', naj / taata", "Acute accent = high tone on a long vowel: áak''ab, óox", "The single quote is the glottal stop: ja'', na'', ma''alob", "Glottalized: ch'', k'', p'', t'', ts'' (k''iin, ts''íib)", "x sounds like sh (ixi''im); j like a soft h (jun, ja'')"]',
+        '{"aa": "The a is longer: aa", "ee": "The e is longer: ee", "ii": "The i is longer: ii", "oo": "The o is longer: oo", "uu": "The u is longer: uu", "ch''": "Said with a burst of air from the throat", "k''": "Said with a burst of air from the throat", "p''": "Said with a burst of air from the throat", "t''": "Said with a burst of air from the throat", "ts''": "Said with a burst of air from the throat"}'),
+       ('pt', 'alfabeto maia', 'Alfabeto maia de 1984. Variante base: maia peninsular. Rascunho de teste, pendente de validação com falantes.',
+        '["Vogal dupla = vogal longa: k''aaba'', naj / taata", "Acento agudo = tom alto em vogal longa: áak''ab, óox", "O apóstrofo sozinho é o corte glotal: ja'', na'', ma''alob", "Glotalizadas: ch'', k'', p'', t'', ts'' (k''iin, ts''íib)", "x soa como o x de «xícara» (ixi''im); j como um h aspirado (jun, ja'')"]',
+        '{"aa": "O a se alonga: aa", "ee": "O e se alonga: ee", "ii": "O i se alonga: ii", "oo": "O o se alonga: oo", "uu": "O u se alonga: uu", "ch''": "Diz-se com um golpe de ar na garganta", "k''": "Diz-se com um golpe de ar na garganta", "p''": "Diz-se com um golpe de ar na garganta", "t''": "Diz-se com um golpe de ar na garganta", "ts''": "Diz-se com um golpe de ar na garganta"}')
+       ) as x (locale, system_name, description, notes, hints)
+on conflict (writing_system_id, locale) do update
+   set system_name = excluded.system_name, description = excluded.description, notes = excluded.notes, hints = excluded.hints;
+
 
 -- ─────────────────────────────────────────────
 --  8. ta_user_progress — unidad 1 desbloqueada para el usuario demo
