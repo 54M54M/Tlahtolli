@@ -18,6 +18,15 @@
 --  catálogo (ct_*) y relaciones (rl_*)
 -- ─────────────────────────────────────────────
 
+-- familias lingüísticas de méxico (inali, 11). code es la clave que usa ct_languages.family;
+-- las 11 filas se cargan en 2.-datos_generales.sql
+create table if not exists ct_families (
+    code     varchar(40)   not null,
+    name_es  varchar(100)  not null,
+    name_en  varchar(100)  not null,
+    constraint pk_families primary key (code)
+);
+
 create table if not exists ct_languages (
     id              serial,
     code            varchar(10)   not null,
@@ -31,7 +40,23 @@ create table if not exists ct_languages (
     constraint pk_languages        primary key (id),
     constraint uq_languages_code   unique (code),
     constraint chk_languages_ws    check (writing_system in ('syllabary', 'alphabet', 'logogram', 'abugida')),
-    constraint chk_languages_status check (status in ('draft', 'published'))
+    constraint chk_languages_status check (status in ('draft', 'published')),
+    constraint fk_languages_family  foreign key (family) references ct_families (code)
+);
+
+-- texto de cada curso en la landing, por idioma de la app (es | en): nombre, descripción y variante (pueblo o región).
+-- sin fila para un idioma de la app se usa la de 'es'; sin nombre, ct_languages.lang_name
+create table if not exists ct_language_desc (
+    id           serial,
+    language_id  integer       not null,
+    locale       varchar(2)    not null,
+    name         varchar(100),
+    description  varchar(500)  not null,
+    variant      varchar(120),
+    constraint pk_language_desc         primary key (id),
+    constraint uq_language_desc         unique (language_id, locale),
+    constraint chk_language_desc_locale check (locale in ('es', 'en')),
+    constraint fk_language_desc_lang    foreign key (language_id) references ct_languages (id) on delete cascade
 );
 
 create table if not exists ct_levels (
@@ -672,5 +697,14 @@ alter table ta_users add constraint chk_users_role check (role in ('user', 'test
 -- alter table ct_writing_systems drop column if exists syllabary_data, drop column if exists characters_json, drop column if exists rules_json;
 -- drop view if exists v_unit_access;
 
--- verificación: deben salir 38 tablas
+-- familias y descripción de cada curso (landing): la llave de ct_languages.family en bases que ya existían.
+-- antes deben estar las 11 familias (2.-datos_generales.sql) y los códigos de family normalizados.
+do $$
+begin
+    if not exists (select 1 from pg_constraint where conname = 'fk_languages_family') then
+        alter table ct_languages add constraint fk_languages_family foreign key (family) references ct_families (code);
+    end if;
+end $$;
+
+-- verificación: deben salir 40 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

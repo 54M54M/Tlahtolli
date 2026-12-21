@@ -1,7 +1,7 @@
 -- ============================================================
 --  2. datos generales — tlahtolcalli  [postgresql]
 --
---  usuario demo (contraseña demo1234), su energía y los logros globales.
+--  familias lingüísticas, usuario demo (contraseña demo1234), su energía y los logros globales.
 --  ejecutar después de 1.-esquema.sql y antes de los cursos (los cursos le abren la primera
 --  unidad al usuario demo). reemplaza a los scripts 2 y 3.
 --
@@ -9,6 +9,21 @@
 -- ============================================================
 
 begin;
+
+-- las 11 familias lingüísticas de méxico (inali). code = ct_languages.family; los nombres salen en la landing
+insert into ct_families (code, name_es, name_en)
+values ('algic',           'Álgica',             'Algic'),
+       ('uto-aztec',       'Yuto-nahua',         'Uto-Aztecan'),
+       ('cochimi-yuman',   'Cochimí-yumana',     'Cochimí-Yuman'),
+       ('seri',            'Seri',               'Seri'),
+       ('otomangue',       'Oto-mangue',         'Oto-Manguean'),
+       ('maya',            'Maya',               'Mayan'),
+       ('totonac-tepehua', 'Totonaco-tepehua',   'Totonac-Tepehua'),
+       ('tarascan',        'Tarasca',            'Tarascan'),
+       ('mixe-zoque',      'Mixe-zoque',         'Mixe-Zoque'),
+       ('chontal-oaxaca',  'Chontal de Oaxaca',  'Oaxaca Chontal'),
+       ('huave',           'Huave',              'Huave')
+on conflict (code) do update set name_es = excluded.name_es, name_en = excluded.name_en;
 
 -- usuario demo · hash bcrypt (strength 10) de 'demo1234'
 insert into ta_users (username, full_name, email, password_hash, email_verified, email_verified_at)

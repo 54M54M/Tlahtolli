@@ -9,8 +9,8 @@
             <span class="relative w-full aspect-[4/5] rounded-xl flex items-center justify-center"
                 :class="cellClass(d)">
                 <!-- Lo cuidó un chimalli: escudo sin número (mantiene la racha, pero no suma) -->
-                <span v-if="d.state === 'frozen'" class="relative flex">
-                    <ChimalliIcon size="1.75em" />
+                <span v-if="d.state === 'frozen' || d.state === 'frozenOff'" class="relative flex">
+                    <ChimalliIcon size="1.75em" :muted="d.state === 'frozenOff'" />
                 </span>
                 <template v-else-if="d.state === 'done' || d.state === 'pending' || d.state === 'off'">
                     <span :class="{ 'streak-week-ignite': ignite && d.isToday && d.state === 'done' }" class="relative flex">
@@ -45,14 +45,14 @@ function cellClass(d) {
     if (d.state === 'done') return 'bg-gray-700/70 border border-white/10'
     if (d.state === 'frozen') return 'bg-azul-maya/15 border border-azul-maya/50'
     if (d.state === 'pending') return 'bg-gray-800 border border-dashed border-gray-500'
-    if (d.state === 'off') return 'bg-gray-700/40 border border-white/10'
+    if (d.state === 'off' || d.state === 'frozenOff') return 'bg-gray-700/40 border border-white/10'
     if (d.state === 'missed') return 'bg-gray-800/60 border border-white/5'
     return 'bg-gray-800/40 border border-white/5'
 }
 
 function ariaState(d) {
     if (d.state === 'done') return tr('js.StreakWeek.dia0DeRacha', [d.n])
-    if (d.state === 'frozen') return tr('js.StreakWeek.loCuidoUnChimalli')
+    if (d.state === 'frozen' || d.state === 'frozenOff') return tr('js.StreakWeek.loCuidoUnChimalli')
     if (d.state === 'pending') return tr('js.StreakWeek.hoyFaltaEstudiar')
     if (d.state === 'off') return 'estudiaste, racha apagada'
     if (d.state === 'missed') return tr('js.StreakWeek.sinEstudiar')

@@ -19,6 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.tlahtolli.api.entity.Language;
 import com.tlahtolli.api.repository.LanguageRepository;
 import com.tlahtolli.api.service.CourseAccess;
+import com.tlahtolli.api.service.LanguageSummaryService;
+import java.util.concurrent.TimeUnit;
+import org.springframework.http.CacheControl;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/languages")
@@ -26,11 +30,24 @@ public class LanguageController {
 
 	private final LanguageRepository repo;
 	private final CourseAccess courses;
+	private final LanguageSummaryService summary;
 
-	public LanguageController(LanguageRepository repo, CourseAccess courses) {
+	public LanguageController(LanguageRepository repo, CourseAccess courses, LanguageSummaryService summary) {
 		super();
 		this.repo = repo;
 		this.courses = courses;
+		this.summary = summary;
+	}
+
+	/**
+	 * Cursos publicados para la landing (pública): nombre, familia, descripción, variante y conteos.
+	 * En memoria 12 h en el back y 1 h en el navegador; nunca incluye cursos en pruebas.
+	 */
+	@GetMapping("/resumen")
+	public ResponseEntity<List<Map<String, Object>>> resumen(@RequestParam(defaultValue = "es") String lang) {
+		return ResponseEntity.ok()
+				.cacheControl(CacheControl.maxAge(1, TimeUnit.HOURS).cachePublic())
+				.body(summary.summary(lang));
 	}
 
 	/** Solo los cursos publicados; los que están en pruebas, únicamente para el front de desarrollo (tester/admin). */

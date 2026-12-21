@@ -53,6 +53,17 @@ insert into ct_languages (code, lang_name, native_name, color, flag, family, wri
 select 'zai', 'Zapoteco del Istmo', 'Diidxazá', null, '🌺', 'otomangue', 'alphabet', 'draft'
  where not exists (select 1 from ct_languages where code = 'zai');
 
+-- texto de la landing (es | en): nombre, descripción y variante
+insert into ct_language_desc (language_id, locale, name, description, variant)
+select l.id, x.locale, x.name, x.description, x.variant
+  from ct_languages l, (values
+       ('es', null, 'Diidxazá, escrito con un hablante de la lengua, que llenó y revisó las palabras y frases de cada nivel.', 'Istmo de Tehuantepec'),
+       ('en', 'Isthmus Zapotec', 'Diidxazá, written with a speaker of the language, who filled in and reviewed the words and phrases of each level.', 'Isthmus of Tehuantepec')
+       ) as x (locale, name, description, variant)
+ where l.code = 'zai'
+on conflict (language_id, locale) do update
+   set name = excluded.name, description = excluded.description, variant = excluded.variant;
+
 -- ─────────────────────────────────────────────
 --  2. niveles
 -- ─────────────────────────────────────────────

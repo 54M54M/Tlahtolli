@@ -98,6 +98,7 @@ export function markStudiedToday(now = new Date()) {
  * Los 7 días de la semana actual (domingo a sábado):
  *   done (racha actual, con número) · frozen (de la racha actual, lo cuidó un chimalli: escudo, sin número porque no suma)
  *   off (estudió, pero esa racha ya se apagó: fuego gris)
+ *   frozenOff (lo cuidó un chimalli, pero esa racha ya se apagó: escudo gris)
  *   pending (hoy, falta estudiar) · missed (pasó sin estudiar) · future
  * @param studied Set de días ISO estudiados (opcional)
  * @param frozen  Set de días ISO cuidados por un chimalli (opcional)
@@ -120,7 +121,7 @@ export function streakWeek(s, now = new Date(), studied = null, frozen = null) {
         let state = 'future'
         if (inRun) state = isFrozen ? 'frozen' : 'done'
         else if (d.getTime() === today.getTime()) state = 'pending'
-        else if (d < today) state = studied?.has?.(isoDay(d)) ? 'off' : 'missed'
+        else if (d < today) state = studied?.has?.(isoDay(d)) ? 'off' : frozen?.has?.(isoDay(d)) ? 'frozenOff' : 'missed'
         return {
             label, name: WEEK_NAMES[i], iso: isoDay(d), state,
             n: inRun && !isFrozen ? Math.round((d - start) / 86400000) + 1 - frozenBefore(d) : null,

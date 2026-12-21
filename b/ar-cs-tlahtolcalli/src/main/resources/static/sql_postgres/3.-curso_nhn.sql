@@ -51,6 +51,17 @@ delete from ct_languages where code = 'nhn';   -- en cascada: niveles, unidades,
 insert into ct_languages (code, lang_name, native_name, color, flag, family, writing_system)
 values ('nhn', 'Náhuatl central', 'Nāwatlajtōlli', null, '🌽', 'uto-aztec', 'alphabet');
 
+-- texto de la landing (es | en): nombre, descripción y variante
+insert into ct_language_desc (language_id, locale, name, description, variant)
+select l.id, x.locale, x.name, x.description, x.variant
+  from ct_languages l, (values
+       ('es', null, 'Variante nhn, escrita en ortografía moderna con macrones. Creado a partir de investigación; incorpora los comentarios de un hablante, pero no tiene una revisión completa.', null),
+       ('en', 'Central Nahuatl', 'Variant nhn, written in modern spelling with macrons. Built from research; includes feedback from a speaker, but hasn''t had a full review.', null)
+       ) as x (locale, name, description, variant)
+ where l.code = 'nhn'
+on conflict (language_id, locale) do update
+   set name = excluded.name, description = excluded.description, variant = excluded.variant;
+
 -- ─────────────────────────────────────────────
 --  2. niveles (título en náhuatl: frase corta del propio curso)
 -- ─────────────────────────────────────────────

@@ -42,6 +42,8 @@ drop table if exists ct_vocabulary        cascade;
 drop table if exists ct_lessons           cascade;
 drop table if exists ct_units             cascade;
 drop table if exists ct_levels            cascade;
+drop table if exists ct_language_desc     cascade;
 drop table if exists ct_languages         cascade;
+drop table if exists ct_families          cascade;
 
 commit;

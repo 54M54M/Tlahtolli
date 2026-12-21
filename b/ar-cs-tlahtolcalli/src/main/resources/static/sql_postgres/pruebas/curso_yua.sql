@@ -42,6 +42,17 @@ delete from ct_languages where code = 'yua';   -- en cascada: niveles, unidades,
 insert into ct_languages (code, lang_name, native_name, color, flag, family, writing_system, status)
 values ('yua', 'Maya yucateco', 'Maaya t''aan', null, '🌽', 'maya', 'alphabet', 'draft');
 
+-- texto de la landing (es | en): nombre, descripción y variante
+insert into ct_language_desc (language_id, locale, name, description, variant)
+select l.id, x.locale, x.name, x.description, x.variant
+  from ct_languages l, (values
+       ('es', null, 'Variante yua de la península de Yucatán, con el alfabeto maya de 1984. Creado a partir de investigación, sin revisión de hablantes.', 'Península de Yucatán'),
+       ('en', 'Yucatec Maya', 'Variant yua from the Yucatán Peninsula, with the 1984 Maya alphabet. Built from research, without review by speakers.', 'Yucatán Peninsula')
+       ) as x (locale, name, description, variant)
+ where l.code = 'yua'
+on conflict (language_id, locale) do update
+   set name = excluded.name, description = excluded.description, variant = excluded.variant;
+
 -- ─────────────────────────────────────────────
 --  2. niveles
 -- ─────────────────────────────────────────────

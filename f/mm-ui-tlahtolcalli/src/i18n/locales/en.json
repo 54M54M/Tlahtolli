@@ -267,6 +267,17 @@
     "seguir": "Continue",
     "toch": "Toch"
   },
+  "LandingCourses": {
+    "cursos": "{n} course | {n} courses",
+    "anteriores": "Previous",
+    "siguientes": "Next",
+    "contador": "{0} of {1}",
+    "verTodos": "See all languages",
+    "buscar": "Search language or variant",
+    "sinResultados": "No language matches your search.",
+    "niveles": "{n} level | {n} levels",
+    "palabras": "{n} word | {n} words"
+  },
   "LandingView": {
     "ayudanosACorregirlo": "help us fix it",
     "cadaIdiomaTiene6Niveles": "Each language has 6 levels with 6 units each.",
@@ -1090,6 +1101,11 @@
       "tuPuedes": "You can do it!"
     },
     "LandingView": {
+      "sanLuisPotosi": "San Luis Potosí",
+      "mayaYucateco": "Yucatec Maya",
+      "varianteYuaDeLaPeninsula": "Variant yua from the Yucatán Peninsula, with the 1984 Maya alphabet. Built from research, without review by speakers.",
+      "peninsulaDeYucatan": "Yucatán Peninsula",
+      "otrasFamilias": "Other families",
       "algoNoFunciona": "Something doesn't work",
       "aprendizajeGamificado": "Gamified learning",
       "ayerHoyYMananaPasado": "Yesterday, today and tomorrow: past and future.",

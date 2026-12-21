@@ -121,21 +121,7 @@
                     class="text-turquesa font-semibold hover:underline">{{ $t('LandingView.ayudanosACorregirlo') }}</a>.</p>
                 <!-- Portada en inglés: las lecciones todavía se enseñan desde el español -->
                 <p v-if="$i18n.locale === 'en'" class="text-sm text-gray-300 bg-surface-2 border border-line rounded-lg px-4 py-3 mb-6">{{ $t('LandingView.leccionesDesdeEspanol') }}</p>
-                <div class="grid md:grid-cols-2 gap-6 mb-10">
-                    <article v-for="c in COURSES" :key="c.name" class="bg-surface-2 border border-line rounded-xl p-7">
-                        <div class="flex items-center justify-between gap-3 mb-4">
-                            <h3 class="text-2xl font-bold">{{ c.name }}</h3>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap" :class="c.badge">{{ $t('LandingView.cursoEnDesarrollo') }}</span>
-                        </div>
-                        <p class="text-gray-400 mb-6">{{ c.text }}</p>
-                        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center tabular-nums">
-                            <div v-for="s in c.stats" :key="s[0]">
-                                <dt class="text-xs text-gray-400 uppercase tracking-wider">{{ s[0] }}</dt>
-                                <dd class="text-2xl font-bold font-display">{{ s[1] }}</dd>
-                            </div>
-                        </dl>
-                    </article>
-                </div>
+                <LandingCourses class="mb-10" />
 
                 <div class="bg-surface-1 border border-line rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
@@ -196,6 +182,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import PublicShell from '../../components/public/PublicShell.vue'
 import SupportCard from '../../components/app/SupportCard.vue'
+import LandingCourses from '../../components/public/LandingCourses.vue'
 import { t as tr } from '../../i18n/index.js'
 
 const authStore = useAuthStore()
@@ -242,19 +229,6 @@ const LEVELS = [
     { color: 'bg-grana', title: tr('js.LandingView.hablaEnElTiempo'), text: tr('js.LandingView.ayerHoyYMananaPasado') },
     { color: 'bg-barro', title: tr('js.LandingView.describeTuDia'), text: tr('js.LandingView.rutinasComidaYPartesDel') },
     { color: 'bg-turquesa', title: tr('js.LandingView.expresaTusGustos'), text: tr('js.LandingView.loQueTeGustaLo') },
-]
-
-const COURSES = [
-    {
-        name: tr('js.LandingView.nahuatlCentral'), badge: 'bg-turquesa/15 text-turquesa',
-        text: tr('js.LandingView.varianteNhnEscritaEnOrtografia'),
-        stats: [[tr('js.LandingView.statNiveles'), 6], [tr('js.LandingView.statUnidades'), 36], [tr('js.LandingView.statPalabras'), 195], [tr('js.LandingView.statEjercicios'), 216]],
-    },
-    {
-        name: tr('js.LandingView.tenek'), badge: 'bg-azul-maya/15 text-azul-maya',
-        text: tr('js.LandingView.varianteHusDeSanLuis'),
-        stats: [[tr('js.LandingView.statNiveles'), 6], [tr('js.LandingView.statUnidades'), 36], [tr('js.LandingView.statPalabras'), 175], [tr('js.LandingView.statEjercicios'), 216]],
-    },
 ]
 
 const COLLAB = [

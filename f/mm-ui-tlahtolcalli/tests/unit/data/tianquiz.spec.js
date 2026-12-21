@@ -77,4 +77,12 @@ describe('streakWeek con chimalli', () => {
         expect(w[1].n).toBe(3)
         expect(streakStart({ streak: 3, lastStudyDate: '2026-12-01' }, new Set(['2026-12-01']))).toEqual(new Date(2026, 10, 28))
     })
+
+    it('racha apagada: los días cuidados se quedan con el escudo gris', () => {
+        const NOW = new Date(2026, 11, 19, 9, 0)   // sábado
+        const studied = new Set(['2026-12-13', '2026-12-14', '2026-12-15'])
+        const w = streakWeek({ streak: 0, today: false, lastStudyDate: '2026-12-17' }, NOW, studied, new Set(['2026-12-16', '2026-12-17']))
+        expect(w.map(d => d.state)).toEqual(['off', 'off', 'off', 'frozenOff', 'frozenOff', 'missed', 'pending'])
+        expect(w[3].n).toBeNull()
+    })
 })

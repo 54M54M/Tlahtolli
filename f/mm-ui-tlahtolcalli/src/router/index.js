@@ -3,6 +3,7 @@ import { useAuthStore } from '../stores/auth'
 import { publicRoutes } from './publicRoutes'
 import { rememberDestination, takeDestination, hasDestination } from '../data/account/afterLogin.js'
 import { isWelcomePending } from '../data/learning/welcome.js'
+import { hasPendingCourse } from '../data/app/pendingCourse.js'
 import { dataMissing } from '../offline/status.js'
 import { t as tr } from '../i18n/index.js'
 
@@ -362,6 +363,9 @@ router.beforeEach((to) => {
     // 2. Cuenta nueva de Google → primero confirma o cambia su usuario (antes que el idioma)
     if (user?.mustPickUsername) return to.name === 'ElegirUsuario' ? true : '/app/elegir-usuario'
     if (to.name === 'ElegirUsuario') return home
+
+    // 2b. Eligió un curso en la portada → el selector entra directo a ese curso (con o sin idioma previo)
+    if (user && hasPendingCourse()) return to.name === 'LanguageSelection' ? true : '/app/idioma'
 
     // 3. Con sesión pero sin idioma → selector
     if (user && !authStore.selectedLanguage && to.name !== 'LanguageSelection') return '/app/idioma'

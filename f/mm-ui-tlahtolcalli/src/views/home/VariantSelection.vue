@@ -64,6 +64,7 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import { languagesApi } from '../../api/apiClient.js'
 import LanguageGroupSelector from '../../components/language/LanguageGroupSelector.vue'
+import { takePendingCourse } from '../../data/app/pendingCourse.js'
 
 // ── Props ──────────────────────────────────────────────────────────────────────
 // isModal: true  → abierto desde vHeader como overlay; usa emit en vez de router.push
@@ -140,9 +141,12 @@ onMounted(async () => {
         return
     }
 
+    // Curso elegido en la portada (con sesión, o al terminar el registro o el inicio de sesión)
+    const pending = props.isModal ? null : takePendingCourse()
+
     // En modo ruta normal: si ya tiene idioma y no es nuevo usuario, ir a home.
     // En modo modal: NUNCA redirigir — el usuario quiere cambiar de idioma explícitamente.
-    if (!props.isModal && authStore.selectedLanguage && !authStore.isNewUser) {
+    if (!pending && !props.isModal && authStore.selectedLanguage && !authStore.isNewUser) {
         router.push('/app')
         return
     }
@@ -155,6 +159,23 @@ onMounted(async () => {
         apiLanguages.value = []
     } finally {
         loadingLanguages.value = false
+    }
+
+    // Entra directo al curso que eligió en la portada (si ya es su idioma actual, solo va al inicio)
+    const chosen = pending && apiLanguages.value.find(l => l.code.toLowerCase() === pending)
+    if (chosen) {
+        if (authStore.selectedLanguage?.toLowerCase() === pending) {
+            router.push('/app')
+            return
+        }
+        selectedLanguage.value = pending
+        await confirmSelection()
+        return
+    }
+    // El curso ya no está publicado: si ya tenía idioma, de vuelta al inicio
+    if (pending && authStore.selectedLanguage && !authStore.isNewUser) {
+        router.push('/app')
+        return
     }
 
     if (apiLanguages.value.length === 1) {
