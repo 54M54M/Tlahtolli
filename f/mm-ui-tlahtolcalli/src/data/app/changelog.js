@@ -12,6 +12,23 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: null,
+        date: '2026-12-20',
+        title: { es: "Me'phaa", en: "Me'phaa", pt: "Me'phaa" },
+        items: [
+            { type: 'nuevo', text: {
+                es: "Curso de me'phaa (tcf) de San Luis Acatlán, Guerrero, variante tlapaneco central bajo, con la norma de escritura del INALI: 6 niveles y su sistema de escritura en el glosario.",
+                en: "Me'phaa course (tcf) from San Luis Acatlán, Guerrero, Lower Central Tlapanec variant, with INALI's writing standard: 6 levels and its writing system in the glossary.",
+                pt: "Curso de me'phaa (tcf) de San Luis Acatlán, Guerrero, variante tlapaneco central baixo, com a norma de escrita do INALI: 6 níveis e seu sistema de escrita no glossário.",
+            } },
+            { type: 'mejora', text: {
+                es: 'El curso se armó a partir de investigación y todavía no tiene revisión de hablantes: si ves algo que se dice distinto, repórtalo desde la app.',
+                en: 'The course was built from research and has not been reviewed by speakers yet: if you see something said differently, report it from the app.',
+                pt: 'O curso foi feito a partir de pesquisa e ainda não foi revisado por falantes: se você vir algo que se diz diferente, informe pelo app.',
+            } },
+        ],
+    },
+    {
         version: '4.17.0',
         date: '2026-12-18',
         title: { es: 'Nivel rápido con vidas', en: 'Quick level with lives', pt: 'Nível rápido com vidas' },
@@ -60,6 +77,36 @@ export const CHANGELOG = [
                 es: 'Tus recordatorios ya no se apagan cuando tu sesión vence; solo al cerrar sesión.',
                 en: 'Your reminders no longer turn off when your session expires; only when you sign out.',
                 pt: 'Seus lembretes não se desligam mais quando sua sessão expira; só ao sair da conta.',
+            } },
+        ],
+    },
+    {
+        version: null,
+        date: '2026-12-16',
+        title: { es: 'Maya yucateco', en: 'Yucatec Maya' },
+        items: [
+            { type: 'nuevo', text: {
+                es: 'Curso de maya yucateco (yua), variante peninsular de Yucatán, Campeche y Quintana Roo, con el alfabeto maya de 1984: 6 niveles y su sistema de escritura en el glosario.',
+                en: 'Yucatec Maya course (yua), the peninsular variant of Yucatán, Campeche and Quintana Roo, with the 1984 Maya alphabet: 6 levels and its writing system in the glossary.',
+            } },
+            { type: 'mejora', text: {
+                es: 'El curso se armó a partir de investigación y todavía no tiene revisión de hablantes: si ves algo que se dice distinto, repórtalo desde la app.',
+                en: 'The course was built from research and has not been reviewed by speakers yet: if you see something said differently, report it from the app.',
+            } },
+        ],
+    },
+    {
+        version: null,
+        date: '2026-12-15',
+        title: { es: 'Náhuatl clásico', en: 'Classical Nahuatl' },
+        items: [
+            { type: 'nuevo', text: {
+                es: 'Curso de náhuatl clásico (nci), el de los siglos XVI y XVII en el valle de México, con la ortografía tradicional de Molina y Carochi y macrones para las vocales largas: 6 niveles y su silabario en el glosario.',
+                en: 'Classical Nahuatl course (nci), the language of the 16th and 17th centuries in the Valley of Mexico, with the traditional spelling of Molina and Carochi and macrons for long vowels: 6 levels and its syllabary in the glossary.',
+            } },
+            { type: 'mejora', text: {
+                es: 'El curso se armó con fuentes históricas y todavía no tiene revisión de especialistas: si ves algo que se dice distinto, repórtalo desde la app.',
+                en: 'The course was built from historical sources and has not been reviewed by specialists yet: if you see something said differently, report it from the app.',
             } },
         ],
     },
@@ -422,8 +469,8 @@ export const CHANGELOG = [
         date: '2026-11',
         title: 'Náhuatl central y tének',
         items: [
-            { type: 'nuevo', text: 'Curso completo de náhuatl central (nhn) con ortografía moderna y macrones para las vocales largas.' },
-            { type: 'nuevo', text: 'Curso completo de tének de San Luis Potosí (hus), con la norma de escritura del INALI.' },
+            { type: 'nuevo', text: 'Curso completo de náhuatl central (nhn) con ortografía moderna y macrones para las vocales largas. Reemplaza al curso de náhuatl del inicio (nhce).' },
+            { type: 'nuevo', text: 'Curso completo de tének de San Luis Potosí (hus), con la norma de escritura del INALI. Reemplaza al curso de téenek del inicio (tkoc).' },
             { type: 'nuevo', text: 'Sistema de escritura de cada lengua en el glosario, con ejemplos del curso.' },
             { type: 'mejora', text: 'Ya no hay idioma por defecto: al crear tu cuenta eliges qué lengua aprender.' },
             { type: 'correccion', text: 'Los logros muestran su nombre e ícono correctos.' },
@@ -508,6 +555,7 @@ export const CHANGELOG = [
         date: '2025-04-28',
         title: 'Primera versión',
         items: [
+            { type: 'nuevo', text: 'Primeros cursos: náhuatl (nhce) y téenek (tkoc).' },
             { type: 'nuevo', text: 'Niveles, unidades y lecciones con ejercicios.' },
             { type: 'nuevo', text: 'Perfil, progreso y logros.' },
             { type: 'nuevo', text: 'Navegación para teléfono y computadora.' },
