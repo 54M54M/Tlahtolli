@@ -374,9 +374,9 @@ select id, 'Watsaa''', 'buenos días (a una persona)', 'wa-tsaa''', null, 'watsa
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Watsa la''', 'buenos días (a ustedes)', 'wa-tsa la''', null, 'watsa = amanecer; la'' = ustedes' from ct_languages where code = 'tcf';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Wakha̱'' ló''', 'saludo del mediodía', 'wa-kha̱'' ló''', null, 'wakha̱'' = con el sol arriba (a̱kha̱'' = sol); ló'' = nosotros' from ct_languages where code = 'tcf';
+select id, 'Wakha̱'' ló''', 'buenas tardes (al mediodía)', 'wa-kha̱'' ló''', null, 'wakha̱'' = con el sol arriba (a̱kha̱'' = sol); ló'' = nosotros' from ct_languages where code = 'tcf';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
-select id, 'Wakhiá ló''', 'buenas tardes', 'wa-khiá ló''', null, 'wakhiá = atardecer (wakhíí = tarde); ló'' = nosotros' from ct_languages where code = 'tcf';
+select id, 'Wakhiá ló''', 'buenas tardes (al atardecer)', 'wa-khiá ló''', null, 'wakhiá = atardecer (wakhíí = tarde); ló'' = nosotros' from ct_languages where code = 'tcf';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
 select id, 'Wakhiáa''', 'buenas tardes (a una persona)', 'wa-khiáa''', null, 'wakhiá = atardecer; -aa'' = tú' from ct_languages where code = 'tcf';
 insert into ct_vocabulary (language_id, word, translation, pronunciation, example, breakdown)
@@ -1371,7 +1371,7 @@ where la.code = 'tcf' and l.level_num = 1 and u.unit_num = 1;
 
 insert into ct_exercises (unit_id, exercise_type, question, answer, correct_ans, options, character_ref, explanation, points, difficulty, placeholder)
 select u.id, 'multiple-choice', 'Selecciona la traducción correcta',
-       'Buenas tardes',
+       'Buenas tardes (al atardecer)',
        '["Wakhiá ló''"]',
        '["Watsaa''", "Wakhiá ló''", "Watsa ló''", "Wakhiáa''"]',
        'coltzin',

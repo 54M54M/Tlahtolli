@@ -3692,7 +3692,7 @@ where la.code = 'nci' and l.level_num = 6 and u.unit_num = 6;
 --  7. sistema de escritura
 -- ─────────────────────────────────────────────
 insert into ct_writing_systems (language_id, system_type, system_name, description, characters, notes)
-select id, 'alphabet', 'alfabeto clásico',
+select id, 'syllabary', 'alfabeto clásico',
        'Ortografía tradicional del náhuatl clásico (Molina, Carochi) con macrón para la vocal larga y h para el saltillo. Borrador pendiente de revisar con especialistas.',
        '[
     {
@@ -3748,10 +3748,10 @@ select id, 'alphabet', 'alfabeto clásico',
         "letter": "c / qu",
         "pronunciation": "k",
         "syllables": {
-            "a": "ca",
-            "e": "que",
-            "i": "qui",
-            "o": "co"
+            "a": "ca (ka)",
+            "e": "que (ke)",
+            "i": "qui (ki)",
+            "o": "co (ko)"
         },
         "example": "Quēmah"
     },
@@ -3760,15 +3760,15 @@ select id, 'alphabet', 'alfabeto clásico',
         "letter": "c / z",
         "pronunciation": "s",
         "syllables": {
-            "a": "za",
-            "e": "ce",
-            "i": "ci",
-            "o": "zo"
+            "a": "za (sa)",
+            "e": "ce (se)",
+            "i": "ci (si)",
+            "o": "zo (so)"
         },
         "example": "Cenca"
     },
     {
-        "type": "digraph",
+        "type": "consonant",
         "letter": "ch",
         "pronunciation": "ch",
         "syllables": {
@@ -3780,13 +3780,13 @@ select id, 'alphabet', 'alfabeto clásico',
         "example": "Chicāhuac"
     },
     {
-        "type": "digraph",
+        "type": "consonant",
         "letter": "cu / uc",
         "pronunciation": "kw",
         "syllables": {
-            "a": "cua",
-            "e": "cue",
-            "i": "cui",
+            "a": "cua (kwa)",
+            "e": "cue (kwe)",
+            "i": "cui (kwi)",
             "o": null
         },
         "example": "Cualli"
@@ -3795,18 +3795,23 @@ select id, 'alphabet', 'alfabeto clásico',
         "type": "consonant",
         "letter": "h",
         "pronunciation": "saltillo",
-        "syllables": {},
+        "syllables": {
+            "a": "ah (a'')",
+            "e": "eh (e'')",
+            "i": "ih (i'')",
+            "o": "oh (o'')"
+        },
         "example": "Ahmō"
     },
     {
-        "type": "digraph",
+        "type": "consonant",
         "letter": "hu / uh",
         "pronunciation": "w",
         "syllables": {
-            "a": "hua",
-            "e": "hue",
-            "i": "hui",
-            "o": "huo"
+            "a": "hua (wa)",
+            "e": "hue (we)",
+            "i": "hui (wi)",
+            "o": "huo (wo)"
         },
         "example": "Huēyi"
     },
@@ -3871,7 +3876,7 @@ select id, 'alphabet', 'alfabeto clásico',
         "example": "Tōnalli"
     },
     {
-        "type": "digraph",
+        "type": "consonant",
         "letter": "tl",
         "pronunciation": "tl",
         "syllables": {
@@ -3883,14 +3888,14 @@ select id, 'alphabet', 'alfabeto clásico',
         "example": "Tlaxcalli"
     },
     {
-        "type": "digraph",
+        "type": "consonant",
         "letter": "tz",
         "pronunciation": "ts",
         "syllables": {
-            "a": "tza",
-            "e": "tze",
-            "i": "tzi",
-            "o": "tzo"
+            "a": "tza (tsa)",
+            "e": "tze (tse)",
+            "i": "tzi (tsi)",
+            "o": "tzo (tso)"
         },
         "example": "Nimitzitta"
     },

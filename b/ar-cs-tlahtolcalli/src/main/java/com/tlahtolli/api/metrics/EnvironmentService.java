@@ -28,14 +28,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  *   APP_URL   el front al que apuntan los correos.
  *   NEON_API_KEY + NEON_PROJECT_ID   nombre del proyecto y si la base conectada es de ese proyecto.
  *
- * La consulta a Neon se guarda 5 minutos.
+ * La respuesta se guarda 5 minutos. Si Neon no respondió (Render gratis recién despierto suele tardar),
+ * no se guarda: la siguiente vez que se abra el monitor se vuelve a intentar.
  */
 @Service
 public class EnvironmentService {
 
     private static final Logger log = LoggerFactory.getLogger(EnvironmentService.class);
     private static final Duration CACHE = Duration.ofMinutes(5);
-    private static final Duration TIMEOUT = Duration.ofSeconds(6);
+    private static final Duration TIMEOUT = Duration.ofSeconds(10);
     private static final String NEON_API = "https://console.neon.tech/api/v2/projects/";
 
     private final Environment env;
@@ -44,6 +45,7 @@ public class EnvironmentService {
 
     private volatile Map<String, Object> cached;
     private volatile Instant cachedAt = Instant.EPOCH;
+    private volatile boolean neonFailed;
 
     /** Proyecto de Neon configurado: nombre y si la base conectada es suya (null = no se pudo saber). */
     record NeonProject(String name, Boolean matches) {}
@@ -54,9 +56,12 @@ public class EnvironmentService {
 
     public Map<String, Object> info() {
         if (cached != null && cachedAt.plus(CACHE).isAfter(Instant.now())) return cached;
+        neonFailed = false;
         Map<String, Object> m = build();
-        cached = m;
-        cachedAt = Instant.now();
+        if (!neonFailed) {
+            cached = m;
+            cachedAt = Instant.now();
+        }
         return m;
     }
 
@@ -112,9 +117,11 @@ public class EnvironmentService {
             return new NeonProject(name, matches);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            neonFailed = true;
             return null;
         } catch (Exception e) {
             log.warn("[ambiente] no se pudo consultar Neon: {}", e.getMessage());
+            neonFailed = true;
             return null;
         }
     }
