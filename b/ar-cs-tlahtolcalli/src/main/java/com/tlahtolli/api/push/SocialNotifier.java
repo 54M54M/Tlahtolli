@@ -110,8 +110,13 @@ public class SocialNotifier {
         return text(kind, name, com.tlahtolli.api.util.UiLang.ES);
     }
 
-    /** Igual, en el idioma del dispositivo (es | en). */
+    /** Igual, en el idioma del dispositivo (es | en | pt). */
     static String text(Kind kind, String name, String lang) {
+        if (com.tlahtolli.api.util.UiLang.isPt(lang)) return switch (kind) {
+            case INVITE -> name + " convidou você para uma sequência juntos";
+            case ACCEPTED -> name + " aceitou sua sequência juntos 🔥";
+            case HIGH_FIVE -> name + " bateu na sua mão 🙌";
+        };
         if (com.tlahtolli.api.util.UiLang.isEn(lang)) return switch (kind) {
             case INVITE -> name + " invited you to a streak together";
             case ACCEPTED -> name + " accepted your streak together 🔥";

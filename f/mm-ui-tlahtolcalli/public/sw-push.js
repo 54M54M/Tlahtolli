@@ -15,7 +15,7 @@ const LANG_CACHE = 'tl-prefs'
 const LANG_URL = '/__tl-lang'
 self.addEventListener('message', (event) => {
     const d = event.data
-    if (!d || d.type !== 'tl:lang' || (d.lang !== 'es' && d.lang !== 'en')) return
+    if (!d || d.type !== 'tl:lang' || !['es', 'en', 'pt'].includes(d.lang)) return
     event.waitUntil(caches.open(LANG_CACHE).then((c) => c.put(LANG_URL, new Response(d.lang))).catch(() => {}))
 })
 async function appLang() {
@@ -32,6 +32,11 @@ function reminder(hour = new Date().getHours(), lang = 'es') {
         if (hour < 12) return { body: 'Shall we start the day with a lesson? It only takes a few minutes.', icon: pick(BUNNIES.lupa) }
         if (hour < 18) return { body: 'A quick lesson and your streak stays alive.', icon: pick([...BUNNIES.lupa, ...BUNNIES.megafono]) }
         return { body: "Last reminder today: do a lesson before your streak goes out.", icon: pick(BUNNIES.megafono) }
+    }
+    if (lang === 'pt') {
+        if (hour < 12) return { body: 'Vamos começar o dia com uma lição? Leva só alguns minutos.', icon: pick(BUNNIES.lupa) }
+        if (hour < 18) return { body: 'Uma lição rápida e sua sequência continua viva.', icon: pick([...BUNNIES.lupa, ...BUNNIES.megafono]) }
+        return { body: 'Último lembrete de hoje: faça uma lição antes que sua sequência se apague.', icon: pick(BUNNIES.megafono) }
     }
     if (hour < 12) return { body: '¿Empezamos el día con una lección? Son solo unos minutos.', icon: pick(BUNNIES.lupa) }
     if (hour < 18) return { body: 'Una lección rápida y tu racha sigue viva.', icon: pick([...BUNNIES.lupa, ...BUNNIES.megafono]) }

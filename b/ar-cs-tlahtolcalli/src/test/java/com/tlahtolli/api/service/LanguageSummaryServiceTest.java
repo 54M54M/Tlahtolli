@@ -16,10 +16,12 @@ import org.springframework.jdbc.core.RowMapper;
 class LanguageSummaryServiceTest {
 
     @Test
-    @DisplayName("solo 'en' cambia el idioma; cualquier otro valor es español")
+    @DisplayName("'en' y 'pt' cambian el idioma; cualquier otro valor es español")
     void locale() {
         assertThat(LanguageSummaryService.locale("en")).isEqualTo("en");
         assertThat(LanguageSummaryService.locale("EN")).isEqualTo("en");
+        assertThat(LanguageSummaryService.locale("pt")).isEqualTo("pt");
+        assertThat(LanguageSummaryService.locale("pt-BR")).isEqualTo("pt");
         assertThat(LanguageSummaryService.locale("es")).isEqualTo("es");
         assertThat(LanguageSummaryService.locale("fr")).isEqualTo("es");
         assertThat(LanguageSummaryService.locale(null)).isEqualTo("es");

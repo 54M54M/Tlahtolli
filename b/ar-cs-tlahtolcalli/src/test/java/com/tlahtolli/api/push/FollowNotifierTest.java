@@ -70,6 +70,7 @@ class FollowNotifierTest {
         assertThat(FollowNotifier.text(Kind.REQUEST, List.of("hernan"))).isEqualTo("hernan quiere seguirte");
         assertThat(FollowNotifier.text(Kind.REQUEST, List.of("hernan", "a"))).isEqualTo("hernan y 1 más quieren seguirte");
         assertThat(FollowNotifier.text(Kind.FOLLOW, List.of("hernan", "a", "b"), "en")).isEqualTo("hernan and 2 more started following you");
+        assertThat(FollowNotifier.text(Kind.FOLLOW, List.of("hernan", "a", "b"), "pt")).isEqualTo("hernan e mais 2 começaram a seguir você");
     }
 
     @Test

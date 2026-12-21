@@ -196,7 +196,7 @@ export const languagesApi = {
     getAll: safe('languages.getAll', () => api.get('/languages')),
     getById: safe('languages.getById', (id) => api.get(`/languages/${id}`)),
     // Cursos publicados para la portada (en caché en el back): nombre, familia, descripción y conteos
-    resumen: safe('languages.resumen', (lang = 'es') => api.get(`/languages/resumen?lang=${lang === 'en' ? 'en' : 'es'}`)),
+    resumen: safe('languages.resumen', (lang = 'es') => api.get(`/languages/resumen?lang=${['en', 'pt'].includes(lang) ? lang : 'es'}`)),
 }
 
 export const learningApi = {

@@ -58,12 +58,13 @@ delete from ct_languages where code = 'hus';   -- en cascada: niveles, unidades,
 insert into ct_languages (code, lang_name, native_name, color, flag, family, writing_system)
 values ('hus', 'Tének', 'Tének kawintaláb', null, '🌿', 'maya', 'alphabet');
 
--- texto de la landing (es | en): nombre, descripción y variante
+-- texto de la landing (es | en | pt): nombre, descripción y variante
 insert into ct_language_desc (language_id, locale, name, description, variant)
 select l.id, x.locale, x.name, x.description, x.variant
   from ct_languages l, (values
        ('es', null, 'Variante hus de San Luis Potosí, con la norma de escritura del INALI. Creado a partir de investigación, sin revisión de hablantes.', 'San Luis Potosí'),
-       ('en', null, 'Variant hus from San Luis Potosí, with INALI''s writing standard. Built from research, without review by speakers.', 'San Luis Potosí')
+       ('en', null, 'Variant hus from San Luis Potosí, with INALI''s writing standard. Built from research, without review by speakers.', 'San Luis Potosí'),
+       ('pt', null, 'Variante hus de San Luis Potosí, com a norma de escrita do INALI. Criado a partir de pesquisa, sem revisão de falantes.', 'San Luis Potosí')
        ) as x (locale, name, description, variant)
  where l.code = 'hus'
 on conflict (language_id, locale) do update

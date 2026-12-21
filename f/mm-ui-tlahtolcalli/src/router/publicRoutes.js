@@ -26,6 +26,18 @@ export const publicRoutes = [
         },
     },
     {
+        // Portada en portugués de Brasil (prerenderizada en portugués, con hreflang)
+        path: '/pt',
+        name: 'LandingPt',
+        component: () => import('../views/public/LandingView.vue'),
+        meta: {
+            public: true,
+            lang: 'pt',
+            title: 'Tlahtolcalli · Aprenda línguas indígenas do México',
+            description: 'Tlahtolcalli é um app web gratuito para aprender línguas indígenas do México, como o náhuatl e o tének, com lições curtas, vocabulário e guia de pronúncia.',
+        },
+    },
+    {
         path: '/como-se-usa',
         name: 'Guia',
         component: () => import('../views/public/GuideView.vue'),

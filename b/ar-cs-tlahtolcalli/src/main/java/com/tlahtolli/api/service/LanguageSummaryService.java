@@ -28,7 +28,7 @@ public class LanguageSummaryService {
 
     private static final String SQL = """
             select l.code, coalesce(d.name, de.name, l.lang_name) as name, l.native_name, l.family,
-                   case when ? = 'en' then f.name_en else f.name_es end as family_name,
+                   case ? when 'en' then f.name_en when 'pt' then coalesce(f.name_pt, f.name_es) else f.name_es end as family_name,
                    coalesce(d.description, de.description) as description,
                    coalesce(d.variant, de.variant) as variant,
                    (select count(1) from ct_levels lv where lv.language_id = l.id) as levels,
@@ -54,9 +54,9 @@ public class LanguageSummaryService {
         this.jdbc = jdbc;
     }
 
-    /** Idioma de la app: 'en' o 'es' (cualquier otro valor = 'es'). */
+    /** Idioma de la app: 'es', 'en' o 'pt' (cualquier otro valor = 'es'). */
     static String locale(String lang) {
-        return "en".equalsIgnoreCase(lang) ? "en" : "es";
+        return com.tlahtolli.api.util.UiLang.of(lang);
     }
 
     public List<Map<String, Object>> summary(String lang) {

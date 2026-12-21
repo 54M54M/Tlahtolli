@@ -78,7 +78,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <Zap class="w-6 h-6 text-cempasuchil" aria-hidden="true" />
-                                <div><dd class="font-bold">{{ (profile.totalXp || 0).toLocaleString($i18n.locale === 'en' ? 'en-US' : 'es-MX') }} XP</dd><dt class="text-xs text-gray-400">{{ $t('UserProfileView.total') }}</dt></div>
+                                <div><dd class="font-bold">{{ (profile.totalXp || 0).toLocaleString(dateLocale()) }} XP</dd><dt class="text-xs text-gray-400">{{ $t('UserProfileView.total') }}</dt></div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-full bg-turquesa-deep text-xs font-bold flex items-center justify-center" aria-hidden="true">{{ profile.level }}</span>
@@ -109,6 +109,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Ban, Flag, Lock, MoreHorizontal, Trophy, Zap } from 'lucide-vue-next'
 import Header from '../../components/layout/vHeader.vue'
+import { dateLocale } from '../../i18n/index.js'
 import UserAvatar from '../../components/ui/UserAvatar.vue'
 import StreakFlame from '../../components/streak/StreakFlame.vue'
 import FollowButton from '../../components/social/FollowButton.vue'

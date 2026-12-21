@@ -199,8 +199,13 @@ public class FollowNotifier {
         return text(kind, names, com.tlahtolli.api.util.UiLang.ES);
     }
 
-    /** Igual, en el idioma del dispositivo (es | en). */
+    /** Igual, en el idioma del dispositivo (es | en | pt). */
     static String text(Kind kind, List<String> names, String lang) {
+        if (com.tlahtolli.api.util.UiLang.isPt(lang)) {
+            String who = names.size() == 1 ? names.get(0) : names.get(0) + " e mais " + (names.size() - 1);
+            if (kind == Kind.FOLLOW) return who + (names.size() == 1 ? " começou a seguir você" : " começaram a seguir você");
+            return who + (names.size() == 1 ? " quer seguir você" : " querem seguir você");
+        }
         if (com.tlahtolli.api.util.UiLang.isEn(lang)) {
             String who = names.size() == 1 ? names.get(0) : names.get(0) + " and " + (names.size() - 1) + " more";
             if (kind == Kind.FOLLOW) return who + (names.size() == 1 ? " started following you" : " started following you");

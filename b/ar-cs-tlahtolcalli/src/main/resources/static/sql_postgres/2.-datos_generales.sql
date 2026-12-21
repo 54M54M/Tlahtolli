@@ -11,19 +11,19 @@
 begin;
 
 -- las 11 familias lingüísticas de méxico (inali). code = ct_languages.family; los nombres salen en la landing
-insert into ct_families (code, name_es, name_en)
-values ('algic',           'Álgica',             'Algic'),
-       ('uto-aztec',       'Yuto-nahua',         'Uto-Aztecan'),
-       ('cochimi-yuman',   'Cochimí-yumana',     'Cochimí-Yuman'),
-       ('seri',            'Seri',               'Seri'),
-       ('otomangue',       'Oto-mangue',         'Oto-Manguean'),
-       ('maya',            'Maya',               'Mayan'),
-       ('totonac-tepehua', 'Totonaco-tepehua',   'Totonac-Tepehua'),
-       ('tarascan',        'Tarasca',            'Tarascan'),
-       ('mixe-zoque',      'Mixe-zoque',         'Mixe-Zoque'),
-       ('chontal-oaxaca',  'Chontal de Oaxaca',  'Oaxaca Chontal'),
-       ('huave',           'Huave',              'Huave')
-on conflict (code) do update set name_es = excluded.name_es, name_en = excluded.name_en;
+insert into ct_families (code, name_es, name_en, name_pt)
+values ('algic',           'Álgica',             'Algic',            'Álgica'),
+       ('uto-aztec',       'Yuto-nahua',         'Uto-Aztecan',      'Uto-asteca'),
+       ('cochimi-yuman',   'Cochimí-yumana',     'Cochimí-Yuman',    'Cochimí-yumana'),
+       ('seri',            'Seri',               'Seri',             'Seri'),
+       ('otomangue',       'Oto-mangue',         'Oto-Manguean',     'Oto-mangue'),
+       ('maya',            'Maya',               'Mayan',            'Maia'),
+       ('totonac-tepehua', 'Totonaco-tepehua',   'Totonac-Tepehua',  'Totonaco-tepehua'),
+       ('tarascan',        'Tarasca',            'Tarascan',         'Tarasca'),
+       ('mixe-zoque',      'Mixe-zoque',         'Mixe-Zoque',       'Mixe-zoque'),
+       ('chontal-oaxaca',  'Chontal de Oaxaca',  'Oaxaca Chontal',   'Chontal de Oaxaca'),
+       ('huave',           'Huave',              'Huave',            'Huave')
+on conflict (code) do update set name_es = excluded.name_es, name_en = excluded.name_en, name_pt = excluded.name_pt;
 
 -- usuario demo · hash bcrypt (strength 10) de 'demo1234'
 insert into ta_users (username, full_name, email, password_hash, email_verified, email_verified_at)

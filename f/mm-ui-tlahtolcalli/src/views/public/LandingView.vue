@@ -120,7 +120,7 @@
                     <strong class="text-cempasuchil">{{ $t('LandingView.sobreElContenido') }}</strong> {{ $t('LandingView.losCursosSeArmaronA') }} <a href="#colabora" @click.prevent="scrollTo('colabora')"
                     class="text-turquesa font-semibold hover:underline">{{ $t('LandingView.ayudanosACorregirlo') }}</a>.</p>
                 <!-- Portada en inglés: las lecciones todavía se enseñan desde el español -->
-                <p v-if="$i18n.locale === 'en'" class="text-sm text-gray-300 bg-surface-2 border border-line rounded-lg px-4 py-3 mb-6">{{ $t('LandingView.leccionesDesdeEspanol') }}</p>
+                <p v-if="$i18n.locale !== 'es'" class="text-sm text-gray-300 bg-surface-2 border border-line rounded-lg px-4 py-3 mb-6">{{ $t('LandingView.leccionesDesdeEspanol') }}</p>
                 <LandingCourses class="mb-10" />
 
                 <div class="bg-surface-1 border border-line rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

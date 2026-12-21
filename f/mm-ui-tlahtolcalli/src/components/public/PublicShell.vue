@@ -55,9 +55,12 @@
                         {{ $t('PublicShell.n0TlahtolcalliProyectoIndependiente', [year]) }}
                     </p>
                     <div class="flex items-center gap-5 text-gray-400">
-                        <!-- Portada en el otro idioma (/ y /en) -->
-                        <a :href="otherLang === 'en' ? '/en' : '/'" :hreflang="otherLang" :lang="otherLang" class="text-sm hover:text-gray-100"
-                            @click.prevent="switchLang">🌐 {{ otherLang === 'en' ? 'English' : 'Español' }}</a>
+                        <!-- Portada en los otros idiomas (/, /en y /pt) -->
+                        <span class="flex items-center gap-3 text-sm">
+                            <span aria-hidden="true">🌐</span>
+                            <a v-for="l in otherLangs" :key="l" :href="landingPath(l)" :hreflang="l" :lang="l" class="hover:text-gray-100"
+                                @click.prevent="switchLang(l)">{{ LANG_NAMES[l] }}</a>
+                        </span>
                         <a href="https://x.com/tlahtolcalli" target="_blank" rel="noopener me" :aria-label="$t('PublicShell.tlahtolcalliEnX')"
                             class="hover:text-gray-100">
                             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
@@ -113,7 +116,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
 import UserAvatar from '../ui/UserAvatar.vue'
-import { t as tr, setLang, lang as i18nLocale } from '../../i18n/index.js'
+import { t as tr, setLang, lang as i18nLocale, LANGS, landingPath } from '../../i18n/index.js'
 
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
@@ -171,11 +174,12 @@ const router = useRouter()
 const year = new Date().getFullYear()
 
 // Cambio de idioma desde el pie: se guarda como elección de la persona y abre la portada en ese idioma
-const otherLang = computed(() => (i18nLocale() === 'en' ? 'es' : 'en'))
-function switchLang() {
-    const l = otherLang.value
+// Cada idioma con su propio nombre (así lo reconoce quien lo habla)
+const LANG_NAMES = { es: 'Español', en: 'English', pt: 'Português' }   // i18n-ok: nombres propios de cada idioma
+const otherLangs = computed(() => LANGS.filter((l) => l !== i18nLocale()))
+function switchLang(l) {
     setLang(l, { reload: false })
-    window.location.assign(l === 'en' ? '/en' : '/')
+    window.location.assign(landingPath(l))
 }
 
 // En la portada se desplaza a la sección; desde otra página, va a la portada y luego a la sección

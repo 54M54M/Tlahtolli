@@ -79,7 +79,7 @@ public class EmailVerificationService {
         tokenRepo.save(t);
 
         String link = appUrl + "/verificar?token=" + token;
-        var mail = EmailTemplates.verify(firstName(user), link, changing, user.isEnglish());
+        var mail = EmailTemplates.verify(firstName(user), link, changing, user.getUiLang());
         sender.send(email, user.getFullName(), mail.subject(), mail.html(), mail.text());
         log.info("[email] verificación enviada userId={} propósito={}", user.getId(), t.getPurpose());
     }
@@ -130,7 +130,7 @@ public class EmailVerificationService {
 
     private void notifyOldEmail(User user, String oldEmail) {
         try {
-            var mail = EmailTemplates.emailChangedNotice(firstName(user), user.getEmail(), user.isEnglish());
+            var mail = EmailTemplates.emailChangedNotice(firstName(user), user.getEmail(), user.getUiLang());
             sender.send(oldEmail, user.getFullName(), mail.subject(), mail.html(), mail.text());
         } catch (Exception e) {
             log.warn("[email] no se pudo avisar al correo anterior userId={}: {}", user.getId(), e.getMessage());

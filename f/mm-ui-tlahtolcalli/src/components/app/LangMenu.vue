@@ -1,5 +1,5 @@
 <template>
-    <!-- Idioma de la app antes de entrar (Iniciar sesión / Registro): «🌐 ES ▾» con Español e Inglés -->
+    <!-- Idioma de la app antes de entrar (Iniciar sesión / Registro): «🌐 ES ▾» con Español, Inglés y Portugués -->
     <div class="relative" ref="root">
         <button type="button" class="h-11 flex items-center gap-1.5 rounded-full border border-line bg-surface-3 px-3 text-sm font-semibold text-gray-100 hover:border-turquesa transition-colors"
             :aria-label="$t('lang.cambiar')" :aria-expanded="open" aria-haspopup="listbox" @click="open = !open">

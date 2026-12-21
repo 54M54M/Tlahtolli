@@ -32,6 +32,24 @@ describe('idioma de la app', () => {
         expect(backError('Algo que no está')).toBe('Algo que no está')
     })
 
+    it('portugués de Brasil: textos, plurales, errores del back y fechas', async () => {
+        setLang('pt', { reload: false })
+        expect(lang()).toBe('pt')
+        expect(t('lang.titulo')).toBe('Idioma do app')
+        expect(t('js.NoticeDot.solicitudes', { n: 3 }, 3)).toBe('3 solicitações')
+        expect(backError('No te alcanzan los tomīn')).toBe('Você não tem tomīn suficientes')
+        expect(backError('password: mínimo 8 caracteres')).toBe('password: mínimo de 8 caracteres')
+        const { dateLocale } = await import('@/i18n/index.js')
+        expect(dateLocale()).toBe('pt-BR')
+    })
+
+    it('la cuenta en portugués abre la app en portugués', async () => {
+        const reload = vi.fn()
+        Object.defineProperty(window, 'location', { value: { ...window.location, reload }, writable: true })
+        await syncAccountLang({ uiLang: 'pt' })
+        expect(lang()).toBe('pt')
+    })
+
     it('al iniciar sesión: lo elegido en el dispositivo se guarda en la cuenta', async () => {
         setLang('en', { reload: false })          // elegido aquí
         await syncAccountLang({ uiLang: 'es' })

@@ -1,4 +1,4 @@
-// Mensajes de error del back (siempre en español) → inglés cuando la app está en inglés.
+// Mensajes de error del back (siempre en español) → inglés o portugués según el idioma de la app.
 // Los que no estén aquí se muestran tal cual.
 import { lang } from './index.js'
 
@@ -66,21 +66,88 @@ const EN = {
     'mínimo 8 caracteres': 'at least 8 characters',
     'usa de 3 a 30 caracteres: letras, números, punto o guion bajo': 'use 3 to 30 characters: letters, numbers, dot or underscore',
 }
-// Mensajes que empiezan igual y traen un dato al final
+const PT = {
+    'Activa el recordatorio en este dispositivo': 'Ative o lembrete neste dispositivo',
+    'Debes quedarte con al menos un idioma.': 'Você precisa manter pelo menos um idioma.',
+    'El enlace está incompleto': 'O link está incompleto',
+    'El enlace no es válido o ya se usó': 'O link não é válido ou já foi usado',
+    'El enlace no es válido o ya se usó. Pide uno nuevo': 'O link não é válido ou já foi usado. Peça um novo',
+    'El enlace venció. Pide uno nuevo': 'O link expirou. Peça um novo',
+    'El inicio con Google no está disponible': 'O login com o Google não está disponível',
+    'Elige una hora entre las 7 y las 21': 'Escolha um horário entre 7 e 21',
+    'Enlace inválido': 'Link inválido',
+    'Es tu idioma actual. Cambia de idioma para poder quitarlo.': 'É o seu idioma atual. Troque de idioma para poder removê-lo.',
+    'Esa invitación ya no existe': 'Esse convite não existe mais',
+    'Esa novedad ya no existe': 'Essa novidade não existe mais',
+    'Escribe tu nombre (máximo 100 caracteres)': 'Escreva seu nome (máximo de 100 caracteres)',
+    'Escribe tu nombre de usuario exactamente para confirmar': 'Digite seu nome de usuário exatamente para confirmar',
+    'Escribe tu usuario o tu correo': 'Escreva seu usuário ou seu e-mail',
+    'Escribe un correo válido': 'Escreva um e-mail válido',
+    'Ese artículo no existe': 'Esse item não existe',
+    'Ese correo ya lo usa otra cuenta': 'Outra conta já usa esse e-mail',
+    'Ese idioma no está en tus cursos': 'Esse idioma não está nos seus cursos',
+    'Ese usuario ya está en uso. Si es tuyo, inicia sesión o recupera tu contraseña.': 'Esse usuário já está em uso. Se for seu, entre ou recupere sua senha.',
+    'Ese usuario ya está ocupado': 'Esse usuário já está em uso',
+    'Ese ya es tu correo': 'Esse já é o seu e-mail',
+    'Espera un minuto antes de pedir otro correo': 'Espere um minuto antes de pedir outro e-mail',
+    'Esta lección todavía está bloqueada': 'Esta lição ainda está bloqueada',
+    'Este enlace corresponde a un cambio de correo anterior': 'Este link é de uma alteração de e-mail anterior',
+    'Este enlace corresponde a un correo anterior': 'Este link é de um e-mail anterior',
+    'Este enlace corresponde a un correo anterior. Pide uno nuevo': 'Este link é de um e-mail anterior. Peça um novo',
+    'Este nivel todavía está bloqueado': 'Este nível ainda está bloqueado',
+    'Inicia sesión': 'Entre na sua conta',
+    'La contraseña actual no es correcta': 'A senha atual não está correta',
+    'La contraseña debe tener al menos 8 caracteres': 'A senha deve ter pelo menos 8 caracteres',
+    'La contraseña no es correcta': 'A senha não está correta',
+    'La cuenta no existe': 'A conta não existe',
+    'La nueva contraseña debe ser distinta a la actual': 'A nova senha deve ser diferente da atual',
+    'La nueva contraseña debe tener al menos 8 caracteres': 'A nova senha deve ter pelo menos 8 caracteres',
+    'La sesión de Google venció, intenta de nuevo': 'A sessão do Google expirou, tente de novo',
+    'Los recordatorios no están disponibles': 'Os lembretes não estão disponíveis',
+    'Marca un motivo o escribe un comentario': 'Marque um motivo ou escreva um comentário',
+    'Mensaje demasiado largo': 'Mensagem longa demais',
+    'No puedes bloquearte a ti mismo': 'Você não pode bloquear a si mesmo',
+    'No puedes chocarte la mano a ti mismo': 'Você não pode bater na própria mão',
+    'No puedes seguirte a ti mismo': 'Você não pode seguir a si mesmo',
+    'No se pudo enviar el correo': 'Não foi possível enviar o e-mail',
+    'No se pudo validar tu cuenta de Google': 'Não foi possível validar sua conta do Google',
+    'No te alcanzan los tomīn': 'Você não tem tomīn suficientes',
+    'Pediste demasiados correos. Intenta de nuevo en una hora': 'Você pediu e-mails demais. Tente de novo em uma hora',
+    'Perfil privado': 'Perfil privado',
+    'Solo entre amigos que se siguen': 'Só entre amigos que se seguem',
+    'Solo puedes acceder a tus propios datos': 'Você só pode acessar seus próprios dados',
+    'Solo puedes invitar a amigos que se siguen entre sí': 'Você só pode convidar amigos que se seguem entre si',
+    'Suscripción inválida': 'Inscrição inválida',
+    'Tu correo ya está verificado': 'Seu e-mail já está verificado',
+    'Tu cuenta de Google no tiene el correo verificado': 'Sua conta do Google não tem o e-mail verificado',
+    'Tu energía ya está llena': 'Sua energia já está cheia',
+    'Una cuenta de administrador no se puede borrar desde la app': 'Uma conta de administrador não pode ser excluída pelo app',
+    'Usuario no encontrado': 'Usuário não encontrado',
+    'Usuario: de 3 a 30 caracteres (letras, números, punto o guion bajo)': 'Usuário: de 3 a 30 caracteres (letras, números, ponto ou sublinhado)',
+    'Ya hay una cuenta con ese correo. Si es tuya, inicia sesión o recupera tu contraseña.': 'Já existe uma conta com esse e-mail. Se for sua, entre ou recupere sua senha.',
+    'Ya hiciste los repasos rápidos de hoy. Vuelve mañana': 'Você já fez as revisões rápidas de hoje. Volte amanhã',
+    'credenciales incorrectas': 'usuário ou senha incorretos',
+    'mínimo 8 caracteres': 'mínimo de 8 caracteres',
+    'usa de 3 a 30 caracteres: letras, números, punto o guion bajo': 'use de 3 a 30 caracteres: letras, números, ponto ou sublinhado',
+}
+// Mensajes que empiezan igual y traen un dato al final: [español, inglés, portugués]
 const PREFIX = [
-    ['Ya hay una cuenta con este correo. Inicia sesión con tu usuario y contraseña ', 'There is already an account with this email. Sign in with your username and password '],
-    ['Podrás cambiar tu usuario de nuevo el ', 'You can change your username again on '],
+    ['Ya hay una cuenta con este correo. Inicia sesión con tu usuario y contraseña ', 'There is already an account with this email. Sign in with your username and password ',
+        'Já existe uma conta com este e-mail. Entre com seu usuário e senha '],
+    ['Podrás cambiar tu usuario de nuevo el ', 'You can change your username again on ', 'Você poderá mudar seu usuário de novo em '],
 ]
 
-/** Traduce un mensaje del back si la app está en inglés (los de validación vienen como «campo: mensaje, …»). */
+/** Traduce un mensaje del back si la app está en inglés o portugués (los de validación vienen como «campo: mensaje, …»). */
 export function backError(message) {
-    if (lang() === 'es' || typeof message !== 'string') return message
-    if (EN[message]) return EN[message]
-    for (const [es, en] of PREFIX) if (message.startsWith(es)) return en + message.slice(es.length)
+    const l = lang()
+    if (l === 'es' || typeof message !== 'string') return message
+    const dict = l === 'pt' ? PT : EN
+    if (dict[message]) return dict[message]
+    for (const [es, en, pt] of PREFIX) if (message.startsWith(es)) return (l === 'pt' ? pt : en) + message.slice(es.length)
     return message.split(', ').map((part) => {
         const i = part.indexOf(': ')
-        if (i < 0) return EN[part] ?? part
+        if (i < 0) return dict[part] ?? part
         const msg = part.slice(i + 2)
-        return part.slice(0, i + 2) + (EN[msg] ?? msg)
+        return part.slice(0, i + 2) + (dict[msg] ?? msg)
     }).join(', ')
 }

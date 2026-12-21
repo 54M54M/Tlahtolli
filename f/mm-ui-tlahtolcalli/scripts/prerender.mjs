@@ -19,10 +19,12 @@ function setMeta(html, attr, key, value) {
     return re.test(html) ? html.replace(re, `$1${esc(value)}$2`) : html
 }
 
-// La portada existe en español (/) y en inglés (/en): cada una avisa de la otra (hreflang) para Google
+// La portada existe en español (/), inglés (/en) y portugués de Brasil (/pt): cada una avisa de las otras (hreflang)
 const ALTERNATES = `<link rel="alternate" hreflang="es" href="${SITE_URL}/" />`
     + `<link rel="alternate" hreflang="en" href="${SITE_URL}/en" />`
+    + `<link rel="alternate" hreflang="pt-BR" href="${SITE_URL}/pt" />`
     + `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`
+const LANDINGS = ['/', '/en', '/pt']
 
 function withHead(html, { title, description, url, lang = 'es', alternates = false }) {
     html = html.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
@@ -30,6 +32,11 @@ function withHead(html, { title, description, url, lang = 'es', alternates = fal
     if (lang === 'en') {
         html = html.replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/i, '$1en_US$2')
         html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript>\n    <h1>Tlahtolcalli</h1>\n    <p>Learn Indigenous languages of Mexico with short, free lessons. Turn on JavaScript to use the app.</p>\n  </noscript>')
+    }
+    if (lang === 'pt') {
+        html = html.replace(/<html lang="pt"/, '<html lang="pt-BR"')
+        html = html.replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/i, '$1pt_BR$2')
+        html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript>\n    <h1>Tlahtolcalli</h1>\n    <p>Aprenda línguas indígenas do México com lições curtas e gratuitas. Ative o JavaScript para usar o app.</p>\n  </noscript>')
     }
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     html = html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
@@ -54,7 +61,7 @@ for (const page of PAGES) {
     const lang = page.lang || 'es'
     const appHtml = await render(page.path, lang)
     const url = SITE_URL + (page.path === '/' ? '/' : page.path)
-    const alternates = page.path === '/' || page.path === '/en'
+    const alternates = LANDINGS.includes(page.path)
     let html = withHead(template, { title: page.title, description: page.description, url, lang, alternates })
     html = html.replace('<div id="app"></div>', `<div id="app">${appHtml}</div>`)
     const file = page.path === '/' ? path.join(DIST, 'index.html') : path.join(DIST, page.path, 'index.html')

@@ -19,6 +19,17 @@ class EmailTemplatesLangTest {
     }
 
     @Test
+    void correosEnPortugues() {
+        var pt = EmailTemplates.verify("Ana", "https://x/v", false, "pt");
+        assertThat(pt.subject()).isEqualTo("Confirme seu e-mail · Tlahtolcalli");
+        assertThat(pt.html()).contains("lang=\"pt\"").contains("Olá, Ana").contains("Confirmar meu e-mail");
+        assertThat(pt.text()).contains("expira em 24 horas");
+        assertThat(EmailTemplates.passwordReset("Ana", "ana", "https://l", "pt").html()).contains("Criar nova senha").contains("<b>ana</b>");
+        assertThat(EmailTemplates.passwordChangedNotice("Ana", "pt").subject()).isEqualTo("Sua senha foi alterada · Tlahtolcalli");
+        assertThat(EmailTemplates.emailChangedNotice("Ana", "b@x.mx", "pt").text()).contains("alterado para b@x.mx");
+    }
+
+    @Test
     void restablecerYAvisosEnIngles() {
         assertThat(EmailTemplates.passwordReset("Ana", "ana", "https://l", true).html()).contains("Create new password").contains("<b>ana</b>");
         assertThat(EmailTemplates.passwordChangedNotice("Ana", true).subject()).isEqualTo("Your password was changed · Tlahtolcalli");

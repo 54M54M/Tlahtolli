@@ -56,12 +56,13 @@ delete from ct_languages where code = 'nci';   -- en cascada: niveles, unidades,
 insert into ct_languages (code, lang_name, native_name, color, flag, family, writing_system, status)
 values ('nci', 'Náhuatl clásico', 'Mēxihcatlahtōlli', null, '📜', 'uto-aztec', 'alphabet', 'draft');
 
--- texto de la landing (es | en): nombre, descripción y variante
+-- texto de la landing (es | en | pt): nombre, descripción y variante
 insert into ct_language_desc (language_id, locale, name, description, variant)
 select l.id, x.locale, x.name, x.description, x.variant
   from ct_languages l, (values
        ('es', null, 'Náhuatl de los siglos XVI y XVII, con la ortografía de Molina y Carochi. Basado en fuentes históricas: hoy no tiene hablantes nativos.', 'Valle de México, siglos XVI y XVII'),
-       ('en', 'Classical Nahuatl', 'Nahuatl of the 16th and 17th centuries, with the spelling of Molina and Carochi. Based on historical sources: it has no native speakers today.', 'Valley of Mexico, 16th–17th centuries')
+       ('en', 'Classical Nahuatl', 'Nahuatl of the 16th and 17th centuries, with the spelling of Molina and Carochi. Based on historical sources: it has no native speakers today.', 'Valley of Mexico, 16th–17th centuries'),
+       ('pt', 'Náhuatl clássico', 'Náhuatl dos séculos XVI e XVII, com a ortografia de Molina e Carochi. Baseado em fontes históricas: hoje não tem falantes nativos.', 'Vale do México, séculos XVI e XVII')
        ) as x (locale, name, description, variant)
  where l.code = 'nci'
 on conflict (language_id, locale) do update

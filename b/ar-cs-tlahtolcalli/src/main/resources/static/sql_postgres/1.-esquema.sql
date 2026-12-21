@@ -24,6 +24,7 @@ create table if not exists ct_families (
     code     varchar(40)   not null,
     name_es  varchar(100)  not null,
     name_en  varchar(100)  not null,
+    name_pt  varchar(100),
     constraint pk_families primary key (code)
 );
 
@@ -44,7 +45,7 @@ create table if not exists ct_languages (
     constraint fk_languages_family  foreign key (family) references ct_families (code)
 );
 
--- texto de cada curso en la landing, por idioma de la app (es | en): nombre, descripción y variante (pueblo o región).
+-- texto de cada curso en la landing, por idioma de la app (es | en | pt): nombre, descripción y variante (pueblo o región).
 -- sin fila para un idioma de la app se usa la de 'es'; sin nombre, ct_languages.lang_name
 create table if not exists ct_language_desc (
     id           serial,
@@ -55,7 +56,7 @@ create table if not exists ct_language_desc (
     variant      varchar(120),
     constraint pk_language_desc         primary key (id),
     constraint uq_language_desc         unique (language_id, locale),
-    constraint chk_language_desc_locale check (locale in ('es', 'en')),
+    constraint chk_language_desc_locale check (locale in ('es', 'en', 'pt')),
     constraint fk_language_desc_lang    foreign key (language_id) references ct_languages (id) on delete cascade
 );
 
@@ -204,7 +205,7 @@ create table if not exists ta_users (
     notify_reminder      boolean       not null default true, -- avisos: recordatorio diario
     notify_follows       boolean       not null default true, -- avisos: alguien te sigue o te pide seguirte
     remind_hour          smallint,                            -- hora del recordatorio (7 a 21); null = automático (9, 15 y 20 h)
-    ui_lang              varchar(2)    not null default 'es', -- idioma de la app: es | en (correos y avisos)
+    ui_lang              varchar(2)    not null default 'es', -- idioma de la app: es | en | pt (correos y avisos)
     frame                varchar(20),                         -- marco del perfil elegido (FrameService); null = sin marco
     constraint pk_users             primary key (id),
     constraint uq_users_username    unique (username),
@@ -212,7 +213,7 @@ create table if not exists ta_users (
     constraint uq_users_google_sub  unique (google_sub),
     constraint chk_users_role       check (role in ('user', 'tester', 'admin')),
     constraint chk_users_remind     check (remind_hour between 7 and 21),
-    constraint chk_users_ui_lang    check (ui_lang in ('es', 'en')),
+    constraint chk_users_ui_lang    check (ui_lang in ('es', 'en', 'pt')),
     constraint fk_users_lang        foreign key (current_lang) references ct_languages (id)
 );
 
@@ -675,7 +676,12 @@ alter table ta_streak_freezes alter column seen set default false;
 -- idioma de la app (es | en): cuenta y avisos de cada dispositivo (bases donde ya existían las tablas)
 alter table ta_users add column if not exists ui_lang varchar(2) not null default 'es';
 alter table ta_users drop constraint if exists chk_users_ui_lang;
-alter table ta_users add constraint chk_users_ui_lang check (ui_lang in ('es', 'en'));
+alter table ta_users add constraint chk_users_ui_lang check (ui_lang in ('es', 'en', 'pt'));
+
+-- portugués de brasil (pt) como idioma de la app
+alter table ct_families add column if not exists name_pt varchar(100);
+alter table ct_language_desc drop constraint if exists chk_language_desc_locale;
+alter table ct_language_desc add constraint chk_language_desc_locale check (locale in ('es', 'en', 'pt'));
 alter table ta_push_subs add column if not exists lang varchar(2) not null default 'es';
 
 -- marcos de perfil, apoyo en ko-fi y repaso de errores (4.16): las tablas nuevas se crean arriba con create table

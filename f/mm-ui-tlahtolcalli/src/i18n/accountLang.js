@@ -4,7 +4,7 @@
 //  · Al cambiarlo en Preferencias: se guarda en la cuenta y se recarga.
 //  · El service worker lo guarda para escribir el recordatorio diario en ese idioma (public/sw-push.js).
 import { accountApi } from '../api/apiClient.js'
-import { lang, langChosenHere, setLang } from './index.js'
+import { LANGS, lang, langChosenHere, setLang } from './index.js'
 
 /** Avisa al service worker del idioma (para el texto del recordatorio). */
 export function tellServiceWorker(l = lang()) {
@@ -16,7 +16,7 @@ export function tellServiceWorker(l = lang()) {
 /** Después de iniciar sesión o al abrir la app con sesión: user = respuesta del back (trae uiLang). */
 export async function syncAccountLang(user) {
     if (!user) return
-    const account = user.uiLang === 'en' ? 'en' : 'es'
+    const account = LANGS.includes(user.uiLang) ? user.uiLang : 'es'
     if (langChosenHere()) {
         if (account !== lang()) await accountApi.setLang(lang()).catch(() => {})
         return

@@ -2,7 +2,7 @@
     <!-- Idioma de la app (Ajustes › Preferencias): se guarda en la cuenta y la app se recarga -->
     <section>
         <h3 class="text-sm text-gray-400 mb-2 px-1">{{ $t('lang.titulo') }}</h3>
-        <div class="bg-gray-800 rounded-lg p-1.5 grid grid-cols-2 gap-1.5" role="radiogroup" :aria-label="$t('lang.titulo')">
+        <div class="bg-gray-800 rounded-lg p-1.5 grid grid-cols-3 gap-1.5" role="radiogroup" :aria-label="$t('lang.titulo')">
             <button v-for="l in LANGS" :key="l" type="button" role="radio" :aria-checked="l === current"
                 class="rounded-lg border-2 p-3 text-left transition-colors disabled:opacity-60"
                 :class="l === current ? 'bg-turquesa/15 border-turquesa' : 'border-transparent hover:bg-gray-700/50'"
