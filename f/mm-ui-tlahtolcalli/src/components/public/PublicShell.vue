@@ -37,7 +37,7 @@
                 </p>
 
                 <div class="mt-8 grid grid-cols-1 md:grid-cols-5 gap-x-6 gap-y-6">
-                    <section v-for="col in FOOTER" :key="col.title">
+                    <section v-for="col in footer" :key="col.title">
                         <h2 class="text-xs font-semibold tracking-wider uppercase text-gray-400 mb-2 md:mb-3">{{ col.title }}</h2>
                         <ul>
                             <li v-for="l in col.links" :key="l.label">
@@ -119,7 +119,7 @@
 </template>
 
 <script setup>
-import { computed, h } from 'vue'
+import { computed, h, onMounted, ref } from 'vue'
 import { HeartHandshake, Languages, Rocket, Sparkles } from 'lucide-vue-next'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
@@ -127,6 +127,7 @@ import AuthModal from './AuthModal.vue'
 import LangMenu from '../app/LangMenu.vue'
 import UserAvatar from '../ui/UserAvatar.vue'
 import { t as tr, setLang, lang as i18nLocale, LANGS, landingPath } from '../../i18n/index.js'
+import { fallbackCourses, loadLandingCourses } from '../../data/app/landingCourses.js'
 
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
@@ -155,11 +156,7 @@ const FOOTER = [
         { label: tr('js.PublicShell.crearCuenta'), to: { path: '/', query: { auth: 'register' } } },
         { label: tr('js.PublicShell.iniciarSesion'), to: { path: '/', query: { auth: 'login' } } },
     ] },
-    { title: tr('js.PublicShell.idiomas'), links: [
-        { label: tr('js.PublicShell.nahuatlCentral'), section: 'idiomas' },
-        { label: tr('js.PublicShell.tenek'), section: 'idiomas' },
-        { label: tr('js.PublicShell.proximamenteMayaYZapoteco'), section: 'idiomas' },
-    ] },
+    { title: tr('js.PublicShell.idiomas'), links: [] },   // los cursos publicados (abajo, en footer)
     { title: tr('js.PublicShell.colabora'), links: [
         { label: tr('js.PublicShell.corrigeUnaPalabra'), href: mail('[Revisar] Corrección de contenido') }, // i18n-ok: asunto para el buzón del proyecto
         { label: tr('js.PublicShell.sumaTuLenguaOVariante'), href: mail('[Proponer] Propuesta de idioma') },
@@ -178,6 +175,13 @@ const FOOTER = [
         { label: tr('js.PublicShell.terminosDeUso'), to: '/terminos' },
     ] },
 ]
+
+// Idiomas del pie: los cursos publicados (los mismos de la portada, de la base; mientras llegan, los del build)
+const courses = ref(fallbackCourses())
+onMounted(async () => { const rows = await loadLandingCourses(); if (rows) courses.value = rows })
+const footer = computed(() => FOOTER.map(col => col.title === tr('js.PublicShell.idiomas')
+    ? { ...col, links: courses.value.map(c => ({ label: c.name, section: 'idiomas' })) }
+    : col))
 
 const authStore = useAuthStore()
 const route = useRoute()

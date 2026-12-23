@@ -8,6 +8,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,8 +42,9 @@ public class NeonUsageService {
     private final ObjectMapper json = new ObjectMapper();
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
-    private volatile Map<String, Object> cached;
-    private volatile Instant cachedAt = Instant.EPOCH;
+    /** Por proyecto: { datos, cuándo se leyeron } (el de NEON_PROJECT_ID y los de DatabaseSwitchService) */
+    private final Map<String, Map<String, Object>> cached = new ConcurrentHashMap<>();
+    private final Map<String, Instant> cachedAt = new ConcurrentHashMap<>();
 
     public NeonUsageService(Environment env) {
         this.apiKey = env.getProperty("NEON_API_KEY", "").trim();
@@ -51,10 +53,16 @@ public class NeonUsageService {
     }
 
     public Map<String, Object> usage(boolean refresh) {
-        if (apiKey.isEmpty() || projectId.isEmpty()) return Map.of("configured", false);
-        if (!refresh && cached != null && cachedAt.plus(CACHE).isAfter(Instant.now())) return cached;
+        return usageOf(projectId, refresh);
+    }
+
+    /** Consumo de cualquier proyecto de la cuenta (la base principal y la de respaldo del cambio de base). */
+    public Map<String, Object> usageOf(String project, boolean refresh) {
+        if (apiKey.isEmpty() || project == null || project.isBlank()) return Map.of("configured", false);
+        Map<String, Object> hit = cached.get(project);
+        if (!refresh && hit != null && cachedAt.getOrDefault(project, Instant.EPOCH).plus(CACHE).isAfter(Instant.now())) return hit;
         try {
-            HttpRequest req = HttpRequest.newBuilder(URI.create(API + projectId))
+            HttpRequest req = HttpRequest.newBuilder(URI.create(API + project))
                     .timeout(Duration.ofSeconds(10))
                     .header("Authorization", "Bearer " + apiKey)
                     .header("Accept", "application/json")
@@ -66,8 +74,8 @@ public class NeonUsageService {
                         + (res.statusCode() == 401 ? " (revisa NEON_API_KEY)" : res.statusCode() == 404 ? " (revisa NEON_PROJECT_ID)" : ""));
             }
             Map<String, Object> m = build(json.readTree(res.body()).path("project"));
-            cached = m;
-            cachedAt = Instant.now();
+            cached.put(project, m);
+            cachedAt.put(project, Instant.now());
             return m;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

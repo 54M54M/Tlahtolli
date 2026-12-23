@@ -88,6 +88,9 @@
                 :is-correct="correct" :report-context="reportContext" @continue="next" />
         </div>
 
+        <!-- Racha del día (la misma pantalla que al terminar una lección) -->
+        <StreakCelebration v-else-if="stage === 'streak'" :result="streak" @continue="stage = 'end'" />
+
         <!-- Final -->
         <div v-else class="flex-1 flex items-center justify-center px-4 py-6">
             <div class="max-w-md w-full text-center space-y-4">
@@ -127,6 +130,10 @@ import { answerOf } from '../../data/learning/promptHints.js'
 import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/app/toch.js'
 import { t as tr } from '../../i18n/index.js'
 import { progressApi } from '../../api/apiClient.js'
+import StreakCelebration from '../../components/streak/StreakCelebration.vue'
+import { streakSnapshot, projectStreak, markStudiedToday } from '../../data/learning/streak.js'
+import { invalidateStats } from '../../data/learning/stats.js'
+import { streakScreenOn } from '../../data/account/uiPrefs.js'
 
 // Cada pregunta con un personaje al azar
 const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl', 'aquetzalli', 'yohualli']
@@ -137,7 +144,8 @@ const randomCharacter = () => CHARACTERS[Math.floor(Math.random() * CHARACTERS.l
 const router = useRouter()
 const authStore = useAuthStore()
 
-const stage = ref('loading')   // loading | intro | quiz | end
+const stage = ref('loading')   // loading | intro | quiz | streak | end
+const streak = ref(null)       // { before, after, lit, offline } para StreakCelebration
 const exercises = ref([])
 const vocabulary = ref([])
 const level = ref(null)
@@ -175,27 +183,36 @@ function check() {
     checked.value = true
 }
 
-function next() {
+async function next() {
     checked.value = false
     selected.value = null
     if (index.value + 1 >= exercises.value.length) {
         markWelcomeDone()
-        recordStreak()
-        stage.value = 'end'
+        stage.value = 'loading'
+        streak.value = await recordStreak()
+        stage.value = streak.value?.lit && streakScreenOn.value ? 'streak' : 'end'
     } else {
         index.value++
     }
 }
 
-// La bienvenida terminada cuenta para la racha del día; si falla (sin conexión) no bloquea nada
+// La bienvenida terminada cuenta para la racha del día, igual que una lección (lessonApi.js): relee el usuario,
+// marca hoy como estudiado y limpia la caché de estadísticas. Sin conexión o con error devuelve null y no bloquea nada.
 async function recordStreak() {
     const userId = authStore.user?.id
     const languageId = authStore.selectedLangId
-    if (!userId || !languageId) return
+    if (!userId || !languageId) return null
+    const before = streakSnapshot(authStore.user)
     try {
-        const r = await progressApi.welcome(userId, languageId)
-        if (authStore.user && r?.streak != null) authStore.user.streak = r.streak
-    } catch { /* sin conexión o error: la racha se cuenta con la siguiente lección */ }
+        await progressApi.welcome(userId, languageId)
+    } catch {
+        return null   // la racha se cuenta con la siguiente lección
+    }
+    try { await authStore.refreshUser() } catch { /* se calcula abajo */ }
+    const after = authStore.user?.studiedToday ? streakSnapshot(authStore.user) : projectStreak(before)
+    markStudiedToday()
+    invalidateStats(languageId)
+    return { before, after, lit: !before.today, offline: false }
 }
 
 function finish(path) {

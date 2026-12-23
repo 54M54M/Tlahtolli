@@ -54,7 +54,7 @@
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
-			<scope>runtime</scope>
+			<!-- compile: DatabaseBackupJob usa el COPY del driver (org.postgresql.copy.CopyManager) -->
 		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>

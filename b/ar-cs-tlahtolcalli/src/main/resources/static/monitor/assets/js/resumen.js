@@ -65,8 +65,80 @@ async function loadEnvironment() {
   }
 }
 
+// ── Base de datos de prod: Principal / Respaldo (DatabaseSwitchService) ──────────────────────────────
+let dbState = null;
+let dbPoll = null;
+
+async function loadDatabase() {
+  const body = document.getElementById('db-body');
+  const btn = document.getElementById('db-switch-btn');
+  try {
+    const d = await apiFetch('/admin/database', { quiet: true });
+    dbState = d;
+    if (!d.configured) {
+      btn.hidden = true;
+      body.innerHTML = `<p class="env-warn" style="padding:14px 18px">Faltan variables en Render: ${esc((d.missing || []).join(', '))}</p>`;
+      return;
+    }
+    const active = d.bases.find(b => b.key === d.active);
+    const other = d.bases.find(b => b.key !== d.active) || d.bases[1];
+    const restarting = d.deploy && d.deploy.finished === false;
+    const cu = b => b.cuHours != null ? `Consumo del mes: ${b.cuHours} / ${b.limitHours} CU-h` : '';
+    const elapsed = s => { const t = Math.max(0, Math.round((Date.now() - new Date(s)) / 1000)); return `${Math.floor(t / 60)} min ${t % 60} s`; };
+    const label = k => (d.bases.find(b => b.key === k) || {}).label || k;
+    const chip = restarting ? '<span class="chip chip-amber" style="margin-left:6px">REINICIANDO</span>'
+      : '<span class="chip chip-green" style="margin-left:6px">ACTIVA</span>';
+    const usedSub = restarting ? `Deploy en Render: en curso (${elapsed(d.deploy.startedAt)})` : cu(active || {});
+    const sw = d.lastSwitch;
+    const swAt = sw ? new Date(sw.at).toLocaleString('es-MX', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+    body.innerHTML = `<div class="svc-grid">
+        <div><p class="k">En uso</p><p class="v">${active ? esc(active.label) + chip : '—'}</p>
+          <p class="env-sub">${esc(active ? active.detail : 'DB_URL no es ninguna de las dos bases')}</p><p class="env-sub">${esc(usedSub)}</p></div>
+        <div><p class="k">Otra base</p><p class="v">${esc(other.label)}</p><p class="env-sub">${esc(other.detail)}</p><p class="env-sub">${esc(cu(other))}</p></div>
+        <div><p class="k">Último cambio</p><p class="v">${esc(swAt)}</p><p class="env-sub">${sw ? esc(label(sw.from) + ' → ' + label(sw.to)) : 'nunca'}</p></div>
+      </div>`;
+    btn.textContent = 'Cambiar a ' + other.label;
+    btn.hidden = false;
+    btn.disabled = restarting;
+    btn.style.opacity = restarting ? '.5' : '';
+    // Mientras Render despliega, la tarjeta se actualiza sola
+    clearTimeout(dbPoll);
+    if (restarting) dbPoll = setTimeout(loadDatabase, 15000);
+  } catch {
+    btn.hidden = true;
+    body.innerHTML = `<p style="color:var(--muted);font-size:.85rem;padding:1rem 1.25rem">No se pudo leer la base de datos de prod.</p>`;
+  }
+}
+
+function openDbSwitch() {
+  if (!dbState?.configured) return;
+  const active = dbState.bases.find(b => b.key === dbState.active);
+  const other = dbState.bases.find(b => b.key !== dbState.active) || dbState.bases[1];
+  const endpoint = String(other.detail || '').split(' · ').pop();
+  document.getElementById('db-switch-text').innerHTML = `El back de prod se va a conectar a <b>${esc(other.label)}</b> (${esc(endpoint)}). `
+    + 'Render cambia <code>DB_URL</code> y vuelve a desplegar el back (unos 3 minutos); mientras tanto sigue con ' + esc(active?.label || 'la base actual') + '.';
+  document.getElementById('db-switch-note').textContent = `Lo que se guardó en ${active?.label || 'la base actual'} y no está en ${other.label} `
+    + 'no aparecerá en la app hasta que vuelvas a cambiar.';
+  document.getElementById('db-switch-confirm').dataset.target = other.key;
+  openModal('modal-db-switch');
+}
+
+async function confirmDbSwitch() {
+  const btn = document.getElementById('db-switch-confirm');
+  btn.disabled = true;
+  try {
+    await apiFetch('/admin/database/switch', { method: 'POST', body: JSON.stringify({ target: btn.dataset.target }) });
+    closeModal('modal-db-switch');
+    toast('Cambio enviado a Render: el back se está desplegando');
+  } catch { } finally {
+    btn.disabled = false;
+    loadDatabase();
+  }
+}
+
 async function loadOverview() {
   loadEnvironment();
+  loadDatabase();
   loadNeonUsage();
   try {
     const [users, langs, exercises, vocab, ach, history] = await Promise.all([

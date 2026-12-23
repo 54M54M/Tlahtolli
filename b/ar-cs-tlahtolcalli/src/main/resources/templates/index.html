@@ -163,6 +163,16 @@
           <div class="loading"><span class="spinner"></span>Cargando…</div>
         </div>
       </div>
+      <!-- Base de datos de prod: Principal / Respaldo y el cambio vía la API de Render (GET/POST /api/admin/database) -->
+      <div class="table-wrap only-prod" id="db-card">
+        <div class="table-header">
+          <h3>Base de datos de prod</h3>
+          <button class="btn btn-danger btn-sm" id="db-switch-btn" hidden onclick="openDbSwitch()"></button>
+        </div>
+        <div id="db-body">
+          <div class="loading"><span class="spinner"></span>Cargando…</div>
+        </div>
+      </div>
       <div class="table-wrap">
         <div class="table-header">
           <h3>Estado del servicio</h3>
@@ -676,6 +686,19 @@
 </div>
 
 <!-- User -->
+<!-- Confirmar el cambio de base de prod (tarjeta «Base de datos de prod») -->
+<div class="modal-overlay" id="modal-db-switch">
+  <div class="modal">
+    <p class="modal-title">Cambiar la base de prod</p>
+    <p style="font-size:.9rem;line-height:1.5;margin-bottom:10px" id="db-switch-text"></p>
+    <p style="font-size:.85rem;line-height:1.5;color:var(--muted)" id="db-switch-note"></p>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-db-switch')">Cancelar</button>
+      <button class="btn btn-danger" id="db-switch-confirm" onclick="confirmDbSwitch()">Cambiar base</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-user">
   <div class="modal">
     <p class="modal-title" id="modal-user-title">Nuevo usuario</p>
@@ -985,9 +1008,9 @@
 
 <!-- ══ JS ══ -->
 <!-- ══ JS ══ (en /monitor/assets/js; app.js al final porque usa las funciones de los demás) -->
-<script src="/monitor/assets/js/base.js?v=4.18.0"></script>
+<script src="/monitor/assets/js/base.js?v=4.18.1"></script>
 <script src="/monitor/assets/js/metricas.js?v=4.14.0"></script>
-<script src="/monitor/assets/js/resumen.js?v=4.18.0"></script>
+<script src="/monitor/assets/js/resumen.js?v=4.18.1"></script>
 <script src="/monitor/assets/js/usuarios.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/comunidad.js?v=4.14.0"></script>
 <script src="/monitor/assets/js/limites.js?v=4.14.0"></script>

@@ -12,6 +12,40 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: '4.18.2',
+        date: '2026-12-23',
+        title: { es: 'Idiomas en el pie y bloquear', en: 'Languages in the footer and blocking', pt: 'Idiomas no rodapé e bloquear' },
+        items: [
+            { type: 'mejora', text: {
+                es: 'El pie de la portada muestra todos los idiomas que ya puedes aprender.',
+                en: 'The home page footer shows every language you can already learn.',
+                pt: 'O rodapé da página inicial mostra todos os idiomas que você já pode aprender.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Bloquear a alguien usa el mismo aviso que el resto de la app, con Toch.',
+                en: 'Blocking someone uses the same notice as the rest of the app, with Toch.',
+                pt: 'Bloquear alguém usa o mesmo aviso que o resto do app, com o Toch.',
+            } },
+        ],
+    },
+    {
+        version: '4.18.2',
+        date: '2026-12-23',
+        title: { es: 'Pie de página y bloqueo', en: 'Footer and blocking', pt: 'Rodapé e bloqueio' },
+        items: [
+            { type: 'mejora', text: {
+                es: 'El pie de la portada muestra todos los idiomas publicados.',
+                en: 'The home page footer shows all published languages.',
+                pt: 'O rodapé da página inicial mostra todos os idiomas publicados.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Al bloquear a alguien, el aviso se ve como los demás de la app y Toch te acompaña.',
+                en: 'When you block someone, the notice looks like the rest of the app and Toch keeps you company.',
+                pt: 'Ao bloquear alguém, o aviso tem a mesma aparência dos outros do app e o Toch te acompanha.',
+            } },
+        ],
+    },
+    {
         version: '4.18.1',
         date: '2026-12-23',
         title: { es: 'Racha, avisos y ajustes', en: 'Streak, notices and tweaks', pt: 'Sequência, avisos e ajustes' },

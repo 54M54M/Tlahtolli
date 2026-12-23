@@ -288,6 +288,26 @@ token, así que hay que cerrar sesión y volver a entrar.
   - `NEON_CU_HOURS_LIMIT` — opcional, 100 por defecto
 - Comprobar: Neon → Monitoring → *Last day*: deben aparecer tramos rayados "endpoint inactive" cuando nadie usa la app.
 
+### Base de respaldo de prod (4.18.1)
+
+Prod tiene dos proyectos de Neon: **Principal** (`tlahtolcalli`) y **Respaldo** (`backup-prod`). Si Principal se queda
+sin CU-h, el monitor (Resumen → "Base de datos de prod" → *Cambiar a Respaldo*) cambia `DB_URL`, `DB_USERNAME`,
+`DB_PASSWORD` y `NEON_PROJECT_ID` con la API de Render y vuelve a desplegar el back (unos 3 min). Para regresar, el mismo
+botón dice *Cambiar a Principal*.
+
+- Respaldo nocturno (`DatabaseBackupJob`): a las 3:00 (CDMX) copia todas las tablas de Principal a Respaldo, solo si el
+  back está con Principal. Lo de Respaldo se reemplaza completo; si algo falla, se queda como estaba. Resultado en el log
+  (`[respaldo] Principal → Respaldo: N tablas, N filas`).
+- Al volver a Principal, lo que se guardó mientras se usaba Respaldo **no** se copia de regreso.
+- Respaldo debe tener el mismo esquema: cada cambio de esquema (pruebas/) se corre también en `backup-prod`.
+- Variables en Render prod:
+  - `DB_PRIMARY_URL`, `DB_PRIMARY_USERNAME`, `DB_PRIMARY_PASSWORD`, `DB_PRIMARY_NEON_PROJECT_ID`
+  - `DB_BACKUP_URL`, `DB_BACKUP_USERNAME`, `DB_BACKUP_PASSWORD`, `DB_BACKUP_NEON_PROJECT_ID`
+  - `RENDER_SWITCH_API_KEY` — llave propia para el cambio (variables de entorno: lectura y escritura; deploys: correr).
+    `RENDER_API_KEY` se queda como está: el monitor la usa solo para leer los despliegues. `RENDER_SERVICE_ID` es el mismo.
+  - `BACKUP_CRON` — opcional, `0 0 3 * * *` por defecto
+  - `DB_SWITCHED` la escribe el cambio; no se pone a mano.
+
 ---
 
 ## 10. Racha, sesiones y versión (4.5.0)

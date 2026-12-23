@@ -100,7 +100,11 @@
         <ConfirmDialog :open="confirmBlock" :title="$t('UserProfileView.bloquearA0', [profile?.username])"
             :message="$t('UserProfileView.dejaranDeSeguirseMutuamenteNo')"
             :confirm-text="$t('UserProfileView.bloquear')" :cancel-text="$t('UserProfileView.cancelar')" danger
-            @confirm="block" @cancel="confirmBlock = false" />
+            @confirm="block" @cancel="confirmBlock = false">
+            <template #icon>
+                <img :src="tochTriste" alt="" class="mx-auto w-24 mb-3 select-none" draggable="false">
+            </template>
+        </ConfirmDialog>
     </div>
 </template>
 
@@ -119,6 +123,7 @@ import CollaboratorBadge from '../../components/social/CollaboratorBadge.vue'
 import FriendsCard from '../../components/social/FriendsCard.vue'
 import ProfileReportModal from '../../components/social/ProfileReportModal.vue'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.vue'
+import { toch, TOCH_TRISTE } from '../../data/app/toch.js'
 import { profilesApi } from '../../api/apiClient.js'
 import PlanBadge from '../../components/ui/PlanBadge.vue'
 import { frameOf } from '../../data/account/frames.js'
@@ -136,6 +141,7 @@ const reporting = ref(false)
 const blockedFromReport = ref(false)
 watch(reporting, (open) => { if (!open && blockedFromReport.value) { blockedFromReport.value = false; load() } })
 const confirmBlock = ref(false)
+const tochTriste = toch(TOCH_TRISTE)
 const busy = ref(false)
 
 const joinYear = computed(() => (profile.value?.joinDate ? String(profile.value.joinDate).slice(0, 4) : '—'))
