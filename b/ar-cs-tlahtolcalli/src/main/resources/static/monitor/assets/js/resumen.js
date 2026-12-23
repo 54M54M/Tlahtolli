@@ -69,31 +69,27 @@ async function loadOverview() {
   loadEnvironment();
   loadNeonUsage();
   try {
-    const [users, langs, exercises, vocab, ach, lessons, history] = await Promise.all([
+    const [users, langs, exercises, vocab, ach, history] = await Promise.all([
       apiFetch('/users/count'), apiFetch('/languages/count'), apiFetch('/exercises/count'),
-      apiFetch('/vocabulary/count'), apiFetch('/achievements/count'),
-      apiFetch('/lessons/count'), apiFetch('/lesson-history/count')
+      apiFetch('/vocabulary/count'), apiFetch('/achievements/count'), apiFetch('/lesson-history/count')
     ]);
     document.getElementById('stat-users').textContent = users?.count ?? '—';
     document.getElementById('stat-langs').textContent = langs?.count ?? '—';
     document.getElementById('stat-exercises').textContent = exercises?.count ?? '—';
     document.getElementById('stat-vocab').textContent = vocab?.count ?? '—';
     document.getElementById('stat-ach').textContent = ach?.count ?? '—';
-    document.getElementById('stat-lessons').textContent = lessons?.count ?? '—';
     document.getElementById('stat-history').textContent = history?.count ?? '—';
   } catch { }
   try {
-    const [progress, ws, energyUsers] = await Promise.all([
+    const [progress, ws, energy] = await Promise.all([
       apiFetch('/user-progress').catch(() => []),
       apiFetch('/writing-systems').catch(() => []),
-      apiFetch('/users').catch(() => [])
+      apiFetch('/admin/energy-count').catch(() => null)
     ]);
     document.getElementById('stat-progress').textContent = (progress?.content ?? progress ?? []).length;
     document.getElementById('stat-ws').textContent = (ws?.content ?? ws ?? []).length;
-    // Contar registros de energía existentes
-    const uList = energyUsers?.content ?? energyUsers ?? [];
-    const energyResults = await Promise.allSettled(uList.map(u => apiFetch(`/energy/user/${u.id}`)));
-    document.getElementById('stat-energy').textContent = energyResults.filter(r => r.status === 'fulfilled').length;
+    // Registros de energía: un solo conteo (antes, una consulta por usuario)
+    document.getElementById('stat-energy').textContent = energy?.count ?? '—';
   } catch { }
   try {
     const data = await apiFetch('/lesson-history');

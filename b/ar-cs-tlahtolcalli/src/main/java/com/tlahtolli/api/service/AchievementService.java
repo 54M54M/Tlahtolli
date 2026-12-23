@@ -106,9 +106,12 @@ public class AchievementService {
 		return all.stream()
 				.filter(a -> isVisibleForLanguage(a, languageTag))
 				.map(a -> {
+					// Sin idioma (monitor → Logros Usuario): cuenta el logro ganado en cualquier idioma, el más antiguo
 					UserAchievement ua = earned.stream()
-							.filter(x -> x.getAchieveId().equals(a.getId()) && Objects.equals(x.getLanguageTag(), languageTag))
-							.findFirst()
+							.filter(x -> x.getAchieveId().equals(a.getId())
+									&& (languageTag == null || Objects.equals(x.getLanguageTag(), languageTag)))
+							.min(java.util.Comparator.comparing(UserAchievement::getEarnedAt,
+									java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())))
 							.orElse(null);
 					double percentage = ua != null ? 100.0 : calculateProgress(a, stats, user);
 					return new AchievementWithStatus(a, ua != null, ua != null ? ua.getEarnedAt() : null, percentage);

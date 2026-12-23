@@ -423,6 +423,17 @@
     "volverAIniciarSesion": "← Voltar para entrar",
     "yEl": "e o"
   },
+  "MaintenanceScreen": {
+    "enMantenimiento": "Em manutenção",
+    "volvemosPronto": "Voltamos logo",
+    "facebook": "Facebook",
+    "fueraDeServicio": "O Tlahtolcalli está fora do ar para manutenção. Seu progresso está salvo.",
+    "siguenosEn": "Siga-nos no",
+    "xTwitter": "X (Twitter)",
+    "paraConocerLasNovedades": "para acompanhar as novidades.",
+    "reintentar": "Tentar de novo",
+    "y": "e"
+  },
   "MapView": {
     "mapaDialectal": "Mapa dialetal"
   },
@@ -601,6 +612,7 @@
     "lenguasOriginariasDeMexicoPalabra": "Línguas indígenas do México, palavra por palavra",
     "n0TlahtolcalliProyectoIndependiente": "© {0} Tlahtolcalli. Projeto independente.",
     "tlahtolcalli": "Tlahtolcalli",
+    "tlahtolcalliEnFacebook": "Tlahtolcalli no Facebook",
     "tlahtolcalliEnX": "Tlahtolcalli no X"
   },
   "QuickLevelView": {
@@ -1386,10 +1398,17 @@
     "TominReward": {
       "cumplisteUnRetoDeRacha": "Você cumpriu um desafio de sequência! Seu saco está enchendo.",
       "desbloqueasteUnLogroTuCostal": "Você desbloqueou uma conquista! Seu saco está enchendo.",
-      "retoDeRacha": "Desafio de sequência",
-      "subisteAlNivel": "Você subiu para o nível",
       "subisteDeNivelTuCostal": "Você subiu de nível! Seu saco está enchendo.",
-      "tuCostalSeVaLlenando": "Seu saco está enchendo! Use-os no Tianquiz."
+      "tuCostalSeVaLlenando": "Seu saco está enchendo! Use-os no Tianquiz.",
+      "items": {
+        "leccion": "Lição concluída",
+        "repaso": "Lição revisada",
+        "nivelRapido": "Nível rápido",
+        "sinErrores": "Sem erros",
+        "reto": "Desafio de sequência: {n} dias",
+        "nivel": "Você subiu para o nível {n}",
+        "logro": "Conquista: {title}"
+      }
     },
     "UserAvatar": {
       "avatarDe0": "Avatar de {0}"

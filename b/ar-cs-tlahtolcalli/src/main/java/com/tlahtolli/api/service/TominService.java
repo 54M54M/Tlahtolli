@@ -136,25 +136,44 @@ public class TominService {
     public TominResult rewardCompletion(Integer userId, boolean quick, boolean repeat, boolean perfect,
                                         int streak, LocalDate streakStart, boolean extended) {
         List<TominResult.Item> items = new ArrayList<>();
-        if (quick) pay(userId, items, "nivel_rapido", "Nivel rápido", value("tomin.nivel_rapido"), null);
-        else if (repeat) pay(userId, items, "leccion", "Lección repasada", value("tomin.repaso_leccion"), null);
-        else pay(userId, items, "leccion", "Lección terminada", value("tomin.leccion"), null);
-        if (perfect) pay(userId, items, "sin_errores", "Sin errores", value("tomin.sin_errores"), null);
+        if (quick) pay(userId, items, "nivel_rapido", new TominResult.Item("Nivel rápido", 0, "nivel_rapido", null, null), value("tomin.nivel_rapido"), null);
+        else if (repeat) pay(userId, items, "leccion", new TominResult.Item("Lección repasada", 0, "repaso", null, null), value("tomin.repaso_leccion"), null);
+        else pay(userId, items, "leccion", new TominResult.Item("Lección terminada", 0, "leccion", null, null), value("tomin.leccion"), null);
+        if (perfect) pay(userId, items, "sin_errores", new TominResult.Item("Sin errores", 0, "sin_errores", null, null), value("tomin.sin_errores"), null);
 
+        payGoal(userId, items, streak, streakStart, extended);
+        return result(userId, items);
+    }
+
+    /** Lección de bienvenida: no paga la lección, solo el reto de racha si ese día alargó la racha. */
+    public TominResult rewardStreakGoal(Integer userId, int streak, LocalDate streakStart, boolean extended) {
+        List<TominResult.Item> items = new ArrayList<>();
+        payGoal(userId, items, streak, streakStart, extended);
+        return result(userId, items);
+    }
+
+    private void payGoal(Integer userId, List<TominResult.Item> items, int streak, LocalDate streakStart, boolean extended) {
         int goal = extended ? goalReward(streak) : 0;
         if (goal > 0 && streakStart != null) {
             // Una vez por reto y por racha: si la racha se apaga y vuelve a llegar, se paga de nuevo
-            pay(userId, items, "reto", GOAL_LABEL + streak + " días", goal, "reto-" + streak + "-" + streakStart);
+            pay(userId, items, "reto", new TominResult.Item(GOAL_LABEL + streak + " días", 0, "reto", streak, null), goal,
+                    "reto-" + streak + "-" + streakStart);
         }
+    }
 
+    private TominResult result(Integer userId, List<TominResult.Item> items) {
         int earned = items.stream().mapToInt(TominResult.Item::amount).sum();
         int balance = wallet(userId).tomin();
         if (earned > 0) LOGGER.info("[tomin] userId={} ganó {} (saldo {})", userId, earned, balance);
         return new TominResult(earned, balance, items);
     }
 
-    /** Logro recién desbloqueado (para su premio en tomīn). */
-    public record Unlocked(Integer achievementId, String title, int xpReward, String languageTag) {}
+    /** Logro recién desbloqueado (para su premio en tomīn). shownTitle: su título en el idioma de la app (null = title). */
+    public record Unlocked(Integer achievementId, String title, int xpReward, String languageTag, String shownTitle) {
+        public Unlocked(Integer achievementId, String title, int xpReward, String languageTag) {
+            this(achievementId, title, xpReward, languageTag, null);
+        }
+    }
 
     /**
      * Premios por subir de nivel (cada nivel ganado, una sola vez en la vida: ref nivel-N) y por logros recién
@@ -164,11 +183,12 @@ public class TominService {
         List<TominResult.Item> items = new ArrayList<>();
         int perLevel = value("tomin.nivel");
         for (int n = Math.max(2, levelBefore + 1); n <= levelAfter; n++)
-            pay(userId, items, "nivel", "Subiste al nivel " + n, perLevel, "nivel-" + n);
+            pay(userId, items, "nivel", new TominResult.Item("Subiste al nivel " + n, 0, "nivel", n, null), perLevel, "nivel-" + n);
         int pct = value("tomin.logro_porcentaje");
         for (Unlocked a : unlocked == null ? List.<Unlocked>of() : unlocked) {
             int amount = (int) Math.round(a.xpReward() * pct / 100.0);
-            pay(userId, items, "logro", "Logro: " + a.title(), amount,
+            pay(userId, items, "logro", new TominResult.Item("Logro: " + a.title(), 0, "logro", a.achievementId(),
+                            a.shownTitle() != null ? a.shownTitle() : a.title()), amount,
                     "logro-" + a.achievementId() + "-" + (a.languageTag() == null ? "global" : a.languageTag()));
         }
         if (!items.isEmpty())
@@ -176,8 +196,10 @@ public class TominService {
         return items;
     }
 
-    private void pay(Integer userId, List<TominResult.Item> items, String reason, String label, int amount, String ref) {
-        if (earn(userId, amount, reason, ref)) items.add(new TominResult.Item(label, amount));
+    /** Paga y agrega la línea al desglose; it trae el texto y su tipo (el monto se toma de amount). */
+    private void pay(Integer userId, List<TominResult.Item> items, String reason, TominResult.Item it, int amount, String ref) {
+        if (earn(userId, amount, reason, ref))
+            items.add(new TominResult.Item(it.label(), amount, it.kind(), it.value(), it.name()));
     }
 
     /** Premio del reto de racha al llegar a {@code days} días (0 si ese día no es un reto). */

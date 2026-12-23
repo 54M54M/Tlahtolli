@@ -423,6 +423,17 @@
     "volverAIniciarSesion": "← Volver a iniciar sesión",
     "yEl": "y el"
   },
+  "MaintenanceScreen": {
+    "enMantenimiento": "En mantenimiento",
+    "volvemosPronto": "Volvemos pronto",
+    "facebook": "Facebook",
+    "fueraDeServicio": "Tlahtolcalli está fuera de servicio por mantenimiento. Tu avance está guardado.",
+    "siguenosEn": "Síguenos en",
+    "xTwitter": "X (Twitter)",
+    "paraConocerLasNovedades": "para conocer las novedades.",
+    "reintentar": "Reintentar",
+    "y": "y"
+  },
   "MapView": {
     "mapaDialectal": "Mapa Dialectal"
   },
@@ -601,6 +612,7 @@
     "lenguasOriginariasDeMexicoPalabra": "Lenguas originarias de México, palabra por palabra",
     "n0TlahtolcalliProyectoIndependiente": "© {0} Tlahtolcalli. Proyecto independiente.",
     "tlahtolcalli": "Tlahtolcalli",
+    "tlahtolcalliEnFacebook": "Tlahtolcalli en Facebook",
     "tlahtolcalliEnX": "Tlahtolcalli en X"
   },
   "QuickLevelView": {
@@ -1386,10 +1398,17 @@
     "TominReward": {
       "cumplisteUnRetoDeRacha": "¡Cumpliste un reto de racha! Tu costal se llena.",
       "desbloqueasteUnLogroTuCostal": "¡Desbloqueaste un logro! Tu costal se llena.",
-      "retoDeRacha": "Reto de racha",
-      "subisteAlNivel": "Subiste al nivel",
       "subisteDeNivelTuCostal": "¡Subiste de nivel! Tu costal se llena.",
-      "tuCostalSeVaLlenando": "¡Tu costal se va llenando! Úsalos en el Tianquiz."
+      "tuCostalSeVaLlenando": "¡Tu costal se va llenando! Úsalos en el Tianquiz.",
+      "items": {
+        "leccion": "Lección terminada",
+        "repaso": "Lección repasada",
+        "nivelRapido": "Nivel rápido",
+        "sinErrores": "Sin errores",
+        "reto": "Reto de racha: {n} días",
+        "nivel": "Subiste al nivel {n}",
+        "logro": "Logro: {title}"
+      }
     },
     "UserAvatar": {
       "avatarDe0": "Avatar de {0}"

@@ -5,7 +5,7 @@
 //   3. si la vista actual no tenía datos, la vuelve a montar (se quita la pantalla de "Sin conexión").
 
 import { watch } from 'vue'
-import { offline, dataMissing, viewEpoch } from './status.js'
+import { offline, dataMissing, viewEpoch, maintenance } from './status.js'
 import { flushOutbox, refreshPendingCount } from './outbox.js'
 import { useAuthStore } from '../stores/auth.js'
 import { useCacheStore } from '../stores/cache.js'
@@ -31,6 +31,49 @@ export async function probe() {
     }
 }
 
+/**
+ * ¿El back está fuera de servicio? (Render suspendido: responde al instante sin CORS y fetch falla).
+ * No cuenta si el teléfono no tiene internet ni si el back está despertando (tarda y se agota el tiempo):
+ * hace falta que el back falle rápido dos veces seguidas y que el sitio (Netlify) sí responda.
+ */
+const QUICK_FAIL_MS = 5000
+const CONFIRM_AFTER_MS = 5000
+
+async function failsFast() {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), QUICK_FAIL_MS) : null
+    try {
+        await fetch(HEALTH_URL, { cache: 'no-store', signal: ctrl?.signal })
+        return false
+    } catch (err) {
+        return err?.name !== 'AbortError'
+    } finally {
+        if (timer) clearTimeout(timer)
+    }
+}
+
+async function siteUp() {
+    try {
+        const res = await fetch(`${window.location.origin}/robots.txt?ping=${Date.now()}`, { cache: 'no-store' })
+        return res.ok
+    } catch {
+        return false
+    }
+}
+
+let checkingDown = null
+function checkServerDown() {
+    if (checkingDown || maintenance.value || navigator.onLine === false) return checkingDown
+    checkingDown = (async () => {
+        for (let i = 0; i < 2; i++) {
+            if (i > 0) await new Promise(r => setTimeout(r, CONFIRM_AFTER_MS))
+            if (!(await failsFast()) || !(await siteUp())) return
+        }
+        maintenance.value = true
+    })().catch(() => {}).finally(() => { checkingDown = null })
+    return checkingDown
+}
+
 /** Envía la cola y deja los datos al día. Seguro de llamar varias veces. */
 export async function syncNow() {
     const auth = useAuthStore()
@@ -47,6 +90,7 @@ export async function syncNow() {
 
 function goOffline() {
     offline.value = true
+    checkServerDown()
     if (!probeTimer) {
         probeTimer = setInterval(async () => {
             if (await probe()) goOnline()

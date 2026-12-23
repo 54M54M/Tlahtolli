@@ -12,5 +12,11 @@ export const dataMissing = ref(false)
 /** Cambia para volver a montar la vista actual (al regresar la conexión, si le faltaban datos). */
 export const viewEpoch = ref(0)
 
+/**
+ * Sitio en mantenimiento (MaintenanceScreen.vue): la base no responde (el back contesta 503 con maintenance) o el
+ * back está fuera de servicio (rechaza la conexión mientras el sitio sí carga). Se quita al recargar.
+ */
+export const maintenance = ref(false)
+
 /** Pendientes por enviar (lecciones y energía hechas sin conexión). */
 export const pendingCount = ref(0)

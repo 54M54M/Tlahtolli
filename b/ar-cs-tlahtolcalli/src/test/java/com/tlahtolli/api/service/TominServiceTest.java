@@ -68,6 +68,16 @@ class TominServiceTest {
     }
 
     @Test
+    @DisplayName("lección de bienvenida: solo el reto de racha si alargó la racha, sin tomīn de lección")
+    void welcomeStreakGoal() {
+        TominResult r = service.rewardStreakGoal(1, 7, LocalDate.of(2026, 12, 1), true);
+        assertThat(r.items()).extracting(TominResult.Item::kind).containsExactly("reto");
+        assertThat(r.earned()).isEqualTo(20);
+        assertThat(service.rewardStreakGoal(1, 1, LocalDate.of(2026, 12, 7), true).earned()).isZero();
+        assertThat(service.rewardStreakGoal(1, 7, LocalDate.of(2026, 12, 1), false).earned()).isZero();
+    }
+
+    @Test
     @DisplayName("el reto ya pagado (ref repetida) no se vuelve a pagar")
     void goalOnce() {
         jdbc.on("insert into ta_tomin_moves", args -> "reto".equals(args[2]) ? 0 : 1);
@@ -112,6 +122,8 @@ class TominServiceTest {
     void levels() {
         List<TominResult.Item> items = service.rewardProgress(1, 4, 6, List.of());
         assertThat(items).extracting(TominResult.Item::label).containsExactly("Subiste al nivel 5", "Subiste al nivel 6");
+        assertThat(items).extracting(TominResult.Item::kind, TominResult.Item::value)
+                .containsExactly(org.assertj.core.groups.Tuple.tuple("nivel", 5), org.assertj.core.groups.Tuple.tuple("nivel", 6));
         assertThat(jdbc.calls("insert into ta_tomin_moves").get(1).args()).contains("nivel-6");
         assertThat(service.rewardProgress(1, 6, 6, List.of())).isEmpty();
     }
@@ -122,7 +134,7 @@ class TominServiceTest {
         List<TominResult.Item> items = service.rewardProgress(1, 3, 3, List.of(
                 new TominService.Unlocked(4, "Vocabulario Básico", 150, "nhn"),
                 new TominService.Unlocked(9, "Sin premio", 0, null)));
-        assertThat(items).containsExactly(new TominResult.Item("Logro: Vocabulario Básico", 15));
+        assertThat(items).containsExactly(new TominResult.Item("Logro: Vocabulario Básico", 15, "logro", 4, "Vocabulario Básico"));
         assertThat(jdbc.calls("insert into ta_tomin_moves").get(0).args()).contains("logro-4-nhn");
     }
 }

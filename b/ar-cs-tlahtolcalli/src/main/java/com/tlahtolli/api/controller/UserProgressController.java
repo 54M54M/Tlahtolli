@@ -3,6 +3,7 @@ package com.tlahtolli.api.controller;
 import com.tlahtolli.api.security.CurrentUser;
 import com.tlahtolli.api.dto.request.CompleteLessonRequest;
 import com.tlahtolli.api.dto.request.InitProgressRequest;
+import com.tlahtolli.api.dto.request.WelcomeRequest;
 import com.tlahtolli.api.dto.response.LessonCompletionResponse;
 import com.tlahtolli.api.entity.UserProgress;
 import com.tlahtolli.api.repository.UserProgressRepository;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/user-progress")
@@ -46,6 +48,12 @@ public class UserProgressController {
 				? facade.completeQuickLevel(req)
 				: facade.completeLesson(req);
 		return ResponseEntity.status(HttpStatus.CREATED).body(result);
+	}
+
+	@PostMapping("/welcome")
+	public ResponseEntity<Map<String, Object>> welcome(@Valid @RequestBody WelcomeRequest req) {
+		CurrentUser.requireSelfOrAdmin(req.userId());
+		return ResponseEntity.ok(facade.completeWelcome(req.userId(), req.languageId()));
 	}
 
 	@PostMapping("/init")

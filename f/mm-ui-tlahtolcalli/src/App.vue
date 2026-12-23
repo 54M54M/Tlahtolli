@@ -3,6 +3,7 @@
   <!-- PWA: aviso de versión nueva y pantalla sin conexión -->
   <UpdatePrompt />
   <OfflineScreen />
+  <MaintenanceScreen />
   <!-- Solo en el front de desarrollo: recuerda en qué sitio estás -->
   <div v-if="isDevSite" class="fixed bottom-2 left-2 z-[200] pointer-events-none select-none
               text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded bg-amber-500 text-black shadow">
@@ -15,6 +16,7 @@ import { onMounted } from 'vue'
 import Layout from './layouts/Layout.vue'
 import UpdatePrompt from './components/layout/UpdatePrompt.vue'
 import OfflineScreen from './components/layout/OfflineScreen.vue'
+import MaintenanceScreen from './components/layout/MaintenanceScreen.vue'
 import { useAuthStore } from './stores/auth.js'
 import { useEnergyStore } from './stores/energy.js'
 import { IS_DEV_SITE } from './api/apiClient.js'
@@ -22,7 +24,7 @@ import { setupRefreshOnReturn } from './data/account/freshness.js'
 
 export default {
   name: 'App',
-  components: { Layout, UpdatePrompt, OfflineScreen },
+  components: { Layout, UpdatePrompt, OfflineScreen, MaintenanceScreen },
   setup() {
     const authStore = useAuthStore()
     const energyStore = useEnergyStore()

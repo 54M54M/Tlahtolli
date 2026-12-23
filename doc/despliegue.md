@@ -352,6 +352,9 @@ La lección se arma en el front (`src/data/lessonPlan.js`) con lo que ya hay en 
   hasta 3 al día (9:00, 15:00 y 20:00 locales), nunca antes de 7:00 ni después de 22:00 y con al menos 2 h entre uno
   y otro. El texto (según la hora) lo pone `public/sw-push.js`. Si el servicio responde 404/410 se borra la suscripción.
 - Render gratis se duerme: el aviso sale mientras UptimeRobot lo mantenga despierto.
+- Neon: la revisión de cada 10 min no consulta la base. Las suscripciones están en memoria (`ReminderSubscriptions`,
+  se leen al arrancar, al suscribirse o darse de baja); la base solo se lee cuando a alguien le toca un aviso, y de
+  madrugada (fuera de 7:00–22:00) nunca. Quien ya estudió hoy o apagó el recordatorio no se vuelve a revisar ese día.
 - iPhone/iPad: solo con la app instalada en la pantalla de inicio (iOS 16.4+).
 - Probar: activar en el perfil → «Probar». En Chrome: DevTools → Application → Service workers → Push.
 

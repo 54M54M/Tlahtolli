@@ -26,6 +26,11 @@ public class EnergyService {
 	private final UserEnergyRepository energyRepo;
 	private final PlanService plans;
 
+	/** Registros de energía (monitor → Overview), en una sola consulta. */
+	public long count() {
+		return energyRepo.count();
+	}
+
 	public EnergyService(UserEnergyRepository energyRepo, PlanService plans) {
 		this.energyRepo = energyRepo;
 		this.plans = plans;

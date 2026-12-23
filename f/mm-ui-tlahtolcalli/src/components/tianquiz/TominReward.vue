@@ -37,7 +37,7 @@
 
         <div class="w-full max-w-sm mt-5 rounded-xl border border-white/10 bg-gray-900/40 p-3 text-sm text-left space-y-1.5">
             <p v-for="it in result.items" :key="it.label" class="flex justify-between text-gray-300">
-                <span>{{ it.label }}</span><span class="text-barro font-semibold">+{{ it.amount }}</span>
+                <span>{{ itemLabel(it) }}</span><span class="text-barro font-semibold">+{{ it.amount }}</span>
             </p>
             <div class="border-t border-line pt-1.5 flex justify-between items-center">
                 <span class="font-semibold">{{ $t('TominReward.enTuCostal') }}</span>
@@ -66,10 +66,18 @@ import { feedback } from '../../data/app/feedback.js'
 import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
-    /** { earned, balance, items: [{ label, amount }] } (TominResult del servidor) */
+    /** { earned, balance, items: [{ label, amount, kind, value, name }] } (TominResult del servidor) */
     result: { type: Object, required: true },
 })
 defineEmits(['continue'])
+
+// Texto de cada línea en el idioma de la app; sin kind (respuesta vieja o sin conexión) se muestra label tal cual
+const ITEM_KEYS = { leccion: 'leccion', repaso: 'repaso', nivel_rapido: 'nivelRapido', sin_errores: 'sinErrores', reto: 'reto', nivel: 'nivel', logro: 'logro' }
+function itemLabel(it) {
+    const key = ITEM_KEYS[it.kind]
+    if (!key) return it.label
+    return tr(`js.TominReward.items.${key}`, { n: it.value, title: it.name ?? '' })
+}
 
 const SACK = 'M28 30 C18 58 18 80 34 88 C48 94 72 94 86 88 C102 80 102 58 92 30 Z'
 const STEP_MS = 180   // entre un grano y el siguiente
@@ -108,10 +116,10 @@ onMounted(() => {
 onBeforeUnmount(() => { if (timer) clearInterval(timer) })
 
 const message = computed(() => {
-    const has = (prefix) => props.result.items?.some(it => it.label.startsWith(prefix))
-    if (has(tr('js.TominReward.retoDeRacha'))) return tr('js.TominReward.cumplisteUnRetoDeRacha')
-    if (has(tr('js.TominReward.subisteAlNivel'))) return tr('js.TominReward.subisteDeNivelTuCostal')
-    if (has('Logro:')) return tr('js.TominReward.desbloqueasteUnLogroTuCostal')
+    const has = (kind) => props.result.items?.some(it => it.kind === kind)
+    if (has('reto')) return tr('js.TominReward.cumplisteUnRetoDeRacha')
+    if (has('nivel')) return tr('js.TominReward.subisteDeNivelTuCostal')
+    if (has('logro')) return tr('js.TominReward.desbloqueasteUnLogroTuCostal')
     return tr('js.TominReward.tuCostalSeVaLlenando')
 })
 </script>

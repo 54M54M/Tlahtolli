@@ -423,6 +423,17 @@
     "volverAIniciarSesion": "← Back to sign in",
     "yEl": "and the"
   },
+  "MaintenanceScreen": {
+    "enMantenimiento": "Under maintenance",
+    "volvemosPronto": "We'll be back soon",
+    "facebook": "Facebook",
+    "fueraDeServicio": "Tlahtolcalli is out of service for maintenance. Your progress is saved.",
+    "siguenosEn": "Follow us on",
+    "xTwitter": "X (Twitter)",
+    "paraConocerLasNovedades": "for the latest news.",
+    "reintentar": "Try again",
+    "y": "and"
+  },
   "MapView": {
     "mapaDialectal": "Dialect map"
   },
@@ -601,6 +612,7 @@
     "lenguasOriginariasDeMexicoPalabra": "Indigenous languages of Mexico, word by word",
     "n0TlahtolcalliProyectoIndependiente": "© {0} Tlahtolcalli. Independent project.",
     "tlahtolcalli": "Tlahtolcalli",
+    "tlahtolcalliEnFacebook": "Tlahtolcalli on Facebook",
     "tlahtolcalliEnX": "Tlahtolcalli on X"
   },
   "QuickLevelView": {
@@ -1386,10 +1398,17 @@
     "TominReward": {
       "cumplisteUnRetoDeRacha": "You completed a streak goal! Your bag fills up.",
       "desbloqueasteUnLogroTuCostal": "You unlocked an achievement! Your bag fills up.",
-      "retoDeRacha": "Streak goal",
-      "subisteAlNivel": "You reached level",
       "subisteDeNivelTuCostal": "You leveled up! Your bag fills up.",
-      "tuCostalSeVaLlenando": "Your bag is filling up! Use them at the Tianquiz."
+      "tuCostalSeVaLlenando": "Your bag is filling up! Use them at the Tianquiz.",
+      "items": {
+        "leccion": "Lesson completed",
+        "repaso": "Lesson reviewed",
+        "nivelRapido": "Quick level",
+        "sinErrores": "No mistakes",
+        "reto": "Streak goal: {n} days",
+        "nivel": "You reached level {n}",
+        "logro": "Achievement: {title}"
+      }
     },
     "UserAvatar": {
       "avatarDe0": "Avatar of {0}"

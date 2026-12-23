@@ -126,6 +126,7 @@ import { splitNote } from '../../data/learning/lessonPlan.js'
 import { answerOf } from '../../data/learning/promptHints.js'
 import { toch, TOCH_BIENVENIDA, TOCH_FINAL } from '../../data/app/toch.js'
 import { t as tr } from '../../i18n/index.js'
+import { progressApi } from '../../api/apiClient.js'
 
 // Cada pregunta con un personaje al azar
 const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl', 'aquetzalli', 'yohualli']
@@ -179,10 +180,22 @@ function next() {
     selected.value = null
     if (index.value + 1 >= exercises.value.length) {
         markWelcomeDone()
+        recordStreak()
         stage.value = 'end'
     } else {
         index.value++
     }
+}
+
+// La bienvenida terminada cuenta para la racha del día; si falla (sin conexión) no bloquea nada
+async function recordStreak() {
+    const userId = authStore.user?.id
+    const languageId = authStore.selectedLangId
+    if (!userId || !languageId) return
+    try {
+        const r = await progressApi.welcome(userId, languageId)
+        if (authStore.user && r?.streak != null) authStore.user.streak = r.streak
+    } catch { /* sin conexión o error: la racha se cuenta con la siguiente lección */ }
 }
 
 function finish(path) {

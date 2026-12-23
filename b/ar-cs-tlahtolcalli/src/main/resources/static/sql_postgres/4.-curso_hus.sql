@@ -56,7 +56,7 @@ delete from ct_languages where code = 'hus';   -- en cascada: niveles, unidades,
 --  1. idioma
 -- ─────────────────────────────────────────────
 insert into ct_languages (code, lang_name, native_name, color, flag, family, writing_system)
-values ('hus', 'Tének', 'Tének kawintaláb', null, '🌿', 'maya', 'alphabet');
+values ('hus', 'Téenek', 'Tének kawintaláb', null, '🌿', 'maya', 'alphabet');
 
 -- texto de la landing (es | en | pt): nombre, descripción y variante
 insert into ct_language_desc (language_id, locale, name, description, variant)

@@ -1,5 +1,6 @@
 package com.tlahtolli.api.push;
 
+import java.time.Clock;
 import java.time.DateTimeException;
 import java.time.Duration;
 import java.time.Instant;
@@ -14,6 +15,8 @@ import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -31,6 +34,10 @@ import com.tlahtolli.api.util.AppTime;
  *
  * Preferencias de la cuenta (Ajustes → Notificaciones): con el recordatorio apagado no recibe ninguno; con una hora
  * elegida (remind_hour) recibe uno solo a esa hora en vez de los 3.
+ *
+ * Para que Neon pueda dormirse, la revisión no consulta la base: las suscripciones están en memoria
+ * (ReminderSubscriptions) y la base solo se lee cuando de verdad toca revisar a alguien. Fuera del horario
+ * (7:00–22:00) nunca se consulta.
  */
 @Component
 public class ReminderJob {
@@ -48,47 +55,124 @@ public class ReminderJob {
     private final PushSubscriptionRepository subs;
     private final UserRepository users;
     private final WebPushService push;
+    private final ReminderSubscriptions cache;
+    private final Clock clock;
 
-    public ReminderJob(PushSubscriptionRepository subs, UserRepository users, WebPushService push) {
+    public ReminderJob(PushSubscriptionRepository subs, UserRepository users, WebPushService push,
+                       ReminderSubscriptions cache) {
+        this(subs, users, push, cache, Clock.systemUTC());
+    }
+
+    ReminderJob(PushSubscriptionRepository subs, UserRepository users, WebPushService push,
+                ReminderSubscriptions cache, Clock clock) {
         this.subs = subs;
         this.users = users;
         this.push = push;
+        this.cache = cache;
+        this.clock = clock;
+    }
+
+    /** Al arrancar la base ya está despierta: se cargan las suscripciones. */
+    @EventListener(ApplicationReadyEvent.class)
+    public void load() {
+        if (push.enabled()) cache.reload();
     }
 
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
         if (!push.enabled()) return;
-        // Primer filtro sin leer usuarios: dentro del horario y sin aviso en esta hora
-        List<PushSubscription> candidates = new ArrayList<>();
-        for (PushSubscription s : subs.findAll())
-            if (due(s, ZonedDateTime.now(zone(s.getTimeZone())), ALL_HOURS)) candidates.add(s);
+        Instant instant = clock.instant();
+        if (!cache.loaded()) {
+            // Falló la carga: se reintenta solo dentro del horario, nunca de madrugada
+            if (!inWindow(instant.atZone(AppTime.zone()).toLocalTime())) return;
+            cache.reload();
+            if (!cache.loaded()) return;
+        }
+        // Primer filtro en memoria, sin tocar la base: dentro del horario, sin aviso en esta hora y sin pausa pendiente
+        List<PushSubscription> candidates = candidates(instant);
         if (candidates.isEmpty()) return;
+        // La base va a despertar de todos modos: de paso se refresca la lista si ya tiene horas
+        if (cache.stale()) {
+            cache.reload();
+            candidates = candidates(instant);
+            if (candidates.isEmpty()) return;
+        }
         // Sus dueños, en una sola consulta: preferencias de avisos y último día estudiado
         Map<Integer, User> owners = new HashMap<>();
         users.findAllById(candidates.stream().map(PushSubscription::getUserId).distinct().toList())
                 .forEach(u -> owners.put(u.getId(), u));
         int sent = 0;
         for (PushSubscription s : candidates) {
-            ZonedDateTime now = ZonedDateTime.now(zone(s.getTimeZone()));
+            ZonedDateTime now = instant.atZone(zone(s.getTimeZone()));
             User u = owners.get(s.getUserId());
-            if (u == null || !u.isNotifyReminder()) continue;            // apagó el recordatorio
-            if (!due(s, now, slots(u.getRemindHour()))) continue;         // sus horas (las 3 automáticas o la elegida)
+            if (u == null) {                                              // la cuenta ya no existe
+                cache.forget(s);
+                continue;
+            }
+            if (!u.isNotifyReminder()) {                                  // apagó el recordatorio
+                cache.skip(s, nextDay(now));
+                continue;
+            }
+            List<LocalTime> mine = slots(u.getRemindHour());              // las 3 automáticas o la elegida
+            if (!due(s, now, mine)) {
+                cache.skip(s, nextCheck(s, now, mine));
+                continue;
+            }
             LocalDate studied = u.getLastStudyDate();
             LocalDate today = now.toLocalDate();
-            if (studied != null && !studied.isBefore(today)) continue;   // ya estudió hoy
+            if (studied != null && !studied.isBefore(today)) {            // ya estudió hoy
+                cache.skip(s, nextDay(now));
+                continue;
+            }
 
             switch (push.send(s.getEndpoint())) {
                 case SENT -> {
                     s.setLastSent(today);
                     s.setLastSentAt(now.toInstant());
-                    subs.save(s);
+                    subs.markSent(s.getId(), today, now.toInstant());
                     sent++;
                 }
-                case GONE -> subs.delete(s);                         // desinstaló o quitó el permiso
+                case GONE -> {                                            // desinstaló o quitó el permiso
+                    subs.delete(s);
+                    cache.forget(s);
+                }
                 case FAILED -> { /* se reintenta en la siguiente vuelta */ }
             }
         }
         if (sent > 0) log.info("Recordatorios enviados: {}", sent);
+    }
+
+    private List<PushSubscription> candidates(Instant instant) {
+        List<PushSubscription> out = new ArrayList<>();
+        for (PushSubscription s : cache.all())
+            if (!cache.skipped(s, instant) && due(s, instant.atZone(zone(s.getTimeZone())), ALL_HOURS)) out.add(s);
+        return out;
+    }
+
+    static boolean inWindow(LocalTime t) {
+        return !t.isBefore(FIRST) && t.isBefore(LAST);
+    }
+
+    /** Primera hora posible del día siguiente. */
+    static Instant nextDay(ZonedDateTime now) {
+        return now.toLocalDate().plusDays(1).atTime(FIRST).atZone(now.getZone()).toInstant();
+    }
+
+    /** Cuándo vale la pena volver a revisarlo: su siguiente hora de hoy, o cuando se cumplan las 2 h del último aviso. */
+    static Instant nextCheck(PushSubscription s, ZonedDateTime now, List<LocalTime> slots) {
+        Instant next = nextDay(now);
+        for (LocalTime x : slots) {
+            if (x.isAfter(now.toLocalTime())) {
+                next = now.with(x).toInstant();
+                break;
+            }
+        }
+        Instant last = s.getLastSentAt();
+        if (last != null) {
+            Instant gap = last.plus(MIN_GAP);
+            if (gap.isAfter(now.toInstant()) && gap.isBefore(next)) next = gap;
+        }
+        return next;
     }
 
     /** Horas de aviso: la elegida (una sola) o las 3 automáticas. */

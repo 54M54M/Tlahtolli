@@ -324,7 +324,33 @@ public class ProgressService {
 		return null;
 	}
 
-	private UserStats getOrCreateStats(Integer userId, Integer languageId) {
+	/**
+	 * Lección de bienvenida: el día cuenta para la racha (y el reto de racha si la alargó), sin EXP ni tomīn de lección.
+	 */
+	@Transactional
+	public Map<String, Object> recordWelcome(Integer userId, Integer languageId) {
+		User user = userRepo.findById(userId).orElseThrow();
+		UserStats stats = getOrCreateStats(userId, languageId);
+		LocalDate day = AppTime.today();
+		LocalDate prevLast = user.getLastStudyDate();
+		StudyStreakService.Run run = applyStudyDay(user, stats, languageId, day);
+		statsRepo.save(stats);
+		userRepo.save(user);
+		int streak = user.getStreak() == null ? 0 : user.getStreak();
+		LocalDate last = user.getLastStudyDate();
+		boolean extended = last != null && last.equals(day) && (prevLast == null || prevLast.isBefore(day));
+		var tominResult = tomin.rewardStreakGoal(userId, streak, streak <= 0 ? null : run.firstDay(), extended);
+		log.info("Welcome lesson for userId={}, languageId={}: streak={}", userId, languageId, streak);
+
+		Map<String, Object> result = new HashMap<>();
+		result.put("streak", streak);
+		result.put("tomin", tominResult);
+		result.put("levelBefore", user.getUserLevel() == null ? 1 : (int) user.getUserLevel());
+		return result;
+	}
+
+	/** Fila de estadísticas del idioma; se crea al entrar al curso para que aparezca en «Mis cursos». */
+	public UserStats getOrCreateStats(Integer userId, Integer languageId) {
 		return statsRepo.findByUserIdAndLanguageId(userId, languageId).orElseGet(() -> {
 			UserStats s = new UserStats();
 			s.setUserId(userId);

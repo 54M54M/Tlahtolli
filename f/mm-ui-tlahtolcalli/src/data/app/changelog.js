@@ -12,6 +12,38 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: '4.18.0',
+        date: '2026-12-21',
+        title: { es: 'La app en portugués', en: 'The app in Portuguese', pt: 'O app em português' },
+        items: [
+            { type: 'nuevo', text: {
+                es: 'Ya puedes usar la app en portugués de Brasil: menús, botones, avisos y correos. Cámbialo en Ajustes › Preferencias › Idioma de la app, o con el botón de idioma.',
+                en: 'You can now use the app in Brazilian Portuguese: menus, buttons, notices and emails. Change it in Settings › Preferences › App language, or with the language button.',
+                pt: 'Agora você pode usar o app em português do Brasil: menus, botões, avisos e e-mails. Mude em Ajustes › Preferências › Idioma do app, ou com o botão de idioma.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Botón de idioma en la portada: arriba en la computadora y en la barra de abajo en el celular.',
+                en: 'Language button on the home page: at the top on a computer and in the bottom bar on a phone.',
+                pt: 'Botão de idioma na página inicial: em cima no computador e na barra de baixo no celular.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'La portada muestra los cursos con su familia, su variante y cuántos niveles, unidades, palabras y ejercicios tienen. Desliza el carrusel o abre «Ver todos los idiomas» para buscarlos por familia.',
+                en: 'The home page shows the courses with their family, their variant and how many levels, units, words and exercises they have. Swipe the carousel or open «See all languages» to search them by family.',
+                pt: 'A página inicial mostra os cursos com sua família, sua variante e quantos níveis, unidades, palavras e exercícios têm. Deslize o carrossel ou abra «Ver todos os idiomas» para buscá-los por família.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Si eliges un curso en la portada, al entrar o crear tu cuenta te lleva directo a ese curso.',
+                en: 'If you choose a course on the home page, signing in or creating your account takes you straight to it.',
+                pt: 'Se você escolher um curso na página inicial, ao entrar ou criar sua conta você vai direto para ele.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Los logros, el glosario y Novedades salen en el idioma de la app.',
+                en: 'Achievements, the glossary and News appear in the app language.',
+                pt: 'As conquistas, o glossário e as Novidades aparecem no idioma do app.',
+            } },
+        ],
+    },
+    {
         version: '4.17.1',
         date: '2026-12-20',
         title: { es: "Me'phaa", en: "Me'phaa", pt: "Me'phaa" },

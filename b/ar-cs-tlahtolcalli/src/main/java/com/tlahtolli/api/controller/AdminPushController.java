@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tlahtolli.api.entity.PushSubscription;
+import com.tlahtolli.api.push.ReminderSubscriptions;
 import com.tlahtolli.api.push.WebPushService;
 import com.tlahtolli.api.repository.PushSubscriptionRepository;
 
@@ -26,10 +27,12 @@ public class AdminPushController {
 
     private final PushSubscriptionRepository subs;
     private final WebPushService push;
+    private final ReminderSubscriptions reminders;
 
-    public AdminPushController(PushSubscriptionRepository subs, WebPushService push) {
+    public AdminPushController(PushSubscriptionRepository subs, WebPushService push, ReminderSubscriptions reminders) {
         this.subs = subs;
         this.push = push;
+        this.reminders = reminders;
     }
 
     @GetMapping
@@ -52,7 +55,10 @@ public class AdminPushController {
         PushSubscription s = subs.findById(id).orElse(null);
         if (s == null) return Map.of("sent", false, "result", "NOT_FOUND");
         WebPushService.Result r = push.send(s.getEndpoint());
-        if (r == WebPushService.Result.GONE) subs.delete(s);
+        if (r == WebPushService.Result.GONE) {
+            subs.delete(s);
+            reminders.forget(s);
+        }
         return Map.of("sent", r == WebPushService.Result.SENT, "result", r.name());
     }
 
@@ -60,6 +66,7 @@ public class AdminPushController {
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
         if (!subs.existsById(id)) return ResponseEntity.notFound().build();
         subs.deleteById(id);
+        reminders.reload();
         return ResponseEntity.noContent().build();
     }
 

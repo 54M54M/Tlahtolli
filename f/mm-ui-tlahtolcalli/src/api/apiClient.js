@@ -4,6 +4,7 @@
 // src/api/apiClient.js
 
 import { canCopy, readCopy, saveCopy } from '../offline/copies.js'
+import { maintenance } from '../offline/status.js'
 import { t as tr, lang } from '../i18n/index.js'
 import { backError } from '../i18n/backErrors.js'
 
@@ -86,6 +87,7 @@ async function request(path, options = {}) {
     const data = text ? JSON.parse(text) : null
 
     if (!res.ok) {
+        if (res.status === 503 && data?.maintenance) maintenance.value = true   // la base no responde
         const message = backError(data?.error ?? data?.message ?? `HTTP ${res.status}`)
         const httpErr = new Error(message)
         httpErr.status = res.status
@@ -218,6 +220,8 @@ export const progressApi = {
     complete: safe('progress.complete', (payload) => api.post('/user-progress/complete', payload)),
     completeLevel: safe('progress.completeLevel', (payload) => api.post('/user-progress/complete-level', payload)),
     init: safe('progress.init', (userId, firstUnitId) => api.post('/user-progress/init', { userId, firstUnitId })),
+    /** Lección de bienvenida terminada: cuenta para la racha. { streak, tomin } */
+    welcome: safe('progress.welcome', (userId, languageId) => api.post('/user-progress/welcome', { userId, languageId })),
 }
 
 // Días estudiados recientes, en cualquier idioma (semana de la racha, src/data/learning/streak.js)

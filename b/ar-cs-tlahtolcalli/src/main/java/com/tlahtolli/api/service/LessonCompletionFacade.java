@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import com.tlahtolli.api.util.AppTime;
+import com.tlahtolli.api.util.RequestLang;
 
 /**
  * Orquestador sin @Transactional propio.
@@ -49,6 +50,7 @@ public class LessonCompletionFacade {
     private final UserRepository users;
     private final AchievementRepository achievements;
     private final FriendsService friends;
+    private final CatalogTexts texts;
     private final ZoneId zone;
 
     /** Una lección hecha sin conexión cuenta en su día real, pero no se aceptan fechas futuras ni muy viejas. */
@@ -58,8 +60,9 @@ public class LessonCompletionFacade {
     public LessonCompletionFacade(ProgressService progressService, AchievementService achievementService,
                                   LearningService learningService, CourseAccess courses, SyncOpService syncOps,
                                   TominService tomin, UserRepository users, AchievementRepository achievements,
-                                  FriendsService friends) {
+                                  FriendsService friends, CatalogTexts texts) {
         this.friends = friends;
+        this.texts = texts;
         this.progressService = progressService;
         this.achievementService = achievementService;
         this.learningService = learningService;
@@ -69,6 +72,14 @@ public class LessonCompletionFacade {
         this.users = users;
         this.achievements = achievements;
         this.zone = AppTime.zone();
+    }
+
+    /** Lección de bienvenida terminada: racha del día (y su reto), novedad para amigos si cumplió un reto. */
+    public Map<String, Object> completeWelcome(Integer userId, Integer languageId) {
+        courses.requireLanguage(languageId);
+        Map<String, Object> progress = progressService.recordWelcome(userId, languageId);
+        recordNewsSafely(userId, progress, List.of());
+        return progress;
     }
 
     public LessonCompletionResponse completeLesson(CompleteLessonRequest req) {
@@ -164,7 +175,8 @@ public class LessonCompletionFacade {
             List<TominService.Unlocked> list = new ArrayList<>();
             for (UserAchievement ua : unlocked) {
                 achievements.findById(ua.getAchieveId()).ifPresent(a -> list.add(new TominService.Unlocked(
-                        a.getId(), a.getTitle(), a.getXpReward() == null ? 0 : a.getXpReward(), ua.getLanguageTag())));
+                        a.getId(), a.getTitle(), a.getXpReward() == null ? 0 : a.getXpReward(), ua.getLanguageTag(),
+                        texts.localize(a, RequestLang.current()).getTitle())));
             }
             List<TominResult.Item> extra = tomin.rewardProgress(userId, before, after, list);
             if (extra.isEmpty()) return;
@@ -188,7 +200,7 @@ public class LessonCompletionFacade {
             if (after > before) friends.record(userId, FriendsService.EventKind.LEVEL, after, null);
             if (progress.get("tomin") instanceof TominResult t) {
                 for (TominResult.Item i : t.items()) {
-                    Integer days = goalDays(i.label());
+                    Integer days = "reto".equals(i.kind()) && i.value() != null ? i.value() : goalDays(i.label());
                     if (days != null) friends.record(userId, FriendsService.EventKind.STREAK, days, null);
                 }
             }

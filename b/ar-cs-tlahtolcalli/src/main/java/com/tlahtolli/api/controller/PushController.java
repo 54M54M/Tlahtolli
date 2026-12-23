@@ -15,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.tlahtolli.api.entity.PushSubscription;
 import com.tlahtolli.api.entity.User;
 import com.tlahtolli.api.push.ReminderJob;
+import com.tlahtolli.api.push.ReminderSubscriptions;
 import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.push.WebPushService;
 import com.tlahtolli.api.repository.PushSubscriptionRepository;
@@ -37,11 +38,14 @@ public class PushController {
     private final PushSubscriptionRepository subs;
     private final WebPushService push;
     private final UserRepository users;
+    private final ReminderSubscriptions reminders;
 
-    public PushController(PushSubscriptionRepository subs, WebPushService push, UserRepository users) {
+    public PushController(PushSubscriptionRepository subs, WebPushService push, UserRepository users,
+                          ReminderSubscriptions reminders) {
         this.subs = subs;
         this.push = push;
         this.users = users;
+        this.reminders = reminders;
     }
 
     private Integer me() { return CurrentUser.get().userId(); }
@@ -83,6 +87,7 @@ public class PushController {
         if (isNew) s.setLastSent(null);
         s.setLang(users.findById(userId).map(User::getUiLang).orElse(UiLang.ES));
         subs.save(s);
+        reminders.reload();   // la base ya está despierta por esta petición
         return Map.of("remindAt", s.getRemindAt().toString(), "timeZone", s.getTimeZone());
     }
 
@@ -96,7 +101,8 @@ public class PushController {
 
     @PostMapping("/unsubscribe")
     public ResponseEntity<Void> unsubscribe(@RequestBody EndpointRequest body) {
-        if (body != null && body.endpoint() != null) subs.deleteByEndpointAndUserId(body.endpoint(), me());
+        if (body != null && body.endpoint() != null && subs.deleteByEndpointAndUserId(body.endpoint(), me()) > 0)
+            reminders.reload();
         return ResponseEntity.noContent().build();
     }
 
@@ -107,7 +113,10 @@ public class PushController {
         if (s == null || !s.getUserId().equals(me()))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Activa el recordatorio en este dispositivo");
         WebPushService.Result r = push.send(s.getEndpoint());
-        if (r == WebPushService.Result.GONE) subs.delete(s);
+        if (r == WebPushService.Result.GONE) {
+            subs.delete(s);
+            reminders.forget(s);
+        }
         return Map.of("sent", r == WebPushService.Result.SENT);
     }
 
@@ -125,6 +134,7 @@ public class PushController {
         if (body.follows() != null) u.setNotifyFollows(body.follows());
         u.setRemindHour(hour(body.remindHour()));
         users.save(u);
+        reminders.userChanged(u.getId());   // el recordatorio se vuelve a revisar con las preferencias nuevas
         return prefsOf(u);
     }
 

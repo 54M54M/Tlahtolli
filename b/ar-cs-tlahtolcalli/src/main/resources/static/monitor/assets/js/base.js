@@ -74,12 +74,12 @@ function setConn(ok) {
 async function loadContentByLanguage() {
   const body = document.getElementById('content-lang-body'); body.innerHTML = loadingHTML();
   try {
-    const [langs, levels, units, vocab, exercises, lessons] = await Promise.all([
+    const [langs, levels, units, vocab, exercises] = await Promise.all([
       apiFetch('/languages'), apiFetch('/levels'), apiFetch('/units'),
-      apiFetch('/vocabulary'), apiFetch('/exercises'), apiFetch('/lessons').catch(() => [])
+      apiFetch('/vocabulary'), apiFetch('/exercises')
     ]);
     const L = langs?.content ?? langs ?? [], LV = levels?.content ?? levels ?? [], U = units?.content ?? units ?? [];
-    const V = vocab?.content ?? vocab ?? [], E = exercises?.content ?? exercises ?? [], LS = lessons?.content ?? lessons ?? [];
+    const V = vocab?.content ?? vocab ?? [], E = exercises?.content ?? exercises ?? [];
     languagesCache = L; levelsCache = LV; unitsCache = U;
     if (!L.length) { body.innerHTML = emptyHTML(); return; }
     const langOfUnit = {}; U.forEach(u => langOfUnit[u.id] = unitLangId(u));
@@ -88,19 +88,18 @@ async function loadContentByLanguage() {
       const lv = LV.filter(x => (x.languageId ?? x.language_id) === l.id);
       const un = U.filter(u => langOfUnit[u.id] === l.id);
       const ex = E.filter(e => langOfUnit[e.unitId ?? e.unit_id] === l.id);
-      const ls = LS.filter(x => langOfUnit[x.unitId ?? x.unit_id] === l.id);
       const vo = V.filter(v => (v.languageId ?? v.language_id) === l.id);
       const learners = users.filter(u => (u.currentLang ?? u.current_lang) === l.id).length;
       const freeLv = lv.filter(x => x.isFree ?? x.is_free).length;
-      return { l, lv: lv.length, freeLv, un: un.length, ls: ls.length, ex: ex.length, vo: vo.length, learners };
+      return { l, lv: lv.length, freeLv, un: un.length, ex: ex.length, vo: vo.length, learners };
     });
     const n = v => `<td style="font-family:'IBM Plex Mono',monospace">${v}</td>`;
     body.innerHTML = `<table id="content-lang-table">
-        <thead><tr><th>Idioma</th><th>Niveles</th><th>Unidades</th><th>Lecciones</th><th>Ejercicios</th><th>Vocabulario</th><th>Usuarios activos</th></tr></thead>
+        <thead><tr><th>Idioma</th><th>Niveles</th><th>Unidades</th><th>Ejercicios</th><th>Vocabulario</th><th>Usuarios activos</th></tr></thead>
         <tbody>${rows.map(r => `<tr>
           <td><span class="chip chip-green">${esc(r.l.code)}</span> <strong>${esc(r.l.langName ?? r.l.lang_name)}</strong></td>
           ${n(`${r.lv}${r.freeLv && r.freeLv !== r.lv ? ` <span style="color:var(--muted)">(${r.freeLv} gratis)</span>` : ''}`)}
-          ${n(r.un)}${n(r.ls)}${n(r.ex)}${n(r.vo)}${n(r.learners)}
+          ${n(r.un)}${n(r.ex)}${n(r.vo)}${n(r.learners)}
         </tr>`).join('')}</tbody></table>
         <p style="padding:10px 18px;font-size:.7rem;color:var(--muted)">Usuarios activos = usuarios cuyo idioma actual es ese idioma.</p>`;
   } catch { body.innerHTML = errorHTML(); }

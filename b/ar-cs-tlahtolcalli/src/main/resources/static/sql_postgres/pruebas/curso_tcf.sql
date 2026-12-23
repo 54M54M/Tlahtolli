@@ -64,7 +64,18 @@ delete from ct_languages where code = 'tcf';   -- en cascada: niveles, unidades,
 --  1. idioma (en pruebas: solo se ve en el front de desarrollo)
 -- ─────────────────────────────────────────────
 insert into ct_languages (code, lang_name, native_name, color, flag, family, writing_system, status)
-values ('tcf', 'Me''phaa', 'Me̱''pha̱a̱', null, '⛰️', 'otomangue', 'alphabet', 'draft');
+values ('tcf', 'Tlapaneco', 'Me̱''pha̱a̱', null, '⛰️', 'otomangue', 'alphabet', 'draft');
+
+insert into ct_language_desc (language_id, locale, name, description, variant)
+select l.id, x.locale, x.name, x.description, x.variant
+  from ct_languages l, (values
+       ('es', null, 'Variante tcf de San Luis Acatlán (tlapaneco central bajo), con la norma de escritura del INALI. Creado a partir de investigación, sin revisión de hablantes.', 'San Luis Acatlán'),
+       ('en', null, 'Variant tcf from San Luis Acatlán (Lower Central Tlapanec), with INALI''s writing standard. Built from research, without review by speakers.', 'San Luis Acatlán'),
+       ('pt', null, 'Variante tcf de San Luis Acatlán (tlapaneco central baixo), com a norma de escrita do INALI. Criado a partir de pesquisa, sem revisão de falantes.', 'San Luis Acatlán')
+       ) as x (locale, name, description, variant)
+ where l.code = 'tcf'
+on conflict (language_id, locale) do update
+   set name = excluded.name, description = excluded.description, variant = excluded.variant;
 
 -- ─────────────────────────────────────────────
 --  2. niveles
@@ -4347,6 +4358,21 @@ select id, 'alphabet', 'alfabeto me''phaa',
 ]',
        '["Tono alto con acento agudo (á), tono medio sin marca (a), tono bajo con rayita debajo (a̱): diin = caña, di̱in = guayaba", "Vocal doble = vocal larga: ñuu (mecate), yáá (miel)", "La n al final de la raíz hace nasal la vocal: xu̱wán (perro), tsuwan (espina)", "La comilla sola es el saltillo, un corte de la voz: a''ma (avispa), i''di (sangre)", "kh, ph, th llevan un soplo de aire: akho (cuatro), aphu (cuello), itha (olote)", "x suena como sh (xaxtu, milpa); dx es una d palatal (dxáma, muchacho)", "Si no puedes escribir la rayita, el curso acepta el acento grave: à = a̱"]'
 from ct_languages where code = 'tcf';
+
+insert into ct_writing_system_desc (writing_system_id, locale, system_name, description, notes, hints)
+select w.id, x.locale, x.system_name, x.description, x.notes, x.hints
+  from ct_writing_systems w
+  join ct_languages l on l.id = w.language_id and l.code = 'tcf'
+  cross join (values
+       ('en', 'Me''phaa alphabet', 'Me''phaa writing standard (INALI 2006). Variant: Lower Central Tlapanec (San Luis Acatlán, Malinaltepec, Iliatenco). Test draft, pending validation with speakers.',
+        '["High tone with an acute accent (á), mid tone unmarked (a), low tone with a line underneath (a̱): diin = cane, di̱in = guava", "Double vowel = long vowel: ñuu (rope), yáá (honey)", "An n at the end of the root makes the vowel nasal: xu̱wán (dog), tsuwan (thorn)", "The single quote is the saltillo, a break in the voice: a''ma (wasp), i''di (blood)", "kh, ph, th carry a puff of air: akho (four), aphu (neck), itha (corncob)", "x sounds like sh (xaxtu, cornfield); dx is a palatal d (dxáma, young man)", "If you can''t type the line underneath, the course accepts the grave accent: à = a̱"]',
+        '{"aa": "The a is longer: aa", "ee": "The e is longer: ee", "ii": "The i is longer: ii", "oo": "The o is longer: oo", "uu": "The u is longer: uu", "a''": "The a stops short, with a brief pause in the throat (saltillo)", "e''": "The e stops short, with a brief pause in the throat (saltillo)", "i''": "The i stops short, with a brief pause in the throat (saltillo)", "o''": "The o stops short, with a brief pause in the throat (saltillo)", "u''": "The u stops short, with a brief pause in the throat (saltillo)", "dx": "Palatal d, similar to dy", "j": "A soft h, like the Spanish j in «jarro» said lightly", "kh": "k with a puff of air", "ŋ": "Like the ng in «sing»", "ph": "p with a puff of air", "th": "t with a puff of air"}'),
+       ('pt', 'alfabeto me''phaa', 'Norma de escrita da língua me''phaa (INALI 2006). Variante: tlapaneco central baixo (San Luis Acatlán, Malinaltepec, Iliatenco). Rascunho de teste, pendente de validação com falantes.',
+        '["Tom alto com acento agudo (á), tom médio sem marca (a), tom baixo com um tracinho embaixo (a̱): diin = cana, di̱in = goiaba", "Vogal dupla = vogal longa: ñuu (corda), yáá (mel)", "O n no final da raiz deixa a vogal nasal: xu̱wán (cachorro), tsuwan (espinho)", "O apóstrofo sozinho é o saltillo, um corte da voz: a''ma (vespa), i''di (sangue)", "kh, ph, th levam um sopro de ar: akho (quatro), aphu (pescoço), itha (sabugo)", "x soa como sh (xaxtu, milharal); dx é um d palatal (dxáma, rapaz)", "Se você não conseguir escrever o tracinho, o curso aceita o acento grave: à = a̱"]',
+        '{"aa": "O a se alonga: aa", "ee": "O e se alonga: ee", "ii": "O i se alonga: ii", "oo": "O o se alonga: oo", "uu": "O u se alonga: uu", "a''": "O a é cortado de repente, com uma pausa breve na garganta (saltillo)", "e''": "O e é cortado de repente, com uma pausa breve na garganta (saltillo)", "i''": "O i é cortado de repente, com uma pausa breve na garganta (saltillo)", "o''": "O o é cortado de repente, com uma pausa breve na garganta (saltillo)", "u''": "O u é cortado de repente, com uma pausa breve na garganta (saltillo)", "dx": "d palatal, parecido com dy", "j": "Um h aspirado suave, como o j espanhol de «jarro» dito sem força", "kh": "k com um sopro de ar", "ŋ": "Como o n de «tengo» em espanhol", "ph": "p com um sopro de ar", "th": "t com um sopro de ar"}')
+       ) as x (locale, system_name, description, notes, hints)
+on conflict (writing_system_id, locale) do update
+   set system_name = excluded.system_name, description = excluded.description, notes = excluded.notes, hints = excluded.hints;
 
 -- ─────────────────────────────────────────────
 --  8. ta_user_progress — unidad 1 desbloqueada para el usuario demo

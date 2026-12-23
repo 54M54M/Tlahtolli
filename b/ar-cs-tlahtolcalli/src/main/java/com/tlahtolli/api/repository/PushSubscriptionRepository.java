@@ -25,4 +25,10 @@ public interface PushSubscriptionRepository extends JpaRepository<PushSubscripti
 	@Modifying
 	@Query("update PushSubscription s set s.lang = :lang where s.userId = :userId")
 	int updateLang(@Param("userId") Integer userId, @Param("lang") String lang);
+
+	/** Aviso enviado (ReminderJob): solo estas columnas, sin pisar las demás con la copia en memoria. */
+	@Transactional
+	@Modifying
+	@Query("update PushSubscription s set s.lastSent = :day, s.lastSentAt = :at where s.id = :id")
+	int markSent(@Param("id") Integer id, @Param("day") java.time.LocalDate day, @Param("at") java.time.Instant at);
 }

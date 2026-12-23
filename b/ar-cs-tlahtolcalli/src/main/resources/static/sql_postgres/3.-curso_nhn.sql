@@ -55,9 +55,9 @@ values ('nhn', 'Náhuatl central', 'Nāwatlajtōlli', null, '🌽', 'uto-aztec',
 insert into ct_language_desc (language_id, locale, name, description, variant)
 select l.id, x.locale, x.name, x.description, x.variant
   from ct_languages l, (values
-       ('es', null, 'Variante nhn, escrita en ortografía moderna con macrones. Creado a partir de investigación; incorpora los comentarios de un hablante, pero no tiene una revisión completa.', null),
-       ('en', 'Central Nahuatl', 'Variant nhn, written in modern spelling with macrons. Built from research; includes feedback from a speaker, but hasn''t had a full review.', null),
-       ('pt', 'Náhuatl central', 'Variante nhn, escrita em ortografia moderna com mácrons. Criado a partir de pesquisa; inclui os comentários de um falante, mas não tem uma revisão completa.', null)
+       ('es', null, 'Variante nhn, escrita en ortografía moderna con macrones. Creado a partir de investigación; incorpora los comentarios de un hablante, pero no tiene una revisión completa.', 'Valle de México'),
+       ('en', 'Central Nahuatl', 'Variant nhn, written in modern spelling with macrons. Built from research; includes feedback from a speaker, but hasn''t had a full review.', 'Valley of Mexico'),
+       ('pt', 'Náhuatl central', 'Variante nhn, escrita em ortografia moderna com mácrons. Criado a partir de pesquisa; inclui os comentários de um falante, mas não tem uma revisão completa.', 'Vale do México')
        ) as x (locale, name, description, variant)
  where l.code = 'nhn'
 on conflict (language_id, locale) do update

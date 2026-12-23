@@ -20,10 +20,13 @@ public class UserService {
 	private final UserRepository userRepo;
 	private final EnergyService energyService;
 	private final UsernamePolicy usernames;
+	private final ProgressService progress;
 	private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-	public UserService(UserRepository userRepo, EnergyService energyService, UsernamePolicy usernames) {
+	public UserService(UserRepository userRepo, EnergyService energyService, UsernamePolicy usernames,
+			ProgressService progress) {
 		this.userRepo = userRepo;
+		this.progress = progress;
 		this.usernames = usernames;
 		this.energyService = energyService;
 	}
@@ -114,6 +117,7 @@ public class UserService {
 		log.info("Switching language for userId={} to languageId={}", userId, languageId);
 		return userRepo.findById(userId).map(u -> {
 			u.setCurrentLang(languageId);
+			progress.getOrCreateStats(userId, languageId);   // el curso aparece en «Mis cursos» desde que se elige
 			return userRepo.save(u);
 		});
 	}

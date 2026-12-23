@@ -42,8 +42,9 @@ public class OwnershipInterceptor implements HandlerInterceptor {
         if (path.startsWith("/api/learning/") && fromQuery == null && fromPath == null) return true;
         // /api/users/by-username/{username} se valida en el controlador
         if (path.startsWith("/api/users/by-username/")) return true;
-        // POST /complete y /init traen el userId en el cuerpo: se valida en el controlador
-        if (path.startsWith("/api/user-progress/complete") || path.startsWith("/api/user-progress/init")) return true;
+        // POST /complete, /init y /welcome traen el userId en el cuerpo: se valida en el controlador
+        if (path.startsWith("/api/user-progress/complete") || path.startsWith("/api/user-progress/init")
+                || path.startsWith("/api/user-progress/welcome")) return true;
 
         if (fromPath != null) CurrentUser.requireSelfOrAdmin(parse(fromPath));
         if (fromQuery != null) CurrentUser.requireSelfOrAdmin(parse(fromQuery));
