@@ -12,6 +12,43 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: '4.18.1',
+        date: '2026-12-23',
+        title: { es: 'Racha, avisos y ajustes', en: 'Streak, notices and tweaks', pt: 'Sequência, avisos e ajustes' },
+        items: [
+            { type: 'mejora', text: {
+                es: 'Terminar la lección de bienvenida ya cuenta para tu racha del día.',
+                en: 'Finishing the welcome lesson now counts toward your daily streak.',
+                pt: 'Terminar a lição de boas-vindas agora conta para a sua sequência do dia.',
+            } },
+            { type: 'correccion', text: {
+                es: 'El curso que eliges aparece en «Mis cursos» desde el primer momento.',
+                en: 'The course you choose shows up in «My courses» right away.',
+                pt: 'O curso que você escolhe aparece em «Meus cursos» desde o primeiro momento.',
+            } },
+            { type: 'correccion', text: {
+                es: 'Los premios de tomīn salen en el idioma de la app.',
+                en: 'Tomīn rewards appear in the app language.',
+                pt: 'Os prêmios de tomīn aparecem no idioma do app.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Si la app queda fuera de servicio, verás un aviso de mantenimiento en lugar de errores. Tu avance queda guardado.',
+                en: 'If the app goes out of service, you will see a maintenance notice instead of errors. Your progress stays saved.',
+                pt: 'Se o app ficar fora do ar, você verá um aviso de manutenção em vez de erros. Seu progresso fica salvo.',
+            } },
+            { type: 'mejora', text: {
+                es: 'Toch te acompaña cuando te quedas sin energía o sin vidas, al salir de una lección, al dejar de seguir a alguien y al eliminar tu cuenta. Los avisos de la app ahora se ven igual.',
+                en: 'Toch keeps you company when you run out of energy or lives, when you leave a lesson, when you unfollow someone and when you delete your account. The app\'s notices now look the same.',
+                pt: 'O Toch te acompanha quando você fica sem energia ou sem vidas, ao sair de uma lição, ao deixar de seguir alguém e ao excluir sua conta. Os avisos do app agora têm a mesma aparência.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Ya estamos en Facebook: encuentra el enlace al pie de la portada.',
+                en: 'We are now on Facebook: find the link at the bottom of the home page.',
+                pt: 'Agora estamos no Facebook: encontre o link no rodapé da página inicial.',
+            } },
+        ],
+    },
+    {
         version: '4.18.0',
         date: '2026-12-21',
         title: { es: 'La app en portugués', en: 'The app in Portuguese', pt: 'O app em português' },
