@@ -312,6 +312,9 @@ img.u-av { background: transparent; }
   overflow: hidden;
 }
 
+/* Overview: espacio entre las tarjetas (Ambiente, Base de datos, Estado, Consumo, Contenido…) */
+#tab-overview > .table-wrap + .table-wrap { margin-top: 16px; }
+
 .table-header {
   display: flex;
   align-items: center;
