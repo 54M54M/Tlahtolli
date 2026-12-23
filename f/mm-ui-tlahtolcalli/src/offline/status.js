@@ -18,5 +18,11 @@ export const viewEpoch = ref(0)
  */
 export const maintenance = ref(false)
 
+/**
+ * Cambio de base en curso (unos minutos): el back solo lee. La app sigue normal, las lecciones se guardan en el
+ * teléfono y se envían al terminar (sync.js revisa /health hasta que switching vuelve a false).
+ */
+export const switching = ref(false)
+
 /** Pendientes por enviar (lecciones y energía hechas sin conexión). */
 export const pendingCount = ref(0)

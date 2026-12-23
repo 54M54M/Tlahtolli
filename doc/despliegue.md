@@ -295,10 +295,15 @@ sin CU-h, el monitor (Resumen → "Base de datos de prod" → *Cambiar a Respald
 `DB_PASSWORD` y `NEON_PROJECT_ID` con la API de Render y vuelve a desplegar el back (unos 3 min). Para regresar, el mismo
 botón dice *Cambiar a Principal*.
 
-- Respaldo nocturno (`DatabaseBackupJob`): a las 3:00 (CDMX) copia todas las tablas de Principal a Respaldo, solo si el
-  back está con Principal. Lo de Respaldo se reemplaza completo; si algo falla, se queda como estaba. Resultado en el log
-  (`[respaldo] Principal → Respaldo: N tablas, N filas`).
-- Al volver a Principal, lo que se guardó mientras se usaba Respaldo **no** se copia de regreso.
+- Respaldo nocturno (`DatabaseBackupJob`): a las 3:00 (CDMX) copia todas las tablas de la base en uso a la otra
+  (Principal → Respaldo o al revés). La otra se reemplaza completa; si algo falla, se queda como estaba. Resultado en el
+  log (`[respaldo] Principal → Respaldo: N tablas, N filas`) y en la tarjeta ("Último respaldo", `DB_LAST_BACKUP`).
+- Cambio automático (`DatabaseAutoSwitchJob`): cada hora revisa el consumo con la API de Neon. Si la base en uso llega
+  al 95% (`DB_SWITCH_THRESHOLD`) y la otra va abajo del 5%: pone en pausa las escrituras (503; la app sigue, guarda las
+  lecciones en el teléfono y muestra "EN MANTENIMIENTO"), copia los datos a la otra, cambia las variables y despliega.
+  Si el deploy no queda en línea, regresa las variables y quita la pausa. Unos 4–5 minutos en total.
+- El botón del monitor cambia **sin copiar** (para cuando la base en uso ya no responde): lo que no esté en la otra
+  base no aparece hasta que se vuelva a cambiar.
 - Respaldo debe tener el mismo esquema: cada cambio de esquema (pruebas/) se corre también en `backup-prod`.
 - Variables en Render prod:
   - `DB_PRIMARY_URL`, `DB_PRIMARY_USERNAME`, `DB_PRIMARY_PASSWORD`, `DB_PRIMARY_NEON_PROJECT_ID`
@@ -306,7 +311,8 @@ botón dice *Cambiar a Principal*.
   - `RENDER_SWITCH_API_KEY` — llave propia para el cambio (variables de entorno: lectura y escritura; deploys: correr).
     `RENDER_API_KEY` se queda como está: el monitor la usa solo para leer los despliegues. `RENDER_SERVICE_ID` es el mismo.
   - `BACKUP_CRON` — opcional, `0 0 3 * * *` por defecto
-  - `DB_SWITCHED` la escribe el cambio; no se pone a mano.
+  - `DB_SWITCH_THRESHOLD` — opcional, 95 por defecto
+  - `DB_SWITCHED` y `DB_LAST_BACKUP` las escriben el cambio y el respaldo; no se ponen a mano.
 
 ---
 

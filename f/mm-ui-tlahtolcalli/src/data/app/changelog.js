@@ -12,6 +12,18 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: '4.19.0',
+        date: '2026-12-23',
+        title: { es: 'Mantenimiento sin perder tu avance', en: 'Maintenance without losing your progress', pt: 'Manutenção sem perder seu progresso' },
+        items: [
+            { type: 'mejora', text: {
+                es: 'Si la app entra en mantenimiento unos minutos, puedes seguir estudiando: verás «En mantenimiento» arriba y tus lecciones se guardan en el teléfono hasta que termine.',
+                en: 'If the app goes into maintenance for a few minutes, you can keep studying: you will see «Under maintenance» at the top and your lessons are saved on your phone until it ends.',
+                pt: 'Se o app entrar em manutenção por alguns minutos, você pode continuar estudando: verá «Em manutenção» no topo e suas lições ficam salvas no celular até terminar.',
+            } },
+        ],
+    },
+    {
         version: '4.18.2',
         date: '2026-12-23',
         title: { es: 'Pie de página y bloqueo', en: 'Footer and blocking', pt: 'Rodapé e bloqueio' },

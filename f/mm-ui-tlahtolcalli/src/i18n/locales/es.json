@@ -550,7 +550,9 @@
     "reintentar": "Reintentar",
     "sinConexionAlgunasPartesNo": "Sin conexión: algunas partes no van a cargar.",
     "tranquiloTuAvanceEstaGuardado": "Tranquilo, tu avance está guardado, se enviará al recuperar la conexión.",
-    "volver": "Volver"
+    "volver": "Volver",
+    "enMantenimiento": "EN MANTENIMIENTO",
+    "enMantenimientoAlgunasAcciones": "En mantenimiento por unos minutos: algunas acciones no se pueden guardar."
   },
   "PersonRow": {
     "siguiendo": "Siguiendo"
@@ -1423,7 +1425,8 @@
       "tuNuevoIdioma": "tu nuevo idioma"
     },
     "apiClient": {
-      "sinConexion": "Sin conexión"
+      "sinConexion": "Sin conexión",
+      "enMantenimientoIntentaEnUnos": "En mantenimiento: intenta de nuevo en unos minutos."
     },
     "auth": {
       "usuarioOContrasenaIncorrectos": "Usuario o contraseña incorrectos."

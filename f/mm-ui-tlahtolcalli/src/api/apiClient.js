@@ -4,7 +4,7 @@
 // src/api/apiClient.js
 
 import { canCopy, readCopy, saveCopy } from '../offline/copies.js'
-import { maintenance } from '../offline/status.js'
+import { maintenance, switching } from '../offline/status.js'
 import { t as tr, lang } from '../i18n/index.js'
 import { backError } from '../i18n/backErrors.js'
 
@@ -35,6 +35,14 @@ function connection(ok) {
     window.dispatchEvent(new CustomEvent('tl:connection', { detail: ok }))
 }
 
+/** Escritura durante el cambio de base: cuenta como sin conexión (la lección se guarda) con su propio mensaje. */
+function switchingError() {
+    const err = new Error(tr('js.apiClient.enMantenimientoIntentaEnUnos'))
+    err.offline = true
+    err.switching = true
+    return err
+}
+
 async function request(path, options = {}) {
     const url = `${BASE_URL}${path}`
     const token = getToken()
@@ -53,6 +61,9 @@ async function request(path, options = {}) {
 
     const method = (options.method || 'GET').toUpperCase()
 
+    // Cambio de base en curso: las escrituras no se mandan (las lecciones se guardan en el teléfono)
+    if (switching.value && method !== 'GET') throw switchingError()
+
     let res
     try {
         res = await fetch(url, config)
@@ -63,6 +74,8 @@ async function request(path, options = {}) {
             // Si esta consulta ya se había hecho, se usa la última respuesta guardada
             const copy = readCopy(path)
             if (copy) return copy.data
+            // Durante el cambio de base, una vista sin datos guardados muestra la pantalla de mantenimiento
+            if (switching.value && !options.optional) maintenance.value = true
             // Si no, la vista no tiene con qué mostrarse: OfflineScreen.vue muestra la pantalla completa
             // (options.optional: datos secundarios, p. ej. el panel lateral; si faltan no tapan la vista)
             if (canCopy(path) && !options.optional && typeof window !== 'undefined') {
@@ -87,6 +100,10 @@ async function request(path, options = {}) {
     const data = text ? JSON.parse(text) : null
 
     if (!res.ok) {
+        if (res.status === 503 && data?.switching) {   // cambio de base en curso (DatabaseAutoSwitchJob)
+            switching.value = true
+            throw switchingError()
+        }
         if (res.status === 503 && data?.maintenance) maintenance.value = true   // la base no responde
         const message = backError(data?.error ?? data?.message ?? `HTTP ${res.status}`)
         const httpErr = new Error(message)

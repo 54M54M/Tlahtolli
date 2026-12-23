@@ -28,14 +28,14 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * Respaldo nocturno: copia todas las tablas de Principal a Respaldo, para que el cambio de base del monitor
- * (DatabaseSwitchService) encuentre los datos al día.
+ * Respaldo nocturno: copia todas las tablas de la base en uso a la otra (Principal → Respaldo o al revés), para que
+ * el cambio de base (DatabaseSwitchService / DatabaseAutoSwitchJob) encuentre los datos al día.
  *
- * - Corre a las 3:00 (America/Mexico_City; BACKUP_CRON para cambiarlo) y solo si el back está con Principal:
- *   con Respaldo en uso no se copia nada (Principal puede estar sin horas de Neon).
- * - Lee Principal en una sola transacción de solo lectura (REPEATABLE READ): una foto consistente de la base.
- * - En Respaldo vacía las tablas y las llena con COPY, en orden de llaves foráneas, y ajusta las secuencias.
- *   Todo va en una transacción: si algo falla, Respaldo se queda como estaba.
+ * - Corre a las 3:00 (America/Mexico_City; BACKUP_CRON para cambiarlo). El cambio automático también lo corre
+ *   justo antes de cambiar, con las escrituras en pausa.
+ * - Lee la base en uso en una sola transacción de solo lectura (REPEATABLE READ): una foto consistente.
+ * - En la otra vacía las tablas y las llena con COPY, en orden de llaves foráneas, y ajusta las secuencias.
+ *   Todo va en una transacción: si algo falla, la otra base se queda como estaba.
  * - Solo copia las tablas y columnas que existen en las dos bases; si al respaldo le falta alguna lo avisa en el log.
  * Despierta las dos bases unos minutos al día.
  */
@@ -55,22 +55,24 @@ public class DatabaseBackupJob {
     @Scheduled(cron = "${BACKUP_CRON:0 0 3 * * *}", zone = "America/Mexico_City")
     public void nightly() {
         if (!sw.configured()) return;
-        DatabaseSwitchService.Target active = sw.active();
-        if (active == null || !"primary".equals(active.key())) {
-            log.info("[respaldo] no se copia: el back no está con Principal");
+        if (sw.isSwitching()) return;   // el cambio automático ya copió
+        if (sw.active() == null) {
+            log.warn("[respaldo] no se copia: DB_URL no es ninguna de las dos bases");
             return;
         }
         try {
             run();
         } catch (Exception e) {
-            log.error("[respaldo] falló la copia de Principal a Respaldo: {}", e.getMessage());
+            log.error("[respaldo] falló la copia: {}", e.getMessage());
         }
     }
 
-    /** Copia Principal (la base de la app) → Respaldo. Devuelve { tables, rows, seconds }. */
+    /** Copia la base en uso (la de la app) → la otra. Devuelve { tables, rows, seconds }. */
     public synchronized Map<String, Object> run() throws Exception {
         Instant start = Instant.now();
-        DatabaseSwitchService.Target backup = sw.backup();
+        DatabaseSwitchService.Target active = sw.active();
+        if (active == null) throw new IllegalStateException("DB_URL no es ninguna de las dos bases");
+        DatabaseSwitchService.Target backup = "primary".equals(active.key()) ? sw.backup() : sw.primary();
         long rows = 0;
         List<String> order;
         try (Connection src = dataSource.getConnection();
@@ -117,7 +119,8 @@ public class DatabaseBackupJob {
             }
         }
         long seconds = Duration.between(start, Instant.now()).toSeconds();
-        log.info("[respaldo] Principal → Respaldo: {} tablas, {} filas en {} s", order.size(), rows, seconds);
+        log.info("[respaldo] {} → {}: {} tablas, {} filas en {} s", active.label(), backup.label(), order.size(), rows, seconds);
+        sw.recordBackup(active.key(), backup.key(), order.size(), rows);
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("tables", order.size());
         m.put("rows", rows);

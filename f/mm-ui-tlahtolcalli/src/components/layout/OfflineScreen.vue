@@ -47,6 +47,17 @@
          class="fixed top-0 inset-x-0 z-[150] bg-amber-500 text-black text-sm font-semibold text-center py-2 px-4">
       {{ $t('OfflineScreen.sinConexionAlgunasPartesNo') }}
     </div>
+    <!-- Cambio de base en curso: la app sigue y lo que se guarda se envía al terminar -->
+    <div v-else-if="switching && isAppRoute" role="status"
+         class="fixed top-1 inset-x-0 z-[150] flex justify-center pointer-events-none">
+      <span class="bg-amber-500 text-black text-xs font-semibold rounded-full px-3 py-1 shadow-lg">
+        {{ $t('OfflineScreen.enMantenimiento') }}
+      </span>
+    </div>
+    <div v-else-if="switching" role="status"
+         class="fixed top-0 inset-x-0 z-[150] bg-amber-500 text-black text-sm font-semibold text-center py-2 px-4">
+      {{ $t('OfflineScreen.enMantenimientoAlgunasAcciones') }}
+    </div>
   </Transition>
 </template>
 
@@ -54,7 +65,7 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toch, TOCH_SIN_CONEXION } from '../../data/app/toch.js'
-import { offline, dataMissing, pendingCount } from '../../offline/status.js'
+import { offline, dataMissing, pendingCount, switching } from '../../offline/status.js'
 import { retryConnection } from '../../offline/sync.js'
 
 const LESSON_ROUTES = ['Leccion', 'NivelRapido', 'Bienvenida']

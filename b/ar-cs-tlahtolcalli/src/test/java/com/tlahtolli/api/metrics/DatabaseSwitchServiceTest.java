@@ -34,4 +34,31 @@ class DatabaseSwitchServiceTest {
         assertThat(DatabaseSwitchService.lastSwitch("")).isNull();
         assertThat(DatabaseSwitchService.lastSwitch(null)).isNull();
     }
+
+    @Test
+    @DisplayName("DB_LAST_BACKUP: fecha, dirección, tablas y filas")
+    void lastBackup() {
+        var m = DatabaseSwitchService.parseBackup("2026-12-24T09:00:00Z|primary>backup|42|4119");
+        assertThat(m).containsEntry("from", "primary").containsEntry("to", "backup")
+                .containsEntry("tables", 42).containsEntry("rows", 4119L);
+        assertThat(DatabaseSwitchService.parseBackup("")).isNull();
+    }
+
+    @Test
+    @DisplayName("cambio automático: la base en uso al 95% o más y la otra abajo del 5%")
+    void autoSwitchRule() {
+        assertThat(DatabaseAutoSwitchJob.shouldSwitch(95.0, 0.2, 95, 5)).isTrue();
+        assertThat(DatabaseAutoSwitchJob.shouldSwitch(94.9, 0.2, 95, 5)).isFalse();
+        assertThat(DatabaseAutoSwitchJob.shouldSwitch(97, 5.0, 95, 5)).isFalse();
+    }
+
+    @Test
+    @DisplayName("durante el cambio solo se bloquean las escrituras de la app, no las lecturas ni el monitor")
+    void writeBlock() {
+        assertThat(MaintenanceWriteFilter.blocks("POST", "/api/user-progress/complete")).isTrue();
+        assertThat(MaintenanceWriteFilter.blocks("PUT", "/api/users/5")).isTrue();
+        assertThat(MaintenanceWriteFilter.blocks("GET", "/api/languages")).isFalse();
+        assertThat(MaintenanceWriteFilter.blocks("POST", "/api/admin/database/switch")).isFalse();
+        assertThat(MaintenanceWriteFilter.blocks("POST", "/monitor/login")).isFalse();
+    }
 }

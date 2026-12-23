@@ -550,7 +550,9 @@
     "reintentar": "Retry",
     "sinConexionAlgunasPartesNo": "Offline: some parts won't load.",
     "tranquiloTuAvanceEstaGuardado": "Don't worry, your progress is saved and will be sent when you're back online.",
-    "volver": "Back"
+    "volver": "Back",
+    "enMantenimiento": "UNDER MAINTENANCE",
+    "enMantenimientoAlgunasAcciones": "Under maintenance for a few minutes: some actions can't be saved."
   },
   "PersonRow": {
     "siguiendo": "Following"
@@ -1423,7 +1425,8 @@
       "tuNuevoIdioma": "your new language"
     },
     "apiClient": {
-      "sinConexion": "Offline"
+      "sinConexion": "Offline",
+      "enMantenimientoIntentaEnUnos": "Under maintenance: try again in a few minutes."
     },
     "auth": {
       "usuarioOContrasenaIncorrectos": "Wrong username or password."

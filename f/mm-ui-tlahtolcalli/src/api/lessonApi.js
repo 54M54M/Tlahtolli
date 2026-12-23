@@ -1,5 +1,5 @@
 import { progressApi, isOfflineError } from './apiClient.js'
-import { offline } from '../offline/status.js'
+import { offline, switching } from '../offline/status.js'
 import { newClientId, queueLesson } from '../offline/outbox.js'
 import { useAuthStore } from '../stores/auth.js'
 import { useEnergyStore } from '../stores/energy.js'
@@ -127,7 +127,7 @@ async function sendCompletion(data, levelId) {
         }
     }
 
-    if (offline.value) return saveForLater()
+    if (offline.value || switching.value) return saveForLater()
 
     let result
     try {

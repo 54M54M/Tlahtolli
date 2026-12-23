@@ -5,7 +5,7 @@
 //   3. si la vista actual no tenía datos, la vuelve a montar (se quita la pantalla de "Sin conexión").
 
 import { watch } from 'vue'
-import { offline, dataMissing, viewEpoch, maintenance } from './status.js'
+import { offline, dataMissing, viewEpoch, maintenance, switching } from './status.js'
 import { flushOutbox, refreshPendingCount } from './outbox.js'
 import { useAuthStore } from '../stores/auth.js'
 import { useCacheStore } from '../stores/cache.js'
@@ -127,8 +127,28 @@ export async function retryConnection() {
     return false
 }
 
+// Cambio de base en curso: se revisa /health hasta que switching vuelva a false y se envía lo guardado
+let switchTimer = null
+async function checkSwitching() {
+    try {
+        const res = await fetch(HEALTH_URL, { cache: 'no-store' })
+        const body = await res.json()
+        if (body?.switching) return
+    } catch {
+        return   // la instancia nueva todavía no responde
+    }
+    clearInterval(switchTimer)
+    switchTimer = null
+    switching.value = false
+    try { await syncNow() } catch (err) { console.warn('[sync] no se pudo enviar lo pendiente:', err?.message) }
+}
+
 export function setupOfflineSync() {
     if (typeof window === 'undefined') return
+
+    watch(switching, (on) => {
+        if (on && !switchTimer) switchTimer = setInterval(checkSwitching, PROBE_EVERY_MS)
+    })
 
     window.addEventListener('offline', goOffline)
     window.addEventListener('online', () => { retryConnection() })

@@ -36,6 +36,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  *                          Aparte de RENDER_API_KEY, que el monitor usa solo para leer los despliegues.
  *   RENDER_SERVICE_ID      srv-… del servicio de prod
  *   DB_SWITCHED        lo escribe el cambio: «2026-12-23T18:45:00Z|primary>backup» (no se pone a mano)
+ *   DB_LAST_BACKUP     lo escribe el respaldo nocturno: «fecha|primary>backup|tablas|filas» (no se pone a mano)
+ *   DB_SWITCH_THRESHOLD  % de CU-h de la base en uso para el cambio automático (95 por defecto)
  *
  * Al cambiar también se escribe NEON_PROJECT_ID, para que el consumo y el aviso de Ambiente sean de la base en uso.
  * Sin todas las variables responde { configured: false, missing: [...] } y la tarjeta dice qué falta.
@@ -64,6 +66,65 @@ public class DatabaseSwitchService {
 
     private volatile Map<String, Object> deployCached;
     private volatile Instant deployAt = Instant.EPOCH;
+
+    /** Cambio automático en curso: mientras dura, MaintenanceWriteFilter rechaza las escrituras de la app (503). */
+    private volatile boolean switching;
+    private volatile String switchReason;
+    private volatile Instant switchStartedAt;
+    /** Último respaldo hecho por este proceso (si no, el de DB_LAST_BACKUP al arrancar) */
+    private volatile String lastBackup;
+
+    /** % de la base en uso para cambiar sola (DB_SWITCH_THRESHOLD) */
+    public double threshold() {
+        return env.getProperty("DB_SWITCH_THRESHOLD", Double.class, 95.0);
+    }
+
+    /** La otra base debe ir abajo de este % para cambiarse a ella */
+    public static final double OTHER_MAX_PERCENT = 5.0;
+
+    public boolean isSwitching() {
+        return switching;
+    }
+
+    public void beginWriteBlock(String reason) {
+        switchReason = reason;
+        switchStartedAt = Instant.now();
+        switching = true;
+        log.warn("[base] escrituras en pausa: {}", reason);
+    }
+
+    public void endWriteBlock() {
+        if (switching) log.warn("[base] escrituras de nuevo activas");
+        switching = false;
+        switchReason = null;
+        switchStartedAt = null;
+    }
+
+    /** Lo llama DatabaseBackupJob: «fecha|from>to|tablas|filas»; también se guarda en Render para sobrevivir reinicios. */
+    public void recordBackup(String from, String to, int tables, long rows) {
+        lastBackup = Instant.now().toString().replaceFirst("\\.\\d+Z$", "Z") + "|" + from + ">" + to + "|" + tables + "|" + rows;
+        try {
+            putEnv("DB_LAST_BACKUP", lastBackup);
+        } catch (Exception e) {
+            log.warn("[respaldo] no se pudo guardar DB_LAST_BACKUP en Render: {}", e.getMessage());
+        }
+    }
+
+    static Map<String, Object> parseBackup(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String[] p = raw.split("\\|");
+        if (p.length < 2) return null;
+        String[] ft = p[1].split(">", 2);
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("at", p[0]);
+        m.put("from", ft[0]);
+        m.put("to", ft.length > 1 ? ft[1] : null);
+        if (p.length > 3) {
+            m.put("tables", Integer.parseInt(p[2]));
+            m.put("rows", Long.parseLong(p[3]));
+        }
+        return m;
+    }
 
     public DatabaseSwitchService(Environment env, NeonUsageService neon) {
         this.env = env;
@@ -132,6 +193,14 @@ public class DatabaseSwitchService {
         m.put("bases", List.of(base(primary), base(backup)));
         m.put("lastSwitch", lastSwitch(prop("DB_SWITCHED")));
         m.put("deploy", deploy());
+        m.put("auto", Map.of("threshold", threshold(), "otherMax", OTHER_MAX_PERCENT));
+        m.put("lastBackup", parseBackup(lastBackup != null ? lastBackup : prop("DB_LAST_BACKUP")));
+        if (switching) {
+            Map<String, Object> s = new LinkedHashMap<>();
+            s.put("reason", switchReason);
+            s.put("startedAt", switchStartedAt);
+            m.put("switching", s);
+        }
         return m;
     }
 
@@ -188,6 +257,55 @@ public class DatabaseSwitchService {
      * en Render y lanza un deploy. Devuelve el estado nuevo.
      */
     public Map<String, Object> switchTo(String targetKey) {
+        doSwitch(targetKey);
+        return status();
+    }
+
+    /**
+     * Cambio automático (DatabaseAutoSwitchJob), ya con las escrituras en pausa y los datos copiados: cambia y vigila el
+     * deploy. Si Render no logra desplegar, regresa las variables a la base actual y quita la pausa.
+     */
+    public void switchAndWatch(String targetKey) {
+        Target previous = active();
+        String previousSwitched = prop("DB_SWITCHED");
+        doSwitch(targetKey);
+        Thread t = new Thread(() -> watchDeploy(previous, previousSwitched), "db-switch-watch");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private void watchDeploy(Target previous, String previousSwitched) {
+        Instant limit = Instant.now().plus(Duration.ofMinutes(12));
+        try {
+            Thread.sleep(20_000);
+            while (Instant.now().isBefore(limit)) {
+                deployAt = Instant.EPOCH;
+                Map<String, Object> d = deploy();
+                if (d != null && Boolean.TRUE.equals(d.get("finished"))) {
+                    if ("live".equals(d.get("status"))) return;   // la instancia nueva ya atiende; esta se apaga sola
+                    break;
+                }
+                Thread.sleep(15_000);
+            }
+            log.error("[base] el deploy del cambio no quedó en línea; se regresan las variables a {}",
+                    previous == null ? "?" : previous.label());
+            if (previous != null) {
+                putEnv("DB_URL", previous.url());
+                putEnv("DB_USERNAME", previous.username());
+                putEnv("DB_PASSWORD", previous.password());
+                if (!previous.neonProject().isEmpty()) putEnv("NEON_PROJECT_ID", previous.neonProject());
+                if (!previousSwitched.isBlank()) putEnv("DB_SWITCHED", previousSwitched);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception e) {
+            log.error("[base] no se pudieron regresar las variables: {}", e.getMessage());
+        } finally {
+            endWriteBlock();
+        }
+    }
+
+    private void doSwitch(String targetKey) {
         if (!configured()) throw new IllegalStateException("Faltan variables: " + String.join(", ", missing()));
         Target active = active();
         Target target = "primary".equals(targetKey) ? primary() : "backup".equals(targetKey) ? backup() : null;
@@ -219,7 +337,6 @@ public class DatabaseSwitchService {
         log.warn("[base] cambio de base de prod: {} → {}; Render vuelve a desplegar el back",
                 active == null ? "?" : active.label(), target.label());
         deployAt = Instant.EPOCH;
-        return status();
     }
 
     /** Se conecta a la base destino con sus datos (select 1); si falla, el cambio no se hace. */
