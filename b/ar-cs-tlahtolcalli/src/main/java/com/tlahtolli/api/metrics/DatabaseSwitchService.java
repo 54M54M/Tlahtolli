@@ -4,6 +4,9 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -194,6 +197,8 @@ public class DatabaseSwitchService {
         Map<String, Object> dep = deploy();
         if (dep != null && Boolean.FALSE.equals(dep.get("finished")))
             throw new IllegalStateException("Hay un deploy en curso en Render; espera a que termine");
+        // Antes de tocar Render: si el back no podría conectarse a la otra base, no se cambia nada
+        checkConnection(target);
         try {
             putEnv("DB_URL", target.url());
             putEnv("DB_USERNAME", target.username());
@@ -215,6 +220,18 @@ public class DatabaseSwitchService {
                 active == null ? "?" : active.label(), target.label());
         deployAt = Instant.EPOCH;
         return status();
+    }
+
+    /** Se conecta a la base destino con sus datos (select 1); si falla, el cambio no se hace. */
+    private static void checkConnection(Target t) {
+        try (Connection c = DriverManager.getConnection(t.url(), t.username(), t.password());
+             Statement st = c.createStatement()) {
+            st.execute("select 1");
+        } catch (Exception e) {
+            log.warn("[base] no se pudo conectar a {}: {}", t.label(), e.getMessage());
+            throw new IllegalStateException("No se pudo conectar a " + t.label() + " con sus variables (" + e.getMessage()
+                    + "). Revisa DB_" + ("primary".equals(t.key()) ? "PRIMARY" : "BACKUP") + "_URL, _USERNAME y _PASSWORD; no se cambió nada.");
+        }
     }
 
     private void putEnv(String key, String value) throws Exception {
