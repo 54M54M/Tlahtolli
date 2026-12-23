@@ -3745,51 +3745,15 @@ select id, 'syllabary', 'alfabeto clásico',
     },
     {
         "type": "consonant",
-        "letter": "c / qu",
-        "pronunciation": "k",
+        "letter": "c",
+        "pronunciation": "k / s",
         "syllables": {
             "a": "ca (ka)",
-            "e": "que (ke)",
-            "i": "qui (ki)",
-            "o": "co (ko)"
-        },
-        "example": "Quēmah"
-    },
-    {
-        "type": "consonant",
-        "letter": "c / z",
-        "pronunciation": "s",
-        "syllables": {
-            "a": "za (sa)",
             "e": "ce (se)",
             "i": "ci (si)",
-            "o": "zo (so)"
+            "o": "co (ko)"
         },
         "example": "Cenca"
-    },
-    {
-        "type": "consonant",
-        "letter": "ch",
-        "pronunciation": "ch",
-        "syllables": {
-            "a": "cha",
-            "e": "che",
-            "i": "chi",
-            "o": "cho"
-        },
-        "example": "Chicāhuac"
-    },
-    {
-        "type": "consonant",
-        "letter": "cu / uc",
-        "pronunciation": "kw",
-        "syllables": {
-            "a": "cua (kwa)",
-            "e": "cue (kwe)",
-            "i": "cui (kwi)",
-            "o": null
-        },
-        "example": "Cualli"
     },
     {
         "type": "consonant",
@@ -3802,18 +3766,6 @@ select id, 'syllabary', 'alfabeto clásico',
             "o": "oh (o'')"
         },
         "example": "Ahmō"
-    },
-    {
-        "type": "consonant",
-        "letter": "hu / uh",
-        "pronunciation": "w",
-        "syllables": {
-            "a": "hua (wa)",
-            "e": "hue (we)",
-            "i": "hui (wi)",
-            "o": "huo (wo)"
-        },
-        "example": "Huēyi"
     },
     {
         "type": "consonant",
@@ -3877,30 +3829,6 @@ select id, 'syllabary', 'alfabeto clásico',
     },
     {
         "type": "consonant",
-        "letter": "tl",
-        "pronunciation": "tl",
-        "syllables": {
-            "a": "tla",
-            "e": "tle",
-            "i": "tli",
-            "o": "tlo"
-        },
-        "example": "Tlaxcalli"
-    },
-    {
-        "type": "consonant",
-        "letter": "tz",
-        "pronunciation": "ts",
-        "syllables": {
-            "a": "tza (tsa)",
-            "e": "tze (tse)",
-            "i": "tzi (tsi)",
-            "o": "tzo (tso)"
-        },
-        "example": "Nimitzitta"
-    },
-    {
-        "type": "consonant",
         "letter": "x",
         "pronunciation": "sh",
         "syllables": {
@@ -3922,6 +3850,114 @@ select id, 'syllabary', 'alfabeto clásico',
             "o": "yo"
         },
         "example": "Yohualli"
+    },
+    {
+        "type": "consonant",
+        "letter": "z",
+        "pronunciation": "s",
+        "syllables": {
+            "a": "za (sa)",
+            "e": null,
+            "i": null,
+            "o": "zo (so)"
+        },
+        "example": "Mōztla"
+    },
+    {
+        "type": "digraph",
+        "letter": "qu",
+        "pronunciation": "k",
+        "syllables": {
+            "a": null,
+            "e": "que (ke)",
+            "i": "qui (ki)",
+            "o": null
+        },
+        "example": "Quēmah"
+    },
+    {
+        "type": "digraph",
+        "letter": "ch",
+        "pronunciation": "ch",
+        "syllables": {
+            "a": "cha",
+            "e": "che",
+            "i": "chi",
+            "o": "cho"
+        },
+        "example": "Chicāhuac"
+    },
+    {
+        "type": "digraph",
+        "letter": "cu",
+        "pronunciation": "kw",
+        "syllables": {
+            "a": "cua (kwa)",
+            "e": "cue (kwe)",
+            "i": "cui (kwi)",
+            "o": null
+        },
+        "example": "Cualli"
+    },
+    {
+        "type": "digraph",
+        "letter": "uc",
+        "pronunciation": "kw",
+        "syllables": {
+            "a": null,
+            "e": null,
+            "i": null,
+            "o": null
+        },
+        "example": "Yancuic"
+    },
+    {
+        "type": "digraph",
+        "letter": "hu",
+        "pronunciation": "w",
+        "syllables": {
+            "a": "hua (wa)",
+            "e": "hue (we)",
+            "i": "hui (wi)",
+            "o": "huo (wo)"
+        },
+        "example": "Huēyi"
+    },
+    {
+        "type": "digraph",
+        "letter": "uh",
+        "pronunciation": "w",
+        "syllables": {
+            "a": null,
+            "e": null,
+            "i": null,
+            "o": null
+        },
+        "example": "Nocnīuh"
+    },
+    {
+        "type": "digraph",
+        "letter": "tz",
+        "pronunciation": "ts",
+        "syllables": {
+            "a": "tza (tsa)",
+            "e": "tze (tse)",
+            "i": "tzi (tsi)",
+            "o": "tzo (tso)"
+        },
+        "example": "Nimitzitta"
+    },
+    {
+        "type": "digraph",
+        "letter": "tl",
+        "pronunciation": "tl",
+        "syllables": {
+            "a": "tla",
+            "e": "tle",
+            "i": "tli",
+            "o": "tlo"
+        },
+        "example": "Tlaxcalli"
     },
     {
         "type": "longVowel",

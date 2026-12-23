@@ -3,32 +3,10 @@
         <div v-if="show"
             class="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-4 bg-black bg-opacity-70">
             <div
-                class="bg-gradient-to-br from-surface-0 to-surface-2 rounded-2xl p-6 md:p-8 max-w-md w-full mx-auto border-2 shadow-2xl border-surface-0 relative">
+                class="bg-gray-800 border-t md:border border-gray-700 rounded-t-2xl md:rounded-2xl p-6 md:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:max-w-md w-full mx-auto shadow-2xl relative">
 
-                <!-- Icono dinámico según tipo -->
-                <div class="flex justify-center mb-6">
-                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center border-2 shadow-lg"
-                        :class="{
-                            'border-error bg-error-soft/30': modalType === 'depleted',
-                            'border-yellow-500 bg-yellow-900/30': modalType === 'insufficient'
-                        }">
-
-                        <!-- Icono para energía insuficiente -->
-                        <svg v-if="modalType === 'insufficient'" class="w-10 h-10 md:w-12 md:h-12 text-yellow-500"
-                            fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2 1 21z" />
-                        </svg>
-
-                        <!-- Icono para energía agotada -->
-                        <svg v-else class="w-10 h-10 md:w-12 md:h-12 text-error" fill="currentColor"
-                            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M3 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm2 3v8h4V8H5Zm16 1h2v6h-2V9Z">
-                            </path>
-                        </svg>
-
-                    </div>
-                </div>
+                <!-- Toch triste -->
+                <img :src="tochTriste" alt="" class="mx-auto w-28 md:w-32 mb-4 select-none" draggable="false">
 
                 <!-- Título dinámico -->
                 <h2 class="text-xl md:text-2xl font-bold text-center text-white mb-3 md:mb-4">
@@ -96,6 +74,7 @@
 <script>
 import { ref, watch, nextTick } from 'vue';
 import { t as tr } from '../../i18n/index.js'
+import { toch, TOCH_TRISTE } from '../../data/app/toch.js'
 
 export default {
     name: 'NoEnergyModal',
@@ -313,7 +292,8 @@ export default {
     },
     data() {
         return {
-            handleEscape: null
+            handleEscape: null,
+            tochTriste: toch(TOCH_TRISTE)
         };
     },
     mounted() {

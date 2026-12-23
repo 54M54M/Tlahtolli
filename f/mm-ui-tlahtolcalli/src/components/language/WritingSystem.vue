@@ -60,15 +60,16 @@
             <h3 class="text-lg font-semibold text-cyan-400 mb-5 text-center">{{ $t('WritingSystem.digrafosYFonemasUnitarios') }}</h3>
 
             <!-- Combinaciones -->
-            <div v-for="entry in specialCombinations" :key="entry.letter" class="grid grid-cols-6 gap-2 sm:gap-4 mb-2">
+            <div v-for="entry in specialCombinations" :key="entry.letter" class="grid gap-2 sm:gap-4 mb-2"
+                :style="{ gridTemplateColumns: `repeat(${availableVowels.length + 1}, minmax(0, 1fr))` }">
                 <!-- Columna de letra -->
                 <div class="tl-raise aspect-square uppercase rounded-lg border border-slate-600 bg-slate-800/80 hover:bg-slate-700 flex items-center justify-center font-bold text-white text-sm sm:text-lg transition-all sm:rounded-xl relative"
                     @click="$emit('selectLetter', entry)">
                     {{ entry.letter }}
                 </div>
 
-                <!-- Sílabas para cada vocal - USAR TODAS LAS VOCALES PARA DÍGRAFOS -->
-                <div v-for="vowel in allVowels" :key="vowel" :class="[
+                <!-- Sílabas para cada vocal del idioma -->
+                <div v-for="vowel in availableVowels" :key="vowel" :class="[
                     'aspect-square rounded-lg border flex flex-col items-center justify-center p-1 transition-all cursor-pointer sm:rounded-xl',
                     !entry.syllables[vowel]
                         ? 'bg-slate-700/50 border-slate-600 cursor-default'
@@ -259,11 +260,6 @@ const availableVowels = computed(() => {
     return Object.keys(props.vowelsData || {}).filter(vowel =>
         props.vowelsData[vowel] !== null && props.vowelsData[vowel] !== undefined
     );
-});
-
-// Computed - Todas las vocales posibles (para dígrafos)
-const allVowels = computed(() => {
-    return ['a', 'e', 'i', 'o', 'u'];
 });
 
 const filteredLongVowels = computed(() => {

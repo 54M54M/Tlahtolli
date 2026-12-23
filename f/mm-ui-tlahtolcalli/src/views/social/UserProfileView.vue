@@ -97,9 +97,10 @@
         </main>
 
         <ProfileReportModal v-if="profile" :open="reporting" :username="profile.username" @close="reporting = false" @blocked="blockedFromReport = true" />
-        <WarningModal :show="confirmBlock" :title="$t('UserProfileView.bloquearA0', [profile?.username])"
+        <ConfirmDialog :open="confirmBlock" :title="$t('UserProfileView.bloquearA0', [profile?.username])"
             :message="$t('UserProfileView.dejaranDeSeguirseMutuamenteNo')"
-            :confirm-button-text="$t('UserProfileView.bloquear')" :close-button-text="$t('UserProfileView.cancelar')" @confirm="block" @close="confirmBlock = false" />
+            :confirm-text="$t('UserProfileView.bloquear')" :cancel-text="$t('UserProfileView.cancelar')" danger
+            @confirm="block" @cancel="confirmBlock = false" />
     </div>
 </template>
 
@@ -117,7 +118,7 @@ import SocialCounts from '../../components/social/SocialCounts.vue'
 import CollaboratorBadge from '../../components/social/CollaboratorBadge.vue'
 import FriendsCard from '../../components/social/FriendsCard.vue'
 import ProfileReportModal from '../../components/social/ProfileReportModal.vue'
-import WarningModal from '../../components/ui/WarningModal.vue'
+import ConfirmDialog from '../../components/ui/ConfirmDialog.vue'
 import { profilesApi } from '../../api/apiClient.js'
 import PlanBadge from '../../components/ui/PlanBadge.vue'
 import { frameOf } from '../../data/account/frames.js'

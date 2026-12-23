@@ -9,7 +9,11 @@
     </button>
     <ConfirmDialog :open="asking" :title="$t('FollowButton.dejarDeSeguirA0', [username])"
         :message="isPublic ? $t('FollowButton.dejarasDeVerSuProgreso') : $t('FollowButton.suPerfilEsPrivadoPara')"
-        :confirm-text="$t('FollowButton.dejarDeSeguir')" danger @confirm="asking = false; run()" @cancel="asking = false" />
+        :confirm-text="$t('FollowButton.dejarDeSeguir')" danger @confirm="asking = false; run()" @cancel="asking = false">
+        <template #icon>
+            <img :src="tochTriste" alt="" class="mx-auto w-24 mb-3 select-none" draggable="false">
+        </template>
+    </ConfirmDialog>
 </template>
 
 <script setup>
@@ -17,6 +21,7 @@ import { computed, ref } from 'vue'
 import { UserPlus, UserCheck, Clock } from 'lucide-vue-next'
 import { profilesApi } from '../../api/apiClient.js'
 import ConfirmDialog from '../ui/ConfirmDialog.vue'
+import { toch, TOCH_TRISTE } from '../../data/app/toch.js'
 import { t as tr } from '../../i18n/index.js'
 
 const props = defineProps({
@@ -31,6 +36,7 @@ const props = defineProps({
 const emit = defineEmits(['change'])
 const busy = ref(false)
 const asking = ref(false)
+const tochTriste = toch(TOCH_TRISTE)
 
 const label = computed(() => {
     if (props.relation === 'accepted') return 'Siguiendo'

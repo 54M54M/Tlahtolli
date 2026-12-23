@@ -9,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.tlahtolli.api.entity.PushSubscription;
@@ -37,6 +38,7 @@ public class ReminderSubscriptions {
     private volatile Instant loadedAt;
     private final Map<Integer, Instant> skipUntil = new ConcurrentHashMap<>();
 
+    @Autowired   // dos constructores: Spring usa este; el del Clock es para pruebas
     public ReminderSubscriptions(PushSubscriptionRepository repo) {
         this(repo, Clock.systemUTC());
     }

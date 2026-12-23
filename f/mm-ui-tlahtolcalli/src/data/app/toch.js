@@ -13,10 +13,11 @@ export const TOCH_BIENVENIDA = '5'   // inicio de la lección de bienvenida
 export const TOCH_FINAL = '8'        // final de la lección de bienvenida
 export const TOCH_SIN_CONEXION = '10' // pantalla "Sin conexión"; no entra al azar
 export const TOCH_CARGANDO = '11'     // cargador al elegir idioma; no entra al azar
-export const TOCH_SIN_VIDAS = '10'    // nivel rápido: sin vidas o sin intentos de hoy (la misma de "Sin conexión")
+export const TOCH_TRISTE = '12'       // triste: sin energía, salir de la lección, dejar de seguir, eliminar cuenta; no entra al azar
+export const TOCH_SIN_VIDAS = TOCH_TRISTE  // nivel rápido: sin vidas o sin intentos de hoy
 
 // Estas solo salen en su lugar, nunca al azar
-const NO_RANDOM = [TOCH_PREMIO, TOCH_SIN_CONEXION, TOCH_CARGANDO]
+const NO_RANDOM = [TOCH_PREMIO, TOCH_SIN_CONEXION, TOCH_CARGANDO, TOCH_TRISTE]
 
 /** Una imagen por nombre; si no existe, cualquiera (el build nunca se rompe por un archivo renombrado). */
 export function toch(name) {

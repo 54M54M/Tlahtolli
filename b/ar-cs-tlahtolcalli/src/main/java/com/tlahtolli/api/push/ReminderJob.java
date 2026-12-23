@@ -15,6 +15,7 @@ import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -58,6 +59,7 @@ public class ReminderJob {
     private final ReminderSubscriptions cache;
     private final Clock clock;
 
+    @Autowired   // dos constructores: Spring usa este; el del Clock es para pruebas
     public ReminderJob(PushSubscriptionRepository subs, UserRepository users, WebPushService push,
                        ReminderSubscriptions cache) {
         this(subs, users, push, cache, Clock.systemUTC());

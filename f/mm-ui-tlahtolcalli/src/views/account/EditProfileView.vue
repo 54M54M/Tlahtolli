@@ -132,6 +132,7 @@
                     <h2 class="font-bold text-error">{{ $t('EditProfileView.eliminarCuenta') }}</h2>
                     <p class="text-sm text-gray-400">{{ $t('EditProfileView.seBorranTuProgresoLogros') }}</p>
                     <template v-if="delOpen">
+                        <img :src="tochTriste" alt="" class="mx-auto w-24 select-none" draggable="false">
                         <div>
                             <label class="lbl">{{ confirmLabel }}</label>
                             <input v-model="delPassword" :type="info.hasPassword ? 'password' : 'text'" class="inp"
@@ -168,6 +169,9 @@ import { t as tr } from '../../i18n/index.js'
 const framePicker = ref(false)
 import { dateLocale } from '../../i18n/index.js'
 import FramePicker from '../../components/account/FramePicker.vue'
+import { toch, TOCH_TRISTE } from '../../data/app/toch.js'
+
+const tochTriste = toch(TOCH_TRISTE)
 
 // Mensaje de éxito o error por sección
 const Msg = (props) => props.m?.text
