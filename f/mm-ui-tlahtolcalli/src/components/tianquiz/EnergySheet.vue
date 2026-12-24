@@ -6,7 +6,7 @@
             <div v-if="open" class="fixed inset-0 z-[9000] flex items-end md:items-center justify-center bg-black/70"
                 @click.self="close">
                 <div role="dialog" aria-modal="true" aria-labelledby="energy-sheet-title"
-                    class="sheet-panel w-full md:max-w-md bg-gradient-to-br from-surface-0 to-surface-2 rounded-t-2xl md:rounded-2xl px-5 pt-3 pb-6 border-2 border-surface-0 shadow-2xl text-white">
+                    class="sheet-panel w-full md:max-w-md bg-gray-800 border-t md:border border-gray-700 rounded-t-2xl md:rounded-2xl px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl text-white">
                     <div class="flex items-center justify-between mb-3">
                         <h2 id="energy-sheet-title" class="text-xl font-bold">{{ $t('EnergySheet.energia') }}</h2>
                         <button type="button" class="tl-flat text-gray-400 hover:text-white text-2xl leading-none bg-transparent" :aria-label="$t('EnergySheet.cerrar')" @click="close">×</button>

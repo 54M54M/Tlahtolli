@@ -78,7 +78,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import UserAvatar from '../ui/UserAvatar.vue'
 import { framesApi } from '../../api/apiClient.js'
 import { rememberFrame } from '../../data/account/frames.js'
@@ -113,7 +113,13 @@ const ownedCount = computed(() => frames.value.filter((f) => f.owned).length)
 const shown = computed(() => (tab.value === 'mine' ? frames.value.filter((f) => f.owned) : frames.value))
 const preview = computed(() => frames.value.find((f) => f.id === previewId.value) || null)
 
-watch(() => props.open, (open) => { if (open) load() }, { immediate: true })
+// Esc cierra la hoja, igual que «Más» y Energía
+function onKey(e) { if (e.key === 'Escape') emit('close') }
+watch(() => props.open, (open) => {
+    if (open) { load(); document.addEventListener('keydown', onKey) }
+    else document.removeEventListener('keydown', onKey)
+}, { immediate: true })
+onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 
 function apply(data) {
     frames.value = data?.frames || []

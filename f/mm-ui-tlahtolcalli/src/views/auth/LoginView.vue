@@ -53,18 +53,20 @@
                 <div class="flex justify-center">
                     <AvatarStage :name="username" :size="72" />
                 </div>
+                <!-- form + name/autocomplete: los gestores de contraseñas reconocen el inicio de sesión (Enter = submit) -->
+                <form class="space-y-4" novalidate @submit.prevent="login">
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.usuario') }}</label>
-                    <input v-model="username" type="text" :placeholder="$t('LoginView.miUsuario')" v-bind="USERNAME_INPUT"
-                        class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
-                        @keyup.enter="login" />
+                    <label class="block text-sm font-medium mb-1 text-gray-300" for="login-user">{{ $t('LoginView.usuario') }}</label>
+                    <input id="login-user" ref="userInput" v-model="username" type="text" name="username" autocomplete="username"
+                        :placeholder="$t('LoginView.miUsuario')" v-bind="USERNAME_INPUT"
+                        class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors" />
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1 text-gray-300">{{ $t('LoginView.contrasena') }}</label>
+                    <label class="block text-sm font-medium mb-1 text-gray-300" for="login-pass">{{ $t('LoginView.contrasena') }}</label>
                     <div class="relative">
-                        <input v-model="password" :type="showPassword ? 'text' : 'password'" placeholder="••••••••"
-                            class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 pr-11 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors"
-                            @keyup.enter="login" />
+                        <input id="login-pass" ref="passInput" v-model="password" :type="showPassword ? 'text' : 'password'"
+                            name="password" autocomplete="current-password" placeholder="••••••••"
+                            class="w-full bg-surface-0 border border-gray-600 rounded-lg px-4 py-3 pr-11 text-white placeholder-gray-500 focus:outline-none focus:border-turquesa transition-colors" />
                         <button type="button" @click="showPassword = !showPassword"
                             class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors">
                             <svg v-if="!showPassword" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
@@ -81,10 +83,11 @@
                     {{ errorMsg }}
                 </div>
 
-                <button @click="login" :disabled="loading"
+                <button type="submit" :disabled="loading"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper disabled:opacity-50 text-white font-bold py-3 px-4 rounded-lg transition-colors">
                     {{ loading ? $t('LoginView.entrando') : $t('LoginView.iniciarSesion') }}
                 </button>
+                </form>
 
                 <!-- Continuar con Google -->
                 <div class="flex items-center gap-3 text-xs text-gray-400" v-if="googleEnabled">
@@ -237,6 +240,8 @@ const errorMsg = ref('')
 // Login
 const username = ref('')
 const password = ref('')
+const userInput = ref(null)
+const passInput = ref(null)
 
 // Register
 const newUsername = ref('')
@@ -304,6 +309,9 @@ const fillDemo = () => {
 }
 
 const login = async () => {
+    // Autollenado del navegador sin evento input: v-model sigue vacío aunque la caja tenga el valor
+    if (!username.value && userInput.value?.value) username.value = userInput.value.value
+    if (!password.value && passInput.value?.value) password.value = passInput.value.value
     if (!username.value || !password.value) {
         errorMsg.value = tr('js.LoginView.porFavorIngresaUsuarioY')
         return
