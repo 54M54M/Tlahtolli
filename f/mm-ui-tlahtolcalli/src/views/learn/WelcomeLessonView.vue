@@ -3,8 +3,8 @@
          5 preguntas de opción múltiple de la unidad 1. No gasta energía ni guarda progreso. -->
     <div class="fixed inset-0 z-40 bg-surface-0 text-white flex flex-col overflow-y-auto overscroll-contain">
 
-        <!-- Barra superior: solo el avance (la bienvenida no se puede saltar) -->
-        <div class="shrink-0 sticky top-0 z-30 bg-surface-0 border-b border-line">
+        <!-- Barra superior: solo el avance (la bienvenida no se puede saltar). Al terminar se quita, como en las lecciones -->
+        <div v-if="!finished" class="shrink-0 sticky top-0 z-30 bg-surface-0 border-b border-line">
             <div class="max-w-3xl mx-auto flex items-center gap-4 px-4 py-4">
                 <div class="flex-1 h-3 bg-surface-2 rounded-full overflow-hidden" role="progressbar"
                     :aria-valuenow="done" aria-valuemin="0" :aria-valuemax="exercises.length">
@@ -89,7 +89,9 @@
         </div>
 
         <!-- Racha del día (la misma pantalla que al terminar una lección) -->
-        <StreakCelebration v-else-if="stage === 'streak'" :result="streak" @continue="stage = 'end'" />
+        <div v-else-if="stage === 'streak'" class="flex-1 flex items-center justify-center px-4 pt-6 pb-32">
+            <StreakCelebration class="w-full max-w-lg" :result="streak" @continue="stage = 'end'" />
+        </div>
 
         <!-- Final -->
         <div v-else class="flex-1 flex items-center justify-center px-4 py-6">
@@ -152,6 +154,7 @@ const level = ref(null)
 const index = ref(0)
 const selected = ref(null)
 const checked = ref(false)
+const finished = ref(false)   // ya se contestó la última pregunta: sin barra de avance
 const wordHintVisible = ref(false)   // mensaje «Toca las palabras subrayadas…» (lo decide ProcessedText)
 const correct = ref(false)
 const score = ref(0)
@@ -187,6 +190,7 @@ async function next() {
     checked.value = false
     selected.value = null
     if (index.value + 1 >= exercises.value.length) {
+        finished.value = true
         markWelcomeDone()
         stage.value = 'loading'
         streak.value = await recordStreak()

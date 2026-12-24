@@ -131,12 +131,13 @@ import { fallbackCourses, loadLandingCourses } from '../../data/app/landingCours
 
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
+    { id: 'idiomas', label: tr('js.PublicShell.idiomas'), icon: Languages },
     { id: 'caracteristicas', label: tr('js.PublicShell.caracteristicas'), icon: Sparkles },
     // Móvil: Créditos en lugar de Método (Método sigue en escritorio y en el pie)
     { id: 'metodo', label: tr('js.PublicShell.metodo'), desktopOnly: true, from: 'hidden lg:inline' },
     { id: 'guia', label: tr('js.PublicShell.comoSeUsa'), to: '/como-se-usa', desktopOnly: true, from: 'hidden xl:inline' },
-    { id: 'idiomas', label: tr('js.PublicShell.idiomas'), icon: Languages },
     { id: 'colabora', label: tr('js.PublicShell.colabora'), from: 'hidden xl:inline' },
+    { id: 'blog', label: tr('js.PublicShell.blog'), to: '/blog', desktopOnly: true, from: 'hidden lg:inline' },
     { id: 'creditos', label: tr('js.PublicShell.creditos'), to: '/creditos', icon: HeartHandshake },
 ]
 
@@ -164,6 +165,7 @@ const FOOTER = [
         { label: tr('js.PublicShell.contacto'), href: `mailto:${MAIL}` },
     ] },
     { title: tr('js.PublicShell.recursos'), links: [
+        { label: tr('js.PublicShell.blog'), to: '/blog' },
         { label: tr('js.PublicShell.novedades'), to: '/novedades' },
         { label: tr('js.PublicShell.creditos'), to: '/creditos' },
         { label: tr('js.PublicShell.estadoDelServicio'), href: 'https://stats.uptimerobot.com/iG8x8aeb43' },

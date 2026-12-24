@@ -43,47 +43,32 @@
             </div>
         </section>
 
-        <!-- Qué significa el nombre (también ayuda a que Google encuentre las otras formas de escribirlo) -->
-        <section id="nombre" class="py-14 md:py-16 px-4 scroll-mt-20">
-            <div class="container mx-auto md:px-10 max-w-3xl text-center">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4">{{ $t('LandingView.queSignificaTlahtolcalli') }}</h2>
-                <p class="text-lg mb-6">
-                    {{ $t('LandingView.enNahuatl') }} <strong class="text-turquesa">{{ $t('LandingView.tlahtolli') }}</strong> {{ $t('LandingView.esPalabraOLenguaY') }}
-                    <strong class="text-turquesa">{{ $t('LandingView.calli') }}</strong> {{ $t('LandingView.esCasa') }} <strong>{{ $t('LandingView.tlahtolcalli') }}</strong> {{ $t('LandingView.es') }}
-                    <em>{{ $t('LandingView.laCasaDeLaPalabra') }}</em>{{ $t('LandingView.unLugarParaAprenderY') }}
-                </p>
-                <p class="text-sm text-gray-400">
-                    {{ $t('LandingView.segunLaVarianteYLa') }}
-                </p>
-            </div>
-        </section>
-
-        <!-- Desafío y propuesta -->
-        <section class="py-16 md:py-20 px-4 bg-surface-1">
-            <div class="container mx-auto md:px-10 grid md:grid-cols-2 gap-8">
-                <div class="bg-surface-2 border border-line p-8 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-6 text-grana">{{ $t('LandingView.elDesafio') }}</h2>
-                    <ul class="space-y-4">
-                        <li v-for="t in CHALLENGES" :key="t" class="flex gap-3">
-                            <span class="mt-2 w-2 h-2 rounded-full bg-grana shrink-0"></span>
-                            <p>{{ t }}</p>
-                        </li>
-                    </ul>
-                </div>
-                <div class="bg-surface-2 border border-line p-8 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-6 text-turquesa">{{ $t('LandingView.nuestraPropuesta') }}</h2>
-                    <p class="text-lg mb-6">{{ $t('LandingView.unaAppGratuitaYGamificada') }}</p>
-                    <p class="text-gray-400">{{ $t('LandingView.cadaVarianteSeEscribeCon') }}</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Características -->
-        <section id="caracteristicas" class="py-16 md:py-20 px-4 scroll-mt-20">
+        <!-- Idiomas: justo debajo de la portada -->
+        <section id="idiomas" class="py-14 md:py-16 px-4 bg-surface-1 scroll-mt-20">
             <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.caracteristicas') }}</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.loQueYaPuedesUsar') }}</p>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.idiomasDisponibles') }}</h2>
+                <p class="bg-cempasuchil/10 border border-cempasuchil/40 text-gray-200 rounded-xl p-5 mb-10 max-w-3xl mx-auto text-center">
+                    <strong class="text-cempasuchil">{{ $t('LandingView.sobreElContenido') }}</strong> {{ $t('LandingView.losCursosSeArmaronA') }} <a href="#colabora" @click.prevent="scrollTo('colabora')"
+                    class="text-turquesa font-semibold hover:underline">{{ $t('LandingView.ayudanosACorregirlo') }}</a>.</p>
+                <!-- Portada en inglés: las lecciones todavía se enseñan desde el español -->
+                <p v-if="$i18n.locale !== 'es'" class="text-sm text-gray-300 bg-surface-2 border border-line rounded-lg px-4 py-3 mb-6">{{ $t('LandingView.leccionesDesdeEspanol') }}</p>
+                <LandingCourses />
+            </div>
+        </section>
+
+        <!-- Cómo se aprende: los 6 niveles en una fila y 3 características -->
+        <section id="metodo" class="py-14 md:py-16 px-4 scroll-mt-20">
+            <div class="container mx-auto md:px-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.comoSeAprende') }}</h2>
+                <p class="text-center text-gray-400 mb-10 max-w-2xl mx-auto">{{ $t('LandingView.cadaIdiomaTiene6Niveles') }}</p>
+                <ol class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
+                    <li v-for="(l, i) in LEVELS" :key="l.title" class="bg-surface-2 border border-line rounded-xl p-4">
+                        <span class="w-8 h-8 rounded-lg text-surface-3 font-bold flex items-center justify-center mb-3"
+                            :class="l.color">{{ i + 1 }}</span>
+                        <h3 class="font-bold leading-snug">{{ l.title }}</h3>
+                    </li>
+                </ol>
+                <div id="caracteristicas" class="grid md:grid-cols-3 gap-6 scroll-mt-20">
                     <div v-for="f in FEATURES" :key="f.title" class="bg-surface-2 border border-line p-7 rounded-xl">
                         <p class="font-semibold text-sm uppercase tracking-wider mb-2" :class="f.color">{{ f.tag }}</p>
                         <h3 class="text-xl font-bold mb-3">{{ f.title }}</h3>
@@ -93,46 +78,33 @@
             </div>
         </section>
 
-        <!-- Método -->
-        <section id="metodo" class="py-16 md:py-20 px-4 bg-surface-1 scroll-mt-20">
+        <!-- Qué significa el nombre + desafío y propuesta, en una sola sección -->
+        <section id="nombre" class="py-14 md:py-16 px-4 bg-surface-1 scroll-mt-20">
             <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.comoSeAprende') }}</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.cadaIdiomaTiene6Niveles') }}</p>
-                <ol class="grid md:grid-cols-2 gap-x-12 gap-y-8">
-                    <li v-for="(l, i) in LEVELS" :key="l.title" class="flex gap-4">
-                        <span class="shrink-0 w-9 h-9 rounded-lg text-surface-3 font-bold flex items-center justify-center"
-                            :class="l.color">{{ i + 1 }}</span>
-                        <div>
-                            <h3 class="text-xl font-bold mb-1">{{ l.title }}</h3>
-                            <p class="text-gray-400">{{ l.text }}</p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- Idiomas y estado del proyecto -->
-        <section id="idiomas" class="py-16 md:py-20 px-4 scroll-mt-20">
-            <div class="container mx-auto md:px-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">{{ $t('LandingView.idiomasDisponibles') }}</h2>
-                <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">{{ $t('LandingView.tlahtolcalliEstaEnDesarrolloActivo') }}</p>
-                <p class="bg-cempasuchil/10 border border-cempasuchil/40 text-gray-200 rounded-xl p-5 mb-10 max-w-3xl mx-auto text-center">
-                    <strong class="text-cempasuchil">{{ $t('LandingView.sobreElContenido') }}</strong> {{ $t('LandingView.losCursosSeArmaronA') }} <a href="#colabora" @click.prevent="scrollTo('colabora')"
-                    class="text-turquesa font-semibold hover:underline">{{ $t('LandingView.ayudanosACorregirlo') }}</a>.</p>
-                <!-- Portada en inglés: las lecciones todavía se enseñan desde el español -->
-                <p v-if="$i18n.locale !== 'es'" class="text-sm text-gray-300 bg-surface-2 border border-line rounded-lg px-4 py-3 mb-6">{{ $t('LandingView.leccionesDesdeEspanol') }}</p>
-                <LandingCourses class="mb-10" />
-
-                <div class="bg-surface-1 border border-line rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                        <h3 class="text-lg font-bold">{{ $t('LandingView.estadoDelServicio') }}</h3>
-                        <p class="text-gray-400 text-sm">{{ $t('LandingView.disponibilidadDelServidorDeLa') }}</p>
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">{{ $t('LandingView.queSignificaTlahtolcalli') }}</h2>
+                    <p class="text-lg mb-4">
+                        {{ $t('LandingView.enNahuatl') }} <strong class="text-turquesa">{{ $t('LandingView.tlahtolli') }}</strong> {{ $t('LandingView.esPalabraOLenguaY') }}
+                        <strong class="text-turquesa">{{ $t('LandingView.calli') }}</strong> {{ $t('LandingView.esCasa') }} <strong>{{ $t('LandingView.tlahtolcalli') }}</strong> {{ $t('LandingView.es') }}
+                        <em>{{ $t('LandingView.laCasaDeLaPalabra') }}</em>{{ $t('LandingView.unLugarParaAprenderY') }}
+                    </p>
+                    <p class="text-sm text-gray-400">{{ $t('LandingView.segunLaVarianteYLa') }}</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-surface-2 border border-line p-7 rounded-xl">
+                        <h3 class="text-xl font-bold mb-4 text-grana">{{ $t('LandingView.elDesafio') }}</h3>
+                        <ul class="space-y-3">
+                            <li v-for="t in CHALLENGES" :key="t" class="flex gap-3">
+                                <span class="mt-2 w-2 h-2 rounded-full bg-grana shrink-0"></span>
+                                <p>{{ t }}</p>
+                            </li>
+                        </ul>
                     </div>
-                    <a href="https://stats.uptimerobot.com/iG8x8aeb43?utm_source=status_badge&utm_medium=referral"
-                        target="_blank" rel="noopener" class="shrink-0 bg-white rounded-lg px-3 py-2">
-                        <img src="https://badge.uptimerobot.com/psp/637355e694476be4e90904f07614a3f3.svg?style=logo&theme=dark"
-                            :alt="$t('LandingView.estadoDelServidorDeTlahtolcalli')" height="24" loading="lazy">
-                    </a>
+                    <div class="bg-surface-2 border border-line p-7 rounded-xl">
+                        <h3 class="text-xl font-bold mb-4 text-turquesa">{{ $t('LandingView.nuestraPropuesta') }}</h3>
+                        <p class="mb-4">{{ $t('LandingView.unaAppGratuitaYGamificada') }}</p>
+                        <p class="text-gray-400">{{ $t('LandingView.cadaVarianteSeEscribeCon') }}</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -216,9 +188,6 @@ const CHALLENGES = [
 const FEATURES = [
     { tag: tr('js.LandingView.tagProgreso'), color: 'text-cempasuchil', title: tr('js.LandingView.aprendizajeGamificado'), text: tr('js.LandingView.xpRachasEnergiaYLogros') },
     { tag: tr('js.LandingView.tagGlosario'), color: 'text-azul-maya', title: tr('js.LandingView.diccionarioYSilabario'), text: tr('js.LandingView.cadaPalabraConTraduccionSilabas') },
-    { tag: tr('js.LandingView.tagEscritura'), color: 'text-barro', title: tr('js.LandingView.unaNormaPorVariante'), text: tr('js.LandingView.reglasDeEscrituraDocumentadasDigrafos') },
-    { tag: tr('js.LandingView.tagNiveles'), color: 'text-grana', title: tr('js.LandingView.progresionPorUnidades'), text: tr('js.LandingView.lasUnidadesSeDesbloqueanAl') },
-    { tag: tr('js.LandingView.tagPronunciacion'), color: 'text-turquesa', title: tr('js.LandingView.escuchaYLeeEnVoz'), text: tr('js.LandingView.guiaSilabaPorSilabaY') },
     { tag: tr('js.LandingView.tagAcceso'), color: 'text-cempasuchil', title: tr('js.LandingView.gratisEnCualquierPantalla'), text: tr('js.LandingView.funcionaEnElNavegadorDel') },
 ]
 

@@ -12,6 +12,28 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: '4.20.0',
+        date: '2026-12-24',
+        title: { es: 'Blog y portada más corta', en: 'Blog and a shorter home page', pt: 'Blog e página inicial mais curta' },
+        items: [
+            { type: 'nuevo', text: {
+                es: 'Nuevo blog: cómo se arma cada curso, de qué fuentes sale, cómo se eligió su escritura y los sonidos que el español no tiene.',
+                en: 'New blog: how each course is built, which sources it comes from, how its spelling was chosen and the sounds Spanish doesn’t have.',
+                pt: 'Novo blog: como cada curso é montado, de quais fontes vem, como sua escrita foi escolhida e os sons que o espanhol não tem.',
+            } },
+            { type: 'mejora', text: {
+                es: 'En la portada, los idiomas disponibles aparecen justo después de la presentación.',
+                en: 'On the home page, the available languages now appear right after the introduction.',
+                pt: 'Na página inicial, os idiomas disponíveis aparecem logo depois da apresentação.',
+            } },
+            { type: 'correccion', text: {
+                es: 'Al terminar la bienvenida, la pantalla de racha ya no muestra la barra de avance ni se ve cortada.',
+                en: 'When you finish the welcome lesson, the streak screen no longer shows the progress bar or looks cut off.',
+                pt: 'Ao terminar a lição de boas-vindas, a tela de sequência não mostra mais a barra de progresso nem aparece cortada.',
+            } },
+        ],
+    },
+    {
         version: '4.19.0',
         date: '2026-12-23',
         title: { es: 'Mantenimiento sin perder tu avance', en: 'Maintenance without losing your progress', pt: 'Manutenção sem perder seu progresso' },

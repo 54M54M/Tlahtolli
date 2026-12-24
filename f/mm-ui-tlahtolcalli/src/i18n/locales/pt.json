@@ -1304,7 +1304,8 @@
       "recursos": "Recursos",
       "reportaUnError": "Relate um erro",
       "sumaTuLenguaOVariante": "Adicione sua língua ou variante",
-      "terminosDeUso": "Termos de uso"
+      "terminosDeUso": "Termos de uso",
+      "blog": "Blog"
     },
     "QuickLevelView": {
       "correcto": "Correto!",
@@ -1627,6 +1628,9 @@
       "elIdioma": "o idioma",
       "sinConexion": "Sem conexão: o dicionário precisa de internet para trazer suas palavras.",
       "noSePudoCargar": "Não foi possível carregar o dicionário. Tente de novo."
+    },
+    "BlogView": {
+      "todo": "Tudo"
     }
   },
   "lang": {
@@ -1736,5 +1740,10 @@
     "palabras0": "Palavras: {0}",
     "aunNoHayPalabras": "Ainda não há palavras: abra sua primeira unidade para começar seu dicionário.",
     "sinResultados": "Não encontramos «{0}» nas palavras que você já viu."
+  },
+  "BlogView": {
+    "blog": "Blog",
+    "descripcion": "Como cada curso é montado, de quais fontes vem e o que estamos aprendendo sobre cada língua.",
+    "referencias": "Referências"
   }
 }

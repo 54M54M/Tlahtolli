@@ -5,6 +5,13 @@
   <url><loc>https://tlahtolcalli.netlify.app/pt</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/como-se-usa</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/novedades</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/curso-tlapaneco</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/curso-nahuatl-clasico</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/como-se-crean-los-cursos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/como-se-eligio-la-escritura</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/gracias-en-cada-lengua</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/sonidos-especiales</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/privacidad</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/terminos</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

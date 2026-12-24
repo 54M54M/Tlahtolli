@@ -13,6 +13,7 @@ const SKIP_FILES = [
     'views/public/PrivacyView.vue',
     'views/public/TermsView.vue',
     'data/app/changelog.js',
+    'data/app/blog.js',           // entradas del blog: cada texto trae { es, en, pt }
     'i18n/backErrors.js',         // traduce los mensajes del back: el español es la llave
     'entry-prerender.js',
     'router/publicRoutes.js',     // títulos SEO de cada página prerenderizada (cada una en su idioma)

@@ -1304,7 +1304,8 @@
       "recursos": "Resources",
       "reportaUnError": "Report a bug",
       "sumaTuLenguaOVariante": "Add your language or variant",
-      "terminosDeUso": "Terms of use"
+      "terminosDeUso": "Terms of use",
+      "blog": "Blog"
     },
     "QuickLevelView": {
       "correcto": "Correct!",
@@ -1627,6 +1628,9 @@
       "elIdioma": "the language",
       "sinConexion": "You're offline: the dictionary needs internet to load your words.",
       "noSePudoCargar": "The dictionary couldn't load. Try again."
+    },
+    "BlogView": {
+      "todo": "All"
     }
   },
   "lang": {
@@ -1736,5 +1740,10 @@
     "palabras0": "Words: {0}",
     "aunNoHayPalabras": "No words yet: open your first unit to start your dictionary.",
     "sinResultados": "We couldn't find «{0}» in the words you've seen."
+  },
+  "BlogView": {
+    "blog": "Blog",
+    "descripcion": "How each course is built, which sources it comes from and what we are learning about each language.",
+    "referencias": "References"
   }
 }

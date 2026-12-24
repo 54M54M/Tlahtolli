@@ -1,5 +1,7 @@
 // Páginas públicas (con o sin sesión). Se comparten con el prerender (src/entry-prerender.js),
 // que genera su HTML al compilar para que Google las lea sin ejecutar JavaScript.
+import { BLOG_POSTS } from '../data/app/blog.js'
+
 export const SITE_URL = 'https://tlahtolcalli.netlify.app'
 
 export const publicRoutes = [
@@ -59,6 +61,23 @@ export const publicRoutes = [
             description: 'Lo nuevo en Tlahtolcalli: cursos, funciones y mejoras de la app para aprender lenguas originarias de México.',
         },
     },
+    {
+        path: '/blog',
+        name: 'Blog',
+        component: () => import('../views/public/BlogView.vue'),
+        meta: {
+            public: true,
+            title: 'Blog · Tlahtolcalli',
+            i18nTitle: 'BlogView.blog',
+            description: 'Cómo se arma cada curso de Tlahtolcalli, de qué fuentes sale y lo que vamos aprendiendo de cada lengua.',
+        },
+    },
+    // Una página por entrada (src/data/app/blog.js), cada una prerenderizada con su título
+    ...BLOG_POSTS.map((p) => ({
+        path: `/blog/${p.slug}`,
+        component: () => import('../views/public/BlogPostView.vue'),
+        meta: { public: true, title: `${p.title.es} · Tlahtolcalli`, description: p.summary.es },
+    })),
     {
         path: '/creditos',
         name: 'Creditos',
