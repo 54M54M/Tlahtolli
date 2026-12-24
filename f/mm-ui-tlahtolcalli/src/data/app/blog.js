@@ -5,6 +5,7 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //
 // Para agregar una entrada: ponla en el arreglo (se ordena sola por fecha, la más nueva primero).
 //   slug: la dirección (/blog/<slug>) · tag: 'cursos' | 'metodo' · date: 'AAAA-MM-DD'
+//   cover: portada de la tarjeta, { img: 'toch:<n>' (src/assets/pet) o 'personaje:<nombre>' (src/assets/exercises), bg: clase de color }
 //   title, summary y cada texto: { es, en, pt } (si falta un idioma se muestra el español).
 //   sections: [{ h, p: [..], list: [..], table: { head: [..], rows: [[..]] } }] · refs: [ { es, en, pt } o texto ]
 //   Las palabras en la lengua se copian tal cual del SQL del curso; nunca se inventan.
@@ -26,6 +27,7 @@ const COURSE = {
 export const BLOG_POSTS = [
     {
         slug: 'curso-tlapaneco', tag: 'cursos', date: '2026-12-21',
+        cover: { img: 'personaje:aquetzalli', bg: 'bg-cempasuchil' },
         title: { es: 'Presentación: tlapaneco (me̱\'pha̱a̱) de San Luis Acatlán', en: 'Introducing: Tlapanec (me̱\'pha̱a̱) from San Luis Acatlán', pt: 'Apresentação: tlapaneco (me̱\'pha̱a̱) de San Luis Acatlán' },
         summary: {
             es: 'Qué variante enseña el curso, cómo se escribe el tono y de qué fuentes salió cada palabra.',
@@ -64,6 +66,7 @@ export const BLOG_POSTS = [
     },
     {
         slug: 'curso-nahuatl-clasico', tag: 'cursos', date: '2026-12-18',
+        cover: { img: 'personaje:tonatiuh', bg: 'bg-barro' },
         title: { es: 'Presentación: náhuatl clásico (mēxihcatlahtōlli)', en: 'Introducing: Classical Nahuatl (mēxihcatlahtōlli)', pt: 'Apresentação: náhuatl clássico (mēxihcatlahtōlli)' },
         summary: {
             es: 'Un curso basado en fuentes de los siglos XVI y XVII: qué ortografía usa y por qué no tiene hablantes nativos.',
@@ -88,6 +91,7 @@ export const BLOG_POSTS = [
     },
     {
         slug: 'como-se-crean-los-cursos', tag: 'metodo', date: '2026-12-20',
+        cover: { img: 'toch:11', bg: 'bg-azul-maya' },
         title: { es: 'Cómo se crean los cursos de Tlahtolcalli', en: 'How Tlahtolcalli courses are made', pt: 'Como os cursos do Tlahtolcalli são criados' },
         summary: {
             es: 'Las dos rutas para armar un curso, con hablante o por investigación, y las reglas que siguen todos.',
@@ -113,6 +117,7 @@ export const BLOG_POSTS = [
     },
     {
         slug: 'como-se-eligio-la-escritura', tag: 'metodo', date: '2026-12-24',
+        cover: { img: 'toch:1', bg: 'bg-turquesa' },
         title: { es: 'Cómo se eligió la escritura de cada curso', en: 'How the spelling of each course was chosen', pt: 'Como foi escolhida a escrita de cada curso' },
         summary: {
             es: 'Por qué cada curso usa una sola norma, cuál es y cómo cambia una misma palabra entre dos ortografías.',
@@ -159,6 +164,7 @@ export const BLOG_POSTS = [
     },
     {
         slug: 'gracias-en-cada-lengua', tag: 'metodo', date: '2026-12-24',
+        cover: { img: 'toch:2', bg: 'bg-grana' },
         title: { es: '«Gracias» en cada curso', en: '«Thank you» in each course', pt: '«Obrigado» em cada curso' },
         summary: {
             es: 'La misma palabra en cinco lenguas, y por qué no siempre se traduce igual que en español.',
@@ -184,6 +190,7 @@ export const BLOG_POSTS = [
     },
     {
         slug: 'sonidos-especiales', tag: 'metodo', date: '2026-12-24',
+        cover: { img: 'toch:7', bg: 'bg-azul-maya' },
         title: { es: 'Los sonidos que el español no tiene', en: 'The sounds Spanish doesn’t have', pt: 'Os sons que o espanhol não tem' },
         summary: {
             es: 'Saltillo, vocales largas, glotalizadas y tonos: qué son y cómo se escriben en cada curso.',

@@ -1744,6 +1744,7 @@
   "BlogView": {
     "blog": "Blog",
     "descripcion": "Cómo se arma cada curso, de qué fuentes sale y lo que vamos aprendiendo de cada lengua.",
-    "referencias": "Referencias"
+    "referencias": "Referencias",
+    "leerMas": "Leer más"
   }
 }

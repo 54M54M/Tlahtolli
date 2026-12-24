@@ -1744,6 +1744,7 @@
   "BlogView": {
     "blog": "Blog",
     "descripcion": "How each course is built, which sources it comes from and what we are learning about each language.",
-    "referencias": "References"
+    "referencias": "References",
+    "leerMas": "Read more"
   }
 }

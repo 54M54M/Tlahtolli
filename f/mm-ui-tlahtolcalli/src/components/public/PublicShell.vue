@@ -120,7 +120,7 @@
 
 <script setup>
 import { computed, h, onMounted, ref } from 'vue'
-import { HeartHandshake, Languages, Rocket, Sparkles } from 'lucide-vue-next'
+import { HeartHandshake, Languages, Newspaper, Rocket } from 'lucide-vue-next'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import AuthModal from './AuthModal.vue'
@@ -132,17 +132,16 @@ import { fallbackCourses, loadLandingCourses } from '../../data/app/landingCours
 // Menú de arriba: en pantallas medianas solo caben algunas (from = desde qué ancho se muestran)
 const SECTIONS = [
     { id: 'idiomas', label: tr('js.PublicShell.idiomas'), icon: Languages },
-    { id: 'caracteristicas', label: tr('js.PublicShell.caracteristicas'), icon: Sparkles },
     // Móvil: Créditos en lugar de Método (Método sigue en escritorio y en el pie)
     { id: 'metodo', label: tr('js.PublicShell.metodo'), desktopOnly: true, from: 'hidden lg:inline' },
     { id: 'guia', label: tr('js.PublicShell.comoSeUsa'), to: '/como-se-usa', desktopOnly: true, from: 'hidden xl:inline' },
     { id: 'colabora', label: tr('js.PublicShell.colabora'), from: 'hidden xl:inline' },
-    { id: 'blog', label: tr('js.PublicShell.blog'), to: '/blog', desktopOnly: true, from: 'hidden lg:inline' },
+    { id: 'blog', label: tr('js.PublicShell.blog'), to: '/blog', icon: Newspaper, from: 'hidden lg:inline' },
     { id: 'creditos', label: tr('js.PublicShell.creditos'), to: '/creditos', icon: HeartHandshake },
 ]
 
-// Barra inferior del teléfono: Características · Créditos · Idiomas (+ Empezar)
-const MOBILE = ['caracteristicas', 'creditos', 'idiomas']
+// Barra inferior del teléfono: Blog · Créditos · idioma · Idiomas (+ Empezar)
+const MOBILE = ['blog', 'creditos', 'idiomas']
 
 const MAIL = 'contacto.tlahtolcalli@gmail.com'
 const mail = (subject) => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}`
