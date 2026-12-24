@@ -1,9 +1,9 @@
 @echo off
 :: Arranca front y back en local. Vive en doc\pruebas; las rutas suben a la raíz del repo (..\..).
 
-:: Variables de entorno del back (fuera del repo). Se cargan aquí y las heredan las ventanas que se abren abajo.
+:: Variables de entorno del back (omakase\env, fuera del repo). Se cargan aquí y las heredan las ventanas que se abren abajo.
 :: Formato del archivo: CLAVE=valor por línea; las que empiezan con # se ignoran.
-set "ENV_BACK=D:\dev\b\env\ar-cs-tlahtolcalli.env"
+set "ENV_BACK=%~dp0..\..\..\env\ar-cs-local.env"
 if not exist "%ENV_BACK%" (
     echo No se encontro el archivo de variables: %ENV_BACK%
     pause

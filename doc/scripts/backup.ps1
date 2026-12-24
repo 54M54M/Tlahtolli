@@ -6,7 +6,7 @@
 # Configuración por variables de entorno (todas opcionales; NEON_HOST se pide si falta):
 #   NEON_HOST    host directo de Neon, sin -pooler (ep-xxxx.c-5.us-east-2.aws.neon.tech)
 #   NEON_USER    neondb_owner            NEON_DB      neondb
-#   BACKUP_DIR   D:\dev\db\respaldos     (fuera del repo: el respaldo trae datos reales)
+#   BACKUP_DIR   ..\db\respaldos junto al repo (omakase\db\respaldos; fuera del repo: trae datos reales)
 #   LOCAL_DB     tlahtolcalli            LOCAL_USER   postgres        LOCAL_PORT   5432
 #
 # Las contraseñas se piden al correr, no se muestran ni se guardan.
@@ -59,7 +59,7 @@ if ($neonHost -match '-pooler') { throw 'El host lleva -pooler. Usa el host dire
 $neonUser = Get-Conf 'NEON_USER' 'neondb_owner'
 $neonDb   = Get-Conf 'NEON_DB' 'neondb'
 
-$dir = Get-Conf 'BACKUP_DIR' 'D:\dev\db\respaldos'
+$dir = Get-Conf 'BACKUP_DIR' (Join-Path $PSScriptRoot '..\..\..\db\respaldos')
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $dir  = (Resolve-Path $dir).Path.TrimEnd('\')
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path.TrimEnd('\')
