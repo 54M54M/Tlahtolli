@@ -12,7 +12,7 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
-        version: '4.20.0',
+        version: '4.19.1',
         date: '2026-12-24',
         title: { es: 'Blog y portada más corta', en: 'Blog and a shorter home page', pt: 'Blog e página inicial mais curta' },
         items: [
