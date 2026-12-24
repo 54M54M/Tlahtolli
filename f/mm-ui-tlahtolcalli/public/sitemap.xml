@@ -7,6 +7,9 @@
   <url><loc>https://tlahtolcalli.netlify.app/novedades</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/blog/curso-tlapaneco</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/curso-nahuatl-central</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/curso-teenek</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tlahtolcalli.netlify.app/blog/curso-maya-yucateco</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/blog/curso-nahuatl-clasico</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/blog/como-se-crean-los-cursos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tlahtolcalli.netlify.app/blog/como-se-eligio-la-escritura</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

@@ -65,6 +65,99 @@ export const BLOG_POSTS = [
             'Suárez, 1989. Tlapaneco de Malinaltepec. El Colegio de México.'],
     },
     {
+        slug: 'curso-nahuatl-central', tag: 'cursos', date: '2026-12-19',
+        cover: { img: 'personaje:citlali', bg: 'bg-turquesa' },
+        title: { es: 'Presentación: náhuatl central (nāwatlajtōlli)', en: 'Introducing: Central Nahuatl (nāwatlajtōlli)', pt: 'Apresentação: náhuatl central (nāwatlajtōlli)' },
+        summary: {
+            es: 'El primer curso de Tlahtolcalli: qué variante enseña, cómo se escribe y qué falta revisar con hablantes.',
+            en: 'Tlahtolcalli’s first course: which variant it teaches, how it is written and what still needs review with speakers.',
+            pt: 'O primeiro curso do Tlahtolcalli: qual variante ensina, como se escreve e o que falta revisar com falantes.',
+        },
+        sections: [
+            { h: { es: 'La variante', en: 'The variant', pt: 'A variante' }, p: [
+                { es: 'El curso enseña náhuatl central (nhn). Tiene 6 niveles, 36 unidades, 195 palabras y frases y 216 ejercicios.',
+                  en: 'The course teaches Central Nahuatl (nhn). It has 6 levels, 36 units, 195 words and phrases and 216 exercises.',
+                  pt: 'O curso ensina náhuatl central (nhn). Tem 6 níveis, 36 unidades, 195 palavras e frases e 216 exercícios.' },
+            ] },
+            { h: { es: 'Cómo se escribe', en: 'How it is written', pt: 'Como se escreve' }, list: [
+                { es: 'Ortografía moderna: k, kw, w, s, ts, x (sh), ch y tl.', en: 'Modern spelling: k, kw, w, s, ts, x (sh), ch and tl.', pt: 'Ortografia moderna: k, kw, w, s, ts, x (sh), ch e tl.' },
+                { es: 'La j es el saltillo, un corte de la voz: tlasojkāmati, kēmaj, ajmo.', en: 'The j is the saltillo, a break in the voice: tlasojkāmati, kēmaj, ajmo.', pt: 'O j é o saltillo, um corte da voz: tlasojkāmati, kēmaj, ajmo.' },
+                { es: 'El macrón marca la vocal larga: ātl, nāwi, ōme. Sin macrón, la vocal es corta.', en: 'The macron marks a long vowel: ātl, nāwi, ōme. Without a macron, the vowel is short.', pt: 'O mácron marca a vogal longa: ātl, nāwi, ōme. Sem mácron, a vogal é curta.' },
+                { es: 'Sin macrón la respuesta no se acepta, porque cambia la palabra. Si tu teclado no lo tiene, usa «No puedo escribir ahora».', en: 'Answers without the macron aren’t accepted, because it changes the word. If your keyboard doesn’t have it, use «I can\'t write now».', pt: 'Respostas sem o mácron não são aceitas, porque ele muda a palavra. Se o seu teclado não tiver, use «Não posso escrever agora».' },
+            ] },
+            { h: { es: 'Cómo se armó', en: 'How it was built', pt: 'Como foi montado' }, p: [
+                { es: 'Se creó a partir de investigación e incorpora los comentarios de un hablante, pero no tiene una revisión completa.',
+                  en: 'It was built from research and includes comments from a speaker, but it hasn’t had a full review.',
+                  pt: 'Foi criado a partir de pesquisa e incorpora os comentários de um falante, mas não tem uma revisão completa.' },
+                { es: 'Las vocales largas se tomaron de diccionarios de náhuatl clásico. Pueden ser distintas en la variante central, así que falta validarlas con hablantes.',
+                  en: 'The long vowels were taken from Classical Nahuatl dictionaries. They may differ in the central variant, so they still need to be checked with speakers.',
+                  pt: 'As vogais longas foram tiradas de dicionários de náhuatl clássico. Podem ser diferentes na variante central, então falta validá-las com falantes.' },
+            ] },
+        ],
+        refs: ['Frances Karttunen. An Analytical Dictionary of Nahuatl.', 'J. Richard Andrews. Introduction to Classical Nahuatl.'],
+    },
+    {
+        slug: 'curso-teenek', tag: 'cursos', date: '2026-12-19',
+        cover: { img: 'personaje:coltzin', bg: 'bg-grana' },
+        title: { es: 'Presentación: téenek de San Luis Potosí (tének kawintaláb)', en: 'Introducing: Téenek from San Luis Potosí (tének kawintaláb)', pt: 'Apresentação: téenek de San Luis Potosí (tének kawintaláb)' },
+        summary: {
+            es: 'La lengua maya de la Huasteca: su norma de escritura, sus sonidos y de qué fuentes salió el curso.',
+            en: 'The Mayan language of the Huasteca: its writing standard, its sounds and the sources the course came from.',
+            pt: 'A língua maia da Huasteca: sua norma de escrita, seus sons e de quais fontes saiu o curso.',
+        },
+        sections: [
+            { h: { es: 'La variante', en: 'The variant', pt: 'A variante' }, p: [
+                { es: 'El curso enseña el téenek de San Luis Potosí (hus), de la familia maya. Tiene 6 niveles, 36 unidades, 175 palabras y frases y 216 ejercicios.',
+                  en: 'The course teaches Téenek from San Luis Potosí (hus), of the Mayan family. It has 6 levels, 36 units, 175 words and phrases and 216 exercises.',
+                  pt: 'O curso ensina o téenek de San Luis Potosí (hus), da família maia. Tem 6 níveis, 36 unidades, 175 palavras e frases e 216 exercícios.' },
+            ] },
+            { h: { es: 'Cómo se escribe', en: 'How it is written', pt: 'Como se escreve' }, list: [
+                { es: 'Usa la norma de escritura del INALI.', en: 'It uses INALI’s writing standard.', pt: 'Usa a norma de escrita do INALI.' },
+                { es: 'La vocal con acento es larga: atáj, búk, kalám.', en: 'An accented vowel is long: atáj, búk, kalám.', pt: 'A vogal com acento é longa: atáj, búk, kalám.' },
+                { es: 'La comilla sola es el saltillo: ja\', bó\', kó\'ol.', en: 'The single quote is the saltillo: ja\', bó\', kó\'ol.', pt: 'O apóstrofo sozinho é o saltillo: ja\', bó\', kó\'ol.' },
+                { es: 'ch, dh, kw, ts, tx y las glotalizadas (b\', ch\', k\', k\'w, t\', ts\', y\') son un solo sonido y no se separan al silabear.', en: 'ch, dh, kw, ts, tx and the glottalized consonants (b\', ch\', k\', k\'w, t\', ts\', y\') are single sounds and aren’t split into syllables.', pt: 'ch, dh, kw, ts, tx e as glotalizadas (b\', ch\', k\', k\'w, t\', ts\', y\') são um só som e não se separam ao dividir as sílabas.' },
+                { es: 'El plural de San Luis Potosí lleva -chik: tatá\'chik, jajáchik.', en: 'The San Luis Potosí plural takes -chik: tatá\'chik, jajáchik.', pt: 'O plural de San Luis Potosí leva -chik: tatá\'chik, jajáchik.' },
+            ] },
+            { h: { es: 'Cómo se armó', en: 'How it was built', pt: 'Como foi montado' }, p: [
+                { es: 'Las frases son las que aparecen tal cual en las fuentes; no se armaron frases nuevas. El vocabulario se pasó a la norma del INALI. El curso no tiene revisión de hablantes todavía.',
+                  en: 'The phrases are the ones that appear as is in the sources; no new phrases were made up. The vocabulary was converted to INALI’s standard. The course hasn’t been reviewed by speakers yet.',
+                  pt: 'As frases são as que aparecem como estão nas fontes; não se criaram frases novas. O vocabulário foi passado para a norma do INALI. O curso ainda não tem revisão de falantes.' },
+            ] },
+        ],
+        refs: ['INALI. Norma de escritura de la lengua tének (Junkudh tsalap abal ki dhucha\' an tének kawintaláb).', 'INALI. Prontuario de tének.',
+            'Vocabulario huasteco-español, pueblosoriginarios.com (pasado a la norma del INALI).'],
+    },
+    {
+        slug: 'curso-maya-yucateco', tag: 'cursos', date: '2026-12-19',
+        cover: { img: 'personaje:neza', bg: 'bg-azul-maya' },
+        title: { es: 'Presentación: maya yucateco (maaya t\'aan)', en: 'Introducing: Yucatec Maya (maaya t\'aan)', pt: 'Apresentação: maia iucateco (maaya t\'aan)' },
+        summary: {
+            es: 'La variante peninsular, el alfabeto maya de 1984 y por qué el curso está publicado aunque falte un hablante que lo revise.',
+            en: 'The peninsular variant, the 1984 Maya alphabet and why the course is published even though it still needs a speaker’s review.',
+            pt: 'A variante peninsular, o alfabeto maia de 1984 e por que o curso está publicado mesmo faltando a revisão de um falante.',
+        },
+        sections: [
+            { h: { es: 'La variante', en: 'The variant', pt: 'A variante' }, p: [
+                { es: 'El curso enseña maya peninsular (yua), de Yucatán, Campeche y Quintana Roo. Tiene 6 niveles, 36 unidades, 213 palabras y frases y 216 ejercicios.',
+                  en: 'The course teaches peninsular Maya (yua), from Yucatán, Campeche and Quintana Roo. It has 6 levels, 36 units, 213 words and phrases and 216 exercises.',
+                  pt: 'O curso ensina maia peninsular (yua), de Yucatán, Campeche e Quintana Roo. Tem 6 níveis, 36 unidades, 213 palavras e frases e 216 exercícios.' },
+            ] },
+            { h: { es: 'Cómo se escribe', en: 'How it is written', pt: 'Como se escreve' }, list: [
+                { es: 'Usa el alfabeto maya de 1984 (INALI / Academia de la Lengua Maya).', en: 'It uses the 1984 Maya alphabet (INALI / Maya Language Academy).', pt: 'Usa o alfabeto maia de 1984 (INALI / Academia da Língua Maia).' },
+                { es: 'Vocal doble = vocal larga: k\'aaba\', taata.', en: 'Double vowel = long vowel: k\'aaba\', taata.', pt: 'Vogal dupla = vogal longa: k\'aaba\', taata.' },
+                { es: 'El acento sobre una vocal larga marca tono alto: áak\'ab, óox.', en: 'An accent on a long vowel marks high tone: áak\'ab, óox.', pt: 'O acento sobre uma vogal longa marca tom alto: áak\'ab, óox.' },
+                { es: 'La comilla sola es el corte glotal: ja\', na\', ma\'alob.', en: 'The single quote is the glottal stop: ja\', na\', ma\'alob.', pt: 'O apóstrofo sozinho é a parada glotal: ja\', na\', ma\'alob.' },
+                { es: 'Glotalizadas: ch\', k\', p\', t\', ts\' (k\'iin, ts\'íib). La x suena como sh (ixi\'im).', en: 'Glottalized consonants: ch\', k\', p\', t\', ts\' (k\'iin, ts\'íib). The x sounds like sh (ixi\'im).', pt: 'Glotalizadas: ch\', k\', p\', t\', ts\' (k\'iin, ts\'íib). O x soa como sh (ixi\'im).' },
+            ] },
+            { h: { es: 'Cómo se armó', en: 'How it was built', pt: 'Como foi montado' }, p: [
+                { es: 'Se creó a partir de investigación, sin revisión de hablantes. Está publicado para que quien hable maya pueda corregirlo mientras se suma un hablante que lo revise.',
+                  en: 'It was built from research, without review by speakers. It is published so that Maya speakers can correct it while a speaker joins to review it.',
+                  pt: 'Foi criado a partir de pesquisa, sem revisão de falantes. Está publicado para que quem fala maia possa corrigi-lo enquanto um falante se junta para revisá-lo.' },
+            ] },
+        ],
+        refs: ['INALI / Academia de la Lengua Maya. Alfabeto maya, 1984.'],
+    },
+    {
         slug: 'curso-nahuatl-clasico', tag: 'cursos', date: '2026-12-18',
         cover: { img: 'personaje:tonatiuh', bg: 'bg-barro' },
         title: { es: 'Presentación: náhuatl clásico (mēxihcatlahtōlli)', en: 'Introducing: Classical Nahuatl (mēxihcatlahtōlli)', pt: 'Apresentação: náhuatl clássico (mēxihcatlahtōlli)' },
