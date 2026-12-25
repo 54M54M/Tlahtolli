@@ -902,7 +902,8 @@
   },
   "WelcomeLessonView": {
     "acertaste": "Acertaste",
-    "ahoraSigueConLaPrimera": "Ahora sigue con la primera lección del curso. Ahí ganas experiencia y desbloqueas las siguientes unidades.",
+    "estoApenasEmpieza": "Esto apenas empieza. ¡Lo hiciste muy bien!",
+    "yaEstasListo": "Ya estás listo para tu primera lección. ¿Vamos?",
     "casi": "Casi",
     "empezar": "Empezar",
     "empezarElCurso": "Empezar el curso",

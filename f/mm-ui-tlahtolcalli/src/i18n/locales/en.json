@@ -902,7 +902,8 @@
   },
   "WelcomeLessonView": {
     "acertaste": "You got it right",
-    "ahoraSigueConLaPrimera": "Now continue with the first lesson of the course. There you earn experience and unlock the next units.",
+    "estoApenasEmpieza": "This is just the beginning. You did great!",
+    "yaEstasListo": "You’re ready for your first lesson. Shall we?",
     "casi": "Almost",
     "empezar": "Start",
     "empezarElCurso": "Start the course",

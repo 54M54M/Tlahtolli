@@ -102,7 +102,7 @@
                     {{ $t('WelcomeLessonView.acertaste') }} <strong class="text-turquesa">{{ $t('WelcomeLessonView.n0De1', [score, exercises.length]) }}</strong>.
                 </p>
                 <p class="text-gray-400">
-                    {{ $t('WelcomeLessonView.ahoraSigueConLaPrimera') }}
+                    {{ $t(endMessage) }}
                 </p>
                 <button @click="startCourse"
                     class="w-full bg-turquesa-deep hover:bg-turquesa-deeper text-white py-4 rounded-lg text-lg font-semibold">
@@ -141,6 +141,10 @@ import { streakScreenOn } from '../../data/account/uiPrefs.js'
 const CHARACTERS = ['citlali', 'coltzin', 'neza', 'tonatiuh', 'xochitl', 'aquetzalli', 'yohualli']
 const tochIntro = toch(TOCH_BIENVENIDA)   // Toch con megáfono
 const tochEnd = toch(TOCH_FINAL)          // Toch celebrando
+// Mensaje final según los aciertos: 3/4 o más → «¡Lo hiciste muy bien!»; menos → «Ya estás listo…»
+const endMessage = computed(() => exercises.value.length && score.value / exercises.value.length >= 0.75
+    ? 'WelcomeLessonView.estoApenasEmpieza'
+    : 'WelcomeLessonView.yaEstasListo')
 const randomCharacter = () => CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]
 
 const router = useRouter()
