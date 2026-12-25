@@ -22,7 +22,8 @@
             <img :src="tochImg" :alt="$t('QuickReviewView.toch')" class="mx-auto mb-4 h-40 object-contain" />
             <h2 class="text-xl font-bold mb-2">{{ $t('QuickReviewView.todaviaNoHayQueRepasar') }}</h2>
             <p class="text-gray-300 text-sm mb-6">{{ emptyMsg }}</p>
-            <div class="md:fixed md:bottom-0 md:left-0 md:right-0 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0">
+            <!-- En escritorio la barra va entre el menú (md:left-60) y el panel (lg:right-96), centrada con la columna -->
+            <div class="md:fixed md:bottom-0 md:left-60 md:right-0 lg:right-96 md:z-40 md:p-4 md:m-0 md:max-w-none md:bg-surface-0">
                 <div class="md:max-w-2xl md:mx-auto md:p-[4px]">
                     <button type="button" class="bg-turquesa-deep hover:bg-turquesa-deeper text-white font-extrabold py-3 px-6 rounded-lg w-full uppercase"
                         @click="leave">{{ $t('QuickReviewView.volver') }}</button>

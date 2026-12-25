@@ -4,7 +4,7 @@
     <div class="bg-surface-0 text-white">
         <Header variant="simple" :title="$t('PracticeView.diccionario')" show-back history-back back-route="/app/practica" class="pt-6 md:pt-5" />
 
-        <main class="pt-2 pb-24 md:pb-8 w-full md:max-w-xl mx-auto">
+        <main class="pt-2 md:pt-8 pb-24 md:pb-8 w-full md:max-w-xl mx-auto">
             <!-- Cargando -->
             <div v-if="loading" class="flex items-center justify-center h-64">
                 <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
