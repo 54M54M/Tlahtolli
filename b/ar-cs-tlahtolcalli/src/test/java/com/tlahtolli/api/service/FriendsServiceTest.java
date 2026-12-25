@@ -26,7 +26,7 @@ import com.tlahtolli.api.push.SocialNotifier;
 import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.support.FakeJdbc;
 
-/** Novedades: tabla de la semana, rachas con amigos y choques de mano (FriendsService). */
+/** Novedades: rachas con amigos y choques de mano (FriendsService). */
 class FriendsServiceTest {
 
     private static final int ME = 1;
@@ -64,20 +64,6 @@ class FriendsServiceTest {
     void monday() {
         assertThat(FriendsService.monday(TODAY)).isEqualTo(LocalDate.of(2026, 12, 7));
         assertThat(FriendsService.monday(LocalDate.of(2026, 12, 7))).isEqualTo(LocalDate.of(2026, 12, 7));
-    }
-
-    @Test
-    @DisplayName("tabla: ordena por EXP, empates comparten lugar y marca mi renglón")
-    void rank() {
-        List<Map<String, Object>> rows = FriendsService.rank(ME, List.of(
-                Map.of("id", 3, "username", "xochi", "xp", 120L),
-                Map.of("id", ME, "username", "samuel", "xp", 298L),
-                Map.of("id", ANA, "username", "ana", "xp", 298L),
-                Map.of("id", 4, "username", "itzcuin", "xp", 412L)));
-        assertThat(rows).extracting(r -> r.get("username")).containsExactly("itzcuin", "ana", "samuel", "xochi");
-        assertThat(rows).extracting(r -> r.get("rank")).containsExactly(1, 2, 2, 4);
-        assertThat(rows.get(2)).containsEntry("me", true);
-        assertThat(rows.get(1)).containsEntry("me", false);
     }
 
     @Test

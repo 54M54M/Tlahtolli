@@ -17,7 +17,7 @@ import com.tlahtolli.api.service.CatalogTexts;
 import com.tlahtolli.api.service.FriendsService;
 import com.tlahtolli.api.util.RequestLang;
 
-/** Vista Novedades: tabla de la semana, rachas con amigos y choques de mano. Siempre con el usuario del token. */
+/** Vista Novedades: rachas con amigos, lo de los amigos y choques de mano. Siempre con el usuario del token. */
 @RestController
 @RequestMapping("/api/novedades")
 public class NovedadesController {
@@ -34,19 +34,20 @@ public class NovedadesController {
 
     private Integer me() { return CurrentUser.get().userId(); }
 
-    /** { requests, invites, streaks, week, feed, friends } */
+    /** { requests, invites, streaks, feed, friends } */
     @GetMapping
     public Map<String, Object> overview() {
         Map<String, Object> out = friends.overview(me());
-        // logros de los amigos con el nombre en el idioma de la app
+        // logros e idiomas de las novedades con el nombre en el idioma de la app
         String lang = RequestLang.current();
         if (out.get("feed") instanceof List<?> feed) {
             for (Object o : feed) {
-                if (o instanceof Map<?, ?> raw && "achievement".equals(raw.get("kind")) && raw.get("value") instanceof Number id) {
-                    @SuppressWarnings("unchecked")
-                    Map<String, Object> m = (Map<String, Object>) raw;
-                    m.put("label", texts.achievementLabel(id.intValue(), (String) m.get("label"), lang));
-                }
+                if (!(o instanceof Map<?, ?> raw) || !(raw.get("value") instanceof Number id)) continue;
+                @SuppressWarnings("unchecked")
+                Map<String, Object> m = (Map<String, Object>) raw;
+                Object kind = m.get("kind");
+                if ("achievement".equals(kind)) m.put("label", texts.achievementLabel(id.intValue(), (String) m.get("label"), lang));
+                else if ("first_lesson".equals(kind) || "perfect".equals(kind)) m.put("language", texts.languageName(id.intValue(), lang));
             }
         }
         return out;

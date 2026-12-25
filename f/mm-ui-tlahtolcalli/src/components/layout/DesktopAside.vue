@@ -56,6 +56,12 @@
                     <span>{{ $t('DesktopAside.novedades') }}</span>
                 </router-link>
 
+                <router-link to="/app/tabla-semana" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
+                    active-class="text-blue-400" exact-active-class="text-blue-500">
+                    <div class="w-8 h-8 flex items-center justify-center"><Trophy class="w-5 h-5" /></div>
+                    <span>{{ $t('MoreSheet.tablaDeLaSemana') }}</span>
+                </router-link>
+
                 <router-link to="/app/practica" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700"
                     active-class="text-blue-400" exact-active-class="text-blue-500">
                     <div class="w-8 h-8 flex items-center justify-center"><Shapes class="w-5 h-5" /></div>
@@ -100,12 +106,12 @@ import { computed } from 'vue'
 import { VERSION_LABEL } from '../../version.js'
 import NoticeDot from '../social/NoticeDot.vue'
 import NovedadesIcon from '../social/NovedadesIcon.vue'
-import { Shapes } from 'lucide-vue-next'
+import { Shapes, Trophy } from 'lucide-vue-next'
 import { hasNotice } from '../../data/social/socialNotice.js'
 
 export default {
     name: 'DesktopAside',
-    components: { UserAvatar, NoticeDot, NovedadesIcon, Shapes },
+    components: { UserAvatar, NoticeDot, NovedadesIcon, Shapes, Trophy },
     setup() {
         const authStore = useAuthStore()
         const router = useRouter()
@@ -126,4 +132,4 @@ export default {
         }
     }
 }
-</script>
+</script>

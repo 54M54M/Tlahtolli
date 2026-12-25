@@ -513,7 +513,6 @@
   "NovedadesView": {
     "aceptar": "Accept",
     "ahoraNo": "Not now",
-    "amigosQueSeSiguenEntre": "Friends who follow each other · resets every Monday",
     "aunNoHayNovedades": "No news yet",
     "buscarAmigos": "Find friends",
     "cancelar": "Cancel",
@@ -522,14 +521,13 @@
     "chocar": "🙌 High five",
     "chocaste": "🙌 High-fived",
     "con0": "With {'@'}{0}",
-    "cuandoTusAmigosSubanDe": "When your friends level up, complete a streak goal or earn an achievement, it will show up here so you can give them a high five.",
+    "cuandoTusAmigosSubanDe": "When your friends level up, complete a streak goal, earn an achievement, make the podium of their weekly leaderboard or get a perfect score, it will show up here so you can give them a high five.",
     "deTusAmigos": "From your friends",
     "invitaAUnAmigoSu": "Invite a friend: your streak grows every day you both study.",
     "invitar": "Invite",
     "invitarAUnaRacha": "+ Invite to a streak",
     "invitarAUnaRacha2": "Invite to a streak",
     "laRachaCreceCadaDia": "The streak grows every day you both study.",
-    "n0Exp": "{0} EXP",
     "noSePudieronCargarLas": "The news couldn't be loaded.",
     "novedades": "News",
     "paraTi": "For you",
@@ -537,10 +535,8 @@
     "rachasConAmigos": "Streaks with friends",
     "rechazarSolicitud": "Decline request",
     "reintentar": "Retry",
-    "sigueAOtrasPersonasY": "Follow other people and, when they follow you back, here you'll see their progress, the weekly leaderboard and their streaks with you.",
-    "tablaDeLaSemana": "🏆 Weekly leaderboard",
+    "sigueAOtrasPersonasY": "Follow other people and, when they follow you back, here you'll see their progress and their streaks with you.",
     "teInvitoAUnaRacha": "invited you to a streak together",
-    "tu": "You",
     "yaTienesRachaConTodos": "You already have a streak with all your friends."
   },
   "OfflineScreen": {
@@ -899,6 +895,27 @@
     "presionaElBotonParaTerminar": "Press the button to finish.",
     "puedesPedirUnEnlaceNuevo": "You can ask for a new link from “Edit profile”.",
     "tlahtolcalli": "Tlahtolcalli"
+  },
+  "WeeklyTableView": {
+    "algoNoSalioBien": "Something went wrong",
+    "aunNoEstasEnLa": "You're not on the leaderboard yet",
+    "cargando": "Loading…",
+    "continuar": "Continue",
+    "empezarLeccion": "Start a lesson",
+    "hazUnaLeccionParaEntrar": "Do a lesson to join this week's leaderboard.",
+    "intentaMasTarde": "Try again later.",
+    "laSemanaPasadaSumaste0": "Last week you earned {0} XP on your leaderboard.",
+    "n0Exp": "{0} XP",
+    "n0PersonasDeTodosLos": "{0} people from all languages · resets every Monday",
+    "noSePudoCargarLa": "Couldn't load the leaderboard.",
+    "quedasteEn1": "You finished 1st!",
+    "quedasteEn2": "You finished 2nd!",
+    "quedasteEn3": "You finished 3rd!",
+    "reintentar": "Retry",
+    "tablaDeLaSemana": "Weekly leaderboard",
+    "tu": "You",
+    "usuario": "User",
+    "volver": "Back"
   },
   "WelcomeLessonView": {
     "acertaste": "You got it right",
@@ -1549,6 +1566,10 @@
       "hoyTuAmigoFaltasTu": "Today: ✓ your friend · you're missing",
       "hoyTuFaltaTuAmigo": "Today: ✓ you · your friend is missing",
       "hoyYaEstudiaronLosDos": "You both studied today",
+      "quedoEnLugar1": "finished 1st on their weekly leaderboard 🥇",
+      "quedoEnLugar2": "finished 2nd on their weekly leaderboard 🥈",
+      "quedoEnLugar3": "finished 3rd on their weekly leaderboard 🥉",
+      "sacoUnPerfectoEn01": "got a perfect score in «{0}» in {1}",
       "subioAlNivel0": "reached level {0}",
       "subirAlNivel0": "reach level {0}",
       "teChocoLaMano": "gave you a high five 🙌",
@@ -1556,7 +1577,13 @@
       "terminaEn0D1": "Ends in {0} d {1} h",
       "terminaEn0H": "Ends in {0} h",
       "terminaEn0Min": "Ends in {0} min",
+      "terminoSuPrimeraLeccionDe0": "finished their first {0} lesson",
       "tuAvance": "your progress",
+      "tuLugar1": "your 1st place this week",
+      "tuLugar2": "your 2nd place this week",
+      "tuLugar3": "your 3rd place this week",
+      "tuPerfectoEn0": "your perfect score in «{0}»",
+      "tuPrimeraLeccionDe0": "your first {0} lesson",
       "tuRachaDe0Dias": "your {0}-day streak"
     },
     "push": {
@@ -1693,7 +1720,8 @@
   },
   "MoreSheet": {
     "mas": "More",
-    "centroDePractica": "Practice center"
+    "centroDePractica": "Practice center",
+    "tablaDeLaSemana": "Weekly leaderboard"
   },
   "PracticeView": {
     "practicaFueraDeLasLecciones": "Practice outside the lessons with the words you have already seen.",

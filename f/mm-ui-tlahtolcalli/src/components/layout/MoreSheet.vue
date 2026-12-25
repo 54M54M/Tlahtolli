@@ -1,5 +1,5 @@
 <template>
-    <!-- Hoja del botón «Más» de la barra (celular): Novedades y Centro de práctica. Mismo diseño que LetterSheet,
+    <!-- Hoja del botón «Más» de la barra (celular): Novedades, Tabla de la semana y Centro de práctica. Mismo diseño que LetterSheet,
          pegada arriba de la barra (bottom = alto de la barra) para que sus botones sigan a la vista. -->
     <Teleport to="body">
         <div v-if="show" class="fixed inset-x-0 top-0 z-[60] bg-black/60 flex items-end justify-center" :style="{ bottom: `${offset}px` }"
@@ -19,6 +19,11 @@
                         <span class="flex-1 font-semibold">{{ $t('MobileNav.novedades') }}</span>
                         <span class="text-turquesa text-xl leading-none" aria-hidden="true">›</span>
                     </button>
+                    <button type="button" class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 text-left" @click="go('/app/tabla-semana')">
+                        <span class="w-8 h-8 flex items-center justify-center"><Trophy class="w-5 h-5" /></span>
+                        <span class="flex-1 font-semibold">{{ $t('MoreSheet.tablaDeLaSemana') }}</span>
+                        <span class="text-turquesa text-xl leading-none" aria-hidden="true">›</span>
+                    </button>
                     <button type="button" class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700 text-left" @click="go('/app/practica')">
                         <span class="w-8 h-8 flex items-center justify-center"><Shapes class="w-5 h-5" /></span>
                         <span class="flex-1 font-semibold">{{ $t('MoreSheet.centroDePractica') }}</span>
@@ -32,7 +37,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { Shapes } from 'lucide-vue-next'
+import { Shapes, Trophy } from 'lucide-vue-next'
 import NoticeDot from '../social/NoticeDot.vue'
 import NovedadesIcon from '../social/NovedadesIcon.vue'
 

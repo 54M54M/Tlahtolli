@@ -109,7 +109,7 @@ export default {
         // Al cambiar de vista desde la barra, la hoja se cierra
         watch(() => route.path, () => { moreOpen.value = false })
         // «Más» se marca activo en las vistas a las que lleva
-        const inMore = computed(() => route.path.startsWith('/app/novedades') || route.path.startsWith('/app/practica'))
+        const inMore = computed(() => ['/app/novedades', '/app/tabla-semana', '/app/practica'].some((p) => route.path.startsWith(p)))
 
         const logout = () => {
             authStore.logout()
@@ -127,4 +127,4 @@ export default {
         }
     }
 }
-</script>
+</script>

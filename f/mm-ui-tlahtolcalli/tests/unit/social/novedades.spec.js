@@ -28,12 +28,18 @@ describe('textos de Novedades', () => {
         expect(what({ kind: 'streak', value: 30 })).toBe('cumplió una racha de 30 días 🔥')
         expect(what({ kind: 'achievement', label: '📚 Vocabulario Básico' })).toBe('desbloqueó «Vocabulario Básico» 📚')
         expect(what({ kind: 'achievement', label: 'Sin ícono' })).toBe('desbloqueó «Sin ícono»')
+        expect(what({ kind: 'podium', value: 2 })).toBe('quedó en 2.º lugar de su tabla de la semana 🥈')
+        expect(what({ kind: 'podium', value: 1 })).toBe('quedó en 1.er lugar de su tabla de la semana 🥇')
+        expect(what({ kind: 'first_lesson', value: 2, language: 'Tének' })).toBe('terminó su primera lección de Tének')
+        expect(what({ kind: 'perfect', value: 2, label: 'Saludos', language: 'Tének' })).toBe('sacó un perfecto en «Saludos» de Tének')
     })
 
     it('choques, seguidores y novedades', () => {
         expect(feedText({ type: 'follow' })).toBe('empezó a seguirte')
         expect(feedText({ type: 'highfive', kind: 'level', value: 4 })).toBe('te chocó la mano 🙌 por subir al nivel 4')
         expect(feedText({ type: 'event', kind: 'level', value: 2 })).toBe('subió al nivel 2')
+        expect(feedText({ type: 'highfive', kind: 'podium', value: 3 })).toBe('te chocó la mano 🙌 por tu 3.er lugar de la semana')
+        expect(feedText({ type: 'highfive', kind: 'perfect', label: 'Saludos' })).toBe('te chocó la mano 🙌 por tu perfecto en «Saludos»')
     })
 
     it('estado de hoy de una racha con amigo', () => {

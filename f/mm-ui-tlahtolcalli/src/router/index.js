@@ -161,10 +161,17 @@ const appRoutes = [
         meta: { hideNav: true, requiresAuth: true },
     },
     {
-        // Novedades: tabla de la semana, rachas con amigos y choques de mano
+        // Novedades: rachas con amigos y lo de tus amigos (choques de mano)
         path: '/app/novedades',
         name: 'NovedadesAmigos',
         component: () => import('../views/social/NovedadesView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
+        // Tabla de la semana: grupos de 13 personas de todos los idiomas (se entra desde «Más» o el menú lateral)
+        path: '/app/tabla-semana',
+        name: 'TablaSemana',
+        component: () => import('../views/social/WeeklyTableView.vue'),
         meta: { requiresAuth: true },
     },
     {

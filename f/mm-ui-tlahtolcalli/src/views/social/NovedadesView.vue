@@ -1,5 +1,5 @@
 <template>
-    <!-- Novedades: lo de tus amigos (se siguen entre sí). Para ti · Rachas con amigos · Tabla de la semana · De tus amigos -->
+    <!-- Novedades: lo de tus amigos (se siguen entre sí). Para ti · Rachas con amigos · De tus amigos (cada novedad en su tarjeta) -->
     <div class="bg-surface-0 text-white md:pt-4">
         <Header variant="simple" :title="$t('NovedadesView.novedades')" class="pt-6 md:pt-5" />
 
@@ -80,32 +80,11 @@
                     </div>
                 </section>
 
-                <!-- Tabla de la semana -->
-                <section v-if="data.friends && data.week?.rows?.length" aria-labelledby="nv-tabla">
-                    <div class="flex items-center justify-between mb-2 px-1">
-                        <h2 id="nv-tabla" class="text-sm text-gray-400">{{ $t('NovedadesView.tablaDeLaSemana') }}</h2>
-                        <span class="text-[11px] text-gray-400">{{ endsIn(data.week.endsAt, now) }}</span>
-                    </div>
-                    <div class="rounded-lg bg-gray-800 p-2">
-                        <ol class="space-y-0.5">
-                            <li v-for="r in data.week.rows" :key="r.username" class="flex items-center gap-3 px-3 py-1.5 rounded-lg"
-                                :class="r.me ? 'bg-turquesa/15 border border-turquesa/40' : ''">
-                                <span class="w-6 text-center font-bold" :class="r.rank <= 3 ? 'text-amber-300' : 'text-gray-400'">{{ medal(r.rank) }}</span>
-                                <UserAvatar :name="r.username" :size="30" />
-                                <span class="flex-1 truncate" :class="r.me ? 'font-bold text-turquesa' : 'font-semibold'">{{ r.me ? $t('NovedadesView.tu') : '@' + r.username }}</span>
-                                <span class="text-sm font-bold text-cempasuchil">{{ $t('NovedadesView.n0Exp', [r.xp]) }}</span>
-                            </li>
-                        </ol>
-                        <p class="text-[11px] text-gray-500 mt-1.5 text-center">{{ $t('NovedadesView.amigosQueSeSiguenEntre') }}</p>
-                    </div>
-                </section>
-
                 <!-- De tus amigos -->
                 <section v-if="data.feed.length" aria-labelledby="nv-feed">
                     <h2 id="nv-feed" class="text-sm text-gray-400 mb-2 px-1">{{ $t('NovedadesView.deTusAmigos') }}</h2>
-                    <ul class="rounded-lg bg-gray-800 px-3 py-1">
-                        <li v-for="(f, idx) in data.feed" :key="f.type + (f.id ?? f.username + f.at)" class="flex items-center gap-3 py-2.5"
-                            :class="idx ? 'border-t border-line' : ''">
+                    <ul class="space-y-2">
+                        <li v-for="f in data.feed" :key="f.type + (f.id ?? f.username + f.at)" class="rounded-lg bg-gray-800 px-3 py-2.5 flex items-center gap-3">
                             <router-link :to="`/app/u/${f.username}`" class="shrink-0"><UserAvatar :name="f.username" :size="40" /></router-link>
                             <span class="flex-1 min-w-0">
                                 <span class="block text-sm"><b>@{{ f.username }}</b> {{ feedText(f) }}</span>
@@ -159,7 +138,7 @@ import NovedadesIcon from '../../components/social/NovedadesIcon.vue'
 import { novedadesApi, profilesApi } from '../../api/apiClient.js'
 import { useAuthStore } from '../../stores/auth'
 import { markNoticeSeen, refreshNotice } from '../../data/social/socialNotice.js'
-import { ago, endsIn, feedText, isEmpty, medal, streakToday } from '../../data/social/novedades.js'
+import { ago, feedText, isEmpty, streakToday } from '../../data/social/novedades.js'
 import { onAccountRefresh } from '../../data/account/freshness.js'
 import { t as tr } from '../../i18n/index.js'
 
@@ -179,7 +158,6 @@ function normalize(d) {
         requests: d?.requests ?? [],
         invites: d?.invites ?? [],
         streaks: d?.streaks ?? [],
-        week: d?.week ?? null,
         feed: d?.feed ?? [],
         friends: d?.friends ?? 0,
     }

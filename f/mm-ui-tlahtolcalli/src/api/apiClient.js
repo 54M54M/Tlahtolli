@@ -298,7 +298,7 @@ export const memoramaApi = {
     finish: safe('memorama.finish', () => api.post('/practica/memorama/terminado')),
 }
 
-// Novedades: tabla de la semana, rachas con amigos y choques de mano (views/social/NovedadesView.vue)
+// Novedades: rachas con amigos y choques de mano (views/social/NovedadesView.vue)
 export const novedadesApi = {
     /** { requests, invites, streaks, week, feed, friends } */
     get: safe('novedades.get', () => api.get('/novedades')),
@@ -307,6 +307,14 @@ export const novedadesApi = {
     accept: safe('novedades.accept', (id) => api.post(`/novedades/rachas/${id}/aceptar`, {})),
     remove: safe('novedades.remove', (id) => api.delete(`/novedades/rachas/${id}`)),
     highFive: safe('novedades.highFive', (id) => api.post(`/novedades/eventos/${id}/chocar`, {})),
+}
+
+// Tabla de la semana (views/social/WeeklyTableView.vue)
+export const leagueApi = {
+    /** { start, endsAt, status: member | paused, rows: [{ rank, username, generic, xp, me }], top, bottom, result } */
+    get: safe('league.get', () => api.get('/tabla-semana')),
+    /** Ya vio su lugar de la semana pasada */
+    resultSeen: safe('league.resultSeen', () => api.post('/tabla-semana/resultado-visto', {})),
 }
 
 export const reportsApi = {

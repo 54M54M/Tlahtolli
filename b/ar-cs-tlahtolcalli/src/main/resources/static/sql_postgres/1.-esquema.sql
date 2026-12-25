@@ -552,17 +552,43 @@ create table if not exists ta_friend_streaks (
     constraint fk_friend_streaks_inv     foreign key (inviter_id) references ta_users (id) on delete cascade
 );
 
--- novedades para los amigos: subió de nivel, cumplió un reto de racha, desbloqueó un logro. se borran a los 7 días
+-- novedades para los amigos: subió de nivel, cumplió un reto de racha, desbloqueó un logro, quedó en 1.º, 2.º o 3.er
+-- lugar de su tabla de la semana, terminó su primera lección de un idioma o sacó un perfecto. se borran a los 7 días
 create table if not exists ta_friend_events (
     id          serial,
     user_id     integer       not null,
-    kind        varchar(15)   not null,                    -- level · streak · achievement
-    value       integer,                                   -- nivel, días del reto o id del logro
-    label       varchar(200),                              -- nombre del logro
+    kind        varchar(15)   not null,                    -- level · streak · achievement · podium · first_lesson · perfect
+    value       integer,                                   -- nivel, días del reto, id del logro, lugar o id del idioma
+    label       varchar(200),                              -- nombre del logro o de la lección
     created_at  timestamptz   not null default now(),
     constraint pk_friend_events      primary key (id),
-    constraint chk_friend_events_kind check (kind in ('level', 'streak', 'achievement')),
+    constraint chk_friend_events_kind check (kind in ('level', 'streak', 'achievement', 'podium', 'first_lesson', 'perfect')),
     constraint fk_friend_events_user foreign key (user_id) references ta_users (id) on delete cascade
+);
+
+-- tabla de la semana: grupos de hasta 13 personas de todos los idiomas, se arman cada lunes (LeagueService).
+-- una fila por semana: cuándo se armaron los grupos, cuándo se cerró (lugares finales) y cuándo salieron los avisos
+create table if not exists ta_league_weeks (
+    week_start   date         not null,                     -- lunes de la semana
+    formed_at    timestamptz  not null default now(),
+    closed_at    timestamptz,
+    notified_at  timestamptz,
+    constraint pk_league_weeks primary key (week_start)
+);
+
+-- quién está en qué grupo cada semana; al cerrar la semana se guardan la exp y el lugar finales
+create table if not exists ta_league_members (
+    week_start   date         not null,
+    user_id      integer      not null,
+    group_no     integer      not null,                     -- número de grupo dentro de la semana
+    joined_at    timestamptz  not null default now(),
+    final_xp     integer,
+    final_rank   smallint,
+    group_size   smallint,
+    result_seen  boolean      not null default false,       -- ya vio el «¡Quedaste en 2.º lugar!»
+    constraint pk_league_members      primary key (week_start, user_id),
+    constraint fk_league_members_week foreign key (week_start) references ta_league_weeks (week_start) on delete cascade,
+    constraint fk_league_members_user foreign key (user_id) references ta_users (id) on delete cascade
 );
 
 -- choques de mano: uno por persona y novedad
@@ -670,6 +696,7 @@ create index if not exists idx_friend_streaks_b          on ta_friend_streaks (u
 create index if not exists idx_friend_events_user        on ta_friend_events (user_id, created_at desc);
 create index if not exists idx_friend_events_created     on ta_friend_events (created_at);
 create index if not exists idx_high_fives_from           on ta_high_fives (from_id);
+create index if not exists idx_league_members_group     on ta_league_members (week_start, group_no);
 
 -- créditos: varias redes por persona (bases donde ct_credits se creó con un solo enlace)
 alter table ct_credits add column if not exists links jsonb not null default '[]';
@@ -742,5 +769,11 @@ begin
     end if;
 end $$;
 
--- verificación: deben salir 42 tablas
+-- tabla de la semana (4.21): ta_league_weeks y ta_league_members se crean arriba con create table;
+-- novedades nuevas de los amigos (podium, first_lesson, perfect)
+alter table ta_friend_events drop constraint if exists chk_friend_events_kind;
+alter table ta_friend_events add constraint chk_friend_events_kind
+    check (kind in ('level', 'streak', 'achievement', 'podium', 'first_lesson', 'perfect'));
+
+-- verificación: deben salir 44 tablas
 select count(1) as tablas from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE';

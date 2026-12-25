@@ -21,7 +21,7 @@ export function ago(iso, now = Date.now()) {
     return d === 1 ? 'ayer' : `hace ${d} d`
 }
 
-/** Cuánto falta para que se reinicie la tabla (lunes 00:00): «Termina en 2 d 5 h». */
+/** Cuánto falta para que se reinicie la tabla de la semana (lunes 00:00): «Termina en 2 d 5 h». */
 export function endsIn(iso, now = Date.now()) {
     const t = Date.parse(iso)
     if (Number.isNaN(t)) return ''
@@ -33,11 +33,17 @@ export function endsIn(iso, now = Date.now()) {
     return tr('js.novedades.terminaEn0Min', [Math.max(1, min)])
 }
 
-/** Qué hizo (sin el usuario): «subió al nivel 6», «cumplió una racha de 30 días 🔥», «desbloqueó «X»». */
+/**
+ * Qué hizo (sin el usuario): «subió al nivel 6», «cumplió una racha de 30 días 🔥», «desbloqueó «X»», «quedó en 2.º lugar
+ * de su tabla de la semana 🥈», «terminó su primera lección de Tének», «sacó un perfecto en «Saludos» de Tének».
+ */
 export function what(e) {
     if (e.kind === 'level') return tr('js.novedades.subioAlNivel0', [e.value])
     if (e.kind === 'streak') return tr('js.novedades.cumplioUnaRachaDe0', [e.value])
     if (e.kind === 'achievement') return tr('js.novedades.desbloqueo01', [stripIcon(e.label), icon(e.label)])
+    if (e.kind === 'podium' && e.value >= 1 && e.value <= 3) return tr(`js.novedades.quedoEnLugar${e.value}`)
+    if (e.kind === 'first_lesson') return tr('js.novedades.terminoSuPrimeraLeccionDe0', [e.language || ''])
+    if (e.kind === 'perfect') return tr('js.novedades.sacoUnPerfectoEn01', [e.label || '', e.language || ''])
     return ''
 }
 
@@ -53,6 +59,9 @@ function mine(e) {
     if (e.kind === 'level') return tr('js.novedades.subirAlNivel0', [e.value])
     if (e.kind === 'streak') return tr('js.novedades.tuRachaDe0Dias', [e.value])
     if (e.kind === 'achievement') return `«${stripIcon(e.label)}»`
+    if (e.kind === 'podium' && e.value >= 1 && e.value <= 3) return tr(`js.novedades.tuLugar${e.value}`)
+    if (e.kind === 'first_lesson') return tr('js.novedades.tuPrimeraLeccionDe0', [e.language || ''])
+    if (e.kind === 'perfect') return tr('js.novedades.tuPerfectoEn0', [e.label || ''])
     return tr('js.novedades.tuAvance')
 }
 

@@ -162,6 +162,10 @@ public class ProgressService {
 		result.put("xpEarned", earnedExp);
 		result.put("wasAlreadyCompleted", wasAlreadyCompleted);
 		result.put("perfectLesson", !wasAlreadyCompleted && performance >= 0.9);
+		// Novedades para los amigos (LessonCompletionFacade): primera lección del idioma y perfecto (todo bien)
+		result.put("firstOfLanguage", !wasAlreadyCompleted && stats.getLessonsDone() != null && stats.getLessonsDone() == 1);
+		if (!wasAlreadyCompleted && perfect)
+			result.put("perfectTitle", unitRepo.findById(unitId).map(u -> u.getTitle()).orElse(null));
 		result.put("nextUnitId", nextUnitId);
 		result.put("userXp", user.getXp());
 		result.put("tomin", tominResult);

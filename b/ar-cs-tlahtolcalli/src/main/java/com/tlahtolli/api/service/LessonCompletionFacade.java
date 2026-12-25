@@ -30,7 +30,8 @@ import com.tlahtolli.api.util.RequestLang;
  *   2. achievementService.checkAndUnlock() — transacción propia, separada.
  *      Si falla, la lección ya está guardada; solo se registra el error.
  *   3. Tomīn por subir de nivel y por los logros recién desbloqueados (se suman al costal de la lección).
- *   4. Novedades para los amigos: subió de nivel, cumplió un reto de racha, desbloqueó un logro.
+ *   4. Novedades para los amigos: subió de nivel, cumplió un reto de racha, desbloqueó un logro, terminó su primera
+ *      lección de un idioma o sacó un perfecto. Si no estaba en la tabla de la semana (nuevo o en pausa), entra.
  *   5. Arma LessonCompletionResponse con el conteo de logros desbloqueados.
  *
  * Sin conexión: el teléfono guarda la lección y la envía al reconectar, con un clientId (si llega dos veces se
@@ -51,6 +52,7 @@ public class LessonCompletionFacade {
     private final AchievementRepository achievements;
     private final FriendsService friends;
     private final CatalogTexts texts;
+    private final LeagueService league;
     private final ZoneId zone;
 
     /** Una lección hecha sin conexión cuenta en su día real, pero no se aceptan fechas futuras ni muy viejas. */
@@ -60,8 +62,9 @@ public class LessonCompletionFacade {
     public LessonCompletionFacade(ProgressService progressService, AchievementService achievementService,
                                   LearningService learningService, CourseAccess courses, SyncOpService syncOps,
                                   TominService tomin, UserRepository users, AchievementRepository achievements,
-                                  FriendsService friends, CatalogTexts texts) {
+                                  FriendsService friends, CatalogTexts texts, LeagueService league) {
         this.friends = friends;
+        this.league = league;
         this.texts = texts;
         this.progressService = progressService;
         this.achievementService = achievementService;
@@ -127,6 +130,8 @@ public class LessonCompletionFacade {
         List<UserAchievement> unlocked = unlockAchievementsSafely(req.userId(), req.languageId());
         rewardProgressSafely(req.userId(), progress, unlocked);
         recordNewsSafely(req.userId(), progress, unlocked);
+        recordLessonNewsSafely(req.userId(), req.languageId(), progress);
+        league.joinAfterLesson(req.userId());
         return buildResponse(progress, unlocked.size());
     }
 
@@ -144,6 +149,7 @@ public class LessonCompletionFacade {
         List<UserAchievement> unlocked = unlockAchievementsSafely(req.userId(), req.languageId());
         rewardProgressSafely(req.userId(), progress, unlocked);
         recordNewsSafely(req.userId(), progress, unlocked);
+        league.joinAfterLesson(req.userId());
         return buildResponse(progress, unlocked.size());
     }
 
@@ -210,6 +216,18 @@ public class LessonCompletionFacade {
             }
         } catch (Exception e) {
             log.error("[LessonCompletionFacade] novedades para amigos fallaron para userId={}", userId, e);
+        }
+    }
+
+    /** Novedades de la lección: primera del idioma y perfecto (sin errores, la primera vez). Si falla, solo se registra. */
+    private void recordLessonNewsSafely(Integer userId, Integer languageId, Map<String, Object> progress) {
+        try {
+            if (Boolean.TRUE.equals(progress.get("firstOfLanguage")))
+                friends.record(userId, FriendsService.EventKind.FIRST_LESSON, languageId, null);
+            if (progress.get("perfectTitle") instanceof String title)
+                friends.record(userId, FriendsService.EventKind.PERFECT, languageId, title);
+        } catch (Exception e) {
+            log.error("[LessonCompletionFacade] novedades de la lección fallaron para userId={}", userId, e);
         }
     }
 

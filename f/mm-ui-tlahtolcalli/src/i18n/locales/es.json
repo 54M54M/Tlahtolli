@@ -513,7 +513,6 @@
   "NovedadesView": {
     "aceptar": "Aceptar",
     "ahoraNo": "Ahora no",
-    "amigosQueSeSiguenEntre": "Amigos que se siguen entre sí · se reinicia cada lunes",
     "aunNoHayNovedades": "Aún no hay novedades",
     "buscarAmigos": "Buscar amigos",
     "cancelar": "Cancelar",
@@ -522,14 +521,13 @@
     "chocar": "🙌 Chocar",
     "chocaste": "🙌 Chocaste",
     "con0": "Con {'@'}{0}",
-    "cuandoTusAmigosSubanDe": "Cuando tus amigos suban de nivel, cumplan un reto de racha o ganen un logro, aparecerá aquí para que les choques la mano.",
+    "cuandoTusAmigosSubanDe": "Cuando tus amigos suban de nivel, cumplan un reto de racha, ganen un logro, queden en el podio de su tabla de la semana o saquen un perfecto, aparecerá aquí para que les choques la mano.",
     "deTusAmigos": "De tus amigos",
     "invitaAUnAmigoSu": "Invita a un amigo: su racha crece cada día que estudien los dos.",
     "invitar": "Invitar",
     "invitarAUnaRacha": "+ Invitar a una racha",
     "invitarAUnaRacha2": "Invitar a una racha",
     "laRachaCreceCadaDia": "La racha crece cada día que estudien los dos.",
-    "n0Exp": "{0} EXP",
     "noSePudieronCargarLas": "No se pudieron cargar las novedades.",
     "novedades": "Novedades",
     "paraTi": "Para ti",
@@ -537,10 +535,8 @@
     "rachasConAmigos": "Rachas con amigos",
     "rechazarSolicitud": "Rechazar solicitud",
     "reintentar": "Reintentar",
-    "sigueAOtrasPersonasY": "Sigue a otras personas y, cuando te sigan de vuelta, aquí verás su avance, la tabla de la semana y sus rachas contigo.",
-    "tablaDeLaSemana": "🏆 Tabla de la semana",
+    "sigueAOtrasPersonasY": "Sigue a otras personas y, cuando te sigan de vuelta, aquí verás su avance y sus rachas contigo.",
     "teInvitoAUnaRacha": "te invitó a una racha juntos",
-    "tu": "Tú",
     "yaTienesRachaConTodos": "Ya tienes racha con todos tus amigos."
   },
   "OfflineScreen": {
@@ -899,6 +895,27 @@
     "presionaElBotonParaTerminar": "Presiona el botón para terminar.",
     "puedesPedirUnEnlaceNuevo": "Puedes pedir un enlace nuevo desde “Editar perfil”.",
     "tlahtolcalli": "Tlahtolcalli"
+  },
+  "WeeklyTableView": {
+    "algoNoSalioBien": "Algo no salió bien",
+    "aunNoEstasEnLa": "Aún no estás en la tabla",
+    "cargando": "Cargando…",
+    "continuar": "Continuar",
+    "empezarLeccion": "Empezar lección",
+    "hazUnaLeccionParaEntrar": "Haz una lección para entrar a la tabla de esta semana.",
+    "intentaMasTarde": "Intenta más tarde.",
+    "laSemanaPasadaSumaste0": "La semana pasada sumaste {0} EXP en tu tabla.",
+    "n0Exp": "{0} EXP",
+    "n0PersonasDeTodosLos": "{0} personas de todos los idiomas · se reinicia cada lunes",
+    "noSePudoCargarLa": "No se pudo cargar la tabla.",
+    "quedasteEn1": "¡Quedaste en 1.er lugar!",
+    "quedasteEn2": "¡Quedaste en 2.º lugar!",
+    "quedasteEn3": "¡Quedaste en 3.er lugar!",
+    "reintentar": "Reintentar",
+    "tablaDeLaSemana": "Tabla de la semana",
+    "tu": "Tú",
+    "usuario": "Usuario",
+    "volver": "Volver"
   },
   "WelcomeLessonView": {
     "acertaste": "Acertaste",
@@ -1549,6 +1566,10 @@
       "hoyTuAmigoFaltasTu": "Hoy: ✓ tu amigo · faltas tú",
       "hoyTuFaltaTuAmigo": "Hoy: ✓ tú · falta tu amigo",
       "hoyYaEstudiaronLosDos": "Hoy ya estudiaron los dos",
+      "quedoEnLugar1": "quedó en 1.er lugar de su tabla de la semana 🥇",
+      "quedoEnLugar2": "quedó en 2.º lugar de su tabla de la semana 🥈",
+      "quedoEnLugar3": "quedó en 3.er lugar de su tabla de la semana 🥉",
+      "sacoUnPerfectoEn01": "sacó un perfecto en «{0}» de {1}",
       "subioAlNivel0": "subió al nivel {0}",
       "subirAlNivel0": "subir al nivel {0}",
       "teChocoLaMano": "te chocó la mano 🙌",
@@ -1556,7 +1577,13 @@
       "terminaEn0D1": "Termina en {0} d {1} h",
       "terminaEn0H": "Termina en {0} h",
       "terminaEn0Min": "Termina en {0} min",
+      "terminoSuPrimeraLeccionDe0": "terminó su primera lección de {0}",
       "tuAvance": "tu avance",
+      "tuLugar1": "tu 1.er lugar de la semana",
+      "tuLugar2": "tu 2.º lugar de la semana",
+      "tuLugar3": "tu 3.er lugar de la semana",
+      "tuPerfectoEn0": "tu perfecto en «{0}»",
+      "tuPrimeraLeccionDe0": "tu primera lección de {0}",
       "tuRachaDe0Dias": "tu racha de {0} días"
     },
     "push": {
@@ -1693,7 +1720,8 @@
   },
   "MoreSheet": {
     "mas": "Más",
-    "centroDePractica": "Centro de práctica"
+    "centroDePractica": "Centro de práctica",
+    "tablaDeLaSemana": "Tabla de la semana"
   },
   "PracticeView": {
     "practicaFueraDeLasLecciones": "Practica fuera de las lecciones con las palabras que ya viste.",

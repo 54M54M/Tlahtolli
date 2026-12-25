@@ -12,6 +12,28 @@ import { lang, dateLocale } from '../../i18n/index.js'
 //   Si falta un idioma se muestra el español.
 export const CHANGELOG = [
     {
+        version: '4.21.0',
+        date: '2026-12-25',
+        title: { es: 'Tabla de la semana con más gente', en: 'Weekly leaderboard with more people', pt: 'Tabela da semana com mais gente' },
+        items: [
+            { type: 'nuevo', text: {
+                es: 'La tabla de la semana tiene su propia vista (en «Más» o en el menú lateral): cada lunes te toca un grupo de hasta 13 personas de todos los idiomas. Las líneas con flecha marcan los primeros y los últimos puestos.',
+                en: 'The weekly leaderboard has its own screen (under «More» or in the side menu): every Monday you join a group of up to 13 people from all languages. The lines with arrows mark the top and bottom places.',
+                pt: 'A tabela da semana tem sua própria tela (em «Mais» ou no menu lateral): toda segunda-feira você entra em um grupo de até 13 pessoas de todos os idiomas. As linhas com seta marcam os primeiros e os últimos lugares.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'Si quedas en 1.º, 2.º o 3.er lugar, te lo decimos al entrar a la tabla, y el lunes te llega un aviso si quedaste en los primeros o en los últimos puestos.',
+                en: 'If you finish 1st, 2nd or 3rd, we tell you when you open the leaderboard, and on Monday you get a notification if you finished in the top or bottom places.',
+                pt: 'Se você ficar em 1º, 2º ou 3º lugar, avisamos ao abrir a tabela, e na segunda-feira chega um aviso se você ficou nos primeiros ou nos últimos lugares.',
+            } },
+            { type: 'nuevo', text: {
+                es: 'En Novedades ves cuando un amigo queda en el podio de su tabla, termina su primera lección de un idioma o saca un perfecto. Cada novedad va en su propia tarjeta.',
+                en: 'In News you see when a friend makes the podium of their leaderboard, finishes their first lesson in a language or gets a perfect score. Each item has its own card.',
+                pt: 'Em Novidades você vê quando um amigo fica no pódio da tabela, termina a primeira lição de um idioma ou tira nota perfeita. Cada novidade fica em seu próprio cartão.',
+            } },
+        ],
+    },
+    {
         version: '4.20.0',
         date: '2026-12-24',
         title: { es: 'Blog y portada más corta', en: 'Blog and a shorter home page', pt: 'Blog e página inicial mais curta' },

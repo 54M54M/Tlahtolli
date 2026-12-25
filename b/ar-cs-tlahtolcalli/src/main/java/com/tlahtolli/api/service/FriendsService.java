@@ -29,12 +29,14 @@ import com.tlahtolli.api.repository.UserRepository;
 import com.tlahtolli.api.util.AppTime;
 
 /**
- * Novedades: lo de los amigos (personas que se siguen entre sí).
+ * Novedades: lo de los amigos (personas que se siguen entre sí). La tabla de la semana tiene su propia vista
+ * (LeagueService).
  *
- *   Tabla de la semana  EXP de cada quien desde el lunes (ta_lesson_history), calculada al abrir; se reinicia sola.
  *   Rachas con amigos   ta_friend_streaks: por invitación. Crece cada día que estudian los dos (ta_study_days),
  *                       desde que se aceptó; se calcula al abrir, como la racha propia (un día cuidado por chimalli no cuenta).
- *   Novedades           ta_friend_events: subir de nivel, cumplir un reto de racha o desbloquear un logro. Se pueden
+ *   Novedades           ta_friend_events: subir de nivel, cumplir un reto de racha, desbloquear un logro, quedar en
+ *                       1.º, 2.º o 3.er lugar de la tabla de la semana, terminar la primera lección de un idioma o sacar
+ *                       un perfecto. Se pueden
  *                       chocar una vez por persona (ta_high_fives). Lo de más de 7 días se borra al leer o escribir.
  *
  * Sin tareas programadas (Neon no debe despertar solo).
@@ -46,12 +48,18 @@ public class FriendsService {
 
     /** Días que se guardan las novedades. */
     static final int KEEP_DAYS = 7;
-    /** Tope de amigos en la tabla y de renglones en la lista de novedades. */
+    /** Tope de amigos y de renglones en la lista de novedades. */
     static final int MAX_FRIENDS = 100;
     static final int FEED_LIMIT = 60;
 
     public enum EventKind {
-        LEVEL("level"), STREAK("streak"), ACHIEVEMENT("achievement");
+        LEVEL("level"), STREAK("streak"), ACHIEVEMENT("achievement"),
+        /** value = lugar (1 a 3) */
+        PODIUM("podium"),
+        /** value = id del idioma */
+        FIRST_LESSON("first_lesson"),
+        /** value = id del idioma, label = nombre de la lección */
+        PERFECT("perfect");
         public final String code;
         EventKind(String code) { this.code = code; }
     }
@@ -73,7 +81,7 @@ public class FriendsService {
 
     // ── Todo junto (vista Novedades) ─────────────────────────────────────────
 
-    /** { requests, invites, streaks, week, feed } */
+    /** { requests, invites, streaks, feed, friends } */
     public Map<String, Object> overview(Integer meId) {
         LocalDate today = AppTime.today();
         purge();
@@ -83,7 +91,6 @@ public class FriendsService {
         List<Map<String, Object>> all = streaks(meId, today);
         m.put("invites", all.stream().filter(s -> "pending".equals(s.get("status")) && !Boolean.TRUE.equals(s.get("mine"))).toList());
         m.put("streaks", all.stream().filter(s -> !"pending".equals(s.get("status")) || Boolean.TRUE.equals(s.get("mine"))).toList());
-        m.put("week", week(meId, friends, today));
         m.put("feed", feed(meId, friends));
         m.put("friends", friends.size());
         return m;
@@ -112,57 +119,9 @@ public class FriendsService {
         return n != null && n > 0;
     }
 
-    // ── Tabla de la semana ───────────────────────────────────────────────────
-
+    /** Lunes de la semana (la tabla de la semana se reinicia ese día). */
     static LocalDate monday(LocalDate day) {
         return day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-    }
-
-    /** { start, endsAt (instante del próximo lunes 00:00), rows: [{ rank, username, xp, me }] } */
-    Map<String, Object> week(Integer meId, List<Integer> friends, LocalDate today) {
-        LocalDate start = monday(today);
-        List<Integer> ids = new ArrayList<>(friends);
-        ids.add(meId);
-        String in = ids.stream().map(i -> "?").collect(Collectors.joining(","));
-        List<Object> args = new ArrayList<>();
-        args.add(Date.valueOf(start));
-        args.addAll(ids);
-        List<Map<String, Object>> rows = jdbc.queryForList("""
-                select u.id, u.username, coalesce(sum(h.earned_exp), 0) as xp
-                  from ta_users u
-                  left join ta_lesson_history h on h.user_id = u.id and h.completed_at >= ?
-                 where u.id in (%s)
-                 group by u.id, u.username
-                """.formatted(in), args.toArray());
-        List<Map<String, Object>> out = rank(meId, rows);
-        Map<String, Object> m = new LinkedHashMap<>();
-        m.put("start", start.toString());
-        m.put("endsAt", start.plusWeeks(1).atStartOfDay(AppTime.zone()).toInstant().toString());
-        m.put("rows", out);
-        return m;
-    }
-
-    /** Ordena por EXP (empates: por usuario) y numera; mismo lugar para la misma EXP. */
-    static List<Map<String, Object>> rank(Integer meId, List<Map<String, Object>> rows) {
-        List<Map<String, Object>> sorted = new ArrayList<>(rows);
-        sorted.sort(Comparator.<Map<String, Object>>comparingLong(r -> -num(r.get("xp")))
-                .thenComparing(r -> String.valueOf(r.get("username")).toLowerCase(java.util.Locale.ROOT)));
-        List<Map<String, Object>> out = new ArrayList<>();
-        long prevXp = Long.MIN_VALUE;
-        int rank = 0;
-        for (int i = 0; i < sorted.size(); i++) {
-            Map<String, Object> r = sorted.get(i);
-            long xp = num(r.get("xp"));
-            if (xp != prevXp) rank = i + 1;
-            prevXp = xp;
-            Map<String, Object> row = new LinkedHashMap<>();
-            row.put("rank", rank);
-            row.put("username", r.get("username"));
-            row.put("xp", xp);
-            row.put("me", meId.equals(((Number) r.get("id")).intValue()));
-            out.add(row);
-        }
-        return out;
     }
 
     // ── Rachas con amigos ────────────────────────────────────────────────────
@@ -410,10 +369,6 @@ public class FriendsService {
 
     private String name(Integer userId) {
         return users.findById(userId).map(User::getUsername).orElse(null);
-    }
-
-    private static long num(Object v) {
-        return v == null ? 0 : ((Number) v).longValue();
     }
 
     private static LocalDate toDate(Object v) {

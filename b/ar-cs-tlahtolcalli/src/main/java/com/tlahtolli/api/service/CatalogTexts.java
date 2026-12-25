@@ -150,9 +150,43 @@ public class CatalogTexts {
         }
     }
 
+    // Nombre de cada curso por idioma de la app (ct_language_desc; sin fila o sin nombre, ct_languages.lang_name)
+    private record LangNames(Map<String, Map<Integer, String>> byLocale, Map<Integer, String> base, long loadedAt) {}
+    private volatile LangNames langNames;
+
+    /** Nombre del curso en ese idioma («Maya yucateco», «Yucatec Maya»); null si no existe. */
+    public String languageName(Integer languageId, String lang) {
+        if (languageId == null) return null;
+        LangNames n = langNames();
+        String name = n.byLocale().getOrDefault(UiLang.of(lang), Map.of()).get(languageId);
+        if (name == null) name = n.byLocale().getOrDefault(UiLang.ES, Map.of()).get(languageId);
+        return name != null ? name : n.base().get(languageId);
+    }
+
+    private LangNames langNames() {
+        LangNames n = langNames;
+        if (n != null && System.currentTimeMillis() - n.loadedAt() < TTL_MS) return n;
+        try {
+            Map<String, Map<Integer, String>> byLocale = new HashMap<>();
+            jdbc.query("select language_id, locale, name from ct_language_desc where name is not null", rs -> {
+                byLocale.computeIfAbsent(rs.getString("locale"), k -> new HashMap<>()).put(rs.getInt("language_id"), rs.getString("name"));
+            });
+            Map<Integer, String> base = new HashMap<>();
+            jdbc.query("select id, lang_name from ct_languages", rs -> {
+                base.put(rs.getInt("id"), rs.getString("lang_name"));
+            });
+            langNames = new LangNames(byLocale, base, System.currentTimeMillis());
+            return langNames;
+        } catch (RuntimeException e) {
+            LOGGER.warn("[textos] no se pudieron cargar los nombres de los cursos: {}", e.getMessage());
+            return n != null ? n : new LangNames(Map.of(), Map.of(), 0);
+        }
+    }
+
     /** Para pruebas o para forzar la recarga. */
     public void clear() {
         snap = null;
+        langNames = null;
     }
 
     List<String> loadedLocales() {

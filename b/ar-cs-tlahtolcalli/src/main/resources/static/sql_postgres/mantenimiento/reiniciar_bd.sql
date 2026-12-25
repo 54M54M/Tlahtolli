@@ -9,6 +9,8 @@
 begin;
 
 drop view  if exists v_unit_access;
+drop table if exists ta_league_members    cascade;
+drop table if exists ta_league_weeks      cascade;
 drop table if exists ta_high_fives        cascade;
 drop table if exists ta_friend_events     cascade;
 drop table if exists ta_friend_streaks    cascade;
